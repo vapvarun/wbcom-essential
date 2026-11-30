@@ -1,8 +1,27 @@
 {
-	"purpose": "Groups Grid widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows real BuddyPress groups as a grid of cards in one of four card layouts, sorted by newest, active, popular, random or name.",
+	"use_when": [
+		"A community page built in Elementor should list groups people can join"
+	],
+	"avoid_when": [
+		"The page is built in the block editor; use the wbcom-essential/groups-grid block",
+		"The site has only a few groups"
+	],
+	"sections": [
+		"community"
+	],
+	"pairs_with": [
+		"wbcom-members-grid",
+		"wbcom-group-carousel",
+		"wbcom-essential/groups-grid"
+	],
+	"limits": [
+		"Needs BuddyPress with the Groups component active",
+		"Three or four columns, no pagination"
+	],
+	"example_settings": {
+		"type": "active",
+		"total": "6",
+		"columns": "three"
+	}
 }

@@ -1,8 +1,23 @@
 {
-	"purpose": "Forums widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows the latest bbPress discussion topics with author avatar, reply and voice counts, and the last reply, plus a link to all forums.",
+	"use_when": [
+		"A community home page should show what people are discussing",
+		"A sidebar should list recent forum topics"
+	],
+	"avoid_when": [
+		"bbPress is not active; the widget prints nothing for visitors",
+		"The forums are quiet; an empty box shows a Start a Discussion prompt instead"
+	],
+	"sections": [
+		"community"
+	],
+	"pairs_with": [
+		"wbcom-forums-activity",
+		"wbcom-members-lists",
+		"wbcom-groups-lists"
+	],
+	"limits": [
+		"Needs bbPress",
+		"Up to 20 topics"
+	]
 }

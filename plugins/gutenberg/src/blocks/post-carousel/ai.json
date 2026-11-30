@@ -1,8 +1,24 @@
 {
-	"purpose": "Display WordPress posts in a carousel, slider, or grid with category filter and flexible card design.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows recent posts as a multi-card carousel, a one-at-a-time slider or a static grid, with image, excerpt, date and category.",
+	"use_when": [
+		"A home page should surface the latest blog posts",
+		"A section should show posts from chosen categories"
+	],
+	"avoid_when": [
+		"Visitors need to filter or page through many posts; use the theme's blog archive",
+		"Only headlines should scroll past in one line; use the posts ticker"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-essential/category-grid",
+		"wbcom-essential/posts-ticker",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"Up to 24 posts",
+		"Category selection works only when postType is post; there is no filter for visitors",
+		"Grid mode has up to 4 columns"
+	]
 }

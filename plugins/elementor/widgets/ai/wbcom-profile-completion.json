@@ -1,8 +1,19 @@
 {
-	"purpose": "Profile Completion widget.",
-	"use_when": [],
-	"avoid_when": [],
+	"purpose": "Shows the logged-in member how complete their BuddyPress profile is, as a circle or bar, with the missing items and a button to finish.",
+	"use_when": [
+		"A member dashboard or sidebar should nudge members to fill in their profile, photo and cover image"
+	],
+	"avoid_when": [
+		"The page is seen mostly by logged-out visitors; the widget prints nothing for them"
+	],
 	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"pairs_with": [
+		"wbcom-dashboard-intro",
+		"wbcom-forums-activity"
+	],
+	"limits": [
+		"Needs BuddyPress; logged-in members only",
+		"Counts only the profile field groups, profile photo and cover photo ticked in the settings",
+		"Can hide itself once the profile reaches 100 percent"
+	]
 }

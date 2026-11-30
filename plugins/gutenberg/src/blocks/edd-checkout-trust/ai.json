@@ -1,8 +1,23 @@
 {
-	"purpose": "Security, guarantee and support badges plus accepted-payment icons. Designed for the EDD Checkout block, but placeable anywhere.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows secure-payment, money-back guarantee and support badges with accepted payment icons, built for an Easy Digital Downloads checkout.",
+	"use_when": [
+		"An EDD checkout should answer \"is this safe and can I get a refund\" next to the pay button",
+		"A product or pricing page should state the guarantee and accepted payment methods"
+	],
+	"avoid_when": [
+		"The store does not actually offer the guarantee or support it would display"
+	],
+	"sections": [
+		"checkout"
+	],
+	"pairs_with": [
+		"wbcom-essential/edd-checkout-progress",
+		"wbcom-essential/edd-checkout-social",
+		"wbcom-essential/pricing-table"
+	],
+	"limits": [
+		"Needs Easy Digital Downloads",
+		"Payment icons are limited to Visa, Mastercard, PayPal, Stripe and Razorpay",
+		"Guarantee period from 7 to 90 days"
+	]
 }

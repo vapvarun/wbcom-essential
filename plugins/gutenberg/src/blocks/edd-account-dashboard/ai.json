@@ -1,8 +1,24 @@
 {
-	"purpose": "A unified My Account dashboard for Easy Digital Downloads with sidebar navigation, orders, downloads, licenses, and subscriptions.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Gives Easy Digital Downloads customers one My Account page with tabs for dashboard, orders, downloads, licenses, subscriptions and profile.",
+	"use_when": [
+		"An EDD store needs a single account page instead of separate purchase history and profile pages",
+		"Customers manage software licenses or subscriptions from their account"
+	],
+	"avoid_when": [
+		"The store is WooCommerce; this block reads only EDD data",
+		"The page is public marketing content; logged-out visitors see only a login form"
+	],
+	"sections": [
+		"account"
+	],
+	"pairs_with": [
+		"wbcom-essential/login-form",
+		"wbcom-essential/edd-order-success"
+	],
+	"limits": [
+		"Needs Easy Digital Downloads",
+		"Logged-out visitors see a login form instead of the dashboard",
+		"The Licenses tab appears only with EDD Software Licensing, and the Subscriptions tab only with EDD Recurring Payments",
+		"The support button URL defaults to the Wbcom Designs support page; change supportUrl on other sites"
+	]
 }

@@ -1,8 +1,21 @@
 {
-	"purpose": "Groups Lists widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows a short list of BuddyPress groups with avatar and activity, with newest, active and popular tabs and a link to the groups directory.",
+	"use_when": [
+		"A sidebar or narrow column should point members to groups"
+	],
+	"avoid_when": [
+		"Groups should be the main visual of a section; use the groups grid or group carousel"
+	],
+	"sections": [
+		"community"
+	],
+	"pairs_with": [
+		"wbcom-members-lists",
+		"wbcom-forums"
+	],
+	"limits": [
+		"Needs BuddyPress with the Groups component active",
+		"Up to 20 groups",
+		"Can be limited to chosen group types"
+	]
 }

@@ -1,8 +1,37 @@
 {
-	"purpose": "Timeline widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows hand-written events on a vertical timeline, each with an icon or image, a date, a title and text.",
+	"use_when": [
+		"Company history, milestones or process steps in Elementor"
+	],
+	"avoid_when": [
+		"The entries are blog posts; use the post timeline widget",
+		"The page is built in the block editor; use the wbcom-essential/timeline block"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-heading",
+		"wbcom-progress-bar",
+		"wbcom-essential/timeline"
+	],
+	"limits": [
+		"Events are typed in by hand"
+	],
+	"example_settings": {
+		"list": [
+			{
+				"_id": "e1a2b3c",
+				"date": "2022",
+				"title": "Founded",
+				"text": "<p>Started with ten members.</p>"
+			},
+			{
+				"_id": "e2b3c4d",
+				"date": "2024",
+				"title": "First meetup",
+				"text": "<p>Two hundred people joined us in person.</p>"
+			}
+		]
+	}
 }

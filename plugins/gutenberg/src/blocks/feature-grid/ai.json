@@ -1,9 +1,24 @@
 {
-	"purpose": "Display feature cards in a responsive grid with icon/emoji, title, and description. Supports elevated, bordered, and flat card styles.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": [],
+	"purpose": "Shows product or service features as a grid of cards, each with an icon or emoji, a title and a short description.",
+	"use_when": [
+		"Explaining what a product does right after the hero",
+		"Listing three to six benefits that are equally important"
+	],
+	"avoid_when": [
+		"There are only one or two points; a sentence in the hero or CTA is enough",
+		"Each point needs a long explanation or a screenshot; use tabs or separate sections"
+	],
+	"sections": [
+		"features"
+	],
+	"pairs_with": [
+		"wbcom-essential/hero",
+		"wbcom-essential/stats-counter",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"One to four columns",
+		"The icon is a text character or emoji, not an uploaded image"
+	],
 	"variants": {}
 }

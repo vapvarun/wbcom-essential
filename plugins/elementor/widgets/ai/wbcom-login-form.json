@@ -1,8 +1,36 @@
 {
-	"purpose": "Login Form widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows the WordPress login form with an optional logo, title and subtitle, editable labels, and register and lost-password links.",
+	"use_when": [
+		"A login page or login box built in Elementor",
+		"Members should land on a chosen page after logging in"
+	],
+	"avoid_when": [
+		"The page is built in the block editor; use the wbcom-essential/login-form block",
+		"A registration form is needed; this widget only links to registration"
+	],
+	"sections": [
+		"account"
+	],
+	"pairs_with": [
+		"wbcom-site-logo",
+		"wbcom-heading",
+		"wbcom-essential/login-form"
+	],
+	"limits": [
+		"Logged-in visitors see only an optional logged-in message, not the form",
+		"The register link appears only when the site allows registration"
+	],
+	"example_settings": {
+		"title": "Welcome back",
+		"subtitle": "Log in to your account",
+		"register_switcher": "yes",
+		"lost_password_switcher": "yes",
+		"redirect_link_switcher": "yes",
+		"redirect_link": {
+			"url": "/dashboard/",
+			"is_external": "",
+			"nofollow": "",
+			"custom_attributes": ""
+		}
+	}
 }

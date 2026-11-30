@@ -1,8 +1,24 @@
 {
-	"purpose": "Display BuddyPress groups in a responsive grid layout.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows real BuddyPress groups as a grid of cards with avatar, name, description, member count, last activity and a join button.",
+	"use_when": [
+		"A community page should list groups people can join",
+		"A landing page should show that active groups already exist"
+	],
+	"avoid_when": [
+		"The site has only a few groups; use the group carousel or leave groups out",
+		"Space is tight; use the group carousel"
+	],
+	"sections": [
+		"community"
+	],
+	"pairs_with": [
+		"wbcom-essential/members-grid",
+		"wbcom-essential/activity-feed",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"Needs BuddyPress with the Groups component active",
+		"Up to 50 groups and up to 6 columns",
+		"The join button shows only to logged-in visitors"
+	]
 }

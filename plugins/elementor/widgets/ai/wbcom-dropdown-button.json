@@ -1,8 +1,17 @@
 {
-	"purpose": "Dropdown Button widget.",
-	"use_when": [],
-	"avoid_when": [],
+	"purpose": "Shows a button that opens a dropdown list of links.",
+	"use_when": [
+		"One button should offer several destinations, such as downloads for different platforms or language versions"
+	],
+	"avoid_when": [
+		"There is one destination; use a plain button",
+		"The links are site navigation; use the smart menu widget"
+	],
 	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"pairs_with": [
+		"wbcom-heading"
+	],
+	"limits": [
+		"The dropdown lists links only"
+	]
 }

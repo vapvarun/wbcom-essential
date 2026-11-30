@@ -1,8 +1,25 @@
 {
-	"purpose": "Display WooCommerce products in a responsive CSS Grid with category filter, sale badge, star rating, and add-to-cart button.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows WooCommerce products in a grid with image, sale badge, price, star rating and add-to-cart button.",
+	"use_when": [
+		"A landing or home page should show a set of products at once",
+		"Featuring products from chosen categories, sorted by date, price, popularity or rating"
+	],
+	"avoid_when": [
+		"Shoppers need filters and paging; use the WooCommerce shop page",
+		"Only one row fits; use the product carousel",
+		"The store runs on Easy Digital Downloads; use the product catalog"
+	],
+	"sections": [
+		"shop"
+	],
+	"pairs_with": [
+		"wbcom-essential/promo-banner",
+		"wbcom-essential/customer-reviews",
+		"wbcom-essential/product-carousel"
+	],
+	"limits": [
+		"Needs WooCommerce",
+		"Up to 48 products and up to 6 columns, no pagination",
+		"Categories are chosen in the editor; there is no filter for visitors"
+	]
 }

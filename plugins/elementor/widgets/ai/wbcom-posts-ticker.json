@@ -1,8 +1,26 @@
 {
-	"purpose": "Posts Ticker widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows post titles in a one-line ticker that moves horizontally, vertically, as a marquee or as typed text, with a label.",
+	"use_when": [
+		"A news site should show latest headlines in a strip near the top"
+	],
+	"avoid_when": [
+		"Posts need images or excerpts; use a posts carousel",
+		"The page is built in the block editor; use the wbcom-essential/posts-ticker block"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-posts-revolution",
+		"wbcom-post-slider",
+		"wbcom-essential/posts-ticker"
+	],
+	"limits": [
+		"Titles only, with an optional date"
+	],
+	"example_settings": {
+		"wbcom_newsticker_label": "Latest",
+		"wbcom_news_ticker_type": "horizontal",
+		"wbcom_query_number": "8"
+	}
 }

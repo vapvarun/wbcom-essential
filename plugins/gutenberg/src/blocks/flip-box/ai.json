@@ -1,9 +1,24 @@
 {
-	"purpose": "3D card that flips on hover to reveal a back face with title, description, and button.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": [],
+	"purpose": "Shows a card that flips on hover to reveal a back face with a title, description and button.",
+	"use_when": [
+		"A short teaser on the front should reveal details and a link on hover",
+		"A row of services or categories needs a playful reveal"
+	],
+	"avoid_when": [
+		"The back-face content is important; touch screens and keyboard users may not trigger the hover, so use the feature grid",
+		"The text is longer than a few lines; the card has a fixed height"
+	],
+	"sections": [
+		"features"
+	],
+	"pairs_with": [
+		"wbcom-essential/feature-grid",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"One card per block; place several blocks in columns for a row",
+		"Fixed card height, up to 600px",
+		"One button, on the back face only"
+	],
 	"variants": {}
 }

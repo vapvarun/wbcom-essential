@@ -1,8 +1,22 @@
 {
-	"purpose": "Four-step checkout progress indicator. Designed for the EDD Checkout block, but placeable anywhere.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows a four-step progress bar at the top of an Easy Digital Downloads checkout so buyers see how close they are to done.",
+	"use_when": [
+		"Building an EDD checkout page with the EDD Checkout block"
+	],
+	"avoid_when": [
+		"The checkout is WooCommerce",
+		"The page is not part of the purchase flow; the steps would mean nothing there"
+	],
+	"sections": [
+		"checkout"
+	],
+	"pairs_with": [
+		"wbcom-essential/edd-checkout-trust",
+		"wbcom-essential/edd-checkout-social",
+		"wbcom-essential/edd-checkout-recommendations"
+	],
+	"limits": [
+		"Needs Easy Digital Downloads",
+		"The four steps are fixed; their labels and number cannot be changed"
+	]
 }

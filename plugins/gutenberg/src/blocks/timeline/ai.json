@@ -1,9 +1,24 @@
 {
-	"purpose": "Vertical timeline with alternating sides, icon dots, and date labels.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": [],
+	"purpose": "Shows dated events on a vertical line with an icon, title and short description for each, alternating sides or on one side.",
+	"use_when": [
+		"Telling a company history or product milestones",
+		"Showing the steps of a process in order"
+	],
+	"avoid_when": [
+		"The items are blog posts; use the post carousel or a post archive",
+		"The order does not matter; use the feature grid"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-essential/stats-counter",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"Items are typed in by hand",
+		"The icon is a text character or emoji, not an uploaded image",
+		"Description is plain text"
+	],
 	"variants": {}
 }

@@ -1,8 +1,25 @@
 {
-	"purpose": "Display WooCommerce product reviews in a Swiper carousel with avatar, star rating, reviewer name, and product link.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows the latest approved WooCommerce product reviews in a carousel with avatar, star rating, reviewer name and product link.",
+	"use_when": [
+		"A shop home or landing page should show real buyer feedback",
+		"The store already has a good number of approved reviews"
+	],
+	"avoid_when": [
+		"The store has few or no reviews; the block shows a \"No reviews found\" message",
+		"The quotes are hand-written or come from outside the store; use the testimonial carousel"
+	],
+	"sections": [
+		"social-proof",
+		"shop"
+	],
+	"pairs_with": [
+		"wbcom-essential/product-grid",
+		"wbcom-essential/product-carousel",
+		"wbcom-essential/promo-banner"
+	],
+	"limits": [
+		"Needs WooCommerce",
+		"Up to 48 reviews, newest first, from all products; reviews cannot be picked one by one",
+		"Up to 4 slides visible on desktop"
+	]
 }

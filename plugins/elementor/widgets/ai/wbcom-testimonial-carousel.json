@@ -1,8 +1,45 @@
 {
-	"purpose": "Testimonial Carousel widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows several customer quotes with photo, name and role in a carousel.",
+	"use_when": [
+		"A landing page built in Elementor should show what customers say"
+	],
+	"avoid_when": [
+		"The page is built in the block editor; use the wbcom-essential/testimonial-carousel block",
+		"There is only one quote; use the testimonial widget"
+	],
+	"sections": [
+		"social-proof"
+	],
+	"pairs_with": [
+		"wbcom-pricing-table",
+		"wbcom-accordion",
+		"wbcom-essential/testimonial-carousel"
+	],
+	"limits": [
+		"Quotes are typed in by hand",
+		"Up to 5 columns"
+	],
+	"example_settings": {
+		"testimonials": [
+			{
+				"_id": "q1a2b3c",
+				"title": "Priya Shah",
+				"subtitle": "Community manager",
+				"content": "<p>Setup took an afternoon.</p>"
+			},
+			{
+				"_id": "q2b3c4d",
+				"title": "Tom Becker",
+				"subtitle": "Course creator",
+				"content": "<p>Our students talk to each other now.</p>"
+			},
+			{
+				"_id": "q3c4d5e",
+				"title": "Ana Lima",
+				"subtitle": "Founder",
+				"content": "<p>Support answered within hours.</p>"
+			}
+		],
+		"columns": "three"
+	}
 }

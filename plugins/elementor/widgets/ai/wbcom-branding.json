@@ -1,8 +1,17 @@
 {
-	"purpose": "Branding widget.",
-	"use_when": [],
-	"avoid_when": [],
+	"purpose": "Prints the site title and tagline, or the logo set in the Customizer, for a header built in Elementor.",
+	"use_when": [
+		"A header template should show the site name or Customizer logo and stay in sync with site settings"
+	],
+	"avoid_when": [
+		"A custom logo image or a separate mobile logo is needed; use the site logo widget"
+	],
 	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"pairs_with": [
+		"wbcom-smart-menu",
+		"wbcom-header-bar"
+	],
+	"limits": [
+		"Reads the site title, tagline and Customizer logo; nothing is typed into the widget"
+	]
 }

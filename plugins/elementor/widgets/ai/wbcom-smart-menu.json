@@ -1,8 +1,18 @@
 {
-	"purpose": "Smart Menu widget.",
-	"use_when": [],
-	"avoid_when": [],
+	"purpose": "Shows a chosen WordPress menu as a horizontal, justified or vertical navigation bar that collapses into a toggle below a breakpoint.",
+	"use_when": [
+		"Building a site header or sidebar navigation in Elementor"
+	],
+	"avoid_when": [
+		"There is no WordPress menu yet; the widget prints nothing until one is chosen"
+	],
 	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"pairs_with": [
+		"wbcom-site-logo",
+		"wbcom-header-bar",
+		"wbcom-branding"
+	],
+	"limits": [
+		"Shows one existing WordPress menu; menu items are edited under Appearance, Menus"
+	]
 }

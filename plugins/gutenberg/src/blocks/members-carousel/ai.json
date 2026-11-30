@@ -1,8 +1,25 @@
 {
-	"purpose": "Display BuddyPress members in an interactive Swiper carousel.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows real BuddyPress members in a sliding carousel with avatar, name, last-active time and a friend button.",
+	"use_when": [
+		"A community landing page should show real people without using much height",
+		"Featuring newest, most active or popular members in a narrow area"
+	],
+	"avoid_when": [
+		"The site has only a handful of members; the carousel repeats or looks empty",
+		"Visitors should see many members at once; use the members grid"
+	],
+	"sections": [
+		"community",
+		"social-proof"
+	],
+	"pairs_with": [
+		"wbcom-essential/group-carousel",
+		"wbcom-essential/activity-feed",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"Needs BuddyPress",
+		"Up to 50 members and up to 8 slides visible on desktop",
+		"The friend button appears only when the Friends component is active and the visitor is logged in"
+	]
 }

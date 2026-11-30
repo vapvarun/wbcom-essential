@@ -1,8 +1,22 @@
 {
-	"purpose": "Group Carousel widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows real BuddyPress groups in a sliding carousel with avatar, name and details.",
+	"use_when": [
+		"A community landing page built in Elementor should feature groups in one row"
+	],
+	"avoid_when": [
+		"The page is built in the block editor; use the wbcom-essential/group-carousel block",
+		"The site has only a few groups"
+	],
+	"sections": [
+		"community"
+	],
+	"pairs_with": [
+		"wbcom-members-carousel",
+		"wbcom-groups-grid",
+		"wbcom-essential/group-carousel"
+	],
+	"limits": [
+		"Needs BuddyPress with the Groups component active",
+		"Up to 8 slides visible at once"
+	]
 }

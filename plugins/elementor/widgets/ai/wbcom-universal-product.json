@@ -1,8 +1,28 @@
 {
-	"purpose": "Universal Product widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows WooCommerce products as a grid, slider or category tabs, picked as recent, featured, best selling, on sale, top rated, random or by ID.",
+	"use_when": [
+		"A shop page in Elementor should feature a set of products with add-to-cart buttons",
+		"Specific products should be shown by ID"
+	],
+	"avoid_when": [
+		"The page is built in the block editor; use the wbcom-essential/product-grid or product-carousel block"
+	],
+	"sections": [
+		"shop"
+	],
+	"pairs_with": [
+		"wbcom-add-banner",
+		"wbcom-customer-review",
+		"wbcom-product-tab"
+	],
+	"limits": [
+		"Needs WooCommerce",
+		"Up to 6 columns"
+	],
+	"example_settings": {
+		"product_layout_style": "default",
+		"wbcom_product_grid_product_filter": "best_selling",
+		"wbcom_product_grid_column": "4",
+		"wbcom_product_grid_products_count": "8"
+	}
 }

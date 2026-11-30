@@ -1,8 +1,21 @@
 {
-	"purpose": "Post Slider widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Full-width slideshow of posts using each post's featured image as the background, with title, excerpt, date and a read-more button.",
+	"use_when": [
+		"A blog or magazine home page should open with featured posts"
+	],
+	"avoid_when": [
+		"The posts have no featured images; set default_image or use a posts carousel",
+		"The slides are custom offers rather than posts; use the slider widget"
+	],
+	"sections": [
+		"hero",
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-posts-ticker",
+		"wbcom-post-carousel"
+	],
+	"limits": [
+		"Filters by post type, category, tag, author and post IDs"
+	]
 }

@@ -1,8 +1,24 @@
 {
-	"purpose": "Display WooCommerce products in a Swiper carousel with autoplay, navigation arrows, dots, and responsive slides-per-view.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows WooCommerce products in a sliding carousel with image, price, rating and add-to-cart button.",
+	"use_when": [
+		"A home or landing page should feature a row of products such as new arrivals or best sellers",
+		"Space allows only one row of products"
+	],
+	"avoid_when": [
+		"Shoppers should see many products at once; use the product grid",
+		"The store runs on Easy Digital Downloads; use the product catalog"
+	],
+	"sections": [
+		"shop"
+	],
+	"pairs_with": [
+		"wbcom-essential/promo-banner",
+		"wbcom-essential/customer-reviews",
+		"wbcom-essential/product-grid"
+	],
+	"limits": [
+		"Needs WooCommerce",
+		"Up to 48 products and up to 6 slides visible on desktop",
+		"Products are picked by category and sort order, not one by one"
+	]
 }

@@ -1,9 +1,22 @@
 {
-	"purpose": "Animated rotating text with fade, slide, or typewriter effects. Ideal for hero sections and taglines.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": [],
+	"purpose": "Shows a line of text where one word or phrase changes in turn with a fade, slide or typewriter effect.",
+	"use_when": [
+		"A hero or tagline should name several audiences or benefits in one line"
+	],
+	"avoid_when": [
+		"The rotating words carry essential information; some visitors only see the first one",
+		"The page already has other motion near the top"
+	],
+	"sections": [
+		"hero"
+	],
+	"pairs_with": [
+		"wbcom-essential/hero",
+		"wbcom-essential/feature-grid"
+	],
+	"limits": [
+		"One line: fixed text before, rotating words, fixed text after",
+		"Plain text only"
+	],
 	"variants": {}
 }

@@ -1,8 +1,38 @@
 {
-	"purpose": "Accordion widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows titled panels that open and close on click, with optional FAQPage structured data for search engines.",
+	"use_when": [
+		"An FAQ section built in Elementor",
+		"Long details should stay collapsed until a visitor asks for them"
+	],
+	"avoid_when": [
+		"The page is built in the block editor; use the wbcom-essential/faq-accordion block",
+		"Every visitor needs all of the content; collapsed panels hide it"
+	],
+	"sections": [
+		"faq"
+	],
+	"pairs_with": [
+		"wbcom-pricing-table",
+		"wbcom-tabs",
+		"wbcom-essential/faq-accordion"
+	],
+	"limits": [
+		"Turn on faq_schema on only one FAQ per page"
+	],
+	"example_settings": {
+		"list": [
+			{
+				"_id": "f1a2b3c",
+				"title": "Can I change plans later?",
+				"text": "<p>Yes. You can upgrade or downgrade at any time from your account.</p>"
+			},
+			{
+				"_id": "f2b3c4d",
+				"title": "Do you offer refunds?",
+				"text": "<p>Yes, within 30 days of purchase.</p>"
+			}
+		],
+		"open_single": "true",
+		"faq_schema": "yes"
+	}
 }

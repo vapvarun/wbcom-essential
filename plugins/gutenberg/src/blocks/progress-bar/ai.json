@@ -1,9 +1,23 @@
 {
-	"purpose": "Animated horizontal progress bars that trigger on scroll. Display skills, goals, or any percentage-based data.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": [],
+	"purpose": "Shows labelled horizontal bars filled to a percentage, animated when they scroll into view.",
+	"use_when": [
+		"Showing skill levels on a personal or agency page",
+		"Showing progress toward a goal, such as a fundraiser or roadmap"
+	],
+	"avoid_when": [
+		"The values are counts rather than percentages; use the stats counter",
+		"The numbers are made up; bars imply measured data"
+	],
+	"sections": [
+		"stats"
+	],
+	"pairs_with": [
+		"wbcom-essential/stats-counter",
+		"wbcom-essential/timeline"
+	],
+	"limits": [
+		"Values are percentages from 0 to 100",
+		"Bars are horizontal only"
+	],
 	"variants": {}
 }

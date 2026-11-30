@@ -1,9 +1,24 @@
 {
-	"purpose": "Click-to-switch tabbed content panels with underline or boxed styles. Fully ARIA-compliant.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": [],
+	"purpose": "Shows several short text panels behind clickable tabs, so visitors switch between them in place.",
+	"use_when": [
+		"Comparing parallel options, such as plans, audiences or use cases, without a long page",
+		"Grouping short details that only some visitors need"
+	],
+	"avoid_when": [
+		"Every visitor needs all of the content; tabs hide it",
+		"The content is questions and answers; use the FAQ accordion"
+	],
+	"sections": [
+		"features",
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-essential/feature-grid",
+		"wbcom-essential/faq-accordion",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"Tab content is plain text; no images, lists or other blocks inside a panel"
+	],
 	"variants": {}
 }

@@ -1,8 +1,23 @@
 {
-	"purpose": "An AJAX-powered product grid with category, price, and search filters for EDD products.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows Easy Digital Downloads products in a grid that visitors filter by search, category and price and sort without reloading the page.",
+	"use_when": [
+		"An EDD store needs a browsable shop page with filters",
+		"Visitors should narrow a large download catalog themselves"
+	],
+	"avoid_when": [
+		"The store is WooCommerce; use the product grid",
+		"Only a few products should be featured; filters add clutter"
+	],
+	"sections": [
+		"shop"
+	],
+	"pairs_with": [
+		"wbcom-essential/promo-banner",
+		"wbcom-essential/edd-checkout-social",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"Needs Easy Digital Downloads",
+		"Filters and the Load More button fetch results with AJAX"
+	]
 }

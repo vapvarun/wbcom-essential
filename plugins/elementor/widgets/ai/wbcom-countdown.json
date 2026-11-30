@@ -1,8 +1,25 @@
 {
-	"purpose": "Countdown widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Counts down in days, hours, minutes and seconds to a due date, then hides and shows an expiry message.",
+	"use_when": [
+		"A sale, launch or event in Elementor has a fixed deadline"
+	],
+	"avoid_when": [
+		"There is no real deadline",
+		"The page is built in the block editor; use the wbcom-essential/countdown-timer block"
+	],
+	"sections": [
+		"cta"
+	],
+	"pairs_with": [
+		"wbcom-pricing-table",
+		"wbcom-heading",
+		"wbcom-essential/countdown-timer"
+	],
+	"limits": [
+		"One fixed due date; the count runs in the visitor's browser and timezone"
+	],
+	"example_settings": {
+		"due_date": "2027-01-01 00:00",
+		"msg_expire": "This offer has ended."
+	}
 }

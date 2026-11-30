@@ -9,12 +9,30 @@
                 "buddypress"
             ],
             "render": "dynamic",
-            "purpose": "Premium BuddyPress activity stream with card layout, type icons, human-readable timestamps, and interaction counts.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows recent BuddyPress activity as cards, a timeline or a compact list, with avatars, times, and like and comment counts.",
+            "use_when": [
+                "A community home page should show what members are doing right now",
+                "A page should show one kind of activity, such as new members, new groups or status updates"
+            ],
+            "avoid_when": [
+                "The site has little activity yet; a near-empty feed makes the community look quiet",
+                "The page should list people rather than events; use the members grid instead"
+            ],
+            "sections": [
+                "community",
+                "social-proof"
+            ],
+            "pairs_with": [
+                "wbcom-essential/members-grid",
+                "wbcom-essential/groups-grid",
+                "wbcom-essential/cta"
+            ],
+            "limits": [
+                "Needs BuddyPress with the Activity component active",
+                "Shows 1 to 50 items per load; visitors fetch more with a Load More button",
+                "Items load in the browser from the BuddyPress REST API after the page loads",
+                "Liking and commenting work only for logged-in visitors"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -220,12 +238,27 @@
             "category": "essential-blog",
             "requires": [],
             "render": "dynamic",
-            "purpose": "Display WordPress categories in a customizable grid layout with images, post counts, and hover effects.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows blog categories as a grid of cards with an optional image and post count, each linking to the category archive.",
+            "use_when": [
+                "A blog or magazine home page should let readers browse by topic",
+                "A content hub should send visitors to a hand-picked set of categories"
+            ],
+            "avoid_when": [
+                "The site has only one or two categories",
+                "The page should show posts rather than topics; use the post carousel"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-essential/post-carousel",
+                "wbcom-essential/posts-ticker"
+            ],
+            "limits": [
+                "Post categories only; other taxonomies are not supported",
+                "Up to 24 categories",
+                "The image comes from a thumbnail_id term meta that WordPress core does not set; without another plugin or theme setting it, cards have no image"
+            ],
             "attributes": {
                 "useThemeColors": {
                     "type": "boolean",
@@ -429,12 +462,28 @@
             "category": "essential-marketing",
             "requires": [],
             "render": "static",
-            "purpose": "Animated live countdown to a target date and time with expiry message.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Counts down live in days, hours, minutes and seconds to a fixed date and time, then shows an expiry message.",
+            "use_when": [
+                "A sale, launch or registration closes at a known date and time",
+                "An event page should show how long is left before it starts"
+            ],
+            "avoid_when": [
+                "There is no real deadline; a made-up timer costs trust",
+                "Each visitor needs their own deadline (an evergreen timer); this block counts to one fixed date for everyone"
+            ],
+            "sections": [
+                "cta"
+            ],
+            "pairs_with": [
+                "wbcom-essential/promo-banner",
+                "wbcom-essential/cta",
+                "wbcom-essential/pricing-table"
+            ],
+            "limits": [
+                "One target date; without it the timer does not start",
+                "The date is saved without a timezone, so each visitor counts to that clock time in their own timezone",
+                "Runs in the browser and needs JavaScript"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -820,12 +869,29 @@
                 "woocommerce"
             ],
             "render": "dynamic",
-            "purpose": "Display WooCommerce product reviews in a Swiper carousel with avatar, star rating, reviewer name, and product link.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows the latest approved WooCommerce product reviews in a carousel with avatar, star rating, reviewer name and product link.",
+            "use_when": [
+                "A shop home or landing page should show real buyer feedback",
+                "The store already has a good number of approved reviews"
+            ],
+            "avoid_when": [
+                "The store has few or no reviews; the block shows a \"No reviews found\" message",
+                "The quotes are hand-written or come from outside the store; use the testimonial carousel"
+            ],
+            "sections": [
+                "social-proof",
+                "shop"
+            ],
+            "pairs_with": [
+                "wbcom-essential/product-grid",
+                "wbcom-essential/product-carousel",
+                "wbcom-essential/promo-banner"
+            ],
+            "limits": [
+                "Needs WooCommerce",
+                "Up to 48 reviews, newest first, from all products; reviews cannot be picked one by one",
+                "Up to 4 slides visible on desktop"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -1019,12 +1085,28 @@
                 "edd"
             ],
             "render": "dynamic",
-            "purpose": "A unified My Account dashboard for Easy Digital Downloads with sidebar navigation, orders, downloads, licenses, and subscriptions.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Gives Easy Digital Downloads customers one My Account page with tabs for dashboard, orders, downloads, licenses, subscriptions and profile.",
+            "use_when": [
+                "An EDD store needs a single account page instead of separate purchase history and profile pages",
+                "Customers manage software licenses or subscriptions from their account"
+            ],
+            "avoid_when": [
+                "The store is WooCommerce; this block reads only EDD data",
+                "The page is public marketing content; logged-out visitors see only a login form"
+            ],
+            "sections": [
+                "account"
+            ],
+            "pairs_with": [
+                "wbcom-essential/login-form",
+                "wbcom-essential/edd-order-success"
+            ],
+            "limits": [
+                "Needs Easy Digital Downloads",
+                "Logged-out visitors see a login form instead of the dashboard",
+                "The Licenses tab appears only with EDD Software Licensing, and the Subscriptions tab only with EDD Recurring Payments",
+                "The support button URL defaults to the Wbcom Designs support page; change supportUrl on other sites"
+            ],
             "attributes": {
                 "showSupport": {
                     "type": "boolean",
@@ -1186,12 +1268,24 @@
                 "edd"
             ],
             "render": "dynamic",
-            "purpose": "Legacy wrapper kept only so pages saved before 4.7.0 keep rendering. Use the EDD Checkout block with the Wbcom checkout sections inside it instead.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Legacy EDD checkout wrapper with trust badges, reviews and recommendations, kept only so pages saved before 4.7.0 still render.",
+            "use_when": [
+                "An existing page already uses it and must keep working unchanged"
+            ],
+            "avoid_when": [
+                "Building any new checkout page; place the EDD checkout progress, trust, social proof and recommendations blocks inside the EDD Checkout block instead"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-essential/edd-checkout-progress",
+                "wbcom-essential/edd-checkout-trust",
+                "wbcom-essential/edd-checkout-social",
+                "wbcom-essential/edd-checkout-recommendations"
+            ],
+            "limits": [
+                "Needs Easy Digital Downloads",
+                "Kept for backward compatibility only; do not insert it on new pages"
+            ],
             "attributes": {
                 "showProgressBar": {
                     "type": "boolean",
@@ -1392,12 +1486,26 @@
                 "edd"
             ],
             "render": "dynamic",
-            "purpose": "Four-step checkout progress indicator. Designed for the EDD Checkout block, but placeable anywhere.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows a four-step progress bar at the top of an Easy Digital Downloads checkout so buyers see how close they are to done.",
+            "use_when": [
+                "Building an EDD checkout page with the EDD Checkout block"
+            ],
+            "avoid_when": [
+                "The checkout is WooCommerce",
+                "The page is not part of the purchase flow; the steps would mean nothing there"
+            ],
+            "sections": [
+                "checkout"
+            ],
+            "pairs_with": [
+                "wbcom-essential/edd-checkout-trust",
+                "wbcom-essential/edd-checkout-social",
+                "wbcom-essential/edd-checkout-recommendations"
+            ],
+            "limits": [
+                "Needs Easy Digital Downloads",
+                "The four steps are fixed; their labels and number cannot be changed"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -1527,12 +1635,27 @@
                 "edd"
             ],
             "render": "dynamic",
-            "purpose": "Customers Also Purchased suggestions based on the cart. Designed for the EDD Checkout block; renders nothing when the cart is empty.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Suggests other downloads that customers bought together with what is in the cart, on an Easy Digital Downloads checkout.",
+            "use_when": [
+                "An EDD checkout should offer related products before payment"
+            ],
+            "avoid_when": [
+                "The EDD Recommended Products add-on is not active; visitors see nothing",
+                "The page has no cart, such as a landing page; use the EDD product catalog to show products there"
+            ],
+            "sections": [
+                "checkout"
+            ],
+            "pairs_with": [
+                "wbcom-essential/edd-checkout-progress",
+                "wbcom-essential/edd-checkout-trust",
+                "wbcom-essential/edd-checkout-social"
+            ],
+            "limits": [
+                "Needs Easy Digital Downloads and the EDD Recommended Products add-on",
+                "Renders nothing when the cart is empty or there are no suggestions",
+                "Up to 6 suggestions"
+            ],
             "attributes": {
                 "recommendationCount": {
                     "type": "number",
@@ -1666,12 +1789,29 @@
                 "edd"
             ],
             "render": "dynamic",
-            "purpose": "Trustpilot review cards you enter, plus recent EDD Reviews when that add-on is active. Built for the EDD Checkout block; also works on product and landing pages. Shows nothing until it has reviews.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows review cards on an Easy Digital Downloads checkout: Trustpilot reviews you type in, plus recent EDD Reviews when that add-on is active.",
+            "use_when": [
+                "An EDD checkout or product page should reassure buyers with reviews",
+                "The store has a Trustpilot rating and quotes it wants to show"
+            ],
+            "avoid_when": [
+                "There are no reviews to show; the block renders nothing",
+                "The store is WooCommerce; use the customer reviews block"
+            ],
+            "sections": [
+                "checkout",
+                "social-proof"
+            ],
+            "pairs_with": [
+                "wbcom-essential/edd-checkout-trust",
+                "wbcom-essential/edd-checkout-progress",
+                "wbcom-essential/edd-checkout-recommendations"
+            ],
+            "limits": [
+                "Needs Easy Digital Downloads; store reviews also need the EDD Reviews add-on",
+                "Trustpilot reviews are typed in by hand, not fetched from Trustpilot",
+                "Up to 6 reviews"
+            ],
             "attributes": {
                 "showReviews": {
                     "type": "boolean",
@@ -1829,12 +1969,27 @@
                 "edd"
             ],
             "render": "dynamic",
-            "purpose": "Security, guarantee and support badges plus accepted-payment icons. Designed for the EDD Checkout block, but placeable anywhere.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows secure-payment, money-back guarantee and support badges with accepted payment icons, built for an Easy Digital Downloads checkout.",
+            "use_when": [
+                "An EDD checkout should answer \"is this safe and can I get a refund\" next to the pay button",
+                "A product or pricing page should state the guarantee and accepted payment methods"
+            ],
+            "avoid_when": [
+                "The store does not actually offer the guarantee or support it would display"
+            ],
+            "sections": [
+                "checkout"
+            ],
+            "pairs_with": [
+                "wbcom-essential/edd-checkout-progress",
+                "wbcom-essential/edd-checkout-social",
+                "wbcom-essential/pricing-table"
+            ],
+            "limits": [
+                "Needs Easy Digital Downloads",
+                "Payment icons are limited to Visa, Mastercard, PayPal, Stripe and Razorpay",
+                "Guarantee period from 7 to 90 days"
+            ],
             "attributes": {
                 "trustBadgeText": {
                     "type": "string",
@@ -2010,12 +2165,26 @@
                 "edd"
             ],
             "render": "dynamic",
-            "purpose": "Display a purchase confirmation page with a success header, order receipt, and next steps for customers.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows an Easy Digital Downloads purchase confirmation with a thank-you header, the order receipt and next steps.",
+            "use_when": [
+                "Building the EDD purchase confirmation (success) page"
+            ],
+            "avoid_when": [
+                "The store is WooCommerce",
+                "The page is not the success page set in EDD settings; without an order it has nothing to show"
+            ],
+            "sections": [
+                "checkout"
+            ],
+            "pairs_with": [
+                "wbcom-essential/edd-account-dashboard",
+                "wbcom-essential/edd-checkout-recommendations"
+            ],
+            "limits": [
+                "Needs Easy Digital Downloads",
+                "Shows the order only to someone allowed to view that receipt, the same rule as EDD's own receipt",
+                "With no account URL set, the link goes to the page holding the EDD account dashboard block, else to EDD's purchase history page"
+            ],
             "attributes": {
                 "showSuccessHeader": {
                     "type": "boolean",
@@ -2163,12 +2332,27 @@
             "category": "essential-content",
             "requires": [],
             "render": "static",
-            "purpose": "Collapsible Q&A accordion with JSON-LD FAQPage schema output for SEO.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Lists questions and answers that open and close on click, and can add FAQPage structured data for search engines.",
+            "use_when": [
+                "Answering common questions near pricing or before a call to action",
+                "A support or product page needs short answers that stay scannable"
+            ],
+            "avoid_when": [
+                "Answers need images, lists or links; answers are plain text",
+                "The content is a set of parallel views rather than questions; use tabs"
+            ],
+            "sections": [
+                "faq"
+            ],
+            "pairs_with": [
+                "wbcom-essential/pricing-table",
+                "wbcom-essential/cta",
+                "wbcom-essential/tabs"
+            ],
+            "limits": [
+                "Questions and answers are plain text",
+                "Turn off the schema option if another FAQ on the same page already outputs FAQPage data"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -2358,12 +2542,27 @@
             "category": "essential-marketing",
             "requires": [],
             "render": "static",
-            "purpose": "Display feature cards in a responsive grid with icon/emoji, title, and description. Supports elevated, bordered, and flat card styles.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows product or service features as a grid of cards, each with an icon or emoji, a title and a short description.",
+            "use_when": [
+                "Explaining what a product does right after the hero",
+                "Listing three to six benefits that are equally important"
+            ],
+            "avoid_when": [
+                "There are only one or two points; a sentence in the hero or CTA is enough",
+                "Each point needs a long explanation or a screenshot; use tabs or separate sections"
+            ],
+            "sections": [
+                "features"
+            ],
+            "pairs_with": [
+                "wbcom-essential/hero",
+                "wbcom-essential/stats-counter",
+                "wbcom-essential/cta"
+            ],
+            "limits": [
+                "One to four columns",
+                "The icon is a text character or emoji, not an uploaded image"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -2553,12 +2752,27 @@
             "category": "essential-design",
             "requires": [],
             "render": "static",
-            "purpose": "3D card that flips on hover to reveal a back face with title, description, and button.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows a card that flips on hover to reveal a back face with a title, description and button.",
+            "use_when": [
+                "A short teaser on the front should reveal details and a link on hover",
+                "A row of services or categories needs a playful reveal"
+            ],
+            "avoid_when": [
+                "The back-face content is important; touch screens and keyboard users may not trigger the hover, so use the feature grid",
+                "The text is longer than a few lines; the card has a fixed height"
+            ],
+            "sections": [
+                "features"
+            ],
+            "pairs_with": [
+                "wbcom-essential/feature-grid",
+                "wbcom-essential/cta"
+            ],
+            "limits": [
+                "One card per block; place several blocks in columns for a row",
+                "Fixed card height, up to 600px",
+                "One button, on the back face only"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -2753,12 +2967,28 @@
                 "buddypress"
             ],
             "render": "dynamic",
-            "purpose": "Display BuddyPress groups in an interactive Swiper carousel with configurable slides, autoplay, and card styles.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows real BuddyPress groups in a sliding carousel with avatar, name, member count and a join button.",
+            "use_when": [
+                "A community landing page should invite visitors into active groups without using much height",
+                "Featuring newest, most active or popular groups"
+            ],
+            "avoid_when": [
+                "The site has only a few groups; a carousel of three looks empty",
+                "Visitors should see all groups at once; use the groups grid"
+            ],
+            "sections": [
+                "community"
+            ],
+            "pairs_with": [
+                "wbcom-essential/members-carousel",
+                "wbcom-essential/activity-feed",
+                "wbcom-essential/cta"
+            ],
+            "limits": [
+                "Needs BuddyPress with the Groups component active",
+                "Up to 50 groups and up to 6 slides visible on desktop",
+                "The join button shows only to logged-in visitors"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -2958,12 +3188,28 @@
                 "buddypress"
             ],
             "render": "dynamic",
-            "purpose": "Display BuddyPress groups in a responsive grid layout.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows real BuddyPress groups as a grid of cards with avatar, name, description, member count, last activity and a join button.",
+            "use_when": [
+                "A community page should list groups people can join",
+                "A landing page should show that active groups already exist"
+            ],
+            "avoid_when": [
+                "The site has only a few groups; use the group carousel or leave groups out",
+                "Space is tight; use the group carousel"
+            ],
+            "sections": [
+                "community"
+            ],
+            "pairs_with": [
+                "wbcom-essential/members-grid",
+                "wbcom-essential/activity-feed",
+                "wbcom-essential/cta"
+            ],
+            "limits": [
+                "Needs BuddyPress with the Groups component active",
+                "Up to 50 groups and up to 6 columns",
+                "The join button shows only to logged-in visitors"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -3393,12 +3639,26 @@
             "category": "essential-content",
             "requires": [],
             "render": "dynamic",
-            "purpose": "WordPress login form with customisable colours, redirect URL, and optional register/lost-password links.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows the WordPress login form with optional remember-me, register and lost-password links, and a choice of what logged-in visitors see.",
+            "use_when": [
+                "A custom login page or a login box on a members-only landing page",
+                "Visitors should land on a specific page after logging in"
+            ],
+            "avoid_when": [
+                "The page needs a registration form; this block only links to registration",
+                "The page is an EDD account page; the EDD account dashboard already shows a login form to guests"
+            ],
+            "sections": [
+                "account"
+            ],
+            "pairs_with": [
+                "wbcom-essential/hero",
+                "wbcom-essential/edd-account-dashboard"
+            ],
+            "limits": [
+                "Logged-in visitors see nothing, a message or a member card instead of the form, as set in loggedInView",
+                "The register link appears only when the site allows registration"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -3590,12 +3850,29 @@
                 "buddypress"
             ],
             "render": "dynamic",
-            "purpose": "Display BuddyPress members in an interactive Swiper carousel.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows real BuddyPress members in a sliding carousel with avatar, name, last-active time and a friend button.",
+            "use_when": [
+                "A community landing page should show real people without using much height",
+                "Featuring newest, most active or popular members in a narrow area"
+            ],
+            "avoid_when": [
+                "The site has only a handful of members; the carousel repeats or looks empty",
+                "Visitors should see many members at once; use the members grid"
+            ],
+            "sections": [
+                "community",
+                "social-proof"
+            ],
+            "pairs_with": [
+                "wbcom-essential/group-carousel",
+                "wbcom-essential/activity-feed",
+                "wbcom-essential/cta"
+            ],
+            "limits": [
+                "Needs BuddyPress",
+                "Up to 50 members and up to 8 slides visible on desktop",
+                "The friend button appears only when the Friends component is active and the visitor is logged in"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -4003,12 +4280,28 @@
             "category": "essential-content",
             "requires": [],
             "render": "dynamic",
-            "purpose": "Filterable portfolio or project grid with category tabs, hover effects, and responsive columns.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows posts as an image grid with category filter tabs above it, for portfolios and project showcases.",
+            "use_when": [
+                "A portfolio, case study or project page should let visitors filter work by category",
+                "An image-led archive of posts with featured images"
+            ],
+            "avoid_when": [
+                "The items have no featured images; the grid relies on them",
+                "The page needs text-led post cards; use the post carousel in grid mode"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-essential/testimonial-carousel",
+                "wbcom-essential/cta",
+                "wbcom-essential/stats-counter"
+            ],
+            "limits": [
+                "Up to 48 items, no pagination",
+                "Filter tabs and the category picker use post categories, so they only work when postType is post",
+                "Filter tabs are built from the categories of the items shown"
+            ],
             "attributes": {
                 "followTheme": {
                     "type": "boolean",
@@ -4212,12 +4505,28 @@
             "category": "essential-blog",
             "requires": [],
             "render": "dynamic",
-            "purpose": "Display WordPress posts in a carousel, slider, or grid with category filter and flexible card design.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows recent posts as a multi-card carousel, a one-at-a-time slider or a static grid, with image, excerpt, date and category.",
+            "use_when": [
+                "A home page should surface the latest blog posts",
+                "A section should show posts from chosen categories"
+            ],
+            "avoid_when": [
+                "Visitors need to filter or page through many posts; use the theme's blog archive",
+                "Only headlines should scroll past in one line; use the posts ticker"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-essential/category-grid",
+                "wbcom-essential/posts-ticker",
+                "wbcom-essential/cta"
+            ],
+            "limits": [
+                "Up to 24 posts",
+                "Category selection works only when postType is post; there is no filter for visitors",
+                "Grid mode has up to 4 columns"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -4441,12 +4750,26 @@
             "category": "essential-blog",
             "requires": [],
             "render": "dynamic",
-            "purpose": "Horizontally scrolling news ticker with configurable speed, direction, label, and separator styles.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Scrolls the latest post titles across one line like a news ticker, with a label, date and category.",
+            "use_when": [
+                "A news or magazine site should show breaking or latest headlines near the top",
+                "A compact strip of recent posts above or below the main content"
+            ],
+            "avoid_when": [
+                "Posts need images or excerpts; use the post carousel",
+                "The site publishes rarely; a ticker of old posts looks stale"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-essential/post-carousel",
+                "wbcom-essential/category-grid"
+            ],
+            "limits": [
+                "Blog posts only",
+                "Between 2 and 30 posts"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -4879,12 +5202,28 @@
                 "woocommerce"
             ],
             "render": "dynamic",
-            "purpose": "Display WooCommerce products in a Swiper carousel with autoplay, navigation arrows, dots, and responsive slides-per-view.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows WooCommerce products in a sliding carousel with image, price, rating and add-to-cart button.",
+            "use_when": [
+                "A home or landing page should feature a row of products such as new arrivals or best sellers",
+                "Space allows only one row of products"
+            ],
+            "avoid_when": [
+                "Shoppers should see many products at once; use the product grid",
+                "The store runs on Easy Digital Downloads; use the product catalog"
+            ],
+            "sections": [
+                "shop"
+            ],
+            "pairs_with": [
+                "wbcom-essential/promo-banner",
+                "wbcom-essential/customer-reviews",
+                "wbcom-essential/product-grid"
+            ],
+            "limits": [
+                "Needs WooCommerce",
+                "Up to 48 products and up to 6 slides visible on desktop",
+                "Products are picked by category and sort order, not one by one"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -5110,12 +5449,27 @@
                 "edd"
             ],
             "render": "dynamic",
-            "purpose": "An AJAX-powered product grid with category, price, and search filters for EDD products.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows Easy Digital Downloads products in a grid that visitors filter by search, category and price and sort without reloading the page.",
+            "use_when": [
+                "An EDD store needs a browsable shop page with filters",
+                "Visitors should narrow a large download catalog themselves"
+            ],
+            "avoid_when": [
+                "The store is WooCommerce; use the product grid",
+                "Only a few products should be featured; filters add clutter"
+            ],
+            "sections": [
+                "shop"
+            ],
+            "pairs_with": [
+                "wbcom-essential/promo-banner",
+                "wbcom-essential/edd-checkout-social",
+                "wbcom-essential/cta"
+            ],
+            "limits": [
+                "Needs Easy Digital Downloads",
+                "Filters and the Load More button fetch results with AJAX"
+            ],
             "attributes": {
                 "columns": {
                     "type": "number",
@@ -5281,12 +5635,29 @@
                 "woocommerce"
             ],
             "render": "dynamic",
-            "purpose": "Display WooCommerce products in a responsive CSS Grid with category filter, sale badge, star rating, and add-to-cart button.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows WooCommerce products in a grid with image, sale badge, price, star rating and add-to-cart button.",
+            "use_when": [
+                "A landing or home page should show a set of products at once",
+                "Featuring products from chosen categories, sorted by date, price, popularity or rating"
+            ],
+            "avoid_when": [
+                "Shoppers need filters and paging; use the WooCommerce shop page",
+                "Only one row fits; use the product carousel",
+                "The store runs on Easy Digital Downloads; use the product catalog"
+            ],
+            "sections": [
+                "shop"
+            ],
+            "pairs_with": [
+                "wbcom-essential/promo-banner",
+                "wbcom-essential/customer-reviews",
+                "wbcom-essential/product-carousel"
+            ],
+            "limits": [
+                "Needs WooCommerce",
+                "Up to 48 products and up to 6 columns, no pagination",
+                "Categories are chosen in the editor; there is no filter for visitors"
+            ],
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -5502,12 +5873,26 @@
             "category": "essential-design",
             "requires": [],
             "render": "static",
-            "purpose": "Animated horizontal progress bars that trigger on scroll. Display skills, goals, or any percentage-based data.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows labelled horizontal bars filled to a percentage, animated when they scroll into view.",
+            "use_when": [
+                "Showing skill levels on a personal or agency page",
+                "Showing progress toward a goal, such as a fundraiser or roadmap"
+            ],
+            "avoid_when": [
+                "The values are counts rather than percentages; use the stats counter",
+                "The numbers are made up; bars imply measured data"
+            ],
+            "sections": [
+                "stats"
+            ],
+            "pairs_with": [
+                "wbcom-essential/stats-counter",
+                "wbcom-essential/timeline"
+            ],
+            "limits": [
+                "Values are percentages from 0 to 100",
+                "Bars are horizontal only"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -5696,12 +6081,28 @@
             "category": "essential-marketing",
             "requires": [],
             "render": "static",
-            "purpose": "Promotional image banner with text overlay and CTA button. Supports overlay and split layout styles.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows a promotional banner with a background image, heading, short text and one button, as an overlay or side-by-side layout.",
+            "use_when": [
+                "Announcing a sale, new collection or seasonal offer inside a page",
+                "Linking to one campaign page from a shop or home page"
+            ],
+            "avoid_when": [
+                "It is the first screen of a landing page; use the hero",
+                "The offer has no image; use the CTA section"
+            ],
+            "sections": [
+                "cta",
+                "shop"
+            ],
+            "pairs_with": [
+                "wbcom-essential/product-grid",
+                "wbcom-essential/countdown-timer",
+                "wbcom-essential/product-carousel"
+            ],
+            "limits": [
+                "One button",
+                "One background image"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -5884,12 +6285,28 @@
             "category": "essential-design",
             "requires": [],
             "render": "static",
-            "purpose": "Animated count-up numbers that trigger on scroll. Display up to 6 stats in a responsive grid.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows key numbers with labels that count up when they scroll into view, such as customers, projects or years.",
+            "use_when": [
+                "Backing up a claim with real numbers after the hero or features",
+                "An about page should show the size or track record of the business"
+            ],
+            "avoid_when": [
+                "The numbers are small or invented; they weaken trust",
+                "The values are percentages of a goal; use the progress bar"
+            ],
+            "sections": [
+                "stats",
+                "social-proof"
+            ],
+            "pairs_with": [
+                "wbcom-essential/hero",
+                "wbcom-essential/feature-grid",
+                "wbcom-essential/testimonial-carousel"
+            ],
+            "limits": [
+                "Up to 6 stats",
+                "Numbers are typed in; they are not read from live data"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -6075,12 +6492,27 @@
             "category": "essential-content",
             "requires": [],
             "render": "static",
-            "purpose": "Click-to-switch tabbed content panels with underline or boxed styles. Fully ARIA-compliant.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows several short text panels behind clickable tabs, so visitors switch between them in place.",
+            "use_when": [
+                "Comparing parallel options, such as plans, audiences or use cases, without a long page",
+                "Grouping short details that only some visitors need"
+            ],
+            "avoid_when": [
+                "Every visitor needs all of the content; tabs hide it",
+                "The content is questions and answers; use the FAQ accordion"
+            ],
+            "sections": [
+                "features",
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-essential/feature-grid",
+                "wbcom-essential/faq-accordion",
+                "wbcom-essential/cta"
+            ],
+            "limits": [
+                "Tab content is plain text; no images, lists or other blocks inside a panel"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -6258,12 +6690,28 @@
             "category": "essential-marketing",
             "requires": [],
             "render": "static",
-            "purpose": "Testimonial quotes in a Swiper.js carousel with dots, arrows, and autoplay.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows customer quotes with name, role and an optional avatar in a sliding carousel.",
+            "use_when": [
+                "A landing page should show what customers say before the final call to action",
+                "There are three or more short, real quotes"
+            ],
+            "avoid_when": [
+                "The quotes should come from WooCommerce product reviews; use customer reviews",
+                "There is only one quote; a single slide in a carousel looks unfinished"
+            ],
+            "sections": [
+                "social-proof"
+            ],
+            "pairs_with": [
+                "wbcom-essential/stats-counter",
+                "wbcom-essential/cta",
+                "wbcom-essential/pricing-table"
+            ],
+            "limits": [
+                "Quotes are typed in by hand",
+                "The avatar is an image URL, not a media library pick",
+                "Up to 3 quotes visible at once on desktop"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -6467,12 +6915,25 @@
             "category": "essential-design",
             "requires": [],
             "render": "static",
-            "purpose": "Animated rotating text with fade, slide, or typewriter effects. Ideal for hero sections and taglines.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows a line of text where one word or phrase changes in turn with a fade, slide or typewriter effect.",
+            "use_when": [
+                "A hero or tagline should name several audiences or benefits in one line"
+            ],
+            "avoid_when": [
+                "The rotating words carry essential information; some visitors only see the first one",
+                "The page already has other motion near the top"
+            ],
+            "sections": [
+                "hero"
+            ],
+            "pairs_with": [
+                "wbcom-essential/hero",
+                "wbcom-essential/feature-grid"
+            ],
+            "limits": [
+                "One line: fixed text before, rotating words, fixed text after",
+                "Plain text only"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -6661,12 +7122,27 @@
             "category": "essential-content",
             "requires": [],
             "render": "static",
-            "purpose": "Vertical timeline with alternating sides, icon dots, and date labels.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows dated events on a vertical line with an icon, title and short description for each, alternating sides or on one side.",
+            "use_when": [
+                "Telling a company history or product milestones",
+                "Showing the steps of a process in order"
+            ],
+            "avoid_when": [
+                "The items are blog posts; use the post carousel or a post archive",
+                "The order does not matter; use the feature grid"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-essential/stats-counter",
+                "wbcom-essential/cta"
+            ],
+            "limits": [
+                "Items are typed in by hand",
+                "The icon is a text character or emoji, not an uploaded image",
+                "Description is plain text"
+            ],
             "variants": {},
             "attributes": {
                 "uniqueId": {
@@ -6869,12 +7345,26 @@
             "requires": [
                 "buddypress"
             ],
-            "purpose": "Header Bar widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Header utility bar for BuddyPress sites: search, messages, friend requests, notifications and cart icons plus a profile dropdown for members, and sign-in and sign-up buttons for guests.",
+            "use_when": [
+                "Building a site header in Elementor for a BuddyPress community",
+                "Logged-in members need quick access to messages, notifications and their profile menu"
+            ],
+            "avoid_when": [
+                "The site runs the Reign theme and only needs the header icons; the notification area widget is built for that theme",
+                "The site has no BuddyPress; the widget prints nothing"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-site-logo",
+                "wbcom-smart-menu"
+            ],
+            "limits": [
+                "Needs BuddyPress",
+                "Messages, friends and notifications icons appear only when those BuddyPress components are active; the cart icon only with WooCommerce",
+                "The sign-up button appears only when the site allows registration",
+                "The profile dropdown shows a WordPress menu chosen in profile_dropdown_menu"
+            ],
             "controls": {
                 "profile_dropdown": {
                     "type": "switcher",
@@ -7897,12 +8387,23 @@
             "requires": [
                 "buddypress"
             ],
-            "purpose": "Profile Completion widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Shows the logged-in member how complete their BuddyPress profile is, as a circle or bar, with the missing items and a button to finish.",
+            "use_when": [
+                "A member dashboard or sidebar should nudge members to fill in their profile, photo and cover image"
+            ],
+            "avoid_when": [
+                "The page is seen mostly by logged-out visitors; the widget prints nothing for them"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-dashboard-intro",
+                "wbcom-forums-activity"
+            ],
+            "limits": [
+                "Needs BuddyPress; logged-in members only",
+                "Counts only the profile field groups, profile photo and cover photo ticked in the settings",
+                "Can hide itself once the profile reaches 100 percent"
+            ],
             "controls": {
                 "skin_style": {
                     "type": "select",
@@ -9056,12 +9557,26 @@
             "requires": [
                 "buddypress"
             ],
-            "purpose": "Members Lists widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows a short list of BuddyPress members with avatar, name and online status, with newest, active and popular tabs and a link to the full directory.",
+            "use_when": [
+                "A sidebar or narrow column should show who is new or active",
+                "A community home page needs a compact members box"
+            ],
+            "avoid_when": [
+                "The members should be the main visual of a section; use the members grid or members carousel"
+            ],
+            "sections": [
+                "community"
+            ],
+            "pairs_with": [
+                "wbcom-groups-lists",
+                "wbcom-forums"
+            ],
+            "limits": [
+                "Needs BuddyPress",
+                "Up to 20 members",
+                "Can be limited to chosen member types"
+            ],
             "controls": {
                 "members_order": {
                     "type": "select",
@@ -9908,12 +10423,29 @@
             "requires": [
                 "buddypress"
             ],
-            "purpose": "Members Grid widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows real BuddyPress members as a grid of cards in one of four card layouts, sorted by newest, active or popular.",
+            "use_when": [
+                "A community landing page built in Elementor should show the people already here",
+                "A members section needs a full-width grid"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/members-grid block",
+                "The site has only a handful of members; use the members lists widget or leave members out"
+            ],
+            "sections": [
+                "community",
+                "social-proof"
+            ],
+            "pairs_with": [
+                "wbcom-groups-grid",
+                "wbcom-members-carousel",
+                "wbcom-essential/members-grid"
+            ],
+            "limits": [
+                "Needs BuddyPress",
+                "Three or four columns",
+                "Members come from the site's BuddyPress data; there is no pagination"
+            ],
             "controls": {
                 "type": {
                     "type": "select",
@@ -9968,7 +10500,11 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-members-grid",
-                    "settings": {}
+                    "settings": {
+                        "type": "active",
+                        "total": "8",
+                        "columns": "four"
+                    }
                 }
             }
         },
@@ -9986,12 +10522,27 @@
             "requires": [
                 "buddypress"
             ],
-            "purpose": "Members Carousel widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows real BuddyPress members in a sliding carousel with avatar, name and last-active time.",
+            "use_when": [
+                "A community landing page built in Elementor should show members without using much height"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/members-carousel block",
+                "The site has only a handful of members"
+            ],
+            "sections": [
+                "community",
+                "social-proof"
+            ],
+            "pairs_with": [
+                "wbcom-group-carousel",
+                "wbcom-members-grid",
+                "wbcom-essential/members-carousel"
+            ],
+            "limits": [
+                "Needs BuddyPress",
+                "Up to 8 slides visible at once"
+            ],
             "controls": {
                 "type": {
                     "type": "select",
@@ -10162,7 +10713,12 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-members-carousel",
-                    "settings": {}
+                    "settings": {
+                        "type": "popular",
+                        "total": "12",
+                        "slides_to_show": "4",
+                        "navigation": "arrows"
+                    }
                 }
             }
         },
@@ -10182,12 +10738,25 @@
                 "buddypress",
                 "buddypress-groups"
             ],
-            "purpose": "Groups Lists widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows a short list of BuddyPress groups with avatar and activity, with newest, active and popular tabs and a link to the groups directory.",
+            "use_when": [
+                "A sidebar or narrow column should point members to groups"
+            ],
+            "avoid_when": [
+                "Groups should be the main visual of a section; use the groups grid or group carousel"
+            ],
+            "sections": [
+                "community"
+            ],
+            "pairs_with": [
+                "wbcom-members-lists",
+                "wbcom-forums"
+            ],
+            "limits": [
+                "Needs BuddyPress with the Groups component active",
+                "Up to 20 groups",
+                "Can be limited to chosen group types"
+            ],
             "controls": {
                 "groups_order": {
                     "type": "select",
@@ -11253,12 +11822,26 @@
                 "buddypress",
                 "buddypress-groups"
             ],
-            "purpose": "Groups Grid widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows real BuddyPress groups as a grid of cards in one of four card layouts, sorted by newest, active, popular, random or name.",
+            "use_when": [
+                "A community page built in Elementor should list groups people can join"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/groups-grid block",
+                "The site has only a few groups"
+            ],
+            "sections": [
+                "community"
+            ],
+            "pairs_with": [
+                "wbcom-members-grid",
+                "wbcom-group-carousel",
+                "wbcom-essential/groups-grid"
+            ],
+            "limits": [
+                "Needs BuddyPress with the Groups component active",
+                "Three or four columns, no pagination"
+            ],
             "controls": {
                 "type": {
                     "type": "select",
@@ -11315,7 +11898,11 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-groups-grid",
-                    "settings": {}
+                    "settings": {
+                        "type": "active",
+                        "total": "6",
+                        "columns": "three"
+                    }
                 }
             }
         },
@@ -11334,12 +11921,26 @@
                 "buddypress",
                 "buddypress-groups"
             ],
-            "purpose": "Group Carousel widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows real BuddyPress groups in a sliding carousel with avatar, name and details.",
+            "use_when": [
+                "A community landing page built in Elementor should feature groups in one row"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/group-carousel block",
+                "The site has only a few groups"
+            ],
+            "sections": [
+                "community"
+            ],
+            "pairs_with": [
+                "wbcom-members-carousel",
+                "wbcom-groups-grid",
+                "wbcom-essential/group-carousel"
+            ],
+            "limits": [
+                "Needs BuddyPress with the Groups component active",
+                "Up to 8 slides visible at once"
+            ],
             "controls": {
                 "type": {
                     "type": "select",
@@ -11522,12 +12123,23 @@
             "requires": [
                 "buddypress"
             ],
-            "purpose": "Dashboard Intro widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Greets the logged-in member by name with their avatar, a heading and a short line, at the top of a member dashboard.",
+            "use_when": [
+                "A logged-in member dashboard page should open with a personal welcome"
+            ],
+            "avoid_when": [
+                "The page is public; logged-out visitors see nothing",
+                "The page needs a marketing headline; use a heading or hero"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-profile-completion",
+                "wbcom-forums-activity"
+            ],
+            "limits": [
+                "Logged-in members only",
+                "Heading and description are plain text; the member name is added after the heading"
+            ],
             "controls": {
                 "layout": {
                     "type": "choose",
@@ -12088,7 +12700,10 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-dashboard-intro",
-                    "settings": {}
+                    "settings": {
+                        "heading": "Welcome back,",
+                        "description": "Here is what is new in your community today."
+                    }
                 }
             }
         },
@@ -12108,12 +12723,27 @@
                 "buddypress",
                 "bbpress"
             ],
-            "purpose": "Forums widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows the latest bbPress discussion topics with author avatar, reply and voice counts, and the last reply, plus a link to all forums.",
+            "use_when": [
+                "A community home page should show what people are discussing",
+                "A sidebar should list recent forum topics"
+            ],
+            "avoid_when": [
+                "bbPress is not active; the widget prints nothing for visitors",
+                "The forums are quiet; an empty box shows a Start a Discussion prompt instead"
+            ],
+            "sections": [
+                "community"
+            ],
+            "pairs_with": [
+                "wbcom-forums-activity",
+                "wbcom-members-lists",
+                "wbcom-groups-lists"
+            ],
+            "limits": [
+                "Needs bbPress",
+                "Up to 20 topics"
+            ],
             "controls": {
                 "forums_count": {
                     "type": "slider",
@@ -12975,12 +13605,25 @@
                 "buddypress",
                 "bbpress"
             ],
-            "purpose": "Forums Activity widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Shows the logged-in member their most recent bbPress discussion with its last reply and links to view it or all their discussions.",
+            "use_when": [
+                "A member dashboard should help members get back to their latest discussion"
+            ],
+            "avoid_when": [
+                "The page is public; it shows a member's own discussions only",
+                "The page should list everyone's recent topics; use the forums widget"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-dashboard-intro",
+                "wbcom-profile-completion",
+                "wbcom-forums"
+            ],
+            "limits": [
+                "Needs BuddyPress and bbPress",
+                "Shows one discussion, the latest the member started",
+                "Members with no discussions see a message and an Explore Forums button"
+            ],
             "controls": {
                 "switch_forum_title": {
                     "type": "switcher",
@@ -14524,12 +15167,21 @@
                 "brand"
             ],
             "requires": [],
-            "purpose": "Branding widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Prints the site title and tagline, or the logo set in the Customizer, for a header built in Elementor.",
+            "use_when": [
+                "A header template should show the site name or Customizer logo and stay in sync with site settings"
+            ],
+            "avoid_when": [
+                "A custom logo image or a separate mobile logo is needed; use the site logo widget"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-smart-menu",
+                "wbcom-header-bar"
+            ],
+            "limits": [
+                "Reads the site title, tagline and Customizer logo; nothing is typed into the widget"
+            ],
             "controls": {
                 "el_site_branding": {
                     "type": "select",
@@ -14945,12 +15597,23 @@
             ],
             "requires": [],
             "requires_theme": "reign",
-            "purpose": "Header Notification Area widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Header icons for Reign theme sites: search, cart, messages, friend requests, notifications and the member avatar menu, with login and register links for guests.",
+            "use_when": [
+                "Building a Reign theme header in Elementor that needs the member icons"
+            ],
+            "avoid_when": [
+                "The site does not run the Reign theme; use the header bar widget"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-site-logo",
+                "wbcom-smart-menu"
+            ],
+            "limits": [
+                "Needs the Reign theme",
+                "Each icon can be switched off; BuddyPress and WooCommerce icons need those plugins",
+                "The register link appears only when the site allows registration"
+            ],
             "controls": {
                 "search_form_enabled": {
                     "type": "choose",
@@ -15123,12 +15786,26 @@
                 "layout"
             ],
             "requires": [],
-            "purpose": "Posts Revolution widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows posts in one of seven magazine-style layouts with image, date and excerpt, with optional pagination.",
+            "use_when": [
+                "A magazine or news home page needs a featured-post layout",
+                "A blog section should mix a large lead post with smaller ones"
+            ],
+            "avoid_when": [
+                "Posts should scroll sideways; use the post carousel widget",
+                "The page is built in the block editor; use the wbcom-essential/post-carousel block"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-posts-ticker",
+                "wbcom-post-carousel"
+            ],
+            "limits": [
+                "Up to 3 columns",
+                "Can query posts or another post type, filtered by category and sticky status"
+            ],
             "controls": {
                 "wbcom_post_display_type": {
                     "type": "select",
@@ -15487,12 +16164,23 @@
                 "articles"
             ],
             "requires": [],
-            "purpose": "Posts Carousel widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows posts in a simple carousel in one of two card styles, with image, date and excerpt.",
+            "use_when": [
+                "A blog section should show recent posts in one sliding row"
+            ],
+            "avoid_when": [
+                "Card details such as author and per-device visibility are needed; use the post carousel widget"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-posts-ticker",
+                "wbcom-posts-revolution"
+            ],
+            "limits": [
+                "Up to 3 posts visible at once"
+            ],
             "controls": {
                 "wbcom_carousel_type": {
                     "type": "select",
@@ -15867,12 +16555,25 @@
                 "marquee"
             ],
             "requires": [],
-            "purpose": "Posts Ticker widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows post titles in a one-line ticker that moves horizontally, vertically, as a marquee or as typed text, with a label.",
+            "use_when": [
+                "A news site should show latest headlines in a strip near the top"
+            ],
+            "avoid_when": [
+                "Posts need images or excerpts; use a posts carousel",
+                "The page is built in the block editor; use the wbcom-essential/posts-ticker block"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-posts-revolution",
+                "wbcom-post-slider",
+                "wbcom-essential/posts-ticker"
+            ],
+            "limits": [
+                "Titles only, with an optional date"
+            ],
             "controls": {
                 "wbcom_newsticker_type": {
                     "type": "select",
@@ -16228,7 +16929,11 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-posts-ticker",
-                    "settings": {}
+                    "settings": {
+                        "wbcom_newsticker_label": "Latest",
+                        "wbcom_news_ticker_type": "horizontal",
+                        "wbcom_query_number": "8"
+                    }
                 }
             }
         },
@@ -16245,12 +16950,27 @@
                 "user"
             ],
             "requires": [],
-            "purpose": "Login Form widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows the WordPress login form with an optional logo, title and subtitle, editable labels, and register and lost-password links.",
+            "use_when": [
+                "A login page or login box built in Elementor",
+                "Members should land on a chosen page after logging in"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/login-form block",
+                "A registration form is needed; this widget only links to registration"
+            ],
+            "sections": [
+                "account"
+            ],
+            "pairs_with": [
+                "wbcom-site-logo",
+                "wbcom-heading",
+                "wbcom-essential/login-form"
+            ],
+            "limits": [
+                "Logged-in visitors see only an optional logged-in message, not the form",
+                "The register link appears only when the site allows registration"
+            ],
             "controls": {
                 "logo": {
                     "type": "media",
@@ -18724,7 +19444,19 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-login-form",
-                    "settings": {}
+                    "settings": {
+                        "title": "Welcome back",
+                        "subtitle": "Log in to your account",
+                        "register_switcher": "yes",
+                        "lost_password_switcher": "yes",
+                        "redirect_link_switcher": "yes",
+                        "redirect_link": {
+                            "url": "/dashboard/",
+                            "is_external": "",
+                            "nofollow": "",
+                            "custom_attributes": ""
+                        }
+                    }
                 }
             }
         },
@@ -18741,12 +19473,22 @@
                 "typography"
             ],
             "requires": [],
-            "purpose": "Heading widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Shows a heading with a chosen HTML tag and an optional link.",
+            "use_when": [
+                "A section in Elementor needs a title above other widgets"
+            ],
+            "avoid_when": [
+                "The heading needs a supporting line and buttons; use a hero or call-to-action layout instead of stacking widgets",
+                "The words should animate; use the text rotator widget"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-text-rotator",
+                "wbcom-accordion"
+            ],
+            "limits": [
+                "One heading per widget"
+            ],
             "controls": {
                 "heading_text": {
                     "type": "textarea",
@@ -19625,7 +20367,10 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-heading",
-                    "settings": {}
+                    "settings": {
+                        "heading_text": "Everything your community needs",
+                        "html_tag": "h2"
+                    }
                 }
             }
         },
@@ -19642,12 +20387,21 @@
                 "select"
             ],
             "requires": [],
-            "purpose": "Dropdown Button widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Shows a button that opens a dropdown list of links.",
+            "use_when": [
+                "One button should offer several destinations, such as downloads for different platforms or language versions"
+            ],
+            "avoid_when": [
+                "There is one destination; use a plain button",
+                "The links are site navigation; use the smart menu widget"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-heading"
+            ],
+            "limits": [
+                "The dropdown lists links only"
+            ],
             "controls": {
                 "text": {
                     "type": "text",
@@ -21191,12 +21945,26 @@
                 "expand"
             ],
             "requires": [],
-            "purpose": "Accordion widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows titled panels that open and close on click, with optional FAQPage structured data for search engines.",
+            "use_when": [
+                "An FAQ section built in Elementor",
+                "Long details should stay collapsed until a visitor asks for them"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/faq-accordion block",
+                "Every visitor needs all of the content; collapsed panels hide it"
+            ],
+            "sections": [
+                "faq"
+            ],
+            "pairs_with": [
+                "wbcom-pricing-table",
+                "wbcom-tabs",
+                "wbcom-essential/faq-accordion"
+            ],
+            "limits": [
+                "Turn on faq_schema on only one FAQ per page"
+            ],
             "controls": {
                 "list": {
                     "type": "repeater",
@@ -23411,7 +24179,22 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-accordion",
-                    "settings": {}
+                    "settings": {
+                        "list": [
+                            {
+                                "_id": "f1a2b3c",
+                                "title": "Can I change plans later?",
+                                "text": "<p>Yes. You can upgrade or downgrade at any time from your account.</p>"
+                            },
+                            {
+                                "_id": "f2b3c4d",
+                                "title": "Do you offer refunds?",
+                                "text": "<p>Yes, within 30 days of purchase.</p>"
+                            }
+                        ],
+                        "open_single": "true",
+                        "faq_schema": "yes"
+                    }
                 }
             }
         },
@@ -23428,12 +24211,22 @@
                 "header"
             ],
             "requires": [],
-            "purpose": "Smart Menu widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Shows a chosen WordPress menu as a horizontal, justified or vertical navigation bar that collapses into a toggle below a breakpoint.",
+            "use_when": [
+                "Building a site header or sidebar navigation in Elementor"
+            ],
+            "avoid_when": [
+                "There is no WordPress menu yet; the widget prints nothing until one is chosen"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-site-logo",
+                "wbcom-header-bar",
+                "wbcom-branding"
+            ],
+            "limits": [
+                "Shows one existing WordPress menu; menu items are edited under Appearance, Menus"
+            ],
             "controls": {
                 "menu": {
                     "type": "select",
@@ -25440,12 +26233,26 @@
                 "panels"
             ],
             "requires": [],
-            "purpose": "Tabs widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows content panels behind clickable tabs, each tab with a title, optional icon, optional image and rich text.",
+            "use_when": [
+                "Comparing parallel options or audiences in a section built in Elementor"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/tabs block",
+                "The content is questions and answers; use the accordion widget"
+            ],
+            "sections": [
+                "features",
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-accordion",
+                "wbcom-heading",
+                "wbcom-essential/tabs"
+            ],
+            "limits": [
+                "Below the tablet breakpoint the tabs turn into an accordion"
+            ],
             "controls": {
                 "list": {
                     "type": "repeater",
@@ -26115,7 +26922,20 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-tabs",
-                    "settings": {}
+                    "settings": {
+                        "list": [
+                            {
+                                "_id": "t1a2b3c",
+                                "title": "For members",
+                                "text": "<p>Profiles, groups and private messages.</p>"
+                            },
+                            {
+                                "_id": "t2b3c4d",
+                                "title": "For owners",
+                                "text": "<p>Moderation tools and member reports.</p>"
+                            }
+                        ]
+                    }
                 }
             }
         },
@@ -26132,12 +26952,25 @@
                 "hero"
             ],
             "requires": [],
-            "purpose": "Slider widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Full-width slideshow of slides you build by hand, each with a background image, title, description and link.",
+            "use_when": [
+                "A home page opens with several rotating messages or offers"
+            ],
+            "avoid_when": [
+                "There is one main message; use a hero",
+                "The slides should be blog posts; use the post slider widget"
+            ],
+            "sections": [
+                "hero"
+            ],
+            "pairs_with": [
+                "wbcom-heading",
+                "wbcom-countdown"
+            ],
+            "limits": [
+                "Slides are typed in by hand",
+                "Autoplay is off by default"
+            ],
             "controls": {
                 "list": {
                     "type": "repeater",
@@ -27959,12 +28792,25 @@
                 "featured"
             ],
             "requires": [],
-            "purpose": "Post Slider widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Full-width slideshow of posts using each post's featured image as the background, with title, excerpt, date and a read-more button.",
+            "use_when": [
+                "A blog or magazine home page should open with featured posts"
+            ],
+            "avoid_when": [
+                "The posts have no featured images; set default_image or use a posts carousel",
+                "The slides are custom offers rather than posts; use the slider widget"
+            ],
+            "sections": [
+                "hero",
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-posts-ticker",
+                "wbcom-post-carousel"
+            ],
+            "limits": [
+                "Filters by post type, category, tag, author and post IDs"
+            ],
             "controls": {
                 "post_type": {
                     "type": "select",
@@ -29844,12 +30690,26 @@
                 "content"
             ],
             "requires": [],
-            "purpose": "Post Carousel widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows posts as a multi-column carousel with thumbnail, category, date, author and excerpt, each part switchable per device.",
+            "use_when": [
+                "A blog section in Elementor should show recent or chosen posts in one row"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/post-carousel block",
+                "Posts should be shown as a dated history; use the post timeline widget"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-post-slider",
+                "wbcom-posts-ticker",
+                "wbcom-essential/post-carousel"
+            ],
+            "limits": [
+                "Up to 5 columns",
+                "Filters by post type, category, tag, author and post IDs"
+            ],
             "controls": {
                 "post_type": {
                     "type": "select",
@@ -32594,12 +33454,23 @@
                 "events"
             ],
             "requires": [],
-            "purpose": "Post Timeline widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows posts on a vertical timeline with thumbnail, excerpt and a read-more button, with a Load More button for older posts.",
+            "use_when": [
+                "A news or updates page should read as a chronological story"
+            ],
+            "avoid_when": [
+                "The entries are not posts, such as company milestones; use the timeline widget"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-post-carousel",
+                "wbcom-posts-ticker"
+            ],
+            "limits": [
+                "Filters by post type, category, tag, author and post IDs"
+            ],
             "controls": {
                 "post_type": {
                     "type": "select",
@@ -36385,12 +37256,23 @@
                 "showcase"
             ],
             "requires": [],
-            "purpose": "Portfolio Grid widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows a hand-built gallery of project items with image, title, info and link, with filter buttons and a grid or list view switch.",
+            "use_when": [
+                "An agency or freelancer page should show selected work by category"
+            ],
+            "avoid_when": [
+                "The projects are posts that should update by themselves; use the wbcom-essential/portfolio-grid block"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-testimonial-carousel",
+                "wbcom-team-carousel"
+            ],
+            "limits": [
+                "Items and filters are typed in by hand; each item names the filter IDs it belongs to"
+            ],
             "controls": {
                 "list": {
                     "type": "repeater",
@@ -39426,12 +40308,24 @@
                 "slider"
             ],
             "requires": [],
-            "purpose": "Team Carousel widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows team members in a carousel with photo, name and role, and an optional click action: an image or video lightbox, or an external link.",
+            "use_when": [
+                "An about page should introduce the team"
+            ],
+            "avoid_when": [
+                "The people are site members; use the members carousel widget"
+            ],
+            "sections": [
+                "social-proof"
+            ],
+            "pairs_with": [
+                "wbcom-testimonial-carousel",
+                "wbcom-heading"
+            ],
+            "limits": [
+                "People are typed in by hand",
+                "Up to 5 columns"
+            ],
             "controls": {
                 "gallery": {
                     "type": "repeater",
@@ -46040,12 +46934,26 @@
                 "animation"
             ],
             "requires": [],
-            "purpose": "Flip Box widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows a card with an icon, title and text that flips on hover to a back face with its own content and a button.",
+            "use_when": [
+                "A row of services in Elementor should reveal details and a link on hover"
+            ],
+            "avoid_when": [
+                "The back-face content is important; touch and keyboard users may not trigger the hover",
+                "The page is built in the block editor; use the wbcom-essential/flip-box block"
+            ],
+            "sections": [
+                "features"
+            ],
+            "pairs_with": [
+                "wbcom-heading",
+                "wbcom-pricing-table",
+                "wbcom-essential/flip-box"
+            ],
+            "limits": [
+                "One card per widget",
+                "One button, on the back face"
+            ],
             "controls": {
                 "front_icon": {
                     "type": "icons",
@@ -49203,7 +50111,20 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-flip-box",
-                    "settings": {}
+                    "settings": {
+                        "front_title": "Design",
+                        "front_content": "Layouts that fit your brand.",
+                        "back_title": "Design",
+                        "back_content": "We plan, design and test every page with you.",
+                        "btn_text": "See our work",
+                        "btn_website_link": {
+                            "url": "#",
+                            "is_external": "",
+                            "nofollow": "",
+                            "custom_attributes": ""
+                        },
+                        "direction": "flip-up"
+                    }
                 }
             }
         },
@@ -49220,12 +50141,22 @@
                 "identity"
             ],
             "requires": [],
-            "purpose": "Site Logo widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Shows the site logo from an uploaded image or the Customizer, with an optional different image below a mobile breakpoint.",
+            "use_when": [
+                "A header built in Elementor needs a logo, possibly a smaller one on phones"
+            ],
+            "avoid_when": [
+                "The header should show the site title as text; use the branding widget"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-smart-menu",
+                "wbcom-header-bar",
+                "wbcom-notification-area"
+            ],
+            "limits": [
+                "Falls back to the site title as text when no logo is set"
+            ],
             "controls": {
                 "logo_source": {
                     "type": "select",
@@ -49514,12 +50445,23 @@
                 "customer"
             ],
             "requires": [],
-            "purpose": "Testimonial widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows one customer quote with the person's photo, name and role.",
+            "use_when": [
+                "A single strong quote should sit beside a pricing card or call to action"
+            ],
+            "avoid_when": [
+                "There are several quotes; use the testimonial carousel widget"
+            ],
+            "sections": [
+                "social-proof"
+            ],
+            "pairs_with": [
+                "wbcom-pricing-table",
+                "wbcom-testimonial-carousel"
+            ],
+            "limits": [
+                "One quote per widget, typed in by hand"
+            ],
             "controls": {
                 "title": {
                     "type": "text",
@@ -50778,7 +51720,11 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-testimonial",
-                    "settings": {}
+                    "settings": {
+                        "title": "Priya Shah",
+                        "subtitle": "Community manager",
+                        "content": "<p>Our members found each other within a week of launch.</p>"
+                    }
                 }
             }
         },
@@ -50795,12 +51741,26 @@
                 "quotes"
             ],
             "requires": [],
-            "purpose": "Testimonial Carousel widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows several customer quotes with photo, name and role in a carousel.",
+            "use_when": [
+                "A landing page built in Elementor should show what customers say"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/testimonial-carousel block",
+                "There is only one quote; use the testimonial widget"
+            ],
+            "sections": [
+                "social-proof"
+            ],
+            "pairs_with": [
+                "wbcom-pricing-table",
+                "wbcom-accordion",
+                "wbcom-essential/testimonial-carousel"
+            ],
+            "limits": [
+                "Quotes are typed in by hand",
+                "Up to 5 columns"
+            ],
             "controls": {
                 "testimonials": {
                     "type": "repeater",
@@ -52215,7 +53175,29 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-testimonial-carousel",
-                    "settings": {}
+                    "settings": {
+                        "testimonials": [
+                            {
+                                "_id": "q1a2b3c",
+                                "title": "Priya Shah",
+                                "subtitle": "Community manager",
+                                "content": "<p>Setup took an afternoon.</p>"
+                            },
+                            {
+                                "_id": "q2b3c4d",
+                                "title": "Tom Becker",
+                                "subtitle": "Course creator",
+                                "content": "<p>Our students talk to each other now.</p>"
+                            },
+                            {
+                                "_id": "q3c4d5e",
+                                "title": "Ana Lima",
+                                "subtitle": "Founder",
+                                "content": "<p>Support answered within hours.</p>"
+                            }
+                        ],
+                        "columns": "three"
+                    }
                 }
             }
         },
@@ -52232,12 +53214,25 @@
                 "event"
             ],
             "requires": [],
-            "purpose": "Countdown widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Counts down in days, hours, minutes and seconds to a due date, then hides and shows an expiry message.",
+            "use_when": [
+                "A sale, launch or event in Elementor has a fixed deadline"
+            ],
+            "avoid_when": [
+                "There is no real deadline",
+                "The page is built in the block editor; use the wbcom-essential/countdown-timer block"
+            ],
+            "sections": [
+                "cta"
+            ],
+            "pairs_with": [
+                "wbcom-pricing-table",
+                "wbcom-heading",
+                "wbcom-essential/countdown-timer"
+            ],
+            "limits": [
+                "One fixed due date; the count runs in the visitor's browser and timezone"
+            ],
             "controls": {
                 "due_date": {
                     "type": "date_time",
@@ -55902,7 +56897,10 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-countdown",
-                    "settings": {}
+                    "settings": {
+                        "due_date": "2027-01-01 00:00",
+                        "msg_expire": "This offer has ended."
+                    }
                 }
             }
         },
@@ -55919,12 +56917,25 @@
                 "typing"
             ],
             "requires": [],
-            "purpose": "Text Rotator widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows a heading where one phrase changes in turn between fixed text before and after it.",
+            "use_when": [
+                "A hero heading in Elementor should name several audiences or benefits"
+            ],
+            "avoid_when": [
+                "The rotating words carry essential information",
+                "The page is built in the block editor; use the wbcom-essential/text-rotator block"
+            ],
+            "sections": [
+                "hero"
+            ],
+            "pairs_with": [
+                "wbcom-heading",
+                "wbcom-slider",
+                "wbcom-essential/text-rotator"
+            ],
+            "limits": [
+                "One line per widget"
+            ],
             "controls": {
                 "prefix_text": {
                     "type": "textarea",
@@ -56446,7 +57457,24 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-text-rotator",
-                    "settings": {}
+                    "settings": {
+                        "prefix_text": "Build a community for",
+                        "list": [
+                            {
+                                "_id": "r1a2b3c",
+                                "title": "creators"
+                            },
+                            {
+                                "_id": "r2b3c4d",
+                                "title": "coaches"
+                            },
+                            {
+                                "_id": "r3c4d5e",
+                                "title": "clubs"
+                            }
+                        ],
+                        "html_tag": "h1"
+                    }
                 }
             }
         },
@@ -56463,12 +57491,25 @@
                 "stats"
             ],
             "requires": [],
-            "purpose": "Progress Bar widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows one labelled bar filled to a percentage, optionally striped and animated on scroll.",
+            "use_when": [
+                "Showing a skill level or goal progress in Elementor; stack one widget per bar"
+            ],
+            "avoid_when": [
+                "The values are counts rather than percentages",
+                "The page is built in the block editor; use the wbcom-essential/progress-bar block, which holds several bars"
+            ],
+            "sections": [
+                "stats"
+            ],
+            "pairs_with": [
+                "wbcom-heading",
+                "wbcom-timeline",
+                "wbcom-essential/progress-bar"
+            ],
+            "limits": [
+                "One bar per widget"
+            ],
             "controls": {
                 "title": {
                     "type": "text",
@@ -57128,7 +58169,16 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-progress-bar",
-                    "settings": {}
+                    "settings": {
+                        "title": "Funding goal",
+                        "percent": {
+                            "unit": "%",
+                            "size": 72,
+                            "sizes": []
+                        },
+                        "percent_select": "in",
+                        "scroll_anim_switcher": "yes"
+                    }
                 }
             }
         },
@@ -57145,12 +58195,25 @@
                 "vertical"
             ],
             "requires": [],
-            "purpose": "Timeline widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows hand-written events on a vertical timeline, each with an icon or image, a date, a title and text.",
+            "use_when": [
+                "Company history, milestones or process steps in Elementor"
+            ],
+            "avoid_when": [
+                "The entries are blog posts; use the post timeline widget",
+                "The page is built in the block editor; use the wbcom-essential/timeline block"
+            ],
+            "sections": [
+                "content"
+            ],
+            "pairs_with": [
+                "wbcom-heading",
+                "wbcom-progress-bar",
+                "wbcom-essential/timeline"
+            ],
+            "limits": [
+                "Events are typed in by hand"
+            ],
             "controls": {
                 "list": {
                     "type": "repeater",
@@ -58246,7 +59309,22 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-timeline",
-                    "settings": {}
+                    "settings": {
+                        "list": [
+                            {
+                                "_id": "e1a2b3c",
+                                "date": "2022",
+                                "title": "Founded",
+                                "text": "<p>Started with ten members.</p>"
+                            },
+                            {
+                                "_id": "e2b3c4d",
+                                "date": "2024",
+                                "title": "First meetup",
+                                "text": "<p>Two hundred people joined us in person.</p>"
+                            }
+                        ]
+                    }
                 }
             }
         },
@@ -58263,12 +59341,21 @@
                 "graphic"
             ],
             "requires": [],
-            "purpose": "Shape widget.",
-            "use_when": [],
-            "avoid_when": [],
+            "purpose": "Shows a decorative blob shape with adjustable curves and rotation, optionally holding an icon and linking somewhere.",
+            "use_when": [
+                "A section needs a soft decorative background shape or an icon badge"
+            ],
+            "avoid_when": [
+                "The shape would carry information; it is decoration only"
+            ],
             "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "pairs_with": [
+                "wbcom-heading",
+                "wbcom-flip-box"
+            ],
+            "limits": [
+                "One shape per widget"
+            ],
             "controls": {
                 "shape_value_1": {
                     "type": "slider",
@@ -58930,12 +60017,26 @@
             "requires": [
                 "woocommerce"
             ],
-            "purpose": "Universal Product widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows WooCommerce products as a grid, slider or category tabs, picked as recent, featured, best selling, on sale, top rated, random or by ID.",
+            "use_when": [
+                "A shop page in Elementor should feature a set of products with add-to-cart buttons",
+                "Specific products should be shown by ID"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/product-grid or product-carousel block"
+            ],
+            "sections": [
+                "shop"
+            ],
+            "pairs_with": [
+                "wbcom-add-banner",
+                "wbcom-customer-review",
+                "wbcom-product-tab"
+            ],
+            "limits": [
+                "Needs WooCommerce",
+                "Up to 6 columns"
+            ],
             "controls": {
                 "product_layout_style": {
                     "type": "select",
@@ -62455,7 +63556,12 @@
                 "rich": {
                     "elType": "widget",
                     "widgetType": "wbcom-universal-product",
-                    "settings": {}
+                    "settings": {
+                        "product_layout_style": "default",
+                        "wbcom_product_grid_product_filter": "best_selling",
+                        "wbcom_product_grid_column": "4",
+                        "wbcom_product_grid_products_count": "8"
+                    }
                 }
             }
         },
@@ -62474,12 +63580,26 @@
             "requires": [
                 "woocommerce"
             ],
-            "purpose": "Product Tab widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows WooCommerce products in a grid or slider, optionally split into tabs, one per chosen category.",
+            "use_when": [
+                "A shop page should let shoppers switch between product categories in place"
+            ],
+            "avoid_when": [
+                "Products should be chosen one by one; use the universal product widget",
+                "The page is built in the block editor; use the wbcom-essential/product-grid block"
+            ],
+            "sections": [
+                "shop"
+            ],
+            "pairs_with": [
+                "wbcom-universal-product",
+                "wbcom-add-banner"
+            ],
+            "limits": [
+                "Needs WooCommerce",
+                "Category tabs show only when producttab is on and categories are chosen",
+                "Up to 6 columns"
+            ],
             "controls": {
                 "wbcom_product_style": {
                     "type": "select",
@@ -63755,12 +64875,26 @@
             "requires": [
                 "woocommerce"
             ],
-            "purpose": "Add Banner widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows an image banner with a title, subtitle and one button, for promoting a sale or collection.",
+            "use_when": [
+                "A shop page in Elementor should advertise a sale or collection next to products"
+            ],
+            "avoid_when": [
+                "The page is built in the block editor; use the wbcom-essential/promo-banner block"
+            ],
+            "sections": [
+                "cta",
+                "shop"
+            ],
+            "pairs_with": [
+                "wbcom-universal-product",
+                "wbcom-product-tab",
+                "wbcom-countdown"
+            ],
+            "limits": [
+                "Registered only when WooCommerce is active, though the content is typed in and does not read store data",
+                "One button"
+            ],
             "controls": {
                 "banner_layout": {
                     "type": "select",
@@ -64309,12 +65443,24 @@
             "requires": [
                 "woocommerce"
             ],
-            "purpose": "WooCommerce Testimonial widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows hand-written customer quotes with name, role, star rating and photo in one of four layouts, as a grid or slider.",
+            "use_when": [
+                "A shop page in Elementor should show customer praise with star ratings"
+            ],
+            "avoid_when": [
+                "The quotes should be real WooCommerce product reviews; use the wbcom-essential/customer-reviews block"
+            ],
+            "sections": [
+                "social-proof",
+                "shop"
+            ],
+            "pairs_with": [
+                "wbcom-universal-product",
+                "wbcom-customer-review"
+            ],
+            "limits": [
+                "Registered only when WooCommerce is active, but quotes are typed in by hand, not read from store reviews"
+            ],
             "controls": {
                 "testimonial_layout": {
                     "type": "select",
@@ -65442,12 +66588,26 @@
             "requires": [
                 "woocommerce"
             ],
-            "purpose": "Customer Review widget.",
-            "use_when": [],
-            "avoid_when": [],
-            "sections": [],
-            "pairs_with": [],
-            "limits": [],
+            "purpose": "Shows hand-written customer reviews with name, role, star rating and photo in a grid, in one of four layouts.",
+            "use_when": [
+                "A shop page in Elementor should show a static set of reviews"
+            ],
+            "avoid_when": [
+                "The reviews should come from WooCommerce product reviews; use the wbcom-essential/customer-reviews block",
+                "The reviews should slide; use the WooCommerce testimonial widget"
+            ],
+            "sections": [
+                "social-proof",
+                "shop"
+            ],
+            "pairs_with": [
+                "wbcom-universal-product",
+                "wbcom-wc-testimonial"
+            ],
+            "limits": [
+                "Registered only when WooCommerce is active, but reviews are typed in by hand, not read from the store",
+                "Grid only, no slider"
+            ],
             "controls": {
                 "review_layout": {
                     "type": "select",

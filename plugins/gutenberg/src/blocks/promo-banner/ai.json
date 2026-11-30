@@ -1,9 +1,25 @@
 {
-	"purpose": "Promotional image banner with text overlay and CTA button. Supports overlay and split layout styles.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": [],
+	"purpose": "Shows a promotional banner with a background image, heading, short text and one button, as an overlay or side-by-side layout.",
+	"use_when": [
+		"Announcing a sale, new collection or seasonal offer inside a page",
+		"Linking to one campaign page from a shop or home page"
+	],
+	"avoid_when": [
+		"It is the first screen of a landing page; use the hero",
+		"The offer has no image; use the CTA section"
+	],
+	"sections": [
+		"cta",
+		"shop"
+	],
+	"pairs_with": [
+		"wbcom-essential/product-grid",
+		"wbcom-essential/countdown-timer",
+		"wbcom-essential/product-carousel"
+	],
+	"limits": [
+		"One button",
+		"One background image"
+	],
 	"variants": {}
 }

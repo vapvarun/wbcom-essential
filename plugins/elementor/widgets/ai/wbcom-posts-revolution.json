@@ -1,8 +1,22 @@
 {
-	"purpose": "Posts Revolution widget.",
-	"use_when": [],
-	"avoid_when": [],
-	"sections": [],
-	"pairs_with": [],
-	"limits": []
+	"purpose": "Shows posts in one of seven magazine-style layouts with image, date and excerpt, with optional pagination.",
+	"use_when": [
+		"A magazine or news home page needs a featured-post layout",
+		"A blog section should mix a large lead post with smaller ones"
+	],
+	"avoid_when": [
+		"Posts should scroll sideways; use the post carousel widget",
+		"The page is built in the block editor; use the wbcom-essential/post-carousel block"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-posts-ticker",
+		"wbcom-post-carousel"
+	],
+	"limits": [
+		"Up to 3 columns",
+		"Can query posts or another post type, filtered by category and sticky status"
+	]
 }
