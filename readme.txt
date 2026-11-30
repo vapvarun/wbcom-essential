@@ -109,6 +109,15 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 
 == Changelog ==
 
+= 4.7.4 - December 2026 =
+
+Login Form fixes: each form on a page has its own fields, and its style settings now apply.
+
+* Fix      - Login Form widget: label, field and button style settings apply. On sites without Paid Memberships Pro they never did, so a form you styled shows those colours and spacing after this update.
+* Fix      - Login Form widget and block: two forms on one page no longer share field ids, and every label opens its own field.
+* Fix      - Login Form widget: Start and End alignment follow the text direction on right-to-left sites.
+* Fix      - The update checker cron left by Wbcom Essential 3.9.4 and older is removed.
+
 = 4.7.3 - November 2026 =
 
 Blocks and widgets keep their own spacing and colours on every theme, read clearly in dark mode, work with a keyboard, and stop leaking styles into the page.

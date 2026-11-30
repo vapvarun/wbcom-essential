@@ -103,16 +103,21 @@ $wrapper = get_block_wrapper_attributes(
 
 		<div class="wbe-login-form__inner">
 			<?php
+			// Ids unique per block, also when uniqueId is empty (content made by REST or an AI agent).
+			$form_key        = '' !== $unique_id ? $unique_id : wp_unique_id( 'f' );
 			$login_form_args = array(
 				'echo'           => true,
 				'remember'       => $show_remember,
 				'redirect'       => $redirect_url ? $redirect_url : esc_url_raw( home_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ) ) ),
-				'form_id'        => 'wbe-login-form-' . esc_attr( $unique_id ),
+				'form_id'        => 'wbe-login-form-' . esc_attr( $form_key ),
+				'id_username'    => 'wbe-login-user-' . esc_attr( $form_key ),
+				'id_password'    => 'wbe-login-pass-' . esc_attr( $form_key ),
+				'id_remember'    => 'wbe-login-remember-' . esc_attr( $form_key ),
 				'label_username' => __( 'Username or Email Address', 'wbcom-essential' ),
 				'label_password' => __( 'Password', 'wbcom-essential' ),
 				'label_remember' => __( 'Remember Me', 'wbcom-essential' ),
 				'label_log_in'   => esc_html( $button_text ),
-				'id_submit'      => 'wbe-login-submit-' . esc_attr( $unique_id ),
+				'id_submit'      => 'wbe-login-submit-' . esc_attr( $form_key ),
 			);
 
 			wp_login_form( $login_form_args );

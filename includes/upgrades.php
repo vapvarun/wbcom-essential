@@ -37,7 +37,25 @@ function wbcom_essential_get_upgrade_routines() {
 		'4.7.0' => 'wbcom_essential_upgrade_470_checkout_block',
 		'4.7.1' => 'wbcom_essential_upgrade_471_template_library_cache',
 		'4.7.3' => 'wbcom_essential_upgrade_473_elementor_css',
+		'4.7.4' => 'wbcom_essential_upgrade_474',
 	);
+}
+
+/**
+ * 4.7.4: clear the old update checker's cron and rebuild Elementor CSS once.
+ *
+ * Wbcom Essential up to 3.9.4 bundled Plugin Update Checker, which scheduled its own cron event; the signed
+ * updater replaced it, but the event stayed. The Login Form widget's style controls now target classes instead
+ * of an id, so each page's cached Elementor CSS is rebuilt on its next view. Safe to run twice, and a no-op on
+ * a fresh install.
+ *
+ * @since 4.7.4
+ *
+ * @return void
+ */
+function wbcom_essential_upgrade_474() {
+	wp_clear_scheduled_hook( 'puc_cron_check_updates-wbcom-essential' );
+	wbcom_essential_upgrade_473_elementor_css();
 }
 
 /**
@@ -80,9 +98,11 @@ function wbcom_essential_maybe_upgrade() {
 		return;
 	}
 
-	// Fresh install: record the version and skip every routine. Nothing was
-	// ever written in the old format, so there is nothing to migrate.
+	// No stored version: a fresh install, or a site updating from before 4.5.0 (the option did not exist
+	// then). Routines that are safe on both run here; the rest are skipped, since a fresh install has nothing
+	// to migrate.
 	if ( '' === $stored ) {
+		wbcom_essential_upgrade_474();
 		update_option( 'wbcom_essential_version', WBCOM_ESSENTIAL_VERSION );
 		return;
 	}

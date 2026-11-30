@@ -31,27 +31,27 @@ ul.wbcom-login-form-links li {
     width: 100%
 }
 
-#wb_login_form input,
-#wb_login_form textarea,
+.wbcom-login-form-inner form input,
+.wbcom-login-form-inner form textarea,
 ul.wbcom-login-form-links li a {
     -webkit-transition: all .2s ease-in-out;
     transition: all .2s ease-in-out;
     outline: 0 !important
 }
 
-#wb_login_form input:focus-visible,
-#wb_login_form textarea:focus-visible,
+.wbcom-login-form-inner form input:focus-visible,
+.wbcom-login-form-inner form textarea:focus-visible,
 ul.wbcom-login-form-links li a:focus-visible {
     outline: 2px solid currentColor !important;
     outline-offset: 2px;
 }
 
-#wb_login_form input,
-#wb_login_form textarea {
+.wbcom-login-form-inner form input,
+.wbcom-login-form-inner form textarea {
     max-width: 100%
 }
 
-#wb_login_form label {
+.wbcom-login-form-inner form label {
     display: block
 }
 
