@@ -3,11 +3,15 @@
 #
 # Gates: Q1 PHP lint · Q2 version triangulation · F1/F2 no inline <style>/<script>
 #        in PHP · B1 blocks build · J1 block unit tests · Q3 WPCS (errors block) ·
-#        Q4 PHPStan · D1 journey depth · I1 translations · G1 escape guards and
-#        release checks · W1 wppqa_run_checks (fast) against a WordPress install.
+#        Q4 PHPStan · D1 journey depth · I1 translations · A1 AI component catalog
+#        (widgets half) · G1 escape guards and release checks · W1 wppqa_run_checks
+#        (fast) against a WordPress install.
 #
 # W1 needs a site with this plugin active: WP_ROOT=/path/to/wordpress bin/local-ci.sh
-# Without WP_ROOT it is reported as SKIPPED, never as passed.
+# A1 needs WP-CLI and a site running this checkout with Elementor, BuddyPress (Groups),
+# bbPress, WooCommerce and the Reign theme active; to activate a plugin for the run only,
+# point WP_CLI_CONFIG_PATH at a config.yml whose `require:` file adds it.
+# Without WP_ROOT they are reported as SKIPPED, never as passed.
 set -uo pipefail
 
 cd "$(dirname "$0")/.."
@@ -52,6 +56,16 @@ if [ -d node_modules ]; then
 	npm run --silent test:unit || { echo "FAIL: npm run test:unit"; FAIL=1; }
 else
 	echo "SKIPPED: run npm ci"; SKIPPED="$SKIPPED J1"
+fi
+
+section "A1 - AI component catalog (widgets half and docs/ai/COMPONENTS.md; the blocks half runs in J1)"
+if [ -z "${WP_ROOT:-}" ]; then
+	echo "SKIPPED: set WP_ROOT to a WordPress install running this checkout with Elementor"; SKIPPED="$SKIPPED A1"
+elif ! command -v wp >/dev/null; then
+	echo "SKIPPED: WP-CLI not on this machine"; SKIPPED="$SKIPPED A1"
+else
+	AI_CATALOG_WRITE= wp --path="$WP_ROOT" eval-file scripts/build-ai-catalog.php 2>&1 | grep -E '^(Success|Error)'
+	[ "${PIPESTATUS[0]}" -eq 0 ] || { echo "FAIL: AI catalog drift (npm run build:ai-catalog)"; FAIL=1; }
 fi
 
 section "Q3 - WPCS (errors block)"

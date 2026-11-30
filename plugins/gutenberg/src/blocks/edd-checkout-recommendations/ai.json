@@ -1,0 +1,8 @@
+{
+	"purpose": "Customers Also Purchased suggestions based on the cart. Designed for the EDD Checkout block; renders nothing when the cart is empty.",
+	"use_when": [],
+	"avoid_when": [],
+	"sections": [],
+	"pairs_with": [],
+	"limits": []
+}

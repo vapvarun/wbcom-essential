@@ -14,6 +14,9 @@
     "steps"
   ],
   "textdomain": "wbcom-essential",
+  "example": {
+    "attributes": {}
+  },
   "supports": {
     "html": false,
     "spacing": {

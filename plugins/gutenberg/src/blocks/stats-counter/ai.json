@@ -1,0 +1,9 @@
+{
+	"purpose": "Animated count-up numbers that trigger on scroll. Display up to 6 stats in a responsive grid.",
+	"use_when": [],
+	"avoid_when": [],
+	"sections": [],
+	"pairs_with": [],
+	"limits": [],
+	"variants": {}
+}

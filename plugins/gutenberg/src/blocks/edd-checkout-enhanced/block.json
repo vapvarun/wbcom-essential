@@ -17,6 +17,20 @@
 		"wbcom"
 	],
 	"textdomain": "wbcom-essential",
+	"example": {
+		"attributes": {
+			"trustBadgeText": "Secure checkout",
+			"guaranteeDays": 14,
+			"showTrustpilot": false,
+			"paymentIcons": {
+				"visa": true,
+				"mastercard": true,
+				"paypal": true,
+				"stripe": false,
+				"razorpay": false
+			}
+		}
+	},
 	"supports": {
 		"html": false,
 		"align": [

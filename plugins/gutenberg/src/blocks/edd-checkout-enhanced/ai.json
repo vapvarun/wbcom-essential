@@ -1,0 +1,8 @@
+{
+	"purpose": "Legacy wrapper kept only so pages saved before 4.7.0 keep rendering. Use the EDD Checkout block with the Wbcom checkout sections inside it instead.",
+	"use_when": [],
+	"avoid_when": [],
+	"sections": [],
+	"pairs_with": [],
+	"limits": []
+}

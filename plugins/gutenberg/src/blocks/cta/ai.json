@@ -1,0 +1,18 @@
+{
+	"purpose": "Asks the visitor to take one action: a short heading, one sentence and a single button, stacked or inline.",
+	"use_when": [
+		"Closing a page or a long section with the next step",
+		"Repeating the primary action after features, pricing or testimonials"
+	],
+	"avoid_when": [
+		"The visitor has to choose between several actions or plans; use the pricing table",
+		"It would sit directly under the hero with the same action"
+	],
+	"sections": [ "cta" ],
+	"pairs_with": [ "wbcom-essential/hero", "wbcom-essential/pricing-table", "wbcom-essential/testimonial-carousel" ],
+	"limits": [
+		"One button",
+		"Heading and description are plain text; keep the description to one or two sentences"
+	],
+	"variants": {}
+}

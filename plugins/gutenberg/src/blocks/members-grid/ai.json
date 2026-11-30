@@ -1,0 +1,18 @@
+{
+	"purpose": "Shows real BuddyPress members as a grid of cards with avatar, name, last-active time and a friend button.",
+	"use_when": [
+		"A community landing page should show that real people are here",
+		"A page lists newest, active or popular members"
+	],
+	"avoid_when": [
+		"BuddyPress is not active; the block is not available",
+		"The site has only a handful of members; an empty-looking grid works against social proof",
+		"Space is tight; use the members carousel instead"
+	],
+	"sections": [ "community", "social-proof" ],
+	"pairs_with": [ "wbcom-essential/groups-grid", "wbcom-essential/activity-feed", "wbcom-essential/cta" ],
+	"limits": [
+		"Members come from the site's BuddyPress data; the block cannot show sample people",
+		"The friend button appears only when the Friends component is active and the visitor is logged in"
+	]
+}

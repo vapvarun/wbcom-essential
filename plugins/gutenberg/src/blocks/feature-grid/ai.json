@@ -1,0 +1,9 @@
+{
+	"purpose": "Display feature cards in a responsive grid with icon/emoji, title, and description. Supports elevated, bordered, and flat card styles.",
+	"use_when": [],
+	"avoid_when": [],
+	"sections": [],
+	"pairs_with": [],
+	"limits": [],
+	"variants": {}
+}

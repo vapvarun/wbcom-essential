@@ -18,6 +18,14 @@
     "wbcom"
   ],
   "textdomain": "wbcom-essential",
+  "example": {
+    "attributes": {
+      "columns": 3,
+      "perPage": 6,
+      "defaultSort": "popular",
+      "showPriceFilter": false
+    }
+  },
   "supports": {
     "html": false,
     "align": [

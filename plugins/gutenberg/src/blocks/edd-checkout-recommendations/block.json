@@ -15,6 +15,11 @@
 		"cross-sell"
 	],
 	"textdomain": "wbcom-essential",
+	"example": {
+		"attributes": {
+			"recommendationCount": 2
+		}
+	},
 	"supports": {
 		"html": false,
 		"spacing": {

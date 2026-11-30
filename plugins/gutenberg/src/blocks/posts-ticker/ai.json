@@ -1,0 +1,8 @@
+{
+	"purpose": "Horizontally scrolling news ticker with configurable speed, direction, label, and separator styles.",
+	"use_when": [],
+	"avoid_when": [],
+	"sections": [],
+	"pairs_with": [],
+	"limits": []
+}

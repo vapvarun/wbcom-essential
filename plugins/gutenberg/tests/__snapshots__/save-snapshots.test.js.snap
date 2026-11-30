@@ -30,7 +30,7 @@ exports[`static block cta saves an owner-picked colour 1`] = `
   margin: 0px 0px 0px 0px;
   border-radius: 0px 0px 0px 0px;
 }
-</style><div class="wbe-cta__body"><h2 class="wbe-cta__heading" style="color:#123456">Ready to Get Started?</h2><p class="wbe-cta__description" style="color:#123456">Join thousands of satisfied customers today.</p></div><div class="wbe-cta__action"><a class="wbe-cta__btn" href="#" style="background-color:#123456;color:#123456"><div>Get Started Now</div></a></div></div>"
+</style><div class="wbe-cta__body"><h2 class="wbe-cta__heading" style="color:#123456">Ready to Get Started?</h2><p class="wbe-cta__description" style="color:#123456">Join thousands of satisfied customers today.</p></div><div class="wbe-cta__action"><a class="wbe-cta__btn" href="#" style="background-color:#123456;color:#123456">Get Started Now</a></div></div>"
 `;
 
 exports[`static block cta saves the same markup at its defaults 1`] = `
@@ -39,7 +39,7 @@ exports[`static block cta saves the same markup at its defaults 1`] = `
   margin: 0px 0px 0px 0px;
   border-radius: 0px 0px 0px 0px;
 }
-</style><div class="wbe-cta__body"><h2 class="wbe-cta__heading" style="color:">Ready to Get Started?</h2><p class="wbe-cta__description" style="color:">Join thousands of satisfied customers today.</p></div><div class="wbe-cta__action"><a class="wbe-cta__btn" href="#"><div>Get Started Now</div></a></div></div>"
+</style><div class="wbe-cta__body"><h2 class="wbe-cta__heading" style="color:">Ready to Get Started?</h2><p class="wbe-cta__description" style="color:">Join thousands of satisfied customers today.</p></div><div class="wbe-cta__action"><a class="wbe-cta__btn" href="#">Get Started Now</a></div></div>"
 `;
 
 exports[`static block faq-accordion saves an owner-picked colour 1`] = `
@@ -122,7 +122,7 @@ exports[`static block hero saves an owner-picked colour 1`] = `
   margin: 0px 0px 0px 0px;
   border-radius: 0px 0px 0px 0px;
 }
-</style><div class="wbe-hero__content wbe-hero__content--center"><h1 class="wbe-hero__heading" style="color:#ffffff">Build Something Amazing</h1><p class="wbe-hero__subheading" style="color:#ffffff">Create beautiful websites with powerful tools</p><div class="wbe-hero__buttons"><a class="wbe-hero__btn wbe-hero__btn--primary" href="#" style="background-color:#ffffff;color:#1e1e2e"><div>Get Started</div></a><a class="wbe-hero__btn wbe-hero__btn--secondary" href="#" style="background-color:transparent;color:#ffffff;border:2px solid #ffffff"><div>Learn More</div></a></div></div></div>"
+</style><div class="wbe-hero__content wbe-hero__content--center"><h1 class="wbe-hero__heading" style="color:#ffffff">Build Something Amazing</h1><p class="wbe-hero__subheading" style="color:#ffffff">Create beautiful websites with powerful tools</p><div class="wbe-hero__buttons"><a class="wbe-hero__btn wbe-hero__btn--primary" href="#" style="background-color:#ffffff;color:#1e1e2e">Get Started</a><a class="wbe-hero__btn wbe-hero__btn--secondary" href="#" style="background-color:transparent;color:#ffffff;border:2px solid #ffffff">Learn More</a></div></div></div>"
 `;
 
 exports[`static block hero saves the same markup at its defaults 1`] = `
@@ -131,7 +131,7 @@ exports[`static block hero saves the same markup at its defaults 1`] = `
   margin: 0px 0px 0px 0px;
   border-radius: 0px 0px 0px 0px;
 }
-</style><div class="wbe-hero__content wbe-hero__content--center"><h1 class="wbe-hero__heading" style="color:#ffffff">Build Something Amazing</h1><p class="wbe-hero__subheading" style="color:#ffffff">Create beautiful websites with powerful tools</p><div class="wbe-hero__buttons"><a class="wbe-hero__btn wbe-hero__btn--primary" href="#" style="background-color:#ffffff;color:#1e1e2e"><div>Get Started</div></a><a class="wbe-hero__btn wbe-hero__btn--secondary" href="#" style="background-color:transparent;color:#ffffff;border:2px solid #ffffff"><div>Learn More</div></a></div></div></div>"
+</style><div class="wbe-hero__content wbe-hero__content--center"><h1 class="wbe-hero__heading" style="color:#ffffff">Build Something Amazing</h1><p class="wbe-hero__subheading" style="color:#ffffff">Create beautiful websites with powerful tools</p><div class="wbe-hero__buttons"><a class="wbe-hero__btn wbe-hero__btn--primary" href="#" style="background-color:#ffffff;color:#1e1e2e">Get Started</a><a class="wbe-hero__btn wbe-hero__btn--secondary" href="#" style="background-color:transparent;color:#ffffff;border:2px solid #ffffff">Learn More</a></div></div></div>"
 `;
 
 exports[`static block pricing-table saves an owner-picked colour 1`] = `
@@ -185,7 +185,7 @@ exports[`static block promo-banner saves an owner-picked colour 1`] = `
   margin: 0px 0px 0px 0px;
   border-radius: 8px 8px 8px 8px;
 }
-</style><div class="wbe-promo-banner__content wbe-promo-banner__content--center"><h2 class="wbe-promo-banner__heading" style="color:#ffffff">Special Offer</h2><p class="wbe-promo-banner__description" style="color:rgba(255,255,255,0.9)">Save up to 50% on selected items</p><div class="wbe-promo-banner__cta"><a class="wbe-promo-banner__btn" href="#" style="background-color:#ffffff;color:#1e1e2e"><div>Shop Now</div></a></div></div></div>"
+</style><div class="wbe-promo-banner__content wbe-promo-banner__content--center"><h2 class="wbe-promo-banner__heading" style="color:#ffffff">Special Offer</h2><p class="wbe-promo-banner__description" style="color:rgba(255,255,255,0.9)">Save up to 50% on selected items</p><div class="wbe-promo-banner__cta"><a class="wbe-promo-banner__btn" href="#" style="background-color:#ffffff;color:#1e1e2e">Shop Now</a></div></div></div>"
 `;
 
 exports[`static block promo-banner saves the same markup at its defaults 1`] = `
@@ -194,7 +194,7 @@ exports[`static block promo-banner saves the same markup at its defaults 1`] = `
   margin: 0px 0px 0px 0px;
   border-radius: 8px 8px 8px 8px;
 }
-</style><div class="wbe-promo-banner__content wbe-promo-banner__content--center"><h2 class="wbe-promo-banner__heading" style="color:#ffffff">Special Offer</h2><p class="wbe-promo-banner__description" style="color:rgba(255,255,255,0.9)">Save up to 50% on selected items</p><div class="wbe-promo-banner__cta"><a class="wbe-promo-banner__btn" href="#" style="background-color:#ffffff;color:#1e1e2e"><div>Shop Now</div></a></div></div></div>"
+</style><div class="wbe-promo-banner__content wbe-promo-banner__content--center"><h2 class="wbe-promo-banner__heading" style="color:#ffffff">Special Offer</h2><p class="wbe-promo-banner__description" style="color:rgba(255,255,255,0.9)">Save up to 50% on selected items</p><div class="wbe-promo-banner__cta"><a class="wbe-promo-banner__btn" href="#" style="background-color:#ffffff;color:#1e1e2e">Shop Now</a></div></div></div>"
 `;
 
 exports[`static block stats-counter saves an owner-picked colour 1`] = `

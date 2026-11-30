@@ -6,44 +6,10 @@
  * turn that silent breakage into a failing test: a change to save() must either keep the markup identical or come
  * with a deprecation and a deliberately updated snapshot (npm run test:unit -- -u).
  *
- * save() is rendered with @wordpress/element. The two editor helpers save() uses get faithful stand-ins:
- * useBlockProps.save() passes the block's own props through (WordPress only adds the constant wp-block-* class),
- * and RichText.Content prints its value as raw HTML in its tag, as WordPress does.
+ * save() is rendered by save-harness.js (shared with the AI component catalog test).
  */
 
-import { createElement, renderToString } from '@wordpress/element';
-
-jest.mock(
-	'@wordpress/block-editor',
-	() => {
-		const { createElement: el } = require( '@wordpress/element' );
-		return {
-			useBlockProps: { save: ( props = {} ) => props },
-			RichText: {
-				Content: ( { tagName = 'div', value = '', ...rest } ) =>
-					el( tagName, { ...rest, dangerouslySetInnerHTML: { __html: value } } ),
-			},
-		};
-	},
-	{ virtual: true }
-);
-
-const STATIC_BLOCKS = [
-	'countdown-timer',
-	'cta',
-	'faq-accordion',
-	'feature-grid',
-	'flip-box',
-	'hero',
-	'pricing-table',
-	'progress-bar',
-	'promo-banner',
-	'stats-counter',
-	'tabs',
-	'testimonial-carousel',
-	'text-rotator',
-	'timeline',
-];
+import { STATIC_BLOCKS, defaults as blockDefaults, renderSave } from './save-harness';
 
 /**
  * Attribute values from block.json defaults, with a fixed uniqueId so class names are stable.
@@ -52,20 +18,12 @@ const STATIC_BLOCKS = [
  * @return {Object} Attributes.
  */
 function defaults( metadata ) {
-	const out = {};
-	Object.entries( metadata.attributes || {} ).forEach( ( [ name, def ] ) => {
-		if ( undefined !== def.default ) {
-			out[ name ] = def.default;
-		}
-	} );
-	out.uniqueId = 'snap1234';
-	return out;
+	return { ...blockDefaults( metadata ), uniqueId: 'snap1234' };
 }
 
 describe.each( STATIC_BLOCKS )( 'static block %s', ( slug ) => {
 	const metadata = require( `../src/blocks/${ slug }/block.json` );
-	const save = require( `../src/blocks/${ slug }/save.js` ).default;
-	const render = ( attributes ) => renderToString( createElement( save, { attributes } ) );
+	const render = ( attributes ) => renderSave( slug, attributes );
 
 	it( 'saves the same markup at its defaults', () => {
 		expect( render( defaults( metadata ) ) ).toMatchSnapshot();

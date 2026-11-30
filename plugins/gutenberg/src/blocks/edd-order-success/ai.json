@@ -1,0 +1,8 @@
+{
+	"purpose": "Display a purchase confirmation page with a success header, order receipt, and next steps for customers.",
+	"use_when": [],
+	"avoid_when": [],
+	"sections": [],
+	"pairs_with": [],
+	"limits": []
+}

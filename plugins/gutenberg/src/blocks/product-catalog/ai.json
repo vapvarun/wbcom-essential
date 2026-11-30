@@ -1,0 +1,8 @@
+{
+	"purpose": "An AJAX-powered product grid with category, price, and search filters for EDD products.",
+	"use_when": [],
+	"avoid_when": [],
+	"sections": [],
+	"pairs_with": [],
+	"limits": []
+}

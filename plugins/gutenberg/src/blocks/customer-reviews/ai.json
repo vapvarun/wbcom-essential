@@ -1,0 +1,8 @@
+{
+	"purpose": "Display WooCommerce product reviews in a Swiper carousel with avatar, star rating, reviewer name, and product link.",
+	"use_when": [],
+	"avoid_when": [],
+	"sections": [],
+	"pairs_with": [],
+	"limits": []
+}

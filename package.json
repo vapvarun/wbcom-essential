@@ -12,7 +12,8 @@
     "makepot": "wp i18n make-pot . languages/wbcom-essential.pot --slug=wbcom-essential --domain=wbcom-essential --exclude=vendor,node_modules,.phpstan-stubs,plugins/gutenberg/src,docs,plan,marketing,tests,audit,bin,scripts,dist",
     "dist": "bash bin/build-release.sh",
     "release": "grunt checktextdomain && bash bin/build-release.sh",
-    "test:unit": "wp-scripts test-unit-jest plugins/gutenberg/tests"
+    "test:unit": "wp-scripts test-unit-jest plugins/gutenberg/tests",
+    "build:ai-catalog": "AI_CATALOG_WRITE=1 wp-scripts test-unit-jest plugins/gutenberg/tests/ai-catalog.test.js && AI_CATALOG_WRITE=1 wp --path=\"$WP_ROOT\" eval-file scripts/build-ai-catalog.php"
   },
   "devDependencies": {
     "@babel/core": "^7.22.0",

@@ -1,0 +1,19 @@
+{
+	"purpose": "Compares one to four plans side by side, each with a name, price, period, feature list and its own button, with one plan highlighted.",
+	"use_when": [
+		"The offer has clear tiers with prices",
+		"Visitors need to compare what each plan includes before buying"
+	],
+	"avoid_when": [
+		"There is a single price; a CTA or promo banner says it with less weight",
+		"Prices come from WooCommerce or EDD products that change; the table holds fixed text and goes out of date"
+	],
+	"sections": [ "pricing" ],
+	"pairs_with": [ "wbcom-essential/faq-accordion", "wbcom-essential/cta", "wbcom-essential/feature-grid" ],
+	"limits": [
+		"Four plans at most",
+		"One currency symbol for the whole table",
+		"Prices and features are typed text, not read from a store"
+	],
+	"variants": {}
+}

@@ -1,0 +1,19 @@
+{
+	"purpose": "Opens a landing page with one big promise: a headline, a supporting line and up to two buttons over a gradient, colour or image background.",
+	"use_when": [
+		"The page needs a first screen that says what the site or offer is",
+		"There is one primary action (sign up, buy, join) and at most one secondary action"
+	],
+	"avoid_when": [
+		"The page already has a hero or the theme prints a page header with the same title",
+		"The message needs more than a headline and one sentence; use a feature grid below the hero instead"
+	],
+	"sections": [ "hero" ],
+	"pairs_with": [ "wbcom-essential/feature-grid", "wbcom-essential/stats-counter", "wbcom-essential/cta" ],
+	"limits": [
+		"Two buttons at most",
+		"One heading and one subheading; no lists or images inside the content area",
+		"Use once per page, at the top"
+	],
+	"variants": {}
+}

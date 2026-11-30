@@ -19,6 +19,13 @@
 	],
 	"icon": "admin-users",
 	"textdomain": "wbcom-essential",
+	"example": {
+		"attributes": {
+			"defaultTab": "downloads",
+			"supportLabel": "Get help",
+			"showWhatsNew": false
+		}
+	},
 	"attributes": {
 		"showSupport": {
 			"type": "boolean",

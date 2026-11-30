@@ -16,6 +16,20 @@
     "payment"
   ],
   "textdomain": "wbcom-essential",
+  "example": {
+    "attributes": {
+      "guaranteeDays": 14,
+      "guaranteeText": "Not happy? Get a full refund within 14 days.",
+      "showSupportBadge": true,
+      "paymentIcons": {
+        "visa": true,
+        "mastercard": true,
+        "paypal": true,
+        "stripe": true,
+        "razorpay": false
+      }
+    }
+  },
   "supports": {
     "html": false,
     "spacing": {
