@@ -127,3 +127,20 @@ describe( 'Patterns give static blocks their saved markup', () => {
 		expect( found ).toEqual( [] );
 	} );
 } );
+
+// The server prints every activity card (first page and Load More) from one PHP renderer, so the first paint
+// is already full height and the two pages cannot look different. A card builder back in view.js would bring
+// both problems back.
+describe( 'Activity Feed cards have one renderer', () => {
+	const view = fs.readFileSync( path.join( SRC, 'activity-feed/view.js' ), 'utf8' );
+	const render = fs.readFileSync( path.join( SRC, 'activity-feed/render.php' ), 'utf8' );
+
+	it( 'never builds a card in view.js', () => {
+		expect( view ).not.toMatch( /['"]wbe-af__card['"]|['"]article['"]/ );
+	} );
+
+	it( 'prints the first page with the shared renderer', () => {
+		expect( render ).toContain( 'wbcom_essential_activity_feed_page(' );
+		expect( allPhp.match( /<article class="wbe-af__card"/g ) ).toHaveLength( 1 );
+	} );
+} );

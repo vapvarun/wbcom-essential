@@ -1562,6 +1562,17 @@
       },
       {
         "namespace": "wbcom-essential/v1",
+        "route": "/activity-feed",
+        "methods": [
+          "GET"
+        ],
+        "permissionCallback": "__return_true",
+        "file": "plugins/gutenberg/includes/activity-feed.php",
+        "line": 214,
+        "requestArgs": ["page", "per_page", "type", "avatarSize", "showAvatar", "showTime", "showAction", "showContent", "showTypeIcon", "showFavoriteBtn", "showCommentCount"]
+      },
+      {
+        "namespace": "wbcom-essential/v1",
         "route": "/xprofile-groups",
         "methods": [
           "GET"
@@ -5184,6 +5195,15 @@
         "permission": "wbcom_essential_product_catalog_public_permission",
         "gated_by": null,
         "file": "includes/edd-product-catalog-rest.php:78"
+      },
+      {
+        "route": "/wbcom-essential/v1/activity-feed",
+        "methods": [
+          "GET"
+        ],
+        "permission": "__return_true",
+        "gated_by": "BuddyPress Activity component (registered only when active); BuddyPress activity endpoint checks visibility per item",
+        "file": "plugins/gutenberg/includes/activity-feed.php:214"
       },
       {
         "route": "/wbcom-essential/v1/xprofile-groups",

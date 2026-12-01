@@ -117,7 +117,7 @@ Login Form, star ratings, countdown time zones and owner controls on eight block
 * New      - A catalog of every block and widget (what it is for, its settings and examples) ships with the plugin for AI tools.
 * New      - Post Carousel and Product Grid blocks: pick categories in the sidebar, for any post type with categories (product, course and post categories).
 * New      - Add Banner widget: button background colours and a Text order setting (subtitle or title first).
-* New      - Category Grid block: optional switch to use the newest post's image when a category has no image.
+* New      - Category Grid block: optional switch to use the newest post's image when a category has no image; the name and post count sit in a small label that stays readable on any photo.
 * New      - EDD Account Dashboard block: switch to show or hide the Free Plugins tab.
 * Fix      - Login Form widget: label, field and button style settings apply. On sites without Paid Memberships Pro they never did, so a form you styled shows those colours and spacing after this update.
 * Fix      - Login Form widget and block: two forms on one page no longer share field ids, and every label opens its own field.
@@ -127,7 +127,7 @@ Login Form, star ratings, countdown time zones and owner controls on eight block
 * Fix      - WooCommerce Testimonial, Customer Review and Add Banner widgets work on sites without WooCommerce (their entries are typed by you).
 * Fix      - Add Banner widget: the link is a real button in your theme's button colours.
 * Fix      - Countdown block and widget count down to the date in your site's time zone, so every visitor sees the same end time.
-* Fix      - Activity Feed block holds its place with placeholder cards while loading, and an activity whose author is gone shows "Someone".
+* Fix      - Activity Feed block shows its first page straight away, so the page no longer jumps when activity loads, and an activity whose author is gone shows "Someone".
 * Fix      - EDD Account Dashboard block: the support link is hidden until you enter your own Support URL (it pointed to the Wbcom Designs support page), and tab labels show beside the icons when there is room.
 * Fix      - FAQ Accordion block: text such as code in a question or answer no longer breaks the page or the FAQ search data. Saved FAQs keep working.
 

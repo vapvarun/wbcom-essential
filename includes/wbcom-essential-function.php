@@ -948,11 +948,23 @@ function wbcom_essential_posts_revolution_elementor_numeric_pagination( $pages =
  * @return string Full REST URL.
  */
 function wbcom_essential_bp_rest_url( $route ) {
+	return rest_url( wbcom_essential_bp_rest_route( $route ) );
+}
+
+/**
+ * Route path for a BuddyPress or BuddyBoss Platform endpoint, for rest_do_request().
+ *
+ * @since 4.7.4
+ *
+ * @param string $route Route below the namespace, e.g. 'activity'.
+ * @return string Route path such as '/buddypress/v1/activity'.
+ */
+function wbcom_essential_bp_rest_route( $route ) {
 	$namespace = function_exists( 'bp_rest_namespace' ) && function_exists( 'bp_rest_version' )
 		? bp_rest_namespace() . '/' . bp_rest_version()
 		: 'buddypress/v1';
 
-	return rest_url( $namespace . '/' . ltrim( $route, '/' ) );
+	return '/' . $namespace . '/' . ltrim( $route, '/' );
 }
 
 if ( ! function_exists( '_is_theme_active' ) ) {

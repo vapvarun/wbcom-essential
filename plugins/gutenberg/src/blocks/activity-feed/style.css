@@ -184,6 +184,15 @@
 	border-radius: 8px;
 }
 
+/* A photo printed without width/height (theme post previews) gets a 3:2 box up front, so the card is its
+   final height before the image arrives and nothing below it moves. */
+.wbe-af__body img:not([width]):not(.emoji):not(.wp-smiley) {
+	width: min(100%, 540px);
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	background: var(--wbe-af-border);
+}
+
 .wbe-af__body iframe {
 	max-width: 100%;
 	border-radius: 8px;
@@ -497,71 +506,6 @@
 	padding: 32px;
 	text-align: center;
 	color: var(--wbe-af-time);
-}
-
-/* Front end: the loading text is for screen readers; the skeleton cards show the wait. */
-.wbe-af__list[aria-busy="true"] > .wbe-af__loading {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	white-space: nowrap;
-	border: 0;
-}
-
-/* ── Skeleton cards (first paint) ─────────────────────────────────────────── */
-.wbe-af__card--skeleton {
-	pointer-events: none;
-}
-
-.wbe-af--cards .wbe-af__card--skeleton:hover {
-	box-shadow: none;
-}
-
-.wbe-af__skel {
-	display: block;
-	width: 80%;
-	height: 0.7em;
-	border-radius: 6px;
-	background: var(--wbe-af-border);
-}
-
-.wbe-af__skel + .wbe-af__skel {
-	margin-top: 8px;
-}
-
-.wbe-af__skel--short {
-	width: 45%;
-}
-
-.wbe-af__skel--label {
-	width: 72px;
-	height: 0.6em;
-}
-
-.wbe-af__skel--avatar {
-	width: 100%;
-	height: 100%;
-	border-radius: 50%;
-}
-
-.wbe-af__card--skeleton .wbe-af__body {
-	padding-bottom: 16px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.wbe-af__skel {
-		animation: wbe-af-pulse 1.4s ease-in-out infinite alternate;
-	}
-}
-
-@keyframes wbe-af-pulse {
-	to {
-		opacity: 0.45;
-	}
 }
 
 /* ── Editor placeholders ──────────────────────────────────────────────────── */
