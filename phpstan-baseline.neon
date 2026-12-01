@@ -933,6 +933,18 @@ parameters:
 		-
 			message: '#^Call to static method error\(\) on an unknown class WP_CLI\.$#'
 			identifier: class.notFound
+			count: 9
+			path: scripts/build-ai-catalog.php
+
+		-
+			message: '#^Call to static method success\(\) on an unknown class WP_CLI\.$#'
+			identifier: class.notFound
+			count: 2
+			path: scripts/build-ai-catalog.php
+
+		-
+			message: '#^Call to static method error\(\) on an unknown class WP_CLI\.$#'
+			identifier: class.notFound
 			count: 1
 			path: scripts/seed-edd-license-actions.php
 

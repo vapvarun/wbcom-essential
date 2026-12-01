@@ -1,0 +1,53 @@
+{
+	"purpose": "Shows a line of text where one word or phrase changes in turn with a fade, slide or typewriter effect.",
+	"use_when": [
+		"A hero or tagline should name several audiences or benefits in one line"
+	],
+	"avoid_when": [
+		"The rotating words carry essential information; some visitors only see the first one",
+		"The page already has other motion near the top"
+	],
+	"sections": [
+		"hero"
+	],
+	"pairs_with": [
+		"wbcom-essential/hero",
+		"wbcom-essential/feature-grid"
+	],
+	"limits": [
+		"One line: fixed text before, rotating words, fixed text after",
+		"Plain text only"
+	],
+	"variants": {
+		"fade": {
+			"description": "A sentence whose middle word fades between three words.",
+			"attributes": {
+				"animationType": "fade"
+			},
+			"content": {
+				"beforeText": "We are",
+				"rotatingTexts": [
+					"Creative",
+					"Innovative",
+					"Passionate"
+				],
+				"afterText": "designers."
+			}
+		},
+		"typing": {
+			"description": "A sentence whose middle word is typed out, three words.",
+			"attributes": {
+				"animationType": "typing"
+			},
+			"content": {
+				"beforeText": "Built for",
+				"rotatingTexts": [
+					"creators",
+					"communities",
+					"teams"
+				],
+				"afterText": "who ship."
+			}
+		}
+	}
+}

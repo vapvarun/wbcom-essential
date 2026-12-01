@@ -12,7 +12,7 @@ Wbcom Essential adds 43 widgets to Elementor. A widget is a ready-made block of 
 |-------|---------|-------|---------|
 | General | 27 | Elementor only | [Design and content widgets](general-widgets.md) |
 | BuddyPress | 11 | BuddyPress or BuddyBoss Platform. bbPress for the two forum widgets. | [Community widgets](buddypress-widgets.md) |
-| WooCommerce | 5 | WooCommerce | [Shop widgets](woocommerce-widgets.md) |
+| WooCommerce | 5 | WooCommerce for Product Tab and Universal Product. The other three need Elementor only. | [Shop widgets](woocommerce-widgets.md) |
 
 ## Steps
 
@@ -29,7 +29,7 @@ The widget shows on the page in the Elementor editor. After you click **Update**
 
 ### Why can't I see a widget in the panel?
 
-A widget appears only when the plugin it needs is active. For example, the WooCommerce widgets stay hidden until you activate WooCommerce.
+A widget appears only when the plugin it needs is active. For example, Product Tab and Universal Product stay hidden until you activate WooCommerce.
 
 Header Notification Area appears only when the Reign theme is active. Every other widget works on any theme.
 

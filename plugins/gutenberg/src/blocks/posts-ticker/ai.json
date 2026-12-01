@@ -1,0 +1,22 @@
+{
+	"purpose": "Scrolls the latest post titles across one line like a news ticker, with a label, date and category.",
+	"use_when": [
+		"A news or magazine site should show breaking or latest headlines near the top",
+		"A compact strip of recent posts above or below the main content"
+	],
+	"avoid_when": [
+		"Posts need images or excerpts; use the post carousel",
+		"The site publishes rarely; a ticker of old posts looks stale"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-essential/post-carousel",
+		"wbcom-essential/category-grid"
+	],
+	"limits": [
+		"Blog posts only",
+		"Between 2 and 30 posts"
+	]
+}

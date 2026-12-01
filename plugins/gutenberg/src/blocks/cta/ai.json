@@ -1,0 +1,45 @@
+{
+	"purpose": "Asks the visitor to take one action: a short heading, one sentence and a single button, stacked or inline.",
+	"use_when": [
+		"Closing a page or a long section with the next step",
+		"Repeating the primary action after features, pricing or testimonials"
+	],
+	"avoid_when": [
+		"The visitor has to choose between several actions or plans; use the pricing table",
+		"It would sit directly under the hero with the same action"
+	],
+	"sections": [ "cta" ],
+	"pairs_with": [ "wbcom-essential/hero", "wbcom-essential/pricing-table", "wbcom-essential/testimonial-carousel" ],
+	"limits": [
+		"One button",
+		"Heading and description are plain text; keep the description to one or two sentences"
+	],
+	"variants": {
+		"stacked": {
+			"description": "Centred heading, one line and a button below it.",
+			"attributes": {
+				"layout": "stacked",
+				"contentAlign": "center"
+			},
+			"content": {
+				"heading": "Ready to Get Started?",
+				"description": "Join thousands of satisfied customers today.",
+				"buttonText": "Get Started Now",
+				"buttonUrl": "#"
+			}
+		},
+		"inline": {
+			"description": "Heading and line on the left, button on the right.",
+			"attributes": {
+				"layout": "inline",
+				"contentAlign": "left"
+			},
+			"content": {
+				"heading": "Ready to Get Started?",
+				"description": "Join thousands of satisfied customers today.",
+				"buttonText": "Get Started Now",
+				"buttonUrl": "#"
+			}
+		}
+	}
+}

@@ -73,6 +73,7 @@ if ( is_multisite() ) {
 		}
 
 		wp_clear_scheduled_hook( 'wbcom_essential_activate_preset_key' );
+		wp_clear_scheduled_hook( 'puc_cron_check_updates-wbcom-essential' );
 
 		restore_current_blog();
 	}
@@ -90,4 +91,5 @@ if ( is_multisite() ) {
 	}
 
 	wp_clear_scheduled_hook( 'wbcom_essential_activate_preset_key' );
+	wp_clear_scheduled_hook( 'puc_cron_check_updates-wbcom-essential' );
 }

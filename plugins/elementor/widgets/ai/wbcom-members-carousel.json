@@ -1,0 +1,29 @@
+{
+	"purpose": "Shows real BuddyPress members in a sliding carousel with avatar, name and last-active time.",
+	"use_when": [
+		"A community landing page built in Elementor should show members without using much height"
+	],
+	"avoid_when": [
+		"The page is built in the block editor; use the wbcom-essential/members-carousel block",
+		"The site has only a handful of members"
+	],
+	"sections": [
+		"community",
+		"social-proof"
+	],
+	"pairs_with": [
+		"wbcom-group-carousel",
+		"wbcom-members-grid",
+		"wbcom-essential/members-carousel"
+	],
+	"limits": [
+		"Needs BuddyPress",
+		"Up to 8 slides visible at once"
+	],
+	"example_settings": {
+		"type": "popular",
+		"total": "12",
+		"slides_to_show": "4",
+		"navigation": "arrows"
+	}
+}

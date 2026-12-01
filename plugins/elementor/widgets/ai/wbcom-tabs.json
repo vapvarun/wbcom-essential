@@ -1,0 +1,36 @@
+{
+	"purpose": "Shows content panels behind clickable tabs, each tab with a title, optional icon, optional image and rich text.",
+	"use_when": [
+		"Comparing parallel options or audiences in a section built in Elementor"
+	],
+	"avoid_when": [
+		"The page is built in the block editor; use the wbcom-essential/tabs block",
+		"The content is questions and answers; use the accordion widget"
+	],
+	"sections": [
+		"features",
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-accordion",
+		"wbcom-heading",
+		"wbcom-essential/tabs"
+	],
+	"limits": [
+		"Below the tablet breakpoint the tabs turn into an accordion"
+	],
+	"example_settings": {
+		"list": [
+			{
+				"_id": "t1a2b3c",
+				"title": "For members",
+				"text": "<p>Profiles, groups and private messages.</p>"
+			},
+			{
+				"_id": "t2b3c4d",
+				"title": "For owners",
+				"text": "<p>Moderation tools and member reports.</p>"
+			}
+		]
+	}
+}

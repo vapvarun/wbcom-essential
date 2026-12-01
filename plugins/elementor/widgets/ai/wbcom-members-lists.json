@@ -1,0 +1,22 @@
+{
+	"purpose": "Shows a short list of BuddyPress members with avatar, name and online status, with newest, active and popular tabs and a link to the full directory.",
+	"use_when": [
+		"A sidebar or narrow column should show who is new or active",
+		"A community home page needs a compact members box"
+	],
+	"avoid_when": [
+		"The members should be the main visual of a section; use the members grid or members carousel"
+	],
+	"sections": [
+		"community"
+	],
+	"pairs_with": [
+		"wbcom-groups-lists",
+		"wbcom-forums"
+	],
+	"limits": [
+		"Needs BuddyPress",
+		"Up to 20 members",
+		"Can be limited to chosen member types"
+	]
+}

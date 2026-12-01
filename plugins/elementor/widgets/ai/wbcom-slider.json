@@ -1,0 +1,21 @@
+{
+	"purpose": "Full-width slideshow of slides you build by hand, each with a background image, title, description and link.",
+	"use_when": [
+		"A home page opens with several rotating messages or offers"
+	],
+	"avoid_when": [
+		"There is one main message; use a hero",
+		"The slides should be blog posts; use the post slider widget"
+	],
+	"sections": [
+		"hero"
+	],
+	"pairs_with": [
+		"wbcom-heading",
+		"wbcom-countdown"
+	],
+	"limits": [
+		"Slides are typed in by hand",
+		"Autoplay is off by default"
+	]
+}

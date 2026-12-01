@@ -1,0 +1,19 @@
+{
+	"purpose": "Shows posts on a vertical timeline with thumbnail, excerpt and a read-more button, with a Load More button for older posts.",
+	"use_when": [
+		"A news or updates page should read as a chronological story"
+	],
+	"avoid_when": [
+		"The entries are not posts, such as company milestones; use the timeline widget"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-post-carousel",
+		"wbcom-posts-ticker"
+	],
+	"limits": [
+		"Filters by post type, category, tag, author and post IDs"
+	]
+}

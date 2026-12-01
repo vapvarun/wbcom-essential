@@ -34,7 +34,7 @@ Elementor widgets register only when the plugin they need is active:
 
 - The BuddyPress widgets need BuddyPress. The group widgets also need the Groups component.
 - The forum widgets need bbPress.
-- The WooCommerce widgets need WooCommerce.
+- Product Tab and Universal Product need WooCommerce.
 
 If a plugin is inactive, its widgets are not registered and add no load.
 

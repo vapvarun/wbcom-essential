@@ -1,0 +1,36 @@
+{
+	"purpose": "Shows a card with an icon, title and text that flips on hover to a back face with its own content and a button.",
+	"use_when": [
+		"A row of services in Elementor should reveal details and a link on hover"
+	],
+	"avoid_when": [
+		"The back-face content is important; touch and keyboard users may not trigger the hover",
+		"The page is built in the block editor; use the wbcom-essential/flip-box block"
+	],
+	"sections": [
+		"features"
+	],
+	"pairs_with": [
+		"wbcom-heading",
+		"wbcom-pricing-table",
+		"wbcom-essential/flip-box"
+	],
+	"limits": [
+		"One card per widget",
+		"One button, on the back face"
+	],
+	"example_settings": {
+		"front_title": "Design",
+		"front_content": "Layouts that fit your brand.",
+		"back_title": "Design",
+		"back_content": "We plan, design and test every page with you.",
+		"btn_text": "See our work",
+		"btn_website_link": {
+			"url": "#",
+			"is_external": "",
+			"nofollow": "",
+			"custom_attributes": ""
+		},
+		"direction": "flip-up"
+	}
+}

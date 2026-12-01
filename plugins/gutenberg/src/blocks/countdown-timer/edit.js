@@ -4,7 +4,7 @@
  * @package wbcom-essential
  */
 
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { Fragment } from '@wordpress/element';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import {
@@ -16,6 +16,7 @@ import {
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
 import { DateTimePicker } from '@wordpress/components';
+import { getSettings } from '@wordpress/date';
 
 import {
 	SpacingControl,
@@ -113,6 +114,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		.filter( Boolean )
 		.join( '\n' );
 
+	const siteZone = getSettings().timezone;
+
 	return (
 		<>
 			<InspectorControls>
@@ -129,6 +132,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						onChange={ ( val ) => setAttributes( { targetDate: val } ) }
 						is12Hour={ false }
 					/>
+					<p className="components-base-control__help">
+						{ sprintf(
+							/* translators: %s: site time zone, e.g. Europe/London or UTC+5:30. */
+							__( 'Site time zone: %s. Every visitor sees the countdown end at the same moment. Change it in Settings > General.', 'wbcom-essential' ),
+							siteZone.string || `UTC${ Number( siteZone.offset ) < 0 ? '' : '+' }${ siteZone.offsetFormatted }`
+						) }
+					</p>
 					<Spacer marginTop={ 3 } />
 					<TextControl
 						label={ __( 'Expiry Message', 'wbcom-essential' ) }

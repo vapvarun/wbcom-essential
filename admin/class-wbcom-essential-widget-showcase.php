@@ -252,6 +252,13 @@ class Wbcom_Essential_Widget_Showcase {
 				<span><?php esc_html_e( 'BuddyPress (for community blocks)', 'wbcom-essential' ); ?></span>
 			</div>
 		</div>
+		<?php if ( function_exists( 'wp_register_ability' ) ) : ?>
+			<p class="wbcom-ai-abilities" style="margin-top: 24px;">
+				<?php esc_html_e( 'AI agents can list these components and compose draft pages with them:', 'wbcom-essential' ); ?>
+				<a href="<?php echo esc_url( WBCOM_ESSENTIAL_URL . 'includes/ai/component-index.json' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'component catalog', 'wbcom-essential' ); ?></a>,
+				<a href="<?php echo esc_url( add_query_arg( array( 'category' => 'wbcom-essential', '_wpnonce' => wp_create_nonce( 'wp_rest' ) ), rest_url( 'wp-abilities/v1/abilities' ) ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'abilities endpoint', 'wbcom-essential' ); ?></a>.
+			</p>
+		<?php endif; ?>
 		<?php
 	}
 

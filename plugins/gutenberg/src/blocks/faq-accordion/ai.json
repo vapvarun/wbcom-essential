@@ -1,0 +1,75 @@
+{
+	"purpose": "Lists questions and answers that open and close on click, and can add FAQPage structured data for search engines.",
+	"use_when": [
+		"Answering common questions near pricing or before a call to action",
+		"A support or product page needs short answers that stay scannable"
+	],
+	"avoid_when": [
+		"Answers need images, lists or links; answers are plain text",
+		"The content is a set of parallel views rather than questions; use tabs"
+	],
+	"sections": [
+		"faq"
+	],
+	"pairs_with": [
+		"wbcom-essential/pricing-table",
+		"wbcom-essential/cta",
+		"wbcom-essential/tabs"
+	],
+	"limits": [
+		"Questions and answers are plain text",
+		"Turn off the schema option if another FAQ on the same page already outputs FAQPage data"
+	],
+	"variants": {
+		"three-questions": {
+			"description": "Three questions, the first open, with FAQ schema.",
+			"attributes": {},
+			"content": {
+				"faqs": [
+					{
+						"question": "What is this product?",
+						"answer": "A complete solution for your needs."
+					},
+					{
+						"question": "How does pricing work?",
+						"answer": "We offer flexible monthly and annual plans."
+					},
+					{
+						"question": "Is there a free trial?",
+						"answer": "Yes, every plan starts with a 14-day free trial."
+					}
+				]
+			}
+		},
+		"five-questions": {
+			"description": "Five questions with plus icons, the first open, with FAQ schema.",
+			"attributes": {
+				"iconStyle": "plus"
+			},
+			"content": {
+				"faqs": [
+					{
+						"question": "What is this product?",
+						"answer": "A complete solution for your needs."
+					},
+					{
+						"question": "How does pricing work?",
+						"answer": "We offer flexible monthly and annual plans."
+					},
+					{
+						"question": "Is there a free trial?",
+						"answer": "Yes, every plan starts with a 14-day free trial."
+					},
+					{
+						"question": "Can I cancel anytime?",
+						"answer": "Yes, cancel from your account with one click."
+					},
+					{
+						"question": "Do you offer support?",
+						"answer": "Our team answers every message within one business day."
+					}
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"purpose": "Header utility bar for BuddyPress sites: search, messages, friend requests, notifications and cart icons plus a profile dropdown for members, and sign-in and sign-up buttons for guests.",
+	"use_when": [
+		"Building a site header in Elementor for a BuddyPress community",
+		"Logged-in members need quick access to messages, notifications and their profile menu"
+	],
+	"avoid_when": [
+		"The site runs the Reign theme and only needs the header icons; the notification area widget is built for that theme",
+		"The site has no BuddyPress; the widget prints nothing"
+	],
+	"sections": [],
+	"pairs_with": [
+		"wbcom-site-logo",
+		"wbcom-smart-menu"
+	],
+	"limits": [
+		"Needs BuddyPress",
+		"Messages, friends and notifications icons appear only when those BuddyPress components are active; the cart icon only with WooCommerce",
+		"The sign-up button appears only when the site allows registration",
+		"The profile dropdown shows a WordPress menu chosen in profile_dropdown_menu"
+	]
+}

@@ -72,6 +72,7 @@ A WordPress login form with your own button text, colors and redirect.
 
 ### Tips
 
+- Two Login Form blocks on one page keep separate field ids, and each label opens its own field.
 - Colors left empty follow your theme, in light and dark mode (Reign, BuddyX and BuddyX Pro). Clear a color to go back to the theme color.
 - For a sidebar login box, keep "When logged in" on Show nothing: members see the next widget instead.
 - Padding defaults to 0. Add padding when you give the form a background.
@@ -181,6 +182,10 @@ View the page. Questions open and close, tabs switch when clicked, the portfolio
 ### Does the FAQ help with Google search?
 
 Yes. **Enable FAQ Schema (JSON-LD)** is on by default and tells search engines about your questions. If a page has several FAQ Accordion blocks, all their questions go into one FAQPage in the page footer. If a Yoast or Rank Math FAQ block is on the same page, Wbcom Essential prints none, so the page never carries two.
+
+### Can a question or answer contain code?
+
+Yes. Questions and answers can hold any text, including code samples such as `</script>`. The page and the search data stay intact.
 
 ### What does a logged-in member see in the Login Form?
 

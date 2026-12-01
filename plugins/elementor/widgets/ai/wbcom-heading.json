@@ -1,0 +1,22 @@
+{
+	"purpose": "Shows a heading with a chosen HTML tag and an optional link.",
+	"use_when": [
+		"A section in Elementor needs a title above other widgets"
+	],
+	"avoid_when": [
+		"The heading needs a supporting line and buttons; use a hero or call-to-action layout instead of stacking widgets",
+		"The words should animate; use the text rotator widget"
+	],
+	"sections": [],
+	"pairs_with": [
+		"wbcom-text-rotator",
+		"wbcom-accordion"
+	],
+	"limits": [
+		"One heading per widget"
+	],
+	"example_settings": {
+		"heading_text": "Everything your community needs",
+		"html_tag": "h2"
+	}
+}

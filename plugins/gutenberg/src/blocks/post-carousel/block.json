@@ -6,7 +6,7 @@
 	"title": "Post Carousel",
 	"category": "essential-blog",
 	"icon": "admin-post",
-	"description": "Display WordPress posts in a carousel, slider, or grid with category filter and flexible card design.",
+	"description": "Shows posts from the categories you choose, as a carousel, slider or grid.",
 	"keywords": [
 		"posts",
 		"carousel",

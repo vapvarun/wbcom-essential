@@ -97,6 +97,7 @@
     float: left;
     margin-left: 32px;
     margin-top: -44px;
+    max-width: calc(100% - 64px);
     padding-right: 18px;
     position: relative;
     z-index: 99;
@@ -114,6 +115,7 @@
 }
 
 .wb-single-testimonial-wrap .wb-client-info img {
+    flex: none;
     max-width: 100%;
 }
 
@@ -129,9 +131,10 @@
 
 .wb-single-testimonial-wrap .wb-client-info h4 {
     color: var(--wbcom-text-color, #444);
+    flex: none;
     font-size: 16px;
     font-weight: 500;
-    line-height: 1;
+    line-height: 1.2;
     margin: 0 22px 0 10px;
     position: relative;
 }
@@ -429,4 +432,92 @@
     font-weight: 500;
     margin-bottom: 0;
     color: var(--wbcom-text-color, #000000);
+}
+/* Equal card heights in a row (grid and slider), both WooCommerce Testimonial and Customer Review. */
+[class*="wb-testimonial-style-"].wb-row > [class*="wb-col-"],
+.wb-customer-review .wb-row > [class*="wb-col-"],
+[class*="wb-testimonial-style-"].product-slider .swiper-slide {
+    display: flex;
+    height: auto;
+}
+
+.wb-single-testimonial-wrap,
+.wb-customer-testimonal {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    width: 100%;
+}
+
+.wb-testimonial-style-1 .wb-single-testimonial-wrap,
+.wb-review-style-4 .wb-customer-testimonal {
+    display: flex;
+    flex-direction: column;
+}
+
+.wb-review-style-4 .wb-customer-testimonal .content {
+    flex: 1 1 auto;
+}
+
+/* Style 1: the box border sits on the card, so the name and a role of any length stay inside it and
+   every card in a row ends level. The Item Border control on the same element replaces it. */
+.wb-testimonial-style-1 .wb-single-testimonial-wrap {
+    border: 1px solid var(--wbcom-color-border, #e7e9ec);
+}
+
+.wb-testimonial-style-1 .wb-single-testimonial-wrap .wb-client-content.wb-client-content-border {
+    border: 0;
+    flex: 1 1 auto;
+    padding-bottom: 24px;
+}
+
+.wb-testimonial-style-1 .wb-single-testimonial-wrap .wb-client-info {
+    align-items: baseline;
+    float: none;
+    margin: 0 32px 24px;
+}
+
+@media only screen and (max-width: 767px) {
+    .wb-testimonial-style-1 .wb-single-testimonial-wrap .wb-client-info {
+        margin: 0 22px 22px;
+        max-width: calc(100% - 44px);
+    }
+}
+
+/* Style 1 in narrow cards (about 185px on a TT5 three-column row): the role drops below the name and wraps
+   inside the card instead of running past its edge. */
+.wb-testimonial-style-1 .wb-single-testimonial-wrap .wb-client-info {
+    flex-wrap: wrap;
+    row-gap: 4px;
+}
+
+.wb-testimonial-style-1 .wb-single-testimonial-wrap .wb-client-info h4 {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.wb-testimonial-style-1 .wb-single-testimonial-wrap .wb-client-info span {
+    flex: 1 1 8em;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Styles 2 and 4: a long role moves to its own line instead of squeezing the name. */
+.wb-single-testimonial-wrap .wb-client-info-wrap-2 .wb-client-info-3 h4 {
+    column-gap: 7px;
+    flex-wrap: wrap;
+    line-height: 1.2;
+    row-gap: 6px;
+}
+
+.wb-single-testimonial-wrap .wb-client-info-wrap-2 .wb-client-info-3 span {
+    margin-left: 0;
+}
+
+/* The dash rides with the first line of the role, wherever the role wraps. */
+.wb-single-testimonial-wrap .wb-client-info-wrap-2 .wb-client-info-3 span::before {
+    display: inline-block;
+    margin-right: 6px;
+    position: static;
+    transform: none;
+    vertical-align: middle;
 }

@@ -19,6 +19,13 @@
   ],
   "icon": "admin-users",
   "textdomain": "wbcom-essential",
+  "example": {
+    "attributes": {
+      "defaultTab": "downloads",
+      "supportLabel": "Get help",
+      "showWhatsNew": false
+    }
+  },
   "attributes": {
     "showSupport": {
       "type": "boolean",
@@ -38,7 +45,11 @@
     },
     "supportUrl": {
       "type": "string",
-      "default": "https://wbcomdesigns.com/support/#submit-ticket-section"
+      "default": ""
+    },
+    "showFreePlugins": {
+      "type": "boolean",
+      "default": true
     },
     "supportLabel": {
       "type": "string",

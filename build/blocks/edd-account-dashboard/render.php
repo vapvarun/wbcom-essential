@@ -26,18 +26,18 @@ $vis_classes = \WBCOM_ESSENTIAL\Gutenberg\WBE_CSS::get_visibility_classes( $attr
 
 // Extract existing block attributes.
 $show_support  = isset( $attributes['showSupport'] ) ? (bool) $attributes['showSupport'] : true;
-// Defaults land customers on the ticket form itself, not the support index -
-// the sidebar entry is an action ("Submit Ticket"), not a list of their tickets,
-// and pointing it at /support/ made it read as the latter.
-$support_url   = ! empty( $attributes['supportUrl'] )
-	? esc_url( $attributes['supportUrl'] )
-	: 'https://wbcomdesigns.com/support/#submit-ticket-section';
+// No URL, no support link (each store enters its own).
+$support_url   = esc_url( $attributes['supportUrl'] ?? '' );
+$show_free     = $attributes['showFreePlugins'] ?? true;
 $support_label = ! empty( $attributes['supportLabel'] )
 	? $attributes['supportLabel']
 	: __( 'Submit Ticket', 'wbcom-essential' );
 $default_tab   = isset( $attributes['defaultTab'] ) ? $attributes['defaultTab'] : 'dashboard';
 
 $valid_tabs = array( 'dashboard', 'subscriptions', 'downloads', 'free-plugins', 'licenses', 'purchases', 'profile' );
+if ( ! $show_free ) {
+	$valid_tabs = array_values( array_diff( $valid_tabs, array( 'free-plugins' ) ) );
+}
 if ( ! in_array( $default_tab, $valid_tabs, true ) ) {
 	$default_tab = 'dashboard';
 }
@@ -194,10 +194,12 @@ $wbe_tabs['downloads'] = array(
 	'icon'  => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
 );
 
-$wbe_tabs['free-plugins'] = array(
-	'label' => __( 'Free Plugins', 'wbcom-essential' ),
-	'icon'  => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
-);
+if ( $show_free ) {
+	$wbe_tabs['free-plugins'] = array(
+		'label' => __( 'Free Plugins', 'wbcom-essential' ),
+		'icon'  => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+	);
+}
 
 if ( function_exists( 'edd_software_licensing' ) ) {
 	$wbe_tabs['licenses'] = array(

@@ -1,0 +1,19 @@
+{
+	"purpose": "Shows a hand-built gallery of project items with image, title, info and link, with filter buttons and a grid or list view switch.",
+	"use_when": [
+		"An agency or freelancer page should show selected work by category"
+	],
+	"avoid_when": [
+		"The projects are posts that should update by themselves; use the wbcom-essential/portfolio-grid block"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-testimonial-carousel",
+		"wbcom-team-carousel"
+	],
+	"limits": [
+		"Items and filters are typed in by hand; each item names the filter IDs it belongs to"
+	]
+}

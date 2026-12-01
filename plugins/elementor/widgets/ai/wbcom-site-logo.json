@@ -1,0 +1,18 @@
+{
+	"purpose": "Shows the site logo from an uploaded image or the Customizer, with an optional different image below a mobile breakpoint.",
+	"use_when": [
+		"A header built in Elementor needs a logo, possibly a smaller one on phones"
+	],
+	"avoid_when": [
+		"The header should show the site title as text; use the branding widget"
+	],
+	"sections": [],
+	"pairs_with": [
+		"wbcom-smart-menu",
+		"wbcom-header-bar",
+		"wbcom-notification-area"
+	],
+	"limits": [
+		"Falls back to the site title as text when no logo is set"
+	]
+}

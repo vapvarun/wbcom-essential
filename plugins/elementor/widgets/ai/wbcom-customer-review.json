@@ -1,0 +1,22 @@
+{
+	"purpose": "Shows hand-written customer reviews with name, role, star rating and photo in a grid, in one of four layouts.",
+	"use_when": [
+		"An Elementor page should show a fixed set of customer reviews with star ratings"
+	],
+	"avoid_when": [
+		"The reviews should come from WooCommerce product reviews; use the wbcom-essential/customer-reviews block",
+		"The reviews should slide; use the WooCommerce testimonial widget"
+	],
+	"sections": [
+		"social-proof",
+		"shop"
+	],
+	"pairs_with": [
+		"wbcom-universal-product",
+		"wbcom-wc-testimonial"
+	],
+	"limits": [
+		"Reviews and ratings are typed in by hand, not read from the store",
+		"Grid only, no slider"
+	]
+}

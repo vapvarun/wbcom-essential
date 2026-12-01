@@ -1,0 +1,19 @@
+{
+	"purpose": "Header icons for Reign theme sites: search, cart, messages, friend requests, notifications and the member avatar menu, with login and register links for guests.",
+	"use_when": [
+		"Building a Reign theme header in Elementor that needs the member icons"
+	],
+	"avoid_when": [
+		"The site does not run the Reign theme; use the header bar widget"
+	],
+	"sections": [],
+	"pairs_with": [
+		"wbcom-site-logo",
+		"wbcom-smart-menu"
+	],
+	"limits": [
+		"Needs the Reign theme",
+		"Each icon can be switched off; BuddyPress and WooCommerce icons need those plugins",
+		"The register link appears only when the site allows registration"
+	]
+}

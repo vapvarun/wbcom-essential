@@ -1,0 +1,36 @@
+{
+	"purpose": "Counts down live in days, hours, minutes and seconds to a fixed date and time, then shows an expiry message.",
+	"use_when": [
+		"A sale, launch or registration closes at a known date and time",
+		"An event page should show how long is left before it starts"
+	],
+	"avoid_when": [
+		"There is no real deadline; a made-up timer costs trust",
+		"Each visitor needs their own deadline (an evergreen timer); this block counts to one fixed date for everyone"
+	],
+	"sections": [
+		"cta"
+	],
+	"pairs_with": [
+		"wbcom-essential/promo-banner",
+		"wbcom-essential/cta",
+		"wbcom-essential/pricing-table"
+	],
+	"limits": [
+		"One target date; without it the timer does not start",
+		"The date is saved without a timezone, so each visitor counts to that clock time in their own timezone",
+		"Runs in the browser and needs JavaScript"
+	],
+	"variants": {
+		"boxes": {
+			"description": "Days, hours, minutes and seconds in boxes, with a message after the date passes.",
+			"attributes": {
+				"layout": "boxes"
+			},
+			"content": {
+				"targetDate": "2027-01-01T00:00",
+				"expireMessage": "This offer has expired!"
+			}
+		}
+	}
+}

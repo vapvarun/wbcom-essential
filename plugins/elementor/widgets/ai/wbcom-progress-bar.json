@@ -1,0 +1,31 @@
+{
+	"purpose": "Shows one labelled bar filled to a percentage, optionally striped and animated on scroll.",
+	"use_when": [
+		"Showing a skill level or goal progress in Elementor; stack one widget per bar"
+	],
+	"avoid_when": [
+		"The values are counts rather than percentages",
+		"The page is built in the block editor; use the wbcom-essential/progress-bar block, which holds several bars"
+	],
+	"sections": [
+		"stats"
+	],
+	"pairs_with": [
+		"wbcom-heading",
+		"wbcom-timeline",
+		"wbcom-essential/progress-bar"
+	],
+	"limits": [
+		"One bar per widget"
+	],
+	"example_settings": {
+		"title": "Funding goal",
+		"percent": {
+			"unit": "%",
+			"size": 72,
+			"sizes": []
+		},
+		"percent_select": "in",
+		"scroll_anim_switcher": "yes"
+	}
+}

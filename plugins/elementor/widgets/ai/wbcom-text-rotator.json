@@ -1,0 +1,39 @@
+{
+	"purpose": "Shows a heading where one phrase changes in turn between fixed text before and after it.",
+	"use_when": [
+		"A hero heading in Elementor should name several audiences or benefits"
+	],
+	"avoid_when": [
+		"The rotating words carry essential information",
+		"The page is built in the block editor; use the wbcom-essential/text-rotator block"
+	],
+	"sections": [
+		"hero"
+	],
+	"pairs_with": [
+		"wbcom-heading",
+		"wbcom-slider",
+		"wbcom-essential/text-rotator"
+	],
+	"limits": [
+		"One line per widget"
+	],
+	"example_settings": {
+		"prefix_text": "Build a community for",
+		"list": [
+			{
+				"_id": "r1a2b3c",
+				"title": "creators"
+			},
+			{
+				"_id": "r2b3c4d",
+				"title": "coaches"
+			},
+			{
+				"_id": "r3c4d5e",
+				"title": "clubs"
+			}
+		],
+		"html_tag": "h1"
+	}
+}

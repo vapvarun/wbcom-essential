@@ -1,0 +1,22 @@
+{
+	"purpose": "Shows posts as a multi-column carousel with thumbnail, category, date, author and excerpt, each part switchable per device.",
+	"use_when": [
+		"A blog section in Elementor should show recent or chosen posts in one row"
+	],
+	"avoid_when": [
+		"The page is built in the block editor; use the wbcom-essential/post-carousel block",
+		"Posts should be shown as a dated history; use the post timeline widget"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-post-slider",
+		"wbcom-posts-ticker",
+		"wbcom-essential/post-carousel"
+	],
+	"limits": [
+		"Up to 5 columns",
+		"Filters by post type, category, tag, author and post IDs"
+	]
+}

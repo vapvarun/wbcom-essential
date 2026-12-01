@@ -1,0 +1,22 @@
+{
+	"purpose": "Shows the WordPress login form with optional remember-me, register and lost-password links, and a choice of what logged-in visitors see.",
+	"use_when": [
+		"A custom login page or a login box on a members-only landing page",
+		"Visitors should land on a specific page after logging in"
+	],
+	"avoid_when": [
+		"The page needs a registration form; this block only links to registration",
+		"The page is an EDD account page; the EDD account dashboard already shows a login form to guests"
+	],
+	"sections": [
+		"account"
+	],
+	"pairs_with": [
+		"wbcom-essential/hero",
+		"wbcom-essential/edd-account-dashboard"
+	],
+	"limits": [
+		"Logged-in visitors see nothing, a message or a member card instead of the form, as set in loggedInView",
+		"The register link appears only when the site allows registration"
+	]
+}

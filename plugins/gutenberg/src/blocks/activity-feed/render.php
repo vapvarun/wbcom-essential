@@ -2,9 +2,8 @@
 /**
  * Activity Feed Block — Server-Side Render
  *
- * Renders a container that view.js hydrates using the BuddyPress REST API.
- * In the editor, ServerSideRender calls this and gets a static preview.
- * On the frontend, view.js takes over for live data, favorites, and load-more.
+ * Prints the first page of activity cards on the server (front end and editor
+ * preview alike); view.js adds Load More pages, favorites and comments.
  *
  * @package WBCOM_Essential
  *
@@ -23,16 +22,7 @@ if ( wbcom_essential_bp_block_unavailable( 'activity' ) ) {
 
 // ── Attributes ───────────────────────────────────────────────────────────────
 $unique_id          = ! empty( $attributes['uniqueId'] ) ? $attributes['uniqueId'] : '';
-$total              = absint( $attributes['totalActivities'] ?? 10 );
-$activity_type      = sanitize_text_field( $attributes['activityType'] ?? '' );
 $layout             = sanitize_text_field( $attributes['layout'] ?? 'cards' );
-$show_avatar        = ! empty( $attributes['showAvatar'] );
-$show_time          = ! empty( $attributes['showTime'] );
-$show_action        = ! empty( $attributes['showAction'] );
-$show_content       = ! empty( $attributes['showContent'] );
-$show_type_icon     = ! empty( $attributes['showTypeIcon'] );
-$show_fav_btn       = ! empty( $attributes['showFavoriteBtn'] );
-$show_comment_count = ! empty( $attributes['showCommentCount'] );
 $show_media         = $attributes['showMediaPreview'] ?? true;
 $avatar_size        = absint( $attributes['avatarSize'] ?? 44 );
 $accent_color       = sanitize_text_field( $attributes['accentColor'] ?? '' );
@@ -76,134 +66,38 @@ $wrapper      = get_block_wrapper_attributes(
 	)
 );
 
-// ── Type labels ──────────────────────────────────────────────────────────────
-$type_labels = array(
-	'activity_update'     => __( 'Activity', 'wbcom-essential' ),
-	'new_member'          => __( 'New Member', 'wbcom-essential' ),
-	'friendship_created'  => __( 'Friendship', 'wbcom-essential' ),
-	'friendship_accepted' => __( 'Friendship', 'wbcom-essential' ),
-	'joined_group'        => __( 'Group', 'wbcom-essential' ),
-	'created_group'       => __( 'Group', 'wbcom-essential' ),
-	'new_blog_post'       => __( 'Blog Post', 'wbcom-essential' ),
-	'new_blog_comment'    => __( 'Comment', 'wbcom-essential' ),
-	'updated_profile'     => __( 'Profile', 'wbcom-essential' ),
-);
+// ── First page on the server ─────────────────────────────────────────────────
+// The front end and the editor preview print the same cards as Load More (one renderer in
+// includes/activity-feed.php), so the feed arrives at full height and nothing jumps when view.js starts.
+$query = wbcom_essential_activity_feed_query( $attributes );
+$first = wbcom_essential_activity_feed_page( $query );
+unset( $query['page'] );
 
-// ── Detect context: editor SSR vs frontend ───────────────────────────────────
-$is_editor = defined( 'REST_REQUEST' ) && REST_REQUEST;
-
-// ── Build config for view.js ─────────────────────────────────────────────────
 $config = array(
-	'perPage'          => $total,
-	'type'             => $activity_type,
-	'layout'           => $layout,
-	'showAvatar'       => $show_avatar,
-	'showTime'         => $show_time,
-	'showAction'       => $show_action,
-	'showContent'      => $show_content,
-	'showTypeIcon'     => $show_type_icon,
-	'showFavBtn'       => $show_fav_btn && is_user_logged_in(),
-	'showCommentCount' => $show_comment_count,
-	'avatarSize'       => $avatar_size,
-	'typeLabels'       => $type_labels,
-	'restUrl'          => wbcom_essential_bp_rest_url( 'activity' ),
-	'restNonce'        => wp_create_nonce( 'wp_rest' ),
-	'loggedIn'         => is_user_logged_in(),
-	'i18n'             => array(
-		'comment'     => __( 'Comment', 'wbcom-essential' ),
-		'favorite'    => __( 'Mark as Favorite', 'wbcom-essential' ),
-		'favorited'   => __( 'Favorited', 'wbcom-essential' ),
-		'loadMore'    => __( 'Load More', 'wbcom-essential' ),
-		'loading'            => __( 'Loading...', 'wbcom-essential' ),
-		'empty'              => __( 'No activity to show yet.', 'wbcom-essential' ),
-		/* translators: %s: number of minutes. Short relative time, e.g. "5 min ago". */
-		'minutesAgo'         => __( '%s min ago', 'wbcom-essential' ),
-		/* translators: %s: number of hours. Short relative time, e.g. "3h ago". */
-		'hoursAgo'           => __( '%sh ago', 'wbcom-essential' ),
-		/* translators: %s: number of days. Short relative time, e.g. "2d ago". */
-		'daysAgo'            => __( '%sd ago', 'wbcom-essential' ),
-		/* translators: %s: number of months. Short relative time, e.g. "4mo ago". */
-		'monthsAgo'          => __( '%smo ago', 'wbcom-essential' ),
-		/* translators: %s: number of years. Short relative time, e.g. "1y ago". */
-		'yearsAgo'           => __( '%sy ago', 'wbcom-essential' ),
-		'justNow'            => __( 'Just now', 'wbcom-essential' ),
-		'commentPlaceholder' => __( 'Write a comment...', 'wbcom-essential' ),
-		'postComment'        => __( 'Post', 'wbcom-essential' ),
-		'posting'            => __( 'Posting...', 'wbcom-essential' ),
-		'commentError'       => __( 'Could not post comment. Please try again.', 'wbcom-essential' ),
+	'cardsUrl'  => rest_url( 'wbcom-essential/v1/activity-feed' ),
+	'query'     => $query,
+	'restUrl'   => wbcom_essential_bp_rest_url( 'activity' ),
+	'restNonce' => wp_create_nonce( 'wp_rest' ),
+	'loggedIn'  => is_user_logged_in(),
+	'i18n'      => array_merge(
+		wbcom_essential_activity_feed_time_i18n(),
+		array(
+			'comment'            => __( 'Comment', 'wbcom-essential' ),
+			'favorite'           => __( 'Mark as Favorite', 'wbcom-essential' ),
+			'favorited'          => __( 'Favorited', 'wbcom-essential' ),
+			'loadMore'           => __( 'Load More', 'wbcom-essential' ),
+			'loading'            => __( 'Loading...', 'wbcom-essential' ),
+			'commentPlaceholder' => __( 'Write a comment...', 'wbcom-essential' ),
+			'postComment'        => __( 'Post', 'wbcom-essential' ),
+			'posting'            => __( 'Posting...', 'wbcom-essential' ),
+			'commentError'       => __( 'Could not post comment. Please try again.', 'wbcom-essential' ),
+		)
 	),
 );
 ?>
 
 <div <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-
-	<?php if ( $is_editor ) : ?>
-		<?php
-		// ── Editor: static SSR preview using BP template tags ────────────────
-		$args = array(
-			'per_page'         => $total,
-			'max'              => $total,
-			'display_comments' => false,
-			'populate_extras'  => true,
-		);
-		if ( ! empty( $activity_type ) ) {
-			$args['action'] = $activity_type;
-		}
-		?>
-		<?php if ( bp_has_activities( $args ) ) : ?>
-			<div class="wbe-af__list" role="feed">
-				<?php while ( bp_activities() ) : bp_the_activity(); ?>
-					<?php $act_type = bp_get_activity_type(); ?>
-					<article class="wbe-af__card">
-						<?php if ( $show_type_icon ) : ?>
-							<div class="wbe-af__card-head">
-								<span class="wbe-af__type-label"><?php echo esc_html( $type_labels[ $act_type ] ?? ucfirst( str_replace( '_', ' ', $act_type ) ) ); ?></span>
-							</div>
-						<?php endif; ?>
-						<div class="wbe-af__item-head">
-							<?php if ( $show_avatar ) : ?>
-								<div class="wbe-af__avatar-wrap">
-									<?php bp_activity_avatar( array( 'type' => 'full', 'width' => $avatar_size, 'height' => $avatar_size ) ); ?>
-								</div>
-							<?php endif; ?>
-							<?php if ( $show_action ) : ?>
-								<div class="wbe-af__header"><?php bp_activity_action(); ?></div>
-							<?php endif; ?>
-						</div>
-						<?php if ( $show_content && bp_activity_has_content() ) : ?>
-							<div class="wbe-af__body"><?php bp_activity_content_body(); ?></div>
-						<?php endif; ?>
-						<?php if ( $show_fav_btn || $show_comment_count ) : ?>
-							<div class="wbe-af__footer">
-								<?php if ( $show_comment_count ) : ?>
-									<span class="wbe-af__action-btn">
-										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-										<?php
-										$wbe_comment_count = absint( bp_activity_get_comment_count() );
-										/* translators: %d: number of comments on the activity. */
-										printf( esc_html( _n( '%d Comment', '%d Comments', $wbe_comment_count, 'wbcom-essential' ) ), $wbe_comment_count ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the format is escaped and the count is an integer.
-										?>
-									</span>
-								<?php endif; ?>
-								<?php if ( $show_fav_btn && is_user_logged_in() && function_exists( 'bp_get_activity_is_favorite' ) ) : ?>
-									<span class="wbe-af__action-btn <?php echo bp_get_activity_is_favorite() ? 'wbe-af__action-btn--fav' : ''; ?>">
-										<svg width="14" height="14" viewBox="0 0 24 24" fill="<?php echo bp_get_activity_is_favorite() ? 'currentColor' : 'none'; ?>" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-										<?php echo bp_get_activity_is_favorite() ? esc_html__( 'Favorited', 'wbcom-essential' ) : esc_html__( 'Mark as Favorite', 'wbcom-essential' ); ?>
-									</span>
-								<?php endif; ?>
-							</div>
-						<?php endif; ?>
-					</article>
-				<?php endwhile; ?>
-			</div>
-		<?php else : ?>
-			<div class="wbe-af__empty"><p><?php esc_html_e( 'No activity to show yet.', 'wbcom-essential' ); ?></p></div>
-		<?php endif; ?>
-
-	<?php else : ?>
-		<?php // ── Frontend: JS-hydrated container ──────────────────────────── ?>
-		<div class="wbe-af__list" role="feed" aria-label="<?php esc_attr_e( 'Activity Feed', 'wbcom-essential' ); ?>" data-wbe-af-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
-			<div class="wbe-af__loading"><?php esc_html_e( 'Loading activity...', 'wbcom-essential' ); ?></div>
-		</div>
-	<?php endif; ?>
+	<div class="wbe-af__list" role="feed" aria-label="<?php esc_attr_e( 'Activity Feed', 'wbcom-essential' ); ?>" data-wbe-af-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
+		<?php echo $first['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped piece by piece in wbcom_essential_activity_feed_card(). ?>
+	</div>
 </div>

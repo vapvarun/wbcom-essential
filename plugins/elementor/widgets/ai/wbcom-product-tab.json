@@ -1,0 +1,22 @@
+{
+	"purpose": "Shows WooCommerce products in a grid or slider, optionally split into tabs, one per chosen category.",
+	"use_when": [
+		"A shop page should let shoppers switch between product categories in place"
+	],
+	"avoid_when": [
+		"Products should be chosen one by one; use the universal product widget",
+		"The page is built in the block editor; use the wbcom-essential/product-grid block"
+	],
+	"sections": [
+		"shop"
+	],
+	"pairs_with": [
+		"wbcom-universal-product",
+		"wbcom-add-banner"
+	],
+	"limits": [
+		"Needs WooCommerce",
+		"Category tabs show only when producttab is on and categories are chosen",
+		"Up to 6 columns"
+	]
+}

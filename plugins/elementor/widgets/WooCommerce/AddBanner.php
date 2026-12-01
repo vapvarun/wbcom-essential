@@ -161,6 +161,19 @@ class AddBanner extends \Elementor\Widget_Base {
 			);
 
 			$this->add_control(
+				'text_order',
+				array(
+					'label'   => __( 'Text Order', 'wbcom-essential' ),
+					'type'    => Controls_Manager::SELECT,
+					'default' => 'subtitle',
+					'options' => array(
+						'subtitle' => __( 'Subtitle first', 'wbcom-essential' ),
+						'title'    => __( 'Title first', 'wbcom-essential' ),
+					),
+				)
+			);
+
+			$this->add_control(
 				'buttontxt',
 				array(
 					'label' => __( 'Button Text', 'wbcom-essential' ),
@@ -289,9 +302,8 @@ class AddBanner extends \Elementor\Widget_Base {
 			$this->add_control(
 				'button_color',
 				array(
-					'label'     => __( 'Color', 'wbcom-essential' ),
+					'label'     => __( 'Text and Border Color', 'wbcom-essential' ),
 					'type'      => Controls_Manager::COLOR,
-					'default'   => '#404040',
 					'selectors' => array(
 						'{{WRAPPER}} .wbcom-banner .banner_button' => 'color: {{VALUE}};border-color: {{VALUE}};',
 					),
@@ -301,11 +313,33 @@ class AddBanner extends \Elementor\Widget_Base {
 			$this->add_control(
 				'button_hover_color',
 				array(
-					'label'     => __( 'Hover Color', 'wbcom-essential' ),
+					'label'     => __( 'Hover Text and Border Color', 'wbcom-essential' ),
 					'type'      => Controls_Manager::COLOR,
-					'default'   => '#404040',
 					'selectors' => array(
 						'{{WRAPPER}} .wbcom-banner .banner_button:hover' => 'color: {{VALUE}};border-color: {{VALUE}};',
+					),
+				)
+			);
+
+			$this->add_control(
+				'button_bg_color',
+				array(
+					'label'       => __( 'Background Color', 'wbcom-essential' ),
+					'type'        => Controls_Manager::COLOR,
+					'description' => __( 'Leave empty to use the theme button colors. With only a text color set, the button shows as an outline.', 'wbcom-essential' ),
+					'selectors'   => array(
+						'{{WRAPPER}} .wbcom-banner .banner_button' => 'background-color: {{VALUE}};',
+					),
+				)
+			);
+
+			$this->add_control(
+				'button_hover_bg_color',
+				array(
+					'label'     => __( 'Hover Background Color', 'wbcom-essential' ),
+					'type'      => Controls_Manager::COLOR,
+					'selectors' => array(
+						'{{WRAPPER}} .wbcom-banner .banner_button:hover, {{WRAPPER}} .wbcom-banner .banner_button:focus-visible' => 'background-color: {{VALUE}};',
 					),
 				)
 			);
@@ -333,6 +367,16 @@ class AddBanner extends \Elementor\Widget_Base {
 		$this->add_render_attribute( 'area_attr', 'class', 'wbcom-banner' );
 		$this->add_render_attribute( 'area_attr', 'class', 'wbcom-content-align-' . $settings['content_alignment'] );
 		$this->add_render_attribute( 'area_attr', 'class', 'wbcom-banner-layout-' . $settings['banner_layout'] );
+		// A banner saved with its own button colour and no background keeps the outlined look it was designed with.
+		if ( ! empty( $settings['button_color'] ) && empty( $settings['button_bg_color'] ) ) {
+			$this->add_render_attribute( 'area_attr', 'class', 'wbcom-banner--btn-outline' );
+		}
+		$title_first = 'title' === ( $settings['text_order'] ?? 'subtitle' );
+		if ( $title_first ) {
+			$this->add_render_attribute( 'area_attr', 'class', 'wbcom-banner--title-first' );
+		}
+		$subtitle = empty( $settings['bannersubtitle'] ) ? '' : '<h3 class="banner_subtitle">' . esc_html( $settings['bannersubtitle'] ) . '</h3>';
+		$title    = empty( $settings['bannertitle'] ) ? '' : '<h2 class="banner_title">' . esc_html( $settings['bannertitle'] ) . '</h2>';
 
 		// Button Link.
 		$target   = $settings['buttonlink']['is_external'] ? ' target="_blank"' : '';
@@ -343,12 +387,8 @@ class AddBanner extends \Elementor\Widget_Base {
 			<div <?php echo $this->get_render_attribute_string( 'area_attr' ); ?> >
 				<div class="wbcom-content">
 					<?php
-					if ( ! empty( $settings['bannersubtitle'] ) ) {
-						echo '<h3 class="banner_subtitle">' . esc_html( $settings['bannersubtitle'] ) . '</h3>';
-					}
-					if ( ! empty( $settings['bannertitle'] ) ) {
-						echo '<h2 class="banner_title">' . esc_html( $settings['bannertitle'] ) . '</h2>';
-					}
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both headings are built above with esc_html().
+					echo $title_first ? $title . $subtitle : $subtitle . $title;
 					if ( ! empty( $settings['buttontxt'] ) ) {
 						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target and $nofollow are hardcoded safe strings
 						echo '<a class="banner_button" href="' . esc_url( $settings['buttonlink']['url'] ) . '" ' . $target . $nofollow . '>' . esc_html( $settings['buttontxt'] ) . '</a>';

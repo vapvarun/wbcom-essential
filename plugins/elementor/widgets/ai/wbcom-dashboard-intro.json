@@ -1,0 +1,23 @@
+{
+	"purpose": "Greets the logged-in member by name with their avatar, a heading and a short line, at the top of a member dashboard.",
+	"use_when": [
+		"A logged-in member dashboard page should open with a personal welcome"
+	],
+	"avoid_when": [
+		"The page is public; logged-out visitors see nothing",
+		"The page needs a marketing headline; use a heading or hero"
+	],
+	"sections": [],
+	"pairs_with": [
+		"wbcom-profile-completion",
+		"wbcom-forums-activity"
+	],
+	"limits": [
+		"Logged-in members only",
+		"Heading and description are plain text; the member name is added after the heading"
+	],
+	"example_settings": {
+		"heading": "Welcome back,",
+		"description": "Here is what is new in your community today."
+	}
+}

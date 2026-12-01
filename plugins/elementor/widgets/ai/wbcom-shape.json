@@ -1,0 +1,17 @@
+{
+	"purpose": "Shows a decorative blob shape with adjustable curves and rotation, optionally holding an icon and linking somewhere.",
+	"use_when": [
+		"A section needs a soft decorative background shape or an icon badge"
+	],
+	"avoid_when": [
+		"The shape would carry information; it is decoration only"
+	],
+	"sections": [],
+	"pairs_with": [
+		"wbcom-heading",
+		"wbcom-flip-box"
+	],
+	"limits": [
+		"One shape per widget"
+	]
+}

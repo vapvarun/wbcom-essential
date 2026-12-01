@@ -22,7 +22,7 @@ A live countdown to a date and time, with a message shown when time runs out.
 
 | Panel | Setting | What it does | Default |
 |-------|---------|--------------|---------|
-| Countdown Settings | Target Date & Time | The moment the countdown ends. | Blank |
+| Countdown Settings | Target Date & Time | The moment the countdown ends, in your site's time zone (**Settings > General > Timezone**). Every visitor sees it end at the same moment, wherever they are. The editor shows the site time zone under the date picker. | Blank |
 | Countdown Settings | Expiry Message | Shown when the countdown reaches zero. | This offer has expired! |
 | Layout | Display Layout | Boxes, Inline or Minimal. | Boxes |
 | Layout | Separator Style | Colon, Dot or None between units. | Colon |

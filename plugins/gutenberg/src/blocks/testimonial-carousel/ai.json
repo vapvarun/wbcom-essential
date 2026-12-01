@@ -1,0 +1,86 @@
+{
+	"purpose": "Shows customer quotes with name, role and an optional avatar in a sliding carousel.",
+	"use_when": [
+		"A landing page should show what customers say before the final call to action",
+		"There are three or more short, real quotes"
+	],
+	"avoid_when": [
+		"The quotes should come from WooCommerce product reviews; use customer reviews",
+		"There is only one quote; a single slide in a carousel looks unfinished"
+	],
+	"sections": [
+		"social-proof"
+	],
+	"pairs_with": [
+		"wbcom-essential/stats-counter",
+		"wbcom-essential/cta",
+		"wbcom-essential/pricing-table"
+	],
+	"limits": [
+		"Quotes are typed in by hand",
+		"The avatar is an image URL, not a media library pick",
+		"Up to 3 quotes visible at once on desktop"
+	],
+	"variants": {
+		"single": {
+			"description": "One quote at a time with dots and arrows; three quotes.",
+			"attributes": {},
+			"content": {
+				"testimonials": [
+					{
+						"quote": "This product changed our business completely. Highly recommended!",
+						"name": "Sarah Johnson",
+						"role": "CEO, TechCorp",
+						"avatar": ""
+					},
+					{
+						"quote": "The best solution we've found. Outstanding support team.",
+						"name": "Michael Chen",
+						"role": "CTO, StartupXYZ",
+						"avatar": ""
+					},
+					{
+						"quote": "Incredible value for money. It paid for itself in a month.",
+						"name": "Emily Davis",
+						"role": "Founder, DesignCo",
+						"avatar": ""
+					}
+				]
+			}
+		},
+		"two-up": {
+			"description": "Two quotes side by side on wide screens; four quotes.",
+			"attributes": {
+				"slidesPerView": 2
+			},
+			"content": {
+				"testimonials": [
+					{
+						"quote": "This product changed our business completely. Highly recommended!",
+						"name": "Sarah Johnson",
+						"role": "CEO, TechCorp",
+						"avatar": ""
+					},
+					{
+						"quote": "The best solution we've found. Outstanding support team.",
+						"name": "Michael Chen",
+						"role": "CTO, StartupXYZ",
+						"avatar": ""
+					},
+					{
+						"quote": "Incredible value for money. It paid for itself in a month.",
+						"name": "Emily Davis",
+						"role": "Founder, DesignCo",
+						"avatar": ""
+					},
+					{
+						"quote": "Setup took an afternoon and our members loved it.",
+						"name": "David Lee",
+						"role": "Community Lead, MakersHub",
+						"avatar": ""
+					}
+				]
+			}
+		}
+	}
+}

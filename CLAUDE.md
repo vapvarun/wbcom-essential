@@ -5,9 +5,9 @@
 ## Project Overview
 
 **Plugin**: Wbcom Essential
-**Version**: 4.7.3
+**Version**: 4.7.4
 **Purpose**: Companion plugin for BuddyX theme providing Elementor widgets and Gutenberg blocks for BuddyPress, WooCommerce, and general WordPress functionality.
-**Branch**: one development branch per release, named for the version (currently `4.7.3`); main changes only through the release PR
+**Branch**: one development branch per release, named for the version (currently `4.7.4`); main changes only through the release PR
 
 ## Architecture Documentation
 

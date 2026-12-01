@@ -4,7 +4,7 @@
 
 This page covers the 5 widgets that show your store: products, banners and customer reviews. Find them in the Elementor panel under the **Wbcom Essential** category.
 
-Every widget in this group needs WooCommerce. If WooCommerce is not active, the widgets do not appear in the panel.
+Product Tab and Universal Product need WooCommerce. If WooCommerce is not active, those two do not appear in the panel. Add Banner, Customer Review and WooCommerce Testimonial work on every site, because you type their content yourself.
 
 ## Add Banner
 
@@ -18,7 +18,8 @@ Use it for a promotional banner (a sale or category banner) with a picture, head
 | Banner > Content Alignment | Aligns the banner text. |
 | Banner > Banner image | The banner image. |
 | Banner > Banner Title, Banner Sub Title | The banner text. |
-| Banner > Button Text, Button Link | The button label and its link. |
+| Banner > Text Order | Subtitle first (the default) or Title first. |
+| Banner > Button Text, Button Link | The button label and its link. The link shows as a button in your theme's button colours. |
 
 ### Style settings
 
@@ -26,7 +27,7 @@ Use it for a promotional banner (a sale or category banner) with a picture, head
 |---------|--------------|
 | Title | Colour, typography and margin. |
 | Sub Title | Colour, typography and margin. |
-| Button | Colour, hover colour and typography. |
+| Button | Text and Border Color, Hover Text and Border Color, Background Color, Hover Background Color and typography. Leave the colours empty to use your theme's button colours. A text colour without a background colour gives an outlined button. |
 
 ## Customer Review
 
@@ -38,8 +39,8 @@ Use it for a grid of customer reviews with name, role, star rating and photo.
 |---------|--------------|
 | Review > Style | Chooses the review layout style. |
 | Review > Review Type | Chooses the type of review item. |
-| Review > Name, Designation, Client Rating, Image, Client Say | The review content. |
-| Option | Columns, No Gutters, Space and Bottom Space. |
+| Review > Name, Designation, Client Rating, Image, Client Say | The review content, typed by you. Client Rating takes half stars, such as 4.5. |
+| Option | Columns, No Gutters, Space and Bottom Space. Cards in a row share one height. |
 
 ### Style settings
 
@@ -95,15 +96,15 @@ Use it for a product grid or product slider that you can filter, with badges and
 
 ## WooCommerce Testimonial
 
-Use it for customer testimonials from your store as a grid or a slider.
+Use it for customer testimonials as a grid or a slider. You type each testimonial, so it works with or without WooCommerce.
 
 ### Content settings
 
 | Setting | What it does |
 |---------|--------------|
 | Testimonial > Style, Review Type | Chooses the layout style and review type. |
-| Testimonial > Name, Designation, Client Rating, Image, Client Say | The testimonial content. |
-| Slider On | Turns the slider on. When it is off, Columns, No Gutters, Space and Bottom Space control the grid. |
+| Testimonial > Name, Designation, Client Rating, Image, Client Say | The testimonial content. Client Rating takes half stars, such as 4.5. |
+| Slider On | Turns the slider on. When it is off, Columns, No Gutters, Space and Bottom Space control the grid. Cards in a row or slider share one height. |
 | Slider Option | Slider Items, Slider Arrow, Slider dots, Pause on Hover, Slider autoplay with speeds, and Slider item to scroll, plus separate Tablet and Mobile Phone items and resolutions. |
 
 ### Style settings

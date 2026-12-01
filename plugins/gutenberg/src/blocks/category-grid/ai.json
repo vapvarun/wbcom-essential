@@ -1,0 +1,23 @@
+{
+	"purpose": "Shows blog categories as a grid of cards with an optional image and post count, each linking to the category archive.",
+	"use_when": [
+		"A blog or magazine home page should let readers browse by topic",
+		"A content hub should send visitors to a hand-picked set of categories"
+	],
+	"avoid_when": [
+		"The site has only one or two categories",
+		"The page should show posts rather than topics; use the post carousel"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-essential/post-carousel",
+		"wbcom-essential/posts-ticker"
+	],
+	"limits": [
+		"Post categories only; other taxonomies are not supported",
+		"Up to 24 categories",
+		"The image comes from a thumbnail_id term meta that WordPress core does not set; with useLatestPostImage on, a category without one shows its newest post's featured image, otherwise a letter"
+	]
+}

@@ -6,7 +6,7 @@
 	"title": "Product Grid",
 	"category": "essential-woocommerce",
 	"icon": "grid-view",
-	"description": "Display WooCommerce products in a responsive CSS Grid with category filter, sale badge, star rating, and add-to-cart button.",
+	"description": "Shows WooCommerce products from the categories you choose in a grid, with sale badge, star rating and add-to-cart button.",
 	"keywords": [
 		"woocommerce",
 		"products",

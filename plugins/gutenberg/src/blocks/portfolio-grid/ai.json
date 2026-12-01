@@ -1,0 +1,24 @@
+{
+	"purpose": "Shows posts as an image grid with category filter tabs above it, for portfolios and project showcases.",
+	"use_when": [
+		"A portfolio, case study or project page should let visitors filter work by category",
+		"An image-led archive of posts with featured images"
+	],
+	"avoid_when": [
+		"The items have no featured images; the grid relies on them",
+		"The page needs text-led post cards; use the post carousel in grid mode"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-essential/testimonial-carousel",
+		"wbcom-essential/cta",
+		"wbcom-essential/stats-counter"
+	],
+	"limits": [
+		"Up to 48 items, no pagination",
+		"Filter tabs and the category picker use post categories, so they only work when postType is post",
+		"Filter tabs are built from the categories of the items shown"
+	]
+}

@@ -1,0 +1,24 @@
+{
+	"purpose": "Shows real BuddyPress groups in a sliding carousel with avatar, name, member count and a join button.",
+	"use_when": [
+		"A community landing page should invite visitors into active groups without using much height",
+		"Featuring newest, most active or popular groups"
+	],
+	"avoid_when": [
+		"The site has only a few groups; a carousel of three looks empty",
+		"Visitors should see all groups at once; use the groups grid"
+	],
+	"sections": [
+		"community"
+	],
+	"pairs_with": [
+		"wbcom-essential/members-carousel",
+		"wbcom-essential/activity-feed",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"Needs BuddyPress with the Groups component active",
+		"Up to 50 groups and up to 6 slides visible on desktop",
+		"The join button shows only to logged-in visitors"
+	]
+}

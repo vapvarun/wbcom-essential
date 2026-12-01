@@ -1,0 +1,50 @@
+{
+	"purpose": "Shows a promotional banner with a background image, heading, short text and one button, as an overlay or side-by-side layout.",
+	"use_when": [
+		"Announcing a sale, new collection or seasonal offer inside a page",
+		"Linking to one campaign page from a shop or home page"
+	],
+	"avoid_when": [
+		"It is the first screen of a landing page; use the hero",
+		"The offer has no image; use the CTA section"
+	],
+	"sections": [
+		"cta",
+		"shop"
+	],
+	"pairs_with": [
+		"wbcom-essential/product-grid",
+		"wbcom-essential/countdown-timer",
+		"wbcom-essential/product-carousel"
+	],
+	"limits": [
+		"One button",
+		"One background image"
+	],
+	"variants": {
+		"centered": {
+			"description": "Centred heading, line and button.",
+			"attributes": {
+				"contentAlign": "center"
+			},
+			"content": {
+				"heading": "Special Offer",
+				"description": "Save up to 50% on selected items",
+				"buttonText": "Shop Now",
+				"buttonUrl": "#"
+			}
+		},
+		"left": {
+			"description": "Left-aligned heading, line and button.",
+			"attributes": {
+				"contentAlign": "left"
+			},
+			"content": {
+				"heading": "Special Offer",
+				"description": "Save up to 50% on selected items",
+				"buttonText": "Shop Now",
+				"buttonUrl": "#"
+			}
+		}
+	}
+}

@@ -224,6 +224,7 @@
 .wbe-product-grid--empty,
 .wbe-product-grid__loading,
 .wbe-product-grid__error {
+	box-sizing: border-box; /* full width with padding and border, on themes without a global border-box */
 	padding: 32px;
 	text-align: center;
 	color: var(--wbe-text-muted, #6c757d);

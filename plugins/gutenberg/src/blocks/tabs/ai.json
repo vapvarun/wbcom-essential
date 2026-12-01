@@ -1,0 +1,70 @@
+{
+	"purpose": "Shows several short text panels behind clickable tabs, so visitors switch between them in place.",
+	"use_when": [
+		"Comparing parallel options, such as plans, audiences or use cases, without a long page",
+		"Grouping short details that only some visitors need"
+	],
+	"avoid_when": [
+		"Every visitor needs all of the content; tabs hide it",
+		"The content is questions and answers; use the FAQ accordion"
+	],
+	"sections": [
+		"features",
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-essential/feature-grid",
+		"wbcom-essential/faq-accordion",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"Tab content is plain text; no images, lists or other blocks inside a panel"
+	],
+	"variants": {
+		"underline": {
+			"description": "Three tabs with an underline on the active tab.",
+			"attributes": {
+				"tabStyle": "underline"
+			},
+			"content": {
+				"tabs": [
+					{
+						"title": "Features",
+						"content": "Discover our powerful features designed to help you succeed."
+					},
+					{
+						"title": "Benefits",
+						"content": "Experience the benefits of choosing our solution."
+					},
+					{
+						"title": "Pricing",
+						"content": "Flexible pricing plans for businesses of all sizes."
+					}
+				]
+			}
+		},
+		"boxed": {
+			"description": "Three boxed tabs, centred.",
+			"attributes": {
+				"tabStyle": "boxed",
+				"tabAlign": "center"
+			},
+			"content": {
+				"tabs": [
+					{
+						"title": "Features",
+						"content": "Discover our powerful features designed to help you succeed."
+					},
+					{
+						"title": "Benefits",
+						"content": "Experience the benefits of choosing our solution."
+					},
+					{
+						"title": "Pricing",
+						"content": "Flexible pricing plans for businesses of all sizes."
+					}
+				]
+			}
+		}
+	}
+}

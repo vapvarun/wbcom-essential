@@ -1,0 +1,19 @@
+{
+	"purpose": "Shows posts in a simple carousel in one of two card styles, with image, date and excerpt.",
+	"use_when": [
+		"A blog section should show recent posts in one sliding row"
+	],
+	"avoid_when": [
+		"Card details such as author and per-device visibility are needed; use the post carousel widget"
+	],
+	"sections": [
+		"content"
+	],
+	"pairs_with": [
+		"wbcom-posts-ticker",
+		"wbcom-posts-revolution"
+	],
+	"limits": [
+		"Up to 3 posts visible at once"
+	]
+}

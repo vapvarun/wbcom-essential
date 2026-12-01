@@ -1,0 +1,22 @@
+{
+	"purpose": "Shows an Easy Digital Downloads purchase confirmation with a thank-you header, the order receipt and next steps.",
+	"use_when": [
+		"Building the EDD purchase confirmation (success) page"
+	],
+	"avoid_when": [
+		"The store is WooCommerce",
+		"The page is not the success page set in EDD settings; without an order it has nothing to show"
+	],
+	"sections": [
+		"checkout"
+	],
+	"pairs_with": [
+		"wbcom-essential/edd-account-dashboard",
+		"wbcom-essential/edd-checkout-recommendations"
+	],
+	"limits": [
+		"Needs Easy Digital Downloads",
+		"Shows the order only to someone allowed to view that receipt, the same rule as EDD's own receipt",
+		"With no account URL set, the link goes to the page holding the EDD account dashboard block, else to EDD's purchase history page"
+	]
+}

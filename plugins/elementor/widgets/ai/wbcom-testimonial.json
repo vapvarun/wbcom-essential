@@ -1,0 +1,24 @@
+{
+	"purpose": "Shows one customer quote with the person's photo, name and role.",
+	"use_when": [
+		"A single strong quote should sit beside a pricing card or call to action"
+	],
+	"avoid_when": [
+		"There are several quotes; use the testimonial carousel widget"
+	],
+	"sections": [
+		"social-proof"
+	],
+	"pairs_with": [
+		"wbcom-pricing-table",
+		"wbcom-testimonial-carousel"
+	],
+	"limits": [
+		"One quote per widget, typed in by hand"
+	],
+	"example_settings": {
+		"title": "Priya Shah",
+		"subtitle": "Community manager",
+		"content": "<p>Our members found each other within a week of launch.</p>"
+	}
+}

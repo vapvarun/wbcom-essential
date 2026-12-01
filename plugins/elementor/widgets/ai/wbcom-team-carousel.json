@@ -1,0 +1,20 @@
+{
+	"purpose": "Shows team members in a carousel with photo, name and role, and an optional click action: an image or video lightbox, or an external link.",
+	"use_when": [
+		"An about page should introduce the team"
+	],
+	"avoid_when": [
+		"The people are site members; use the members carousel widget"
+	],
+	"sections": [
+		"social-proof"
+	],
+	"pairs_with": [
+		"wbcom-testimonial-carousel",
+		"wbcom-heading"
+	],
+	"limits": [
+		"People are typed in by hand",
+		"Up to 5 columns"
+	]
+}

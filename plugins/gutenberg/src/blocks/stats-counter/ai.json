@@ -1,0 +1,88 @@
+{
+	"purpose": "Shows key numbers with labels that count up when they scroll into view, such as customers, projects or years.",
+	"use_when": [
+		"Backing up a claim with real numbers after the hero or features",
+		"An about page should show the size or track record of the business"
+	],
+	"avoid_when": [
+		"The numbers are small or invented; they weaken trust",
+		"The values are percentages of a goal; use the progress bar"
+	],
+	"sections": [
+		"stats",
+		"social-proof"
+	],
+	"pairs_with": [
+		"wbcom-essential/hero",
+		"wbcom-essential/feature-grid",
+		"wbcom-essential/testimonial-carousel"
+	],
+	"limits": [
+		"Up to 6 stats",
+		"Numbers are typed in; they are not read from live data"
+	],
+	"variants": {
+		"four-stats": {
+			"description": "Four numbers that count up, each with a suffix and label.",
+			"attributes": {
+				"columns": 4
+			},
+			"content": {
+				"stats": [
+					{
+						"number": 1500,
+						"prefix": "",
+						"suffix": "+",
+						"label": "Happy Clients"
+					},
+					{
+						"number": 200,
+						"prefix": "",
+						"suffix": "+",
+						"label": "Projects Done"
+					},
+					{
+						"number": 99,
+						"prefix": "",
+						"suffix": "%",
+						"label": "Satisfaction"
+					},
+					{
+						"number": 24,
+						"prefix": "",
+						"suffix": "/7",
+						"label": "Support"
+					}
+				]
+			}
+		},
+		"three-stats": {
+			"description": "Three numbers that count up, each with a suffix and label.",
+			"attributes": {
+				"columns": 3
+			},
+			"content": {
+				"stats": [
+					{
+						"number": 10000,
+						"prefix": "",
+						"suffix": "+",
+						"label": "Members"
+					},
+					{
+						"number": 500,
+						"prefix": "",
+						"suffix": "+",
+						"label": "Courses"
+					},
+					{
+						"number": 98,
+						"prefix": "",
+						"suffix": "%",
+						"label": "Would Recommend"
+					}
+				]
+			}
+		}
+	}
+}

@@ -90,7 +90,7 @@ class WBE_Schema {
 		foreach ( $schemas as $schema ) {
 			echo '<script type="application/ld+json">';
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-LD is built from sanitized data.
-			echo wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+			echo wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP );
 			echo "</script>\n";
 		}
 	}
@@ -111,7 +111,8 @@ class WBE_Schema {
 		}
 
 		return (string) preg_replace_callback(
-			'#<script type="application/ld\+json">(.*?)</script>#s',
+			// Greedy: content saved before 4.7.4 can hold an unescaped </script> inside the JSON (one script per block).
+			'#<script type="application/ld\+json">(.*)</script>#s',
 			static function ( $match ) {
 				$schema = json_decode( $match[1], true );
 				if ( ! is_array( $schema ) || 'FAQPage' !== ( $schema['@type'] ?? '' ) || empty( $schema['mainEntity'] ) ) {

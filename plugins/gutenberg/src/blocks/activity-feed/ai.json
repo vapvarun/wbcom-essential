@@ -1,0 +1,26 @@
+{
+	"purpose": "Shows recent BuddyPress activity as cards, a timeline or a compact list, with avatars, times, and like and comment counts.",
+	"use_when": [
+		"A community home page should show what members are doing right now",
+		"A page should show one kind of activity, such as new members, new groups or status updates"
+	],
+	"avoid_when": [
+		"The site has little activity yet; a near-empty feed makes the community look quiet",
+		"The page should list people rather than events; use the members grid instead"
+	],
+	"sections": [
+		"community",
+		"social-proof"
+	],
+	"pairs_with": [
+		"wbcom-essential/members-grid",
+		"wbcom-essential/groups-grid",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"Needs BuddyPress with the Activity component active",
+		"Shows 1 to 50 items per load; visitors fetch more with a Load More button",
+		"Items load in the browser from the BuddyPress REST API after the page loads; placeholder cards hold the space until then",
+		"Liking and commenting work only for logged-in visitors"
+	]
+}

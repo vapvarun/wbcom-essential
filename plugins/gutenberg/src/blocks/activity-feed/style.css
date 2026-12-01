@@ -184,6 +184,15 @@
 	border-radius: 8px;
 }
 
+/* A photo printed without width/height (theme post previews) gets a 3:2 box up front, so the card is its
+   final height before the image arrives and nothing below it moves. */
+.wbe-af__body img:not([width]):not(.emoji):not(.wp-smiley) {
+	width: min(100%, 540px);
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	background: var(--wbe-af-border);
+}
+
 .wbe-af__body iframe {
 	max-width: 100%;
 	border-radius: 8px;
@@ -500,7 +509,7 @@
 }
 
 /* ── Editor placeholders ──────────────────────────────────────────────────── */
-.wbe-af__loading,
+.wbe-activity-feed[class*="wbe-activity-feed--"] .wbe-af__loading,
 .wbe-af__error {
 	padding: 32px;
 	text-align: center;

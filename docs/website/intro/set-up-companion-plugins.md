@@ -12,7 +12,7 @@ You only need the plugins for the blocks and widgets you plan to use.
 |--------|------------|
 | BuddyPress or BuddyBoss Platform | The 5 community blocks and the BuddyPress widgets |
 | bbPress | The Forums and Forums Activity widgets |
-| WooCommerce | The 3 WooCommerce blocks and the WooCommerce widgets |
+| WooCommerce | The 3 WooCommerce blocks and the Product Tab and Universal Product widgets |
 | Easy Digital Downloads | The 8 EDD blocks |
 | Elementor | All 43 widgets. The blocks do not need it. |
 

@@ -6,7 +6,7 @@
   "title": "Category Grid",
   "category": "essential-blog",
   "icon": "category",
-  "description": "Display WordPress categories in a customizable grid layout with images, post counts, and hover effects.",
+  "description": "Shows post categories as a grid of cards with a letter or image, post count and a link to each category.",
   "keywords": [
     "categories",
     "grid",
@@ -50,6 +50,10 @@
     "showPostCount": {
       "type": "boolean",
       "default": true
+    },
+    "useLatestPostImage": {
+      "type": "boolean",
+      "default": false
     },
     "showImage": {
       "type": "boolean",

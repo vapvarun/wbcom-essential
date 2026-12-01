@@ -99,7 +99,7 @@ WooCommerce products in a Swiper carousel with autoplay, arrows, dots and a numb
 
 ## Product Grid
 
-WooCommerce products in a responsive grid with a sale badge, star rating and add-to-cart button.
+WooCommerce products from the categories you choose, in a responsive grid with a sale badge, star rating and add-to-cart button.
 
 **What it is for:** Use it to list products in a grid on any page, outside your main shop page.
 
@@ -113,6 +113,7 @@ WooCommerce products in a responsive grid with a sale badge, star rating and add
 
 | Panel | Setting | What it does | Default |
 |-------|---------|--------------|---------|
+| Query Settings | Select Categories | Shows products from the product categories you pick. Hold Ctrl (Cmd on a Mac) to pick more than one. Leave empty for all products. | All products |
 | Query Settings | Products Per Page | How many products to show. | 8 |
 | Query Settings | Order By | Date, Title, Price, Popularity, Rating, Random or Menu Order. | Date |
 | Query Settings | Order | Descending or Ascending. | Descending |
@@ -144,6 +145,7 @@ WooCommerce products in a responsive grid with a sale badge, star rating and add
 - Hidden products are left out. That means products with catalog visibility set to Hidden or Search results only.
 - Sold-out products are left out when WooCommerce is set to hide them. Check **WooCommerce > Settings > Products > Inventory > Out of stock visibility**.
 - The block shows what your shop pages show.
+- Select Categories sets which products appear. Visitors do not get a category filter on the page.
 - Colors left empty follow your theme in light and dark mode. Pick a color to override it.
 
 ## You'll know it worked when

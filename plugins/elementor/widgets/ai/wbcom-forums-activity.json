@@ -1,0 +1,21 @@
+{
+	"purpose": "Shows the logged-in member their most recent bbPress discussion with its last reply and links to view it or all their discussions.",
+	"use_when": [
+		"A member dashboard should help members get back to their latest discussion"
+	],
+	"avoid_when": [
+		"The page is public; it shows a member's own discussions only",
+		"The page should list everyone's recent topics; use the forums widget"
+	],
+	"sections": [],
+	"pairs_with": [
+		"wbcom-dashboard-intro",
+		"wbcom-profile-completion",
+		"wbcom-forums"
+	],
+	"limits": [
+		"Needs BuddyPress and bbPress",
+		"Shows one discussion, the latest the member started",
+		"Members with no discussions see a message and an Explore Forums button"
+	]
+}

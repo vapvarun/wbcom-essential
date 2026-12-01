@@ -1,0 +1,6 @@
+# Wbcom Essential components
+
+> The Gutenberg blocks and Elementor widgets an AI agent can use to build landing pages, with guidance and ready-to-insert examples.
+
+- [Component index (JSON)](../../includes/ai/component-index.json): every block and widget with its attributes or controls, when to use it, and minimal and rich examples. Ships with the plugin.
+- [Components (readable)](COMPONENTS.md): the same catalog as tables, generated from the index by `npm run build:ai-catalog`.

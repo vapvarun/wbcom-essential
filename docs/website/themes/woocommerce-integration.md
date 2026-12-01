@@ -22,7 +22,7 @@ Add a block from the **Essential - WooCommerce** category, or an Elementor widge
 
 | Block | Shows |
 |-------|-------|
-| Product Grid | Products in a responsive grid with category filter, sale badge, star rating and add-to-cart button |
+| Product Grid | Products from the categories you choose, in a responsive grid with sale badge, star rating and add-to-cart button |
 | Product Carousel | Products in a carousel with autoplay, arrows and dots |
 | Customer Reviews | Product reviews in a carousel with avatar, star rating, reviewer name and product link |
 
@@ -30,15 +30,15 @@ Details: [WooCommerce blocks](../blocks/woocommerce-blocks.md).
 
 ### Elementor widgets
 
-All widgets are in the **Wbcom Essential** category and appear only when WooCommerce is active.
+All widgets are in the **Wbcom Essential** category. Universal Product and Product Tab appear only when WooCommerce is active. Add Banner, Customer Review and WooCommerce Testimonial appear on every site, because you type their content yourself.
 
 | Widget | Purpose |
 |--------|---------|
 | Universal Product | Product display |
 | Product Tab | Products in tabs |
 | Add Banner | Promotional banner |
-| Customer Review | Product reviews |
-| WooCommerce Testimonial | Testimonials from WooCommerce |
+| Customer Review | Reviews you type, as a grid |
+| WooCommerce Testimonial | Testimonials you type, as a grid or slider |
 
 Details: [Shop widgets](../widgets/woocommerce-widgets.md).
 

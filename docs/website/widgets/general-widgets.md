@@ -60,7 +60,7 @@ Use it for a countdown timer (days, hours, minutes, seconds) to a sale, launch o
 
 | Setting | What it does |
 |---------|--------------|
-| Due Date | The date and time the countdown runs to. |
+| Due Date | The date and time the countdown runs to, in your site's time zone (**Settings > General > Timezone**). Every visitor sees it end at the same moment, wherever they are. |
 | Days, Hours, Minutes, Seconds | Show or hide each unit and edit its label. |
 | Message After Expire | Text shown when the countdown ends. |
 
@@ -154,6 +154,8 @@ Use it to put a sign-in form on any page, with optional lost password and regist
 ### Tips
 
 - Use Test Mode to see the form while you are logged in.
+- The label, field and button style settings apply on every site, with or without Paid Memberships Pro. Two login forms on one page keep separate field ids, and each label opens its own field.
+- Start and End alignment follow the text direction, so they flip on right-to-left sites.
 - The form includes a hidden spam trap field. Visitors never see it, and a login that fills it in is rejected. See [Login Security](../features/login-security.md).
 - A wrong password and an unknown username give the same message, "The username or password is incorrect. Please try again.", so the form does not reveal which usernames exist.
 

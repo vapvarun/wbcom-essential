@@ -15,6 +15,34 @@
 		"social proof"
 	],
 	"textdomain": "wbcom-essential",
+	"example": {
+		"attributes": {
+			"showReviews": false,
+			"trustpilotRating": 4.8,
+			"trustpilotCount": 1240,
+			"trustpilotUrl": "https://www.trustpilot.com/review/example.com",
+			"trustpilotReviews": [
+				{
+					"name": "Priya S.",
+					"stars": 5,
+					"title": "Up and running in ten minutes",
+					"text": "The setup guide was clear and support answered within the hour."
+				},
+				{
+					"name": "Daniel K.",
+					"stars": 5,
+					"title": "Worth every penny",
+					"text": "Our checkout conversions went up the first week we switched."
+				},
+				{
+					"name": "Maria L.",
+					"stars": 4,
+					"title": "Solid and well documented",
+					"text": "Everything we needed, and the updates keep coming."
+				}
+			]
+		}
+	},
 	"supports": {
 		"html": false,
 		"spacing": {

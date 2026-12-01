@@ -1,0 +1,30 @@
+{
+	"purpose": "Shows real BuddyPress members as a grid of cards in one of four card layouts, sorted by newest, active or popular.",
+	"use_when": [
+		"A community landing page built in Elementor should show the people already here",
+		"A members section needs a full-width grid"
+	],
+	"avoid_when": [
+		"The page is built in the block editor; use the wbcom-essential/members-grid block",
+		"The site has only a handful of members; use the members lists widget or leave members out"
+	],
+	"sections": [
+		"community",
+		"social-proof"
+	],
+	"pairs_with": [
+		"wbcom-groups-grid",
+		"wbcom-members-carousel",
+		"wbcom-essential/members-grid"
+	],
+	"limits": [
+		"Needs BuddyPress",
+		"Three or four columns",
+		"Members come from the site's BuddyPress data; there is no pagination"
+	],
+	"example_settings": {
+		"type": "active",
+		"total": "8",
+		"columns": "four"
+	}
+}

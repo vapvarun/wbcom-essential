@@ -857,7 +857,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Color', 'wbcom-essential' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} #wb_login_form label' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form label' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -867,7 +867,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'label_typography',
 
-				'selector' => '{{WRAPPER}} #wb_login_form label',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner form label',
 			)
 		);
 
@@ -891,8 +891,13 @@ class LoginForm extends \Elementor\Widget_Base {
 					),
 				),
 				'default'   => 'left',
+				// Start and End follow the text direction, so RTL sites align to the right.
+				'selectors_dictionary' => array(
+					'left'  => 'start',
+					'right' => 'end',
+				),
 				'selectors' => array(
-					'{{WRAPPER}} #wb_login_form label' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form label' => 'text-align: {{VALUE}};',
 				),
 				'toggle'    => false,
 			)
@@ -912,7 +917,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}} #wb_login_form label' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form label' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -924,7 +929,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}} #wb_login_form label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -945,7 +950,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'input_typography',
 
-				'selector' => '{{WRAPPER}} #wb_login_form input:not(.button),{{WRAPPER}} #wb_login_form textarea',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner form input:not(.button),{{WRAPPER}} .wbcom-login-form-inner form textarea',
 			)
 		);
 
@@ -969,9 +974,14 @@ class LoginForm extends \Elementor\Widget_Base {
 					),
 				),
 				'default'   => 'left',
+				// Start and End follow the text direction, so RTL sites align to the right.
+				'selectors_dictionary' => array(
+					'left'  => 'start',
+					'right' => 'end',
+				),
 				'selectors' => array(
-					'{{WRAPPER}} #wb_login_form input:not(.button)' => 'text-align: {{VALUE}};',
-					'{{WRAPPER}} #wb_login_form textarea' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form input:not(.button)' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form textarea' => 'text-align: {{VALUE}};',
 				),
 				'toggle'    => false,
 			)
@@ -1029,8 +1039,8 @@ class LoginForm extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Text Color', 'wbcom-essential' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} #wb_login_form input:not(.button)' => 'color: {{VALUE}};',
-					'{{WRAPPER}} #wb_login_form textarea' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form input:not(.button)' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form textarea' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1041,8 +1051,8 @@ class LoginForm extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Placeholder Color', 'wbcom-essential' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} #wb_login_form input:not(.button)::placeholder' => 'color: {{VALUE}};',
-					'{{WRAPPER}} #wb_login_form textarea::placeholder' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form input:not(.button)::placeholder' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form textarea::placeholder' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1053,8 +1063,8 @@ class LoginForm extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Background Color', 'wbcom-essential' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} #wb_login_form input:not(.button)' => 'background-color: {{VALUE}};',
-					'{{WRAPPER}} #wb_login_form textarea' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form input:not(.button)' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form textarea' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1064,7 +1074,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'border',
 				'label'    => esc_html__( 'Border', 'wbcom-essential' ),
-				'selector' => '{{WRAPPER}} #wb_login_form input:not(.button),{{WRAPPER}} #wb_login_form textarea',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner form input:not(.button),{{WRAPPER}} .wbcom-login-form-inner form textarea',
 			)
 		);
 
@@ -1075,8 +1085,8 @@ class LoginForm extends \Elementor\Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}} #wb_login_form input:not(.button)' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} #wb_login_form textarea' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form input:not(.button)' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form textarea' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1086,7 +1096,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'border_shadow',
 				'label'    => esc_html__( 'Box Shadow', 'wbcom-essential' ),
-				'selector' => '{{WRAPPER}} #wb_login_form input:not(.button),{{WRAPPER}} #wb_login_form textarea',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner form input:not(.button),{{WRAPPER}} .wbcom-login-form-inner form textarea',
 			)
 		);
 
@@ -1105,8 +1115,8 @@ class LoginForm extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Text Color', 'wbcom-essential' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} #wb_login_form input:not(.button):focus' => 'color: {{VALUE}};',
-					'{{WRAPPER}} #wb_login_form textarea:focus' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form input:not(.button):focus' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form textarea:focus' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1117,8 +1127,8 @@ class LoginForm extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Background Color', 'wbcom-essential' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} #wb_login_form input:not(.button):focus' => 'background-color: {{VALUE}};',
-					'{{WRAPPER}} #wb_login_form textarea:focus' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form input:not(.button):focus' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form textarea:focus' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1128,7 +1138,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'hover_border',
 				'label'    => esc_html__( 'Border', 'wbcom-essential' ),
-				'selector' => '{{WRAPPER}} #wb_login_form input:not(.button):focus,{{WRAPPER}} #wb_login_form textarea:focus',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner form input:not(.button):focus,{{WRAPPER}} .wbcom-login-form-inner form textarea:focus',
 			)
 		);
 
@@ -1139,8 +1149,8 @@ class LoginForm extends \Elementor\Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}} #wb_login_form input:not(.wpcf7-submit):focus' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} #wb_login_form textarea:focus' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form input:not(.wpcf7-submit):focus' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form textarea:focus' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1150,7 +1160,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'border_hover_shadow',
 				'label'    => esc_html__( 'Box Shadow', 'wbcom-essential' ),
-				'selector' => '{{WRAPPER}} #wb_login_form input:not(.button):focus,{{WRAPPER}} #wb_login_form textarea:focus',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner form input:not(.button):focus,{{WRAPPER}} .wbcom-login-form-inner form textarea:focus',
 			)
 		);
 
@@ -1171,8 +1181,8 @@ class LoginForm extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}} #wb_login_form input:not(.button)' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} #wb_login_form textarea' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form input:not(.button)' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form textarea' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1184,8 +1194,8 @@ class LoginForm extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}} #wb_login_form input:not(.button)' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} #wb_login_form textarea' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form input:not(.button)' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner form textarea' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1206,7 +1216,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'btn_typography',
 
-				'selector' => '{{WRAPPER}} #wp-submit',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner [type="submit"]',
 			)
 		);
 
@@ -1231,7 +1241,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				),
 				'default'   => 'flex-start',
 				'selectors' => array(
-					'{{WRAPPER}} #wp-submit' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner [type="submit"]' => 'justify-content: {{VALUE}};',
 				),
 				'toggle'    => false,
 			)
@@ -1259,7 +1269,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Text Color', 'wbcom-essential' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} #wp-submit' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner [type="submit"]' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1270,7 +1280,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Background Color', 'wbcom-essential' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} #wp-submit' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner [type="submit"]' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1280,7 +1290,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'btn_border',
 				'label'    => esc_html__( 'Border', 'wbcom-essential' ),
-				'selector' => '{{WRAPPER}} #wp-submit',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner [type="submit"]',
 			)
 		);
 
@@ -1291,7 +1301,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}} #wp-submit' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner [type="submit"]' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1301,7 +1311,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'btn_border_shadow',
 				'label'    => esc_html__( 'Box Shadow', 'wbcom-essential' ),
-				'selector' => '{{WRAPPER}} #wp-submit',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner [type="submit"]',
 			)
 		);
 
@@ -1320,7 +1330,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Text Color', 'wbcom-essential' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} #wp-submit:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner [type="submit"]:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1331,7 +1341,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Background Color', 'wbcom-essential' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} #wp-submit:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .wbcom-login-form-inner [type="submit"]:hover' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1341,7 +1351,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'btn_hover_border',
 				'label'    => esc_html__( 'Border', 'wbcom-essential' ),
-				'selector' => '{{WRAPPER}} #wp-submit:hover',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner [type="submit"]:hover',
 			)
 		);
 
@@ -1352,7 +1362,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}} #wp-submit:hover' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner [type="submit"]:hover' => 'border-top-left-radius: {{TOP}}{{UNIT}};border-top-right-radius: {{RIGHT}}{{UNIT}};border-bottom-right-radius: {{BOTTOM}}{{UNIT}};border-bottom-left-radius: {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1362,7 +1372,7 @@ class LoginForm extends \Elementor\Widget_Base {
 			array(
 				'name'     => 'btn_border_hover_shadow',
 				'label'    => esc_html__( 'Box Shadow', 'wbcom-essential' ),
-				'selector' => '{{WRAPPER}} #wp-submit:hover',
+				'selector' => '{{WRAPPER}} .wbcom-login-form-inner [type="submit"]:hover',
 			)
 		);
 
@@ -1383,7 +1393,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}} #wp-submit' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner [type="submit"]' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1395,7 +1405,7 @@ class LoginForm extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}}  #wp-submit' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner [type="submit"]' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1421,7 +1431,7 @@ class LoginForm extends \Elementor\Widget_Base {
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} #wp-submit' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .wbcom-login-form-inner [type="submit"]' => 'width: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -1592,6 +1602,11 @@ class LoginForm extends \Elementor\Widget_Base {
 					),
 				),
 				'default'   => 'left',
+				// Start and End follow the text direction, so RTL sites align to the right.
+				'selectors_dictionary' => array(
+					'left'  => 'start',
+					'right' => 'end',
+				),
 				'selectors' => array(
 					'{{WRAPPER}} .wbcom-loggedout-msg' => 'text-align: {{VALUE}};',
 				),
@@ -1633,7 +1648,12 @@ class LoginForm extends \Elementor\Widget_Base {
 			$login_form_args = array(
 				'echo'           => true,
 				'redirect'       => $redirect_link,
-				'form_id'        => 'wb_login_form',
+				// One id set per widget, so two forms on a page never share ids (core links each label to its field).
+				'form_id'        => 'wb_login_form_' . $this->get_id(),
+				'id_username'    => 'user_login_' . $this->get_id(),
+				'id_password'    => 'user_pass_' . $this->get_id(),
+				'id_remember'    => 'rememberme_' . $this->get_id(),
+				'id_submit'      => 'wp-submit_' . $this->get_id(),
 				'label_username' => $settings['label_username'],
 				'label_password' => $settings['label_password'],
 				'label_remember' => $settings['label_remember'],
@@ -1676,12 +1696,12 @@ class LoginForm extends \Elementor\Widget_Base {
 
 						<form id="wb_login_form_<?php echo esc_attr( $widget_id ); ?>" class="wb_login_form" data-widget-id="<?php echo esc_attr( $widget_id ); ?>">
 							<p>
-								<label><?php echo esc_html( $settings['label_username'] ); ?></label>
-								<input type="text" name="log" required>
+								<label for="wb_user_login_<?php echo esc_attr( $widget_id ); ?>"><?php echo esc_html( $settings['label_username'] ); ?></label>
+								<input type="text" name="log" id="wb_user_login_<?php echo esc_attr( $widget_id ); ?>" autocomplete="username" required>
 							</p>
 							<p>
-								<label><?php echo esc_html( $settings['label_password'] ); ?></label>
-								<input type="password" name="pwd" required>
+								<label for="wb_user_pass_<?php echo esc_attr( $widget_id ); ?>"><?php echo esc_html( $settings['label_password'] ); ?></label>
+								<input type="password" name="pwd" id="wb_user_pass_<?php echo esc_attr( $widget_id ); ?>" autocomplete="current-password" required>
 							</p>
 							<?php if ( $remember ) { ?>
 								<p>
@@ -1709,7 +1729,7 @@ class LoginForm extends \Elementor\Widget_Base {
 							</p>
 							<input type="hidden" name="redirect_to" value="<?php echo esc_url( $redirect_link ); ?>">
 							<input type="hidden" name="action" value="wbcom_ajax_login">
-							<?php wp_nonce_field( 'wbcom-ajax-login-nonce', 'security' ); ?>
+							<?php // The nonce is added by wbcom-ajax-login.js (a field here would repeat id="security" per form). ?>
 						</form>
 
 					<?php } ?>

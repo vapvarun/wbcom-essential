@@ -1,0 +1,25 @@
+{
+	"purpose": "Shows review cards on an Easy Digital Downloads checkout: Trustpilot reviews you type in, plus recent EDD Reviews when that add-on is active.",
+	"use_when": [
+		"An EDD checkout or product page should reassure buyers with reviews",
+		"The store has a Trustpilot rating and quotes it wants to show"
+	],
+	"avoid_when": [
+		"There are no reviews to show; the block renders nothing",
+		"The store is WooCommerce; use the customer reviews block"
+	],
+	"sections": [
+		"checkout",
+		"social-proof"
+	],
+	"pairs_with": [
+		"wbcom-essential/edd-checkout-trust",
+		"wbcom-essential/edd-checkout-progress",
+		"wbcom-essential/edd-checkout-recommendations"
+	],
+	"limits": [
+		"Needs Easy Digital Downloads; store reviews also need the EDD Reviews add-on",
+		"Trustpilot reviews are typed in by hand, not fetched from Trustpilot",
+		"Up to 6 reviews"
+	]
+}

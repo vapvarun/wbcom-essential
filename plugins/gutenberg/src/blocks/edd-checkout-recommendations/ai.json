@@ -1,0 +1,23 @@
+{
+	"purpose": "Suggests other downloads that customers bought together with what is in the cart, on an Easy Digital Downloads checkout.",
+	"use_when": [
+		"An EDD checkout should offer related products before payment"
+	],
+	"avoid_when": [
+		"The EDD Recommended Products add-on is not active; visitors see nothing",
+		"The page has no cart, such as a landing page; use the EDD product catalog to show products there"
+	],
+	"sections": [
+		"checkout"
+	],
+	"pairs_with": [
+		"wbcom-essential/edd-checkout-progress",
+		"wbcom-essential/edd-checkout-trust",
+		"wbcom-essential/edd-checkout-social"
+	],
+	"limits": [
+		"Needs Easy Digital Downloads and the EDD Recommended Products add-on",
+		"Renders nothing when the cart is empty or there are no suggestions",
+		"Up to 6 suggestions"
+	]
+}

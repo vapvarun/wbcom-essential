@@ -1,0 +1,55 @@
+{
+	"purpose": "Shows a card that flips on hover to reveal a back face with a title, description and button.",
+	"use_when": [
+		"A short teaser on the front should reveal details and a link on hover",
+		"A row of services or categories needs a playful reveal"
+	],
+	"avoid_when": [
+		"The back-face content is important; touch screens and keyboard users may not trigger the hover, so use the feature grid",
+		"The text is longer than a few lines; the card has a fixed height"
+	],
+	"sections": [
+		"features"
+	],
+	"pairs_with": [
+		"wbcom-essential/feature-grid",
+		"wbcom-essential/cta"
+	],
+	"limits": [
+		"One card per block; place several blocks in columns for a row",
+		"Fixed card height, up to 600px",
+		"One button, on the back face only"
+	],
+	"variants": {
+		"horizontal": {
+			"description": "A card that flips sideways on hover to reveal a line and a button.",
+			"attributes": {
+				"flipDirection": "horizontal"
+			},
+			"content": {
+				"frontIcon": "⚡",
+				"frontTitle": "Fast Setup",
+				"frontDescription": "Hover to see how",
+				"backTitle": "Live in Minutes",
+				"backDescription": "Import a demo and swap in your content.",
+				"backButtonText": "Learn More",
+				"backButtonUrl": "#"
+			}
+		},
+		"vertical": {
+			"description": "A card that flips upward on hover to reveal a line and a button.",
+			"attributes": {
+				"flipDirection": "vertical"
+			},
+			"content": {
+				"frontIcon": "🎯",
+				"frontTitle": "Our Mission",
+				"frontDescription": "Hover to read it",
+				"backTitle": "Why We Exist",
+				"backDescription": "We help small teams build real communities.",
+				"backButtonText": "About Us",
+				"backButtonUrl": "#"
+			}
+		}
+	}
+}
