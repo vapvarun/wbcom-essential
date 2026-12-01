@@ -7,6 +7,7 @@ The plugin registers a few REST routes, one AJAX action and one shortcode. There
 | Route | Method | Who can call it | What it does |
 |-------|--------|-----------------|--------------|
 | `/wbcom-essential/v1/xprofile-groups` | GET | Users who can edit posts | Lists BuddyPress profile field groups and photo choices for the block editor, as `fieldGroups` (`id`, `name`) and `photoOptions` (`id`, `name`). The lists are empty when BuddyPress is not active. |
+| `/wbcom-essential/v1/activity-feed` | GET | Public. BuddyPress checks what each visitor may see | Returns the next page of Activity Feed cards as `html` and `totalPages`. Parameters: `page`, `per_page` (1 to 100, default 10), `type`, `avatarSize` (0 to 512, default 44) and the switches `showAvatar`, `showTime`, `showAction`, `showContent`, `showTypeIcon`, `showFavoriteBtn`, `showCommentCount`. Exists only when BuddyPress Activity is active. |
 | `/wbcom/v1/products` | GET | Public by default | Returns EDD products for the Product Catalog block. Parameters: `category`, `search`, `orderby` (`title`, `date`, `price`, `popular`), `order` (`ASC`, `DESC`), `per_page` (default 12), `page` and `price_range` (`all`, `free`, `under25`, `25to99`, `100plus`). |
 | `/wbcom/v1/product-categories` | GET | Public by default | Lists EDD download categories for the catalog filter. |
 | `/wbcom/v1/edd-account/{tab}` | GET | Logged-in users | Returns the HTML of one Account Dashboard tab. `tab` is one of `dashboard`, `subscriptions`, `downloads`, `free-plugins`, `licenses`, `purchases`, `profile`. |

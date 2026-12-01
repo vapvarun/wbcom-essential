@@ -154,6 +154,8 @@ Use it to put a sign-in form on any page, with optional lost password and regist
 ### Tips
 
 - Use Test Mode to see the form while you are logged in.
+- The label, field and button style settings apply on every site, with or without Paid Memberships Pro. Two login forms on one page keep separate field ids, and each label opens its own field.
+- Start and End alignment follow the text direction, so they flip on right-to-left sites.
 - The form includes a hidden spam trap field. Visitors never see it, and a login that fills it in is rejected. See [Login Security](../features/login-security.md).
 - A wrong password and an unknown username give the same message, "The username or password is incorrect. Please try again.", so the form does not reveal which usernames exist.
 

@@ -1,7 +1,7 @@
 # Wbcom Essential - Capabilities
 
-Buyer-level roll-up of what Wbcom Essential can do, verified against code at **4.7.3**
-(2026-11-19). The manifest (`audit/manifest.json`) lists the parts; this file names the whole:
+Buyer-level roll-up of what Wbcom Essential can do, verified against code at **4.7.4**
+(2026-12-01). The manifest (`audit/manifest.json`) lists the parts; this file names the whole:
 what a site owner installs Wbcom Essential to do. Free plugin; built for Reign, BuddyX and
 BuddyX Pro, and works on block themes such as Twenty Twenty-Five.
 

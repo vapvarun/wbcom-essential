@@ -125,6 +125,7 @@ Login Form, star ratings, countdown time zones and owner controls on eight block
 * Fix      - The update checker cron left by Wbcom Essential 3.9.4 and older is removed.
 * Fix      - WooCommerce Testimonial and Customer Review widgets: star ratings show filled, half and empty stars on every theme, cards in a row have the same height, and names no longer squeeze.
 * Fix      - WooCommerce Testimonial, Customer Review and Add Banner widgets work on sites without WooCommerce (their entries are typed by you).
+* Fix      - Product Grid block: the "No products found" box fits narrow columns and phones without a sideways scroll, and the WooCommerce Testimonial role drops below the name in narrow cards instead of running past the edge (seen on Twenty Twenty-Five).
 * Fix      - Add Banner widget: the link is a real button in your theme's button colours.
 * Fix      - Countdown block and widget count down to the date in your site's time zone, so every visitor sees the same end time.
 * Fix      - Activity Feed block shows its first page straight away, so the page no longer jumps when activity loads, and an activity whose author is gone shows "Someone".

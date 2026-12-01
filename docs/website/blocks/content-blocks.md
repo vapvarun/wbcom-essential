@@ -72,6 +72,7 @@ A WordPress login form with your own button text, colors and redirect.
 
 ### Tips
 
+- Two Login Form blocks on one page keep separate field ids, and each label opens its own field.
 - Colors left empty follow your theme, in light and dark mode (Reign, BuddyX and BuddyX Pro). Clear a color to go back to the theme color.
 - For a sidebar login box, keep "When logged in" on Show nothing: members see the next widget instead.
 - Padding defaults to 0. Add padding when you give the form a background.
