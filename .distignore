@@ -18,10 +18,7 @@ gruntfile.js
 scripts/
 
 # Block source files (compiled output is in build/)
-plugins/gutenberg/blocks/*/src
-plugins/gutenberg/blocks/*/node_modules
-plugins/gutenberg/blocks/*/package.json
-plugins/gutenberg/blocks/*/package-lock.json
+plugins/gutenberg/src
 
 # Composer dev
 composer.json
