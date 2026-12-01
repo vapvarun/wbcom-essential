@@ -6,7 +6,7 @@
   "title": "Activity Feed",
   "category": "essential-buddypress",
   "icon": "buddicons-activity",
-  "description": "Premium BuddyPress activity stream with card layout, type icons, human-readable timestamps, and interaction counts.",
+  "description": "Shows recent BuddyPress activity as cards, a timeline or a compact list.",
   "keywords": [
     "activity",
     "feed",

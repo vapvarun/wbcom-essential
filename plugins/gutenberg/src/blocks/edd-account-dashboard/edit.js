@@ -43,6 +43,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		showWhatsNew,
 		showRecommendations,
 		supportUrl,
+		showFreePlugins,
 		supportLabel,
 		padding,
 		paddingUnit,
@@ -80,7 +81,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		{ label: __( 'Order History', 'wbcom-essential' ), value: 'purchases' },
 		{ label: __( 'Free Plugins', 'wbcom-essential' ), value: 'free-plugins' },
 		{ label: __( 'Edit Profile', 'wbcom-essential' ), value: 'profile' },
-	];
+	].filter( ( tab ) => showFreePlugins || 'free-plugins' !== tab.value );
 
 	// Static pill labels for the preview (mirrors what the frontend renders).
 	const previewTabs = [
@@ -89,9 +90,9 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		__( 'Order History', 'wbcom-essential' ),
 		__( 'Licenses', 'wbcom-essential' ),
 		__( 'Subscriptions', 'wbcom-essential' ),
-		__( 'Free Plugins', 'wbcom-essential' ),
+		showFreePlugins && __( 'Free Plugins', 'wbcom-essential' ),
 		__( 'Edit Profile', 'wbcom-essential' ),
-	];
+	].filter( Boolean );
 
 	return (
 		<div { ...blockProps }>
@@ -113,6 +114,18 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						options={ tabOptions }
 						onChange={ ( value ) =>
 							setAttributes( { defaultTab: value } )
+						}
+					/>
+
+					<ToggleControl
+						label={ __( 'Show Free Plugins tab', 'wbcom-essential' ) }
+						checked={ showFreePlugins }
+						onChange={ ( value ) =>
+							setAttributes( {
+								showFreePlugins: value,
+								// The default tab cannot be a hidden one.
+								...( ! value && 'free-plugins' === defaultTab ? { defaultTab: 'dashboard' } : {} ),
+							} )
 						}
 					/>
 
@@ -145,7 +158,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									'wbcom-essential'
 								) }
 								help={ __(
-									'Full URL to your support portal or helpdesk.',
+									'Full URL to your support portal or helpdesk. Leave empty to hide the link.',
 									'wbcom-essential'
 								) }
 								value={ supportUrl }
@@ -293,7 +306,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							{ label }
 						</span>
 					) ) }
-					{ showSupport && supportLabel && (
+					{ showSupport && supportUrl && supportLabel && (
 						<span className="wbcom-edd-account-editor__tab-pill">
 							{ supportLabel }
 						</span>

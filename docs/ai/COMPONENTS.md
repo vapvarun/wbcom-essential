@@ -87,9 +87,9 @@ The index holds every attribute and control and a ready-to-insert example for ea
 | `wbcom-shape` | Shape | - | - | Shows a decorative blob shape with adjustable curves and rotation, optionally holding an icon and linking somewhere. |
 | `wbcom-universal-product` | Universal Product | woocommerce | shop | Shows WooCommerce products as a grid, slider or category tabs, picked as recent, featured, best selling, on sale, top rated, random or by ID. |
 | `wbcom-product-tab` | Product Tab | woocommerce | shop | Shows WooCommerce products in a grid or slider, optionally split into tabs, one per chosen category. |
-| `wbcom-add-banner` | Add Banner | woocommerce | cta, shop | Shows an image banner with a title, subtitle and one button, for promoting a sale or collection. |
-| `wbcom-wc-testimonial` | WooCommerce Testimonial | woocommerce | social-proof, shop | Shows hand-written customer quotes with name, role, star rating and photo in one of four layouts, as a grid or slider. |
-| `wbcom-customer-review` | Customer Review | woocommerce | social-proof, shop | Shows hand-written customer reviews with name, role, star rating and photo in a grid, in one of four layouts. |
+| `wbcom-add-banner` | Add Banner | - | cta, shop | Shows an image banner with a title, subtitle and one button, for promoting a sale or collection. |
+| `wbcom-wc-testimonial` | WooCommerce Testimonial | - | social-proof, shop | Shows hand-written customer quotes with name, role, star rating and photo in one of four layouts, as a grid or slider. |
+| `wbcom-customer-review` | Customer Review | - | social-proof, shop | Shows hand-written customer reviews with name, role, star rating and photo in a grid, in one of four layouts. |
 
 ## Guidance
 
@@ -98,14 +98,14 @@ The index holds every attribute and control and a ready-to-insert example for ea
 - **Use when:** A community home page should show what members are doing right now; A page should show one kind of activity, such as new members, new groups or status updates
 - **Avoid when:** The site has little activity yet; a near-empty feed makes the community look quiet; The page should list people rather than events; use the members grid instead
 - **Pairs with:** wbcom-essential/members-grid; wbcom-essential/groups-grid; wbcom-essential/cta
-- **Limits:** Needs BuddyPress with the Activity component active; Shows 1 to 50 items per load; visitors fetch more with a Load More button; Items load in the browser from the BuddyPress REST API after the page loads; Liking and commenting work only for logged-in visitors
+- **Limits:** Needs BuddyPress with the Activity component active; Shows 1 to 50 items per load; visitors fetch more with a Load More button; Items load in the browser from the BuddyPress REST API after the page loads; placeholder cards hold the space until then; Liking and commenting work only for logged-in visitors
 
 ### `wbcom-essential/category-grid`
 
 - **Use when:** A blog or magazine home page should let readers browse by topic; A content hub should send visitors to a hand-picked set of categories
 - **Avoid when:** The site has only one or two categories; The page should show posts rather than topics; use the post carousel
 - **Pairs with:** wbcom-essential/post-carousel; wbcom-essential/posts-ticker
-- **Limits:** Post categories only; other taxonomies are not supported; Up to 24 categories; The image comes from a thumbnail_id term meta that WordPress core does not set; without another plugin or theme setting it, cards have no image
+- **Limits:** Post categories only; other taxonomies are not supported; Up to 24 categories; The image comes from a thumbnail_id term meta that WordPress core does not set; with useLatestPostImage on, a category without one shows its newest post's featured image, otherwise a letter
 
 ### `wbcom-essential/countdown-timer`
 
@@ -133,7 +133,7 @@ The index holds every attribute and control and a ready-to-insert example for ea
 - **Use when:** An EDD store needs a single account page instead of separate purchase history and profile pages; Customers manage software licenses or subscriptions from their account
 - **Avoid when:** The store is WooCommerce; this block reads only EDD data; The page is public marketing content; logged-out visitors see only a login form
 - **Pairs with:** wbcom-essential/login-form; wbcom-essential/edd-order-success
-- **Limits:** Needs Easy Digital Downloads; Logged-out visitors see a login form instead of the dashboard; The Licenses tab appears only with EDD Software Licensing, and the Subscriptions tab only with EDD Recurring Payments; The support button URL defaults to the Wbcom Designs support page; change supportUrl on other sites
+- **Limits:** Needs Easy Digital Downloads; Logged-out visitors see a login form instead of the dashboard; The Licenses tab appears only with EDD Software Licensing, and the Subscriptions tab only with EDD Recurring Payments; The support link shows only when supportUrl is set; showFreePlugins hides the Free Plugins tab
 
 ### `wbcom-essential/edd-checkout-enhanced`
 
@@ -252,7 +252,7 @@ The index holds every attribute and control and a ready-to-insert example for ea
 - **Use when:** A home page should surface the latest blog posts; A section should show posts from chosen categories
 - **Avoid when:** Visitors need to filter or page through many posts; use the theme's blog archive; Only headlines should scroll past in one line; use the posts ticker
 - **Pairs with:** wbcom-essential/category-grid; wbcom-essential/posts-ticker; wbcom-essential/cta
-- **Limits:** Up to 24 posts; Category selection works only when postType is post; there is no filter for visitors; Grid mode has up to 4 columns
+- **Limits:** Up to 24 posts; Categories come from the post type's own category taxonomy (category, product_cat...); a post type without one shows all its posts; there is no filter for visitors; Grid mode has up to 4 columns
 
 ### `wbcom-essential/posts-ticker`
 
@@ -574,7 +574,7 @@ The index holds every attribute and control and a ready-to-insert example for ea
 - **Use when:** A sale, launch or event in Elementor has a fixed deadline
 - **Avoid when:** There is no real deadline; The page is built in the block editor; use the wbcom-essential/countdown-timer block
 - **Pairs with:** wbcom-pricing-table; wbcom-heading; wbcom-essential/countdown-timer
-- **Limits:** One fixed due date; the count runs in the visitor's browser and timezone
+- **Limits:** One fixed due date; counts to the date in the site time zone, so every visitor sees the same end
 
 ### `wbcom-text-rotator`
 
@@ -620,21 +620,21 @@ The index holds every attribute and control and a ready-to-insert example for ea
 
 ### `wbcom-add-banner`
 
-- **Use when:** A shop page in Elementor should advertise a sale or collection next to products
+- **Use when:** An Elementor page should promote a sale, collection, course or event with an image and one button
 - **Avoid when:** The page is built in the block editor; use the wbcom-essential/promo-banner block
 - **Pairs with:** wbcom-universal-product; wbcom-product-tab; wbcom-countdown
-- **Limits:** Registered only when WooCommerce is active, though the content is typed in and does not read store data; One button
+- **Limits:** Content is typed in by hand and does not read store data; One button, in the theme button colours unless the Style tab sets its own; Subtitle shows above the title by default; Text Order can put the title first
 
 ### `wbcom-wc-testimonial`
 
-- **Use when:** A shop page in Elementor should show customer praise with star ratings
+- **Use when:** An Elementor page should show customer or client praise with star ratings
 - **Avoid when:** The quotes should be real WooCommerce product reviews; use the wbcom-essential/customer-reviews block
 - **Pairs with:** wbcom-universal-product; wbcom-customer-review
-- **Limits:** Registered only when WooCommerce is active, but quotes are typed in by hand, not read from store reviews
+- **Limits:** Quotes and ratings are typed in by hand, not read from store reviews
 
 ### `wbcom-customer-review`
 
-- **Use when:** A shop page in Elementor should show a static set of reviews
+- **Use when:** An Elementor page should show a fixed set of customer reviews with star ratings
 - **Avoid when:** The reviews should come from WooCommerce product reviews; use the wbcom-essential/customer-reviews block; The reviews should slide; use the WooCommerce testimonial widget
 - **Pairs with:** wbcom-universal-product; wbcom-wc-testimonial
-- **Limits:** Registered only when WooCommerce is active, but reviews are typed in by hand, not read from the store; Grid only, no slider
+- **Limits:** Reviews and ratings are typed in by hand, not read from the store; Grid only, no slider

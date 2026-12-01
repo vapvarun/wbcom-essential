@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T03:03:18+00:00\n"
+"POT-Creation-Date: 2026-12-01T06:41:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wbcom-essential\n"
@@ -194,12 +194,12 @@ msgid "Profile"
 msgstr ""
 
 #: build/blocks/activity-feed/render.php:114
-#: build/blocks/activity-feed/render.php:191
+#: build/blocks/activity-feed/render.php:200
 msgid "Mark as Favorite"
 msgstr ""
 
 #: build/blocks/activity-feed/render.php:115
-#: build/blocks/activity-feed/render.php:191
+#: build/blocks/activity-feed/render.php:200
 msgid "Favorited"
 msgstr ""
 
@@ -216,7 +216,7 @@ msgid "Loading..."
 msgstr ""
 
 #: build/blocks/activity-feed/render.php:118
-#: build/blocks/activity-feed/render.php:200
+#: build/blocks/activity-feed/render.php:209
 msgid "No activity to show yet."
 msgstr ""
 
@@ -272,30 +272,35 @@ msgstr ""
 msgid "Could not post comment. Please try again."
 msgstr ""
 
+#: build/blocks/activity-feed/render.php:135
+#: build/blocks/activity-feed/render.php:175
+msgid "Someone"
+msgstr ""
+
 #. translators: %d: number of comments on the activity.
-#: build/blocks/activity-feed/render.php:184
+#: build/blocks/activity-feed/render.php:193
 #, php-format
 msgid "%d Comment"
 msgid_plural "%d Comments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/activity-feed/render.php:205
+#: build/blocks/activity-feed/render.php:214
 msgid "Activity Feed"
 msgstr ""
 
-#: build/blocks/activity-feed/render.php:206
+#: build/blocks/activity-feed/render.php:215
 #: build/blocks/activity-feed/index.js:2
 msgid "Loading activity..."
 msgstr ""
 
-#: build/blocks/category-grid/render.php:56
+#: build/blocks/category-grid/render.php:57
 #: build/blocks/category-grid/index.js:2
 msgid "No categories found."
 msgstr ""
 
 #. translators: %s: number of posts
-#: build/blocks/category-grid/render.php:145
+#: build/blocks/category-grid/render.php:159
 #, php-format
 msgid "%s Post"
 msgid_plural "%s Posts"
@@ -342,8 +347,8 @@ msgstr ""
 msgid "Easy Digital Downloads is required to display this block."
 msgstr ""
 
-#: build/blocks/edd-account-dashboard/render.php:37
-#: plugins/gutenberg/BlockRegistrar.php:281
+#: build/blocks/edd-account-dashboard/render.php:34
+#: plugins/gutenberg/BlockRegistrar.php:287
 #: build/blocks/edd-account-dashboard/index.js:2
 msgid "Submit Ticket"
 msgstr ""
@@ -385,7 +390,7 @@ msgstr ""
 #: build/blocks/edd-account-dashboard/render.php:121
 #: build/blocks/login-form/render.php:23
 #: plugins/elementor/widgets/General/LoginForm.php:255
-#: plugins/gutenberg/BlockRegistrar.php:303
+#: plugins/gutenberg/BlockRegistrar.php:309
 msgid "Log In"
 msgstr ""
 
@@ -415,41 +420,41 @@ msgstr ""
 msgid "Downloads"
 msgstr ""
 
-#: build/blocks/edd-account-dashboard/render.php:198
+#: build/blocks/edd-account-dashboard/render.php:199
 #: includes/edd-account-marketing-functions.php:507
 #: build/blocks/edd-account-dashboard/index.js:2
 msgid "Free Plugins"
 msgstr ""
 
-#: build/blocks/edd-account-dashboard/render.php:204
+#: build/blocks/edd-account-dashboard/render.php:206
 #: includes/edd-account-dashboard-functions.php:2568
 #: build/blocks/edd-account-dashboard/index.js:2
 msgid "Licenses"
 msgstr ""
 
-#: build/blocks/edd-account-dashboard/render.php:210
+#: build/blocks/edd-account-dashboard/render.php:212
 #: includes/edd-account-dashboard-functions.php:2402
 #: build/blocks/edd-account-dashboard/index.js:2
 msgid "Order History"
 msgstr ""
 
-#: build/blocks/edd-account-dashboard/render.php:215
+#: build/blocks/edd-account-dashboard/render.php:217
 #: includes/edd-account-dashboard-functions.php:2591
 #: plugins/elementor/widgets/Buddypress/ProfileCompletion.php:283
 #: build/blocks/edd-account-dashboard/index.js:2
 msgid "Edit Profile"
 msgstr ""
 
-#: build/blocks/edd-account-dashboard/render.php:270
+#: build/blocks/edd-account-dashboard/render.php:272
 msgid "Account navigation"
 msgstr ""
 
-#: build/blocks/edd-account-dashboard/render.php:311
-#: build/blocks/edd-account-dashboard/render.php:316
+#: build/blocks/edd-account-dashboard/render.php:313
+#: build/blocks/edd-account-dashboard/render.php:318
 msgid "Sign Out"
 msgstr ""
 
-#: build/blocks/edd-account-dashboard/render.php:322
+#: build/blocks/edd-account-dashboard/render.php:324
 msgid "Account content"
 msgstr ""
 
@@ -538,25 +543,25 @@ msgid "%d out of 5 stars"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:45
-#: plugins/gutenberg/BlockRegistrar.php:285
 #: plugins/gutenberg/BlockRegistrar.php:291
+#: plugins/gutenberg/BlockRegistrar.php:297
 msgid "Secure checkout"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:61
-#: plugins/gutenberg/BlockRegistrar.php:292
+#: plugins/gutenberg/BlockRegistrar.php:298
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Your payment information is encrypted and secure."
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:62
-#: plugins/gutenberg/BlockRegistrar.php:294
+#: plugins/gutenberg/BlockRegistrar.php:300
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Priority Support"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:63
-#: plugins/gutenberg/BlockRegistrar.php:295
+#: plugins/gutenberg/BlockRegistrar.php:301
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Dedicated support for all customers."
 msgstr ""
@@ -574,8 +579,8 @@ msgid "%d-Day Money Back"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:107
-#: plugins/gutenberg/BlockRegistrar.php:286
-#: plugins/gutenberg/BlockRegistrar.php:293
+#: plugins/gutenberg/BlockRegistrar.php:292
+#: plugins/gutenberg/BlockRegistrar.php:299
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Covered by our money-back guarantee."
 msgstr ""
@@ -585,7 +590,7 @@ msgid "Accepted payments"
 msgstr ""
 
 #: build/blocks/edd-order-success/render.php:29
-#: plugins/gutenberg/BlockRegistrar.php:299
+#: plugins/gutenberg/BlockRegistrar.php:305
 msgid "Thank you for your purchase!"
 msgstr ""
 
@@ -753,7 +758,7 @@ msgid "Groups Grid"
 msgstr ""
 
 #: build/blocks/login-form/render.php:24
-#: plugins/gutenberg/BlockRegistrar.php:304
+#: plugins/gutenberg/BlockRegistrar.php:310
 msgid "You are already logged in."
 msgstr ""
 
@@ -872,28 +877,28 @@ msgstr ""
 msgid "View %s"
 msgstr ""
 
-#: build/blocks/post-carousel/render.php:100
+#: build/blocks/post-carousel/render.php:120
 #: build/blocks/posts-ticker/render.php:96
 #: includes/blog-index/class-wbcom-blog-index-templates.php:272
 msgid "No posts found."
 msgstr ""
 
-#: build/blocks/post-carousel/render.php:250
+#: build/blocks/post-carousel/render.php:270
 msgid "Post carousel navigation"
 msgstr ""
 
-#: build/blocks/post-carousel/render.php:252
+#: build/blocks/post-carousel/render.php:272
 #: build/blocks/post-carousel/view.js:1
 msgid "Previous post"
 msgstr ""
 
-#: build/blocks/post-carousel/render.php:253
+#: build/blocks/post-carousel/render.php:273
 #: build/blocks/post-carousel/view.js:1
 msgid "Next post"
 msgstr ""
 
 #: build/blocks/posts-ticker/render.php:37
-#: plugins/gutenberg/BlockRegistrar.php:308
+#: plugins/gutenberg/BlockRegistrar.php:314
 #: build/blocks/posts-ticker/index.js:2
 msgid "Latest News"
 msgstr ""
@@ -904,8 +909,11 @@ msgid "No products found."
 msgstr ""
 
 #. translators: %s: average product rating, e.g. 4.5.
+#. translators: %s: star rating, for example 4.5.
 #: build/blocks/product-carousel/render.php:222
 #: build/blocks/product-grid/render.php:218
+#: plugins/elementor/widgets/WooCommerce/CustomerReview.php:774
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1336
 #, php-format
 msgid "Rated %s out of 5"
 msgstr ""
@@ -989,7 +997,7 @@ msgstr ""
 #: plugins/elementor/widgets/Buddypress/GroupGrid.php:117
 #: plugins/elementor/widgets/Buddypress/MemberCarousel.php:141
 #: plugins/elementor/widgets/Buddypress/MembersGrid.php:117
-#: plugins/gutenberg/BlockRegistrar.php:191
+#: plugins/gutenberg/BlockRegistrar.php:197
 #: build/blocks/groups-grid/index.js:2
 #: build/blocks/members-carousel/index.js:2
 #: build/blocks/members-grid/index.js:2
@@ -1102,61 +1110,55 @@ msgstr ""
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr ""
 
-#. translators: %s: slot path.
-#: includes/abilities.php:447
-#, php-format
-msgid "Text for \"%s\" cannot contain \"<\": it is also written into the page's structured data."
-msgstr ""
-
 #. translators: %s: attribute name.
-#: includes/abilities.php:502
+#: includes/abilities.php:497
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr ""
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:508
+#: includes/abilities.php:503
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr ""
 
-#: includes/abilities.php:543
+#: includes/abilities.php:538
 msgid "Composing Elementor pages is not supported yet. Use builder \"blocks\"."
 msgstr ""
 
-#: includes/abilities.php:559
+#: includes/abilities.php:554
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr ""
 
-#: includes/abilities.php:560
+#: includes/abilities.php:555
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr ""
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:563
+#: includes/abilities.php:558
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr ""
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:569
+#: includes/abilities.php:564
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr ""
 
-#: includes/abilities.php:572
+#: includes/abilities.php:567
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr ""
 
-#: includes/abilities.php:582
+#: includes/abilities.php:577
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr ""
 
-#: includes/abilities.php:585
+#: includes/abilities.php:580
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr ""
 
-#: includes/abilities.php:607
+#: includes/abilities.php:602
 msgid "No section could be composed, so no page was created."
 msgstr ""
 
@@ -2048,6 +2050,7 @@ msgstr ""
 #: build/blocks/activity-feed/index.js:2
 #: build/blocks/category-grid/index.js:2
 #: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/cta/index.js:2
 #: build/blocks/customer-reviews/index.js:2
 #: build/blocks/edd-account-dashboard/index.js:2
@@ -2385,10 +2388,10 @@ msgid "Flexible"
 msgstr ""
 
 #: includes/shared-admin/class-wbcom-shared-dashboard.php:588
-#: plugins/elementor/widgets/General/Countdown.php:147
-#: plugins/elementor/widgets/General/Countdown.php:159
-#: plugins/elementor/widgets/General/Countdown.php:161
-#: plugins/elementor/widgets/General/Countdown.php:758
+#: plugins/elementor/widgets/General/Countdown.php:146
+#: plugins/elementor/widgets/General/Countdown.php:158
+#: plugins/elementor/widgets/General/Countdown.php:160
+#: plugins/elementor/widgets/General/Countdown.php:757
 #: plugins/gutenberg/BlockRegistrar.php:179
 #: build/blocks/countdown-timer/index.js:2
 msgid "Hours"
@@ -2852,7 +2855,7 @@ msgid "Full-width hero with overlay"
 msgstr ""
 
 #: includes/single-post/class-wbcom-single-post-settings.php:180
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Minimal"
 msgstr ""
 
@@ -3216,8 +3219,8 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:220
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:194
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:153
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:240
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:250
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:236
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:246
 #: build/blocks/feature-grid/index.js:2
 #: build/blocks/pricing-table/index.js:3
 #: build/blocks/product-catalog/index.js:2
@@ -3257,7 +3260,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:113
 #: plugins/elementor/widgets/General/Timeline.php:196
 #: plugins/elementor/widgets/General/Timeline.php:556
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:200
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:213
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:266
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:1044
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:279
@@ -3279,10 +3282,10 @@ msgstr ""
 #: plugins/elementor/helper/skins/skin-cards.php:422
 #: plugins/elementor/widgets/Buddypress/ProfileCompletion.php:181
 #: plugins/elementor/widgets/Buddypress/ProfileCompletion.php:196
-#: plugins/elementor/widgets/General/Countdown.php:125
-#: plugins/elementor/widgets/General/Countdown.php:149
-#: plugins/elementor/widgets/General/Countdown.php:173
-#: plugins/elementor/widgets/General/Countdown.php:197
+#: plugins/elementor/widgets/General/Countdown.php:124
+#: plugins/elementor/widgets/General/Countdown.php:148
+#: plugins/elementor/widgets/General/Countdown.php:172
+#: plugins/elementor/widgets/General/Countdown.php:196
 #: plugins/elementor/widgets/General/LoginForm.php:300
 #: plugins/elementor/widgets/General/LoginForm.php:313
 #: plugins/elementor/widgets/General/LoginForm.php:325
@@ -3336,10 +3339,10 @@ msgstr ""
 #: plugins/elementor/helper/skins/skin-cards.php:423
 #: plugins/elementor/widgets/Buddypress/ProfileCompletion.php:182
 #: plugins/elementor/widgets/Buddypress/ProfileCompletion.php:197
-#: plugins/elementor/widgets/General/Countdown.php:126
-#: plugins/elementor/widgets/General/Countdown.php:150
-#: plugins/elementor/widgets/General/Countdown.php:174
-#: plugins/elementor/widgets/General/Countdown.php:198
+#: plugins/elementor/widgets/General/Countdown.php:125
+#: plugins/elementor/widgets/General/Countdown.php:149
+#: plugins/elementor/widgets/General/Countdown.php:173
+#: plugins/elementor/widgets/General/Countdown.php:197
 #: plugins/elementor/widgets/General/LoginForm.php:301
 #: plugins/elementor/widgets/General/LoginForm.php:314
 #: plugins/elementor/widgets/General/LoginForm.php:326
@@ -3456,7 +3459,7 @@ msgstr ""
 #: plugins/elementor/widgets/Buddypress/MembersGrid.php:150
 #: plugins/elementor/widgets/Buddypress/MembersLists.php:103
 #: plugins/elementor/widgets/Buddypress/ProfileCompletion.php:104
-#: plugins/elementor/widgets/General/Countdown.php:431
+#: plugins/elementor/widgets/General/Countdown.php:430
 #: plugins/elementor/widgets/General/PostCarousel.php:721
 #: plugins/elementor/widgets/General/PostCarousel.php:1225
 #: plugins/elementor/widgets/General/PostTimeline.php:372
@@ -3465,7 +3468,7 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:127
 #: build/blocks/activity-feed/index.js:2
 #: build/blocks/category-grid/index.js:2
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/cta/index.js:2
 #: build/blocks/faq-accordion/index.js:2
 #: build/blocks/feature-grid/index.js:2
@@ -3521,9 +3524,9 @@ msgstr ""
 #: plugins/elementor/widgets/Buddypress/HeaderBar.php:375
 #: plugins/elementor/widgets/Buddypress/ProfileCompletion.php:133
 #: plugins/elementor/widgets/General/Branding.php:128
-#: plugins/elementor/widgets/General/Countdown.php:316
-#: plugins/elementor/widgets/General/Countdown.php:454
-#: plugins/elementor/widgets/General/Countdown.php:494
+#: plugins/elementor/widgets/General/Countdown.php:315
+#: plugins/elementor/widgets/General/Countdown.php:453
+#: plugins/elementor/widgets/General/Countdown.php:493
 #: plugins/elementor/widgets/General/DropdownButton.php:165
 #: plugins/elementor/widgets/General/DropdownButton.php:192
 #: plugins/elementor/widgets/General/DropdownButton.php:218
@@ -3625,8 +3628,8 @@ msgstr ""
 #: plugins/elementor/widgets/General/Timeline.php:501
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:170
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:404
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:187
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:591
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:183
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:587
 #: build/blocks/hero/index.js:2
 msgid "Image"
 msgstr ""
@@ -3649,7 +3652,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Accordion.php:465
 #: plugins/elementor/widgets/General/Accordion.php:844
 #: plugins/elementor/widgets/General/Branding.php:314
-#: plugins/elementor/widgets/General/Countdown.php:368
+#: plugins/elementor/widgets/General/Countdown.php:367
 #: plugins/elementor/widgets/General/DropdownButton.php:444
 #: plugins/elementor/widgets/General/DropdownButton.php:526
 #: plugins/elementor/widgets/General/DropdownButton.php:659
@@ -3746,12 +3749,12 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1734
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1857
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1937
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:552
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:608
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:935
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1009
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1069
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1108
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:548
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:604
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:931
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1005
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1065
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1104
 #: build/blocks/activity-feed/index.js:2
 #: build/blocks/category-grid/index.js:2
 #: build/blocks/countdown-timer/index.js:2
@@ -3809,7 +3812,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/TeamCarousel.php:670
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:366
 #: build/blocks/activity-feed/index.js:2
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/customer-reviews/index.js:2
 #: build/blocks/edd-checkout-progress/index.js:2
 #: build/blocks/edd-checkout-recommendations/index.js:2
@@ -3846,7 +3849,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Accordion.php:104
 #: plugins/elementor/widgets/General/Accordion.php:163
 #: plugins/elementor/widgets/General/Accordion.php:870
-#: plugins/elementor/widgets/General/Countdown.php:423
+#: plugins/elementor/widgets/General/Countdown.php:422
 #: plugins/elementor/widgets/General/FlipBox.php:170
 #: plugins/elementor/widgets/General/FlipBox.php:227
 #: plugins/elementor/widgets/General/FlipBox.php:908
@@ -3902,17 +3905,17 @@ msgstr ""
 #: plugins/elementor/widgets/General/Accordion.php:590
 #: plugins/elementor/widgets/General/Accordion.php:643
 #: plugins/elementor/widgets/General/Accordion.php:779
-#: plugins/elementor/widgets/General/Countdown.php:535
-#: plugins/elementor/widgets/General/Countdown.php:573
-#: plugins/elementor/widgets/General/Countdown.php:623
-#: plugins/elementor/widgets/General/Countdown.php:688
-#: plugins/elementor/widgets/General/Countdown.php:726
-#: plugins/elementor/widgets/General/Countdown.php:791
-#: plugins/elementor/widgets/General/Countdown.php:829
-#: plugins/elementor/widgets/General/Countdown.php:894
-#: plugins/elementor/widgets/General/Countdown.php:932
-#: plugins/elementor/widgets/General/Countdown.php:997
-#: plugins/elementor/widgets/General/Countdown.php:1035
+#: plugins/elementor/widgets/General/Countdown.php:534
+#: plugins/elementor/widgets/General/Countdown.php:572
+#: plugins/elementor/widgets/General/Countdown.php:622
+#: plugins/elementor/widgets/General/Countdown.php:687
+#: plugins/elementor/widgets/General/Countdown.php:725
+#: plugins/elementor/widgets/General/Countdown.php:790
+#: plugins/elementor/widgets/General/Countdown.php:828
+#: plugins/elementor/widgets/General/Countdown.php:893
+#: plugins/elementor/widgets/General/Countdown.php:931
+#: plugins/elementor/widgets/General/Countdown.php:996
+#: plugins/elementor/widgets/General/Countdown.php:1034
 #: plugins/elementor/widgets/General/FlipBox.php:860
 #: plugins/elementor/widgets/General/FlipBox.php:924
 #: plugins/elementor/widgets/General/FlipBox.php:1297
@@ -3983,9 +3986,8 @@ msgstr ""
 #: plugins/elementor/widgets/General/Timeline.php:565
 #: plugins/elementor/widgets/General/Timeline.php:606
 #: plugins/elementor/widgets/General/Timeline.php:647
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:208
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:250
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:292
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:221
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:263
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:443
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:500
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:556
@@ -4002,12 +4004,12 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1660
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1824
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1902
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:644
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:701
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:757
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:813
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:904
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1038
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:640
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:697
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:753
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:809
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:900
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1034
 msgid "Color"
 msgstr ""
 
@@ -4044,9 +4046,9 @@ msgstr ""
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:738
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:1033
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:1105
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:233
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:263
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:317
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:246
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:276
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:351
 msgid "Typography"
 msgstr ""
 
@@ -4144,8 +4146,8 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:569
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:143
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:643
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:278
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:394
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:274
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:390
 msgid "Yes"
 msgstr ""
 
@@ -4218,8 +4220,8 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:568
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:144
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:642
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:279
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:393
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:275
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:389
 msgid "No"
 msgstr ""
 
@@ -4324,6 +4326,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/TextRotator.php:260
 #: plugins/elementor/widgets/General/TextRotator.php:357
 #: plugins/elementor/widgets/General/Timeline.php:426
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:327
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:760
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:812
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:914
@@ -4333,9 +4336,9 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1531
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1610
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1712
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:915
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:989
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1088
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:911
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:985
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1084
 #: build/blocks/cta/index.js:2
 #: build/blocks/flip-box/index.js:2
 #: build/blocks/hero/index.js:2
@@ -4393,7 +4396,7 @@ msgstr ""
 #: plugins/elementor/helper/skins/skin-cards.php:310
 #: plugins/elementor/widgets/General/Accordion.php:507
 #: plugins/elementor/widgets/General/Accordion.php:856
-#: plugins/elementor/widgets/General/Countdown.php:408
+#: plugins/elementor/widgets/General/Countdown.php:407
 #: plugins/elementor/widgets/General/DropdownButton.php:858
 #: plugins/elementor/widgets/General/FlipBox.php:894
 #: plugins/elementor/widgets/General/FlipBox.php:958
@@ -4464,8 +4467,8 @@ msgstr ""
 #: plugins/elementor/widgets/General/Timeline.php:585
 #: plugins/elementor/widgets/General/Timeline.php:626
 #: plugins/elementor/widgets/General/Timeline.php:667
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:220
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:271
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:233
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:284
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:463
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:519
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:575
@@ -4475,14 +4478,14 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1107
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1153
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1326
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:576
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:664
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:720
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:776
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:836
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:572
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:660
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:716
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:772
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:832
 #: build/blocks/activity-feed/index.js:2
 #: build/blocks/category-grid/index.js:2
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/cta/index.js:2
 #: build/blocks/customer-reviews/index.js:2
 #: build/blocks/edd-account-dashboard/index.js:2
@@ -4572,7 +4575,7 @@ msgstr ""
 #: plugins/elementor/helper/skins/skin-cards.php:548
 #: plugins/elementor/widgets/General/Accordion.php:429
 #: plugins/elementor/widgets/General/Accordion.php:479
-#: plugins/elementor/widgets/General/Countdown.php:381
+#: plugins/elementor/widgets/General/Countdown.php:380
 #: plugins/elementor/widgets/General/DropdownButton.php:457
 #: plugins/elementor/widgets/General/DropdownButton.php:539
 #: plugins/elementor/widgets/General/DropdownButton.php:672
@@ -4833,8 +4836,8 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:454
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1492
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1583
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:881
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:966
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:877
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:962
 msgid "Position"
 msgstr ""
 
@@ -4888,7 +4891,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Accordion.php:679
 #: plugins/elementor/widgets/General/Accordion.php:914
 #: plugins/elementor/widgets/General/Branding.php:305
-#: plugins/elementor/widgets/General/Countdown.php:360
+#: plugins/elementor/widgets/General/Countdown.php:359
 #: plugins/elementor/widgets/General/DropdownButton.php:436
 #: plugins/elementor/widgets/General/DropdownButton.php:518
 #: plugins/elementor/widgets/General/FlipBox.php:676
@@ -4986,12 +4989,12 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1726
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1849
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1929
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:544
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:600
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:927
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1001
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1061
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1100
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:540
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:596
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:923
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:997
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1057
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1096
 msgid "Border"
 msgstr ""
 
@@ -4999,8 +5002,8 @@ msgstr ""
 #: plugins/elementor/widgets/Buddypress/ForumsActivity.php:274
 #: plugins/elementor/widgets/General/Accordion.php:697
 #: plugins/elementor/widgets/General/Accordion.php:929
-#: plugins/elementor/widgets/General/Countdown.php:396
-#: plugins/elementor/widgets/General/Countdown.php:602
+#: plugins/elementor/widgets/General/Countdown.php:395
+#: plugins/elementor/widgets/General/Countdown.php:601
 #: plugins/elementor/widgets/General/DropdownButton.php:592
 #: plugins/elementor/widgets/General/DropdownButton.php:846
 #: plugins/elementor/widgets/General/FlipBox.php:628
@@ -5088,14 +5091,14 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:935
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1314
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1563
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:564
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:677
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:733
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:789
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:946
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:560
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:673
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:729
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:785
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:942
 #: build/blocks/activity-feed/index.js:2
 #: build/blocks/category-grid/index.js:2
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/cta/index.js:2
 #: build/blocks/customer-reviews/index.js:2
 #: build/blocks/edd-account-dashboard/index.js:2
@@ -5256,11 +5259,11 @@ msgstr ""
 #: plugins/elementor/widgets/General/Accordion.php:488
 #: plugins/elementor/widgets/General/Accordion.php:792
 #: plugins/elementor/widgets/General/Accordion.php:824
-#: plugins/elementor/widgets/General/Countdown.php:343
-#: plugins/elementor/widgets/General/Countdown.php:664
-#: plugins/elementor/widgets/General/Countdown.php:767
-#: plugins/elementor/widgets/General/Countdown.php:870
-#: plugins/elementor/widgets/General/Countdown.php:973
+#: plugins/elementor/widgets/General/Countdown.php:342
+#: plugins/elementor/widgets/General/Countdown.php:663
+#: plugins/elementor/widgets/General/Countdown.php:766
+#: plugins/elementor/widgets/General/Countdown.php:869
+#: plugins/elementor/widgets/General/Countdown.php:972
 #: plugins/elementor/widgets/General/DropdownButton.php:426
 #: plugins/elementor/widgets/General/DropdownButton.php:497
 #: plugins/elementor/widgets/General/FlipBox.php:648
@@ -5293,7 +5296,7 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1305
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1438
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1672
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1049
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1045
 msgid "Background"
 msgstr ""
 
@@ -5372,7 +5375,7 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1229
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1477
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1809
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:866
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:862
 msgid "Normal"
 msgstr ""
 
@@ -5427,7 +5430,7 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1417
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1645
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1895
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1023
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1019
 msgid "Hover"
 msgstr ""
 
@@ -5501,7 +5504,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/PostTimeline.php:314
 #: plugins/elementor/widgets/General/PostTimeline.php:339
 #: plugins/elementor/widgets/General/PricingTable.php:404
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:166
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:179
 #: build/blocks/flip-box/index.js:2
 #: build/blocks/login-form/index.js:2
 #: build/blocks/pricing-table/index.js:2
@@ -5568,7 +5571,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/FlipBox.php:1413
 #: plugins/elementor/widgets/General/PostSlider.php:980
 #: plugins/elementor/widgets/General/PricingTable.php:1756
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:283
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:296
 msgid "Button"
 msgstr ""
 
@@ -5712,7 +5715,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/PostsCarousel.php:283
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:854
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1652
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1030
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1026
 msgid "Navigation"
 msgstr ""
 
@@ -6487,8 +6490,8 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:435
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:265
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:278
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:156
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:636
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:152
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:632
 #: build/blocks/category-grid/index.js:2
 #: build/blocks/testimonial-carousel/index.js:2
 msgid "Name"
@@ -6886,55 +6889,55 @@ msgstr ""
 msgid "Branding Border"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:52
-#: plugins/elementor/widgets/General/Countdown.php:104
+#: plugins/elementor/widgets/General/Countdown.php:51
+#: plugins/elementor/widgets/General/Countdown.php:103
 msgid "Countdown"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:112
+#: plugins/elementor/widgets/General/Countdown.php:111
 msgid "Due Date"
 msgstr ""
 
-#. translators: %s: Timezone string
-#: plugins/elementor/widgets/General/Countdown.php:114
+#. translators: %s: site time zone, for example UTC or Asia/Kolkata.
+#: plugins/elementor/widgets/General/Countdown.php:113
 #, php-format
-msgid "Date set according to your timezone: %s."
+msgid "Counts down to this date and time in the site time zone (%s). Change it in Settings > General."
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:123
-#: plugins/elementor/widgets/General/Countdown.php:135
-#: plugins/elementor/widgets/General/Countdown.php:137
-#: plugins/elementor/widgets/General/Countdown.php:655
+#: plugins/elementor/widgets/General/Countdown.php:122
+#: plugins/elementor/widgets/General/Countdown.php:134
+#: plugins/elementor/widgets/General/Countdown.php:136
+#: plugins/elementor/widgets/General/Countdown.php:654
 #: plugins/gutenberg/BlockRegistrar.php:178
 #: build/blocks/countdown-timer/index.js:2
 msgid "Days"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:171
-#: plugins/elementor/widgets/General/Countdown.php:183
-#: plugins/elementor/widgets/General/Countdown.php:185
-#: plugins/elementor/widgets/General/Countdown.php:861
+#: plugins/elementor/widgets/General/Countdown.php:170
+#: plugins/elementor/widgets/General/Countdown.php:182
+#: plugins/elementor/widgets/General/Countdown.php:184
+#: plugins/elementor/widgets/General/Countdown.php:860
 msgid "Minutes"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:195
-#: plugins/elementor/widgets/General/Countdown.php:207
-#: plugins/elementor/widgets/General/Countdown.php:209
-#: plugins/elementor/widgets/General/Countdown.php:964
+#: plugins/elementor/widgets/General/Countdown.php:194
+#: plugins/elementor/widgets/General/Countdown.php:206
+#: plugins/elementor/widgets/General/Countdown.php:208
+#: plugins/elementor/widgets/General/Countdown.php:963
 msgid "Seconds"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:219
-#: plugins/elementor/widgets/General/Countdown.php:614
+#: plugins/elementor/widgets/General/Countdown.php:218
+#: plugins/elementor/widgets/General/Countdown.php:613
 msgid "Message After Expire"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:230
-#: build/blocks/countdown-timer/index.js:2
+#: plugins/elementor/widgets/General/Countdown.php:229
+#: build/blocks/countdown-timer/index.js:3
 msgid "Boxes"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:238
+#: plugins/elementor/widgets/General/Countdown.php:237
 #: plugins/elementor/widgets/General/FlipBox.php:474
 #: plugins/elementor/widgets/General/Heading.php:296
 #: plugins/elementor/widgets/General/LoginForm.php:382
@@ -6945,11 +6948,11 @@ msgstr ""
 msgid "Maximum Width"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:264
+#: plugins/elementor/widgets/General/Countdown.php:263
 msgid "Width (%)"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:282
+#: plugins/elementor/widgets/General/Countdown.php:281
 #: plugins/elementor/widgets/General/FlipBox.php:726
 #: plugins/elementor/widgets/General/FlipBox.php:1163
 #: plugins/elementor/widgets/General/Heading.php:457
@@ -6964,9 +6967,9 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:308
-#: plugins/elementor/widgets/General/Countdown.php:446
-#: plugins/elementor/widgets/General/Countdown.php:486
+#: plugins/elementor/widgets/General/Countdown.php:307
+#: plugins/elementor/widgets/General/Countdown.php:445
+#: plugins/elementor/widgets/General/Countdown.php:485
 #: plugins/elementor/widgets/General/DropdownButton.php:157
 #: plugins/elementor/widgets/General/FlipBox.php:547
 #: plugins/elementor/widgets/General/FlipBox.php:984
@@ -6993,9 +6996,9 @@ msgstr ""
 msgid "Horizontal Align"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:312
-#: plugins/elementor/widgets/General/Countdown.php:450
-#: plugins/elementor/widgets/General/Countdown.php:490
+#: plugins/elementor/widgets/General/Countdown.php:311
+#: plugins/elementor/widgets/General/Countdown.php:449
+#: plugins/elementor/widgets/General/Countdown.php:489
 #: plugins/elementor/widgets/General/DropdownButton.php:161
 #: plugins/elementor/widgets/General/FlipBox.php:451
 #: plugins/elementor/widgets/General/FlipBox.php:551
@@ -7061,9 +7064,9 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:320
-#: plugins/elementor/widgets/General/Countdown.php:458
-#: plugins/elementor/widgets/General/Countdown.php:498
+#: plugins/elementor/widgets/General/Countdown.php:319
+#: plugins/elementor/widgets/General/Countdown.php:457
+#: plugins/elementor/widgets/General/Countdown.php:497
 #: plugins/elementor/widgets/General/DropdownButton.php:169
 #: plugins/elementor/widgets/General/FlipBox.php:459
 #: plugins/elementor/widgets/General/FlipBox.php:559
@@ -7129,7 +7132,7 @@ msgstr ""
 msgid "End"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:435
+#: plugins/elementor/widgets/General/Countdown.php:434
 #: plugins/elementor/widgets/General/Heading.php:222
 #: plugins/elementor/widgets/General/PostCarousel.php:726
 #: plugins/elementor/widgets/General/PostsTicker.php:265
@@ -7138,12 +7141,12 @@ msgstr ""
 msgid "Horizontal"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:436
+#: plugins/elementor/widgets/General/Countdown.php:435
 #: plugins/elementor/widgets/General/PostCarousel.php:727
 msgid "Horizontal Reverse"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:437
+#: plugins/elementor/widgets/General/Countdown.php:436
 #: plugins/elementor/widgets/General/Heading.php:221
 #: plugins/elementor/widgets/General/PostCarousel.php:725
 #: plugins/elementor/widgets/General/PostsTicker.php:266
@@ -7152,30 +7155,30 @@ msgstr ""
 msgid "Vertical"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:438
+#: plugins/elementor/widgets/General/Countdown.php:437
 #: plugins/elementor/widgets/General/Tabs.php:303
 msgid "Vertical Reverse"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:526
-#: plugins/elementor/widgets/General/Countdown.php:680
-#: plugins/elementor/widgets/General/Countdown.php:783
-#: plugins/elementor/widgets/General/Countdown.php:886
-#: plugins/elementor/widgets/General/Countdown.php:989
+#: plugins/elementor/widgets/General/Countdown.php:525
+#: plugins/elementor/widgets/General/Countdown.php:679
+#: plugins/elementor/widgets/General/Countdown.php:782
+#: plugins/elementor/widgets/General/Countdown.php:885
+#: plugins/elementor/widgets/General/Countdown.php:988
 msgid "Digits"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:556
-#: plugins/elementor/widgets/General/Countdown.php:594
-#: plugins/elementor/widgets/General/Countdown.php:644
-#: plugins/elementor/widgets/General/Countdown.php:709
-#: plugins/elementor/widgets/General/Countdown.php:747
-#: plugins/elementor/widgets/General/Countdown.php:812
-#: plugins/elementor/widgets/General/Countdown.php:850
-#: plugins/elementor/widgets/General/Countdown.php:915
-#: plugins/elementor/widgets/General/Countdown.php:953
-#: plugins/elementor/widgets/General/Countdown.php:1018
-#: plugins/elementor/widgets/General/Countdown.php:1056
+#: plugins/elementor/widgets/General/Countdown.php:555
+#: plugins/elementor/widgets/General/Countdown.php:593
+#: plugins/elementor/widgets/General/Countdown.php:643
+#: plugins/elementor/widgets/General/Countdown.php:708
+#: plugins/elementor/widgets/General/Countdown.php:746
+#: plugins/elementor/widgets/General/Countdown.php:811
+#: plugins/elementor/widgets/General/Countdown.php:849
+#: plugins/elementor/widgets/General/Countdown.php:914
+#: plugins/elementor/widgets/General/Countdown.php:952
+#: plugins/elementor/widgets/General/Countdown.php:1017
+#: plugins/elementor/widgets/General/Countdown.php:1055
 #: plugins/elementor/widgets/General/PostCarousel.php:870
 #: plugins/elementor/widgets/General/ProgressBar.php:459
 #: plugins/elementor/widgets/General/ProgressBar.php:512
@@ -7189,11 +7192,11 @@ msgstr ""
 msgid "Text Shadow"
 msgstr ""
 
-#: plugins/elementor/widgets/General/Countdown.php:564
-#: plugins/elementor/widgets/General/Countdown.php:717
-#: plugins/elementor/widgets/General/Countdown.php:820
-#: plugins/elementor/widgets/General/Countdown.php:923
-#: plugins/elementor/widgets/General/Countdown.php:1026
+#: plugins/elementor/widgets/General/Countdown.php:563
+#: plugins/elementor/widgets/General/Countdown.php:716
+#: plugins/elementor/widgets/General/Countdown.php:819
+#: plugins/elementor/widgets/General/Countdown.php:922
+#: plugins/elementor/widgets/General/Countdown.php:1025
 #: plugins/elementor/widgets/General/LoginForm.php:849
 msgid "Labels"
 msgstr ""
@@ -7555,7 +7558,7 @@ msgstr ""
 
 #: plugins/elementor/widgets/General/FlipBox.php:415
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:129
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:146
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:142
 msgid "Custom"
 msgstr ""
 
@@ -7754,7 +7757,7 @@ msgstr ""
 
 #: plugins/elementor/widgets/General/LoginForm.php:165
 #: plugins/elementor/widgets/General/LoginForm.php:761
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:241
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:254
 msgid "Sub Title"
 msgstr ""
 
@@ -7790,7 +7793,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/SiteLogo.php:200
 #: plugins/elementor/widgets/General/Slider.php:199
 #: plugins/elementor/widgets/General/TeamCarousel.php:252
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:176
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:189
 msgid "https://your-link.com"
 msgstr ""
 
@@ -8426,8 +8429,8 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:906
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1575
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1704
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:958
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1080
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:954
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1076
 msgid "Navigation Dots"
 msgstr ""
 
@@ -8496,7 +8499,7 @@ msgid "Block"
 msgstr ""
 
 #: plugins/elementor/widgets/General/PostCarousel.php:1230
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Inline"
 msgstr ""
 
@@ -8507,14 +8510,14 @@ msgstr ""
 #: plugins/elementor/widgets/General/PricingTable.php:215
 #: plugins/elementor/widgets/General/PricingTable.php:1735
 #: plugins/elementor/widgets/WooCommerce/AddBanner.php:103
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:192
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:205
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:110
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:953
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:318
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:421
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:789
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:127
-#: build/blocks/countdown-timer/index.js:2
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:123
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/cta/index.js:2
 #: build/blocks/customer-reviews/index.js:2
 #: build/blocks/faq-accordion/index.js:2
@@ -8566,7 +8569,6 @@ msgstr ""
 #: plugins/elementor/widgets/General/PostsRevolution.php:557
 #: plugins/elementor/widgets/General/PostsTicker.php:528
 #: plugins/elementor/widgets/General/PostTimeline.php:742
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:304
 msgid "Hover Color"
 msgstr ""
 
@@ -10465,7 +10467,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Testimonial.php:48
 #: plugins/elementor/widgets/General/Testimonial.php:143
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:254
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:120
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:116
 msgid "Testimonial"
 msgstr ""
 
@@ -10478,7 +10480,7 @@ msgstr ""
 
 #: plugins/elementor/widgets/General/Testimonial.php:115
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:152
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:169
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:165
 msgid "Role or company"
 msgstr ""
 
@@ -10656,7 +10658,7 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:167
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:322
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:425
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:131
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:127
 msgid "Style One"
 msgstr ""
 
@@ -10665,7 +10667,7 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:168
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:323
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:426
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:132
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:128
 msgid "Style Two"
 msgstr ""
 
@@ -10688,11 +10690,39 @@ msgstr ""
 msgid "Banner Sub Title"
 msgstr ""
 
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:174
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:166
+msgid "Text Order"
+msgstr ""
+
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:170
+msgid "Subtitle first"
+msgstr ""
+
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:171
+msgid "Title first"
+msgstr ""
+
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:187
 msgid "Button Link"
 msgstr ""
 
-#: plugins/elementor/widgets/WooCommerce/AddBanner.php:330
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:305
+msgid "Text and Border Color"
+msgstr ""
+
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:316
+msgid "Hover Text and Border Color"
+msgstr ""
+
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:329
+msgid "Leave empty to use the theme button colors. With only a text color set, the button shows as an outline."
+msgstr ""
+
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:339
+msgid "Hover Background Color"
+msgstr ""
+
+#: plugins/elementor/widgets/WooCommerce/AddBanner.php:364
 msgid "Add a banner image or a title in the Content panel."
 msgstr ""
 
@@ -10710,45 +10740,45 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:169
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:324
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:427
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:133
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:129
 msgid "Style Three"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:117
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:325
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:134
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:130
 msgid "Style Four"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:125
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:142
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:138
 msgid "Review Type"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:142
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:159
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:155
 msgid "Customer name"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:149
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:492
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:166
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:693
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:162
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:689
 msgid "Designation"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:159
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:176
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:172
 msgid "Client Rating"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:187
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:204
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:200
 msgid "Client Say"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:190
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:207
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:203
 msgid "What the customer said"
 msgstr ""
 
@@ -10757,67 +10787,67 @@ msgid "Option"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:227
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:257
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:253
 msgid "One"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:228
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:258
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:254
 msgid "Two"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:229
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:259
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:255
 msgid "Three"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:230
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:260
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:256
 msgid "Four"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:231
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:261
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:257
 msgid "Five"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:232
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:262
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:258
 msgid "Six"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:233
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:263
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:259
 msgid "Seven"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:234
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:264
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:260
 msgid "Eight"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:235
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:265
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:261
 msgid "Nine"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:236
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:266
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:262
 msgid "Ten"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:246
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:276
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:272
 msgid "No Gutters"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:258
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:288
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:284
 msgid "Space"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:288
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:318
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:314
 msgid "Bottom Space"
 msgstr ""
 
@@ -10826,12 +10856,12 @@ msgid "Area"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:548
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:749
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:745
 msgid "Client say"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/CustomerReview.php:604
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:805
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:801
 #: build/blocks/product-carousel/index.js:2
 #: build/blocks/product-grid/index.js:2
 msgid "Rating"
@@ -10990,7 +11020,7 @@ msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:516
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:599
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:351
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:347
 msgid "Slider Option"
 msgstr ""
 
@@ -11000,45 +11030,45 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:609
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:709
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:752
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:361
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:459
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:500
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:357
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:455
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:496
 msgid "Slider Items"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:541
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:621
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:372
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:368
 msgid "Slider Arrow"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:554
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:631
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:382
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:378
 msgid "Slider dots"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:572
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:646
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:397
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:393
 msgid "Pause on Hover?"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:579
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:653
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:404
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:400
 msgid "Slider autoplay"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:593
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:664
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:415
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:411
 msgid "Autoplay speed"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:605
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:676
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:427
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:423
 msgid "Autoplay animation speed"
 msgstr ""
 
@@ -11048,15 +11078,15 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:688
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:721
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:764
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:439
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:470
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:511
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:435
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:466
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:507
 msgid "Slider item to scroll"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:629
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:700
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:450
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:446
 #: build/blocks/activity-feed/index.js:1
 #: build/blocks/category-grid/index.js:1
 #: build/blocks/countdown-timer/index.js:1
@@ -11097,43 +11127,43 @@ msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:662
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:733
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:481
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:477
 msgid "Tablet Resolution"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:663
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:734
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:482
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:478
 msgid "The resolution to the tablet."
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:672
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:743
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:491
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:487
 msgid "Mobile Phone"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:705
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:776
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:522
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:518
 msgid "Mobile Resolution"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:706
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:777
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:523
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:519
 msgid "The resolution to mobile."
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:718
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1463
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:852
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:848
 msgid "Slider Controller Style"
 msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:740
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1484
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:873
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:869
 msgid "Navigation Arrow"
 msgstr ""
 
@@ -11182,7 +11212,7 @@ msgstr ""
 
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:1256
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1248
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:824
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:820
 msgid "Font Size"
 msgstr ""
 
@@ -11414,19 +11444,19 @@ msgstr ""
 msgid "WooCommerce Testimonial"
 msgstr ""
 
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:227
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:223
 msgid "Slider On"
 msgstr ""
 
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:535
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:531
 msgid "Item"
 msgstr ""
 
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:619
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:615
 msgid "Image Area Border Color"
 msgstr ""
 
-#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1128
+#: plugins/elementor/widgets/WooCommerce/WcTestimonial.php:1124
 msgid "Add testimonials in the Testimonial section to show them here."
 msgstr ""
 
@@ -11440,16 +11470,16 @@ msgstr ""
 msgid "Secs"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:217
+#: plugins/gutenberg/BlockRegistrar.php:223
 msgid "Testimonial navigation"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:218
+#: plugins/gutenberg/BlockRegistrar.php:224
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Previous testimonial"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:219
+#: plugins/gutenberg/BlockRegistrar.php:225
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Next testimonial"
 msgstr ""
@@ -12803,7 +12833,7 @@ msgstr ""
 
 #: build/blocks/activity-feed/index.js:2
 #: build/blocks/category-grid/index.js:2
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/cta/index.js:2
 #: build/blocks/customer-reviews/index.js:2
 #: build/blocks/edd-account-dashboard/index.js:2
@@ -12837,6 +12867,18 @@ msgstr ""
 
 #: build/blocks/activity-feed/index.js:2
 msgid "Could not load preview. The block renders correctly on the frontend."
+msgstr ""
+
+#: build/blocks/category-grid/index.js:2
+#: build/blocks/post-carousel/index.js:2
+#: build/blocks/product-grid/index.js:2
+msgid "Select Categories"
+msgstr ""
+
+#: build/blocks/category-grid/index.js:2
+#: build/blocks/post-carousel/index.js:2
+#: build/blocks/product-grid/index.js:2
+msgid "Hold Ctrl/Cmd to select multiple. Leave empty for all."
 msgstr ""
 
 #: build/blocks/category-grid/index.js:2
@@ -12916,14 +12958,6 @@ msgid "Query"
 msgstr ""
 
 #: build/blocks/category-grid/index.js:2
-msgid "Select Categories"
-msgstr ""
-
-#: build/blocks/category-grid/index.js:2
-msgid "Hold Ctrl/Cmd to select multiple. Leave empty for all."
-msgstr ""
-
-#: build/blocks/category-grid/index.js:2
 msgid "Max Categories"
 msgstr ""
 
@@ -12944,6 +12978,14 @@ msgstr ""
 #: build/blocks/post-carousel/index.js:2
 #: build/blocks/product-grid/index.js:2
 msgid "Image Ratio"
+msgstr ""
+
+#: build/blocks/category-grid/index.js:2
+msgid "Use the newest post's image"
+msgstr ""
+
+#: build/blocks/category-grid/index.js:2
+msgid "Used when a category has no image of its own."
 msgstr ""
 
 #: build/blocks/category-grid/index.js:2
@@ -12982,73 +13024,79 @@ msgstr ""
 msgid "Target Date & Time"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#. translators: %s: site time zone, e.g. Europe/London or UTC+5:30.
+#: build/blocks/countdown-timer/index.js:3
+#, js-format
+msgid "Site time zone: %s. Every visitor sees the countdown end at the same moment. Change it in Settings > General."
+msgstr ""
+
+#: build/blocks/countdown-timer/index.js:3
 msgid "Expiry Message"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Shown when the countdown reaches zero."
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Display Layout"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/posts-ticker/index.js:2
 msgid "Separator Style"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Colon (:)"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Dot (·)"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Show Days"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Show Hours"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Show Minutes"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Show Seconds"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/login-form/index.js:2
 msgid "Colours left empty follow your theme, in light and dark mode."
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/stats-counter/index.js:2
 msgid "Number Color"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 #: build/blocks/login-form/index.js:2
 #: build/blocks/progress-bar/index.js:2
 #: build/blocks/stats-counter/index.js:2
 msgid "Label Color"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Box Background"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Box Border Color"
 msgstr ""
 
-#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/countdown-timer/index.js:3
 msgid "Set a target date in the block settings to activate the countdown."
 msgstr ""
 
@@ -13212,6 +13260,10 @@ msgid "The tab shown when the page first loads."
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/index.js:2
+msgid "Show Free Plugins tab"
+msgstr ""
+
+#: build/blocks/edd-account-dashboard/index.js:2
 msgid "Show Support Link"
 msgstr ""
 
@@ -13228,7 +13280,7 @@ msgid "Support URL"
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/index.js:2
-msgid "Full URL to your support portal or helpdesk."
+msgid "Full URL to your support portal or helpdesk. Leave empty to hide the link."
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/index.js:2
@@ -14103,6 +14155,10 @@ msgid "Could not load portfolio preview. The block will render correctly on the 
 msgstr ""
 
 #: build/blocks/post-carousel/index.js:2
+msgid "This post type has no categories."
+msgstr ""
+
+#: build/blocks/post-carousel/index.js:2
 #: build/blocks/product-grid/index.js:2
 msgid "Menu Order"
 msgstr ""
@@ -14756,7 +14812,7 @@ msgstr ""
 
 #: build/blocks/activity-feed/block.json
 msgctxt "block description"
-msgid "Premium BuddyPress activity stream with card layout, type icons, human-readable timestamps, and interaction counts."
+msgid "Shows recent BuddyPress activity as cards, a timeline or a compact list."
 msgstr ""
 
 #: build/blocks/activity-feed/block.json
@@ -14875,7 +14931,7 @@ msgstr ""
 
 #: build/blocks/category-grid/block.json
 msgctxt "block description"
-msgid "Display WordPress categories in a customizable grid layout with images, post counts, and hover effects."
+msgid "Shows post categories as a grid of cards with a letter or image, post count and a link to each category."
 msgstr ""
 
 #: build/blocks/category-grid/block.json
@@ -15563,7 +15619,7 @@ msgstr ""
 
 #: build/blocks/post-carousel/block.json
 msgctxt "block description"
-msgid "Display WordPress posts in a carousel, slider, or grid with category filter and flexible card design."
+msgid "Shows posts from the categories you choose, as a carousel, slider or grid."
 msgstr ""
 
 #: build/blocks/post-carousel/block.json
@@ -15705,7 +15761,7 @@ msgstr ""
 
 #: build/blocks/product-grid/block.json
 msgctxt "block description"
-msgid "Display WooCommerce products in a responsive CSS Grid with category filter, sale badge, star rating, and add-to-cart button."
+msgid "Shows WooCommerce products from the categories you choose in a grid, with sale badge, star rating and add-to-cart button."
 msgstr ""
 
 #: build/blocks/progress-bar/block.json

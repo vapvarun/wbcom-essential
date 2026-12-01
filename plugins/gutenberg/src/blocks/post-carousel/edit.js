@@ -24,6 +24,7 @@ import {
 	BoxShadowControl,
 	BorderRadiusControl,
 	DeviceVisibility,
+	TermSelect,
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
@@ -88,6 +89,22 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			.map( ( t ) => ( { label: t.name, value: t.slug } ) );
 	}, [] );
 
+	// The post type's category taxonomy, same rule as wbcom_essential_category_taxonomy() in PHP:
+	// a hierarchical taxonomy with 'cat' in its name first, else the first hierarchical one. null while loading.
+	const categoryTaxonomy = useSelect(
+		( select ) => {
+			// context=view: the default edit context answers 403 for a post type with no taxonomies.
+			const taxonomies = select( 'core' ).getEntityRecords( 'root', 'taxonomy', { type: postType, per_page: -1, context: 'view' } );
+			if ( ! taxonomies ) {
+				return null;
+			}
+			const hierarchical = taxonomies.filter( ( t ) => t.hierarchical );
+			const found = hierarchical.find( ( t ) => t.slug.includes( 'cat' ) ) || hierarchical[ 0 ];
+			return found ? found.slug : '';
+		},
+		[ postType ]
+	);
+
 	const blockProps = useBlockProps( {
 		className: `wbe-block-${ uniqueId } wbe-post-carousel-editor`,
 		// Slides per view for the editor preview (editor.css); Swiper only runs on the front end.
@@ -106,8 +123,20 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						label={ __( 'Post Type', 'wbcom-essential' ) }
 						value={ postType }
 						options={ postTypes }
-						onChange={ ( val ) => setAttributes( { postType: val } ) }
+						onChange={ ( val ) => setAttributes( { postType: val, categories: [] } ) }
 					/>
+					{ categoryTaxonomy && (
+						<TermSelect
+							taxonomy={ categoryTaxonomy }
+							value={ categories }
+							onChange={ ( ids ) => setAttributes( { categories: ids } ) }
+						/>
+					) }
+					{ '' === categoryTaxonomy && (
+						<p className="components-base-control__help">
+							{ __( 'This post type has no categories.', 'wbcom-essential' ) }
+						</p>
+					) }
 					<RangeControl
 						label={ __( 'Posts Per Page', 'wbcom-essential' ) }
 						value={ postsPerPage }

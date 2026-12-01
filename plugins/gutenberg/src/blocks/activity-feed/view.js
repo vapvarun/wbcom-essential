@@ -131,7 +131,11 @@
 		if ( cfg.showAction && titleHtml ) {
 			// Title HTML is sanitized by BP REST API (wp_kses).
 			const titleP = document.createElement( 'p' );
-			setTrustedBPContent( titleP, titleHtml );
+			setTrustedBPContent( titleP, item.user_id ? titleHtml : titleHtml.trim() );
+			// The member who posted was deleted: the action reads " posted an update" with no name.
+			if ( ! item.user_id ) {
+				titleP.prepend( el( 'strong', null, cfg.i18n.unknownAuthor ), ' ' );
+			}
 			header.appendChild( titleP );
 		}
 		if ( cfg.showTime ) {
@@ -296,6 +300,7 @@
 				.then( function ( items ) {
 					if ( page === 1 ) {
 						listEl.textContent = '';
+						listEl.removeAttribute( 'aria-busy' );
 					} else {
 						const oldBtn = listEl.querySelector( '.wbe-af__load-more-wrap' );
 						if ( oldBtn ) {
@@ -330,6 +335,7 @@
 				.catch( function () {
 					if ( page === 1 ) {
 						listEl.textContent = '';
+						listEl.removeAttribute( 'aria-busy' );
 						const empty = el( 'div', 'wbe-af__empty' );
 						empty.appendChild( el( 'p', null, cfg.i18n.empty ) );
 						listEl.appendChild( empty );

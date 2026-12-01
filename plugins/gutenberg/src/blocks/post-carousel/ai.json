@@ -18,7 +18,7 @@
 	],
 	"limits": [
 		"Up to 24 posts",
-		"Category selection works only when postType is post; there is no filter for visitors",
+		"Categories come from the post type's own category taxonomy (category, product_cat...); a post type without one shows all its posts; there is no filter for visitors",
 		"Grid mode has up to 4 columns"
 	]
 }

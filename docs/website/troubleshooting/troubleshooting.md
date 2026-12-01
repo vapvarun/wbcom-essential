@@ -24,7 +24,7 @@ Find your problem below. Each item lists the cause and the fix.
 1. BuddyPress widgets need BuddyPress active.
 2. Groups Grid, Groups Lists and Group Carousel also need the User Groups component. Enable it at **Settings > BuddyPress > Components**.
 3. Forums and Forums Activity need bbPress.
-4. WooCommerce widgets need WooCommerce.
+4. Product Tab and Universal Product need WooCommerce.
 5. Header Notification Area needs the Reign theme.
 
 ## A block shows "BuddyPress is required" or "WooCommerce plugin is required"
@@ -94,7 +94,7 @@ Find your problem below. Each item lists the cause and the fix.
 **Fix:**
 
 1. Confirm WooCommerce is active and has published products.
-2. Check the category filter in the block settings.
+2. For Product Grid, check **Select Categories** in the block settings. Leave it empty to show all products.
 3. For Customer Reviews, confirm approved product reviews exist.
 
 ## A product is missing from Product Grid or Product Carousel

@@ -20,7 +20,7 @@
 	"limits": [
 		"Needs BuddyPress with the Activity component active",
 		"Shows 1 to 50 items per load; visitors fetch more with a Load More button",
-		"Items load in the browser from the BuddyPress REST API after the page loads",
+		"Items load in the browser from the BuddyPress REST API after the page loads; placeholder cards hold the space until then",
 		"Liking and commenting work only for logged-in visitors"
 	]
 }

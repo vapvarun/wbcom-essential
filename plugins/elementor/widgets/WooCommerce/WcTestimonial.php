@@ -76,10 +76,6 @@ class WcTestimonial extends \Elementor\Widget_Base {
 	public function get_style_depends() {
 		return array(
 			'wbe-swiper',
-			'elementor-icons-shared-0-css',
-			'elementor-icons-fa-brands',
-			'elementor-icons-fa-regular',
-			'elementor-icons-fa-solid',
 			'wb-wc-testimonial',
 			'wbcom-widgets',
 		);
@@ -106,7 +102,7 @@ class WcTestimonial extends \Elementor\Widget_Base {
 	 * Get keywords.
 	 */
 	public function get_keywords() {
-		return array( 'review', 'testimonial', 'product review', 'customer review', 'client say' );
+		return array( 'review', 'testimonial', 'customer review', 'client say', 'woocommerce' );
 	}
 
 	/**
@@ -177,7 +173,7 @@ class WcTestimonial extends \Elementor\Widget_Base {
 					'type'  => Controls_Manager::NUMBER,
 					'min'   => 1,
 					'max'   => 5,
-					'step'  => 1,
+					'step'  => 0.5,
 				)
 			);
 
@@ -1333,18 +1329,20 @@ class WcTestimonial extends \Elementor\Widget_Base {
 
 	public function ratting( $ratting_num ) {
 		if ( ! empty( $ratting_num ) ) {
-			$rating          = $ratting_num;
-			$rating_whole    = floor( $ratting_num );
+			$rating          = (float) $ratting_num;
+			$rating_whole    = floor( $rating );
 			$rating_fraction = $rating - $rating_whole;
-			$ratting_html    = '<div class="wb-client-rating"><ul>';
+			/* translators: %s: star rating, for example 4.5. */
+			$label        = sprintf( __( 'Rated %s out of 5', 'wbcom-essential' ), number_format_i18n( $rating, $rating_fraction ? 1 : 0 ) );
+			$ratting_html = '<div class="wb-client-rating" role="img" aria-label="' . esc_attr( $label ) . '"><ul>';
 			for ( $i = 1; $i <= 5; $i++ ) {
 				if ( $i <= $rating_whole ) {
-					$ratting_html .= '<li><i class="fas fa-star"></i></li>';
-				} elseif ( $rating_fraction != 0 ) {
-					$ratting_html   .= '<li><i class="fas fa-star-half-alt"></i></li>';
+					$ratting_html .= '<li><i class="wbe-star wbe-star--full"></i></li>';
+				} elseif ( $rating_fraction > 0 ) {
+					$ratting_html   .= '<li><i class="wbe-star wbe-star--half"></i></li>';
 					$rating_fraction = 0;
 				} else {
-					$ratting_html .= '<li><i class="far fa-star"></i></li>';
+					$ratting_html .= '<li><i class="wbe-star wbe-star--empty"></i></li>';
 				}
 			}
 			$ratting_html .= '</ul></div>';

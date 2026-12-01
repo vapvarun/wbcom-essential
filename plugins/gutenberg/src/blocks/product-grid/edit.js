@@ -23,6 +23,7 @@ import {
 	BoxShadowControl,
 	BorderRadiusControl,
 	DeviceVisibility,
+	TermSelect,
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
@@ -34,6 +35,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		columnsTablet,
 		columnsMobile,
 		postsPerPage,
+		categories,
 		orderBy,
 		order,
 		showImage,
@@ -85,6 +87,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					title={ __( 'Query Settings', 'wbcom-essential' ) }
 					initialOpen={ true }
 				>
+					<TermSelect
+						taxonomy="product_cat"
+						value={ categories }
+						onChange={ ( ids ) => setAttributes( { categories: ids } ) }
+					/>
 					<RangeControl
 						label={ __( 'Products Per Page', 'wbcom-essential' ) }
 						value={ postsPerPage }

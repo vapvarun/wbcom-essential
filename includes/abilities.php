@@ -393,16 +393,16 @@ function wbcom_essential_ai_escape( $context, $value ) {
 	$attr  = static function ( $v ) use ( $amp ) {
 		return str_replace( array( '"', '<', '>' ), array( '&quot;', '&lt;', '&gt;' ), $amp( $v ) );
 	};
-	$json  = static function ( $v ) {
-		return substr( (string) wp_json_encode( $v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS ), 1, -1 );
+	$json  = static function ( $v, $flags = 0 ) {
+		return substr( (string) wp_json_encode( $v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS | $flags ), 1, -1 );
 	};
 	switch ( $context ) {
 		case 'text':
 			return str_replace( '<', '&lt;', $amp( $value ) );
 		case 'attr':
 			return $attr( $value );
-		case 'json':
-			return $json( $value );
+		case 'json': // In a script element: save() escapes <, > and & as \u003C \u003E \u0026.
+			return $json( $value, JSON_HEX_TAG | JSON_HEX_AMP );
 		case 'jsonattr':
 			return $attr( $json( $value ) );
 		case 'initial':
@@ -419,7 +419,7 @@ function wbcom_essential_ai_escape( $context, $value ) {
  * @param array<string, mixed> $variant Variant from the catalog.
  * @param array<string, mixed> $content Slot path => plain text.
  * @param array<int, string>   $notes   Notes for the caller, appended to.
- * @return string|WP_Error Serialized block.
+ * @return string Serialized block.
  */
 function wbcom_essential_ai_fill_variant( $name, $variant, $content, &$notes ) {
 	$markup = (string) $variant['markup'];
@@ -440,11 +440,6 @@ function wbcom_essential_ai_fill_variant( $name, $variant, $content, &$notes ) {
 			$value = '' === $value ? $slot['default'] : $value;
 		} elseif ( '' === $value ) {
 			$value = $slot['default']; // An empty slot would change the markup save() writes (buttons disappear).
-		}
-		// JSON in a script element (FAQ schema) is written unescaped by save(); a "<" there could end the script.
-		if ( false !== strpos( (string) $value, '<' ) && false !== strpos( $markup, '{{' . $path . '|json}}' ) ) {
-			/* translators: %s: slot path. */
-			return new WP_Error( 'unsafe_text', sprintf( __( 'Text for "%s" cannot contain "<": it is also written into the page\'s structured data.', 'wbcom-essential' ), $path ) );
 		}
 		$stored[ $path ] = empty( $slot['html'] ) ? $value : wbcom_essential_ai_escape( 'text', $value );
 	}
@@ -571,12 +566,7 @@ function wbcom_essential_ability_compose_page( $input = array() ) {
 				if ( ! empty( $section['attributes'] ) ) {
 					$section_notes[] = __( 'Attributes are ignored on static blocks; the variant sets the design.', 'wbcom-essential' );
 				}
-				$block = wbcom_essential_ai_fill_variant( $name, $variants[ $variant ], (array) ( $section['content'] ?? array() ), $section_notes );
-				if ( is_wp_error( $block ) ) {
-					$reason = $block->get_error_message();
-				} else {
-					$blocks[] = $block;
-				}
+				$blocks[] = wbcom_essential_ai_fill_variant( $name, $variants[ $variant ], (array) ( $section['content'] ?? array() ), $section_notes );
 			}
 		} elseif ( isset( $section['variant'] ) ) {
 			$reason = __( 'Dynamic blocks have no variants; pass attributes instead.', 'wbcom-essential' );

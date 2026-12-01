@@ -3,7 +3,7 @@
     "blocks": {
         "wbcom-essential/activity-feed": {
             "title": "Activity Feed",
-            "description": "Premium BuddyPress activity stream with card layout, type icons, human-readable timestamps, and interaction counts.",
+            "description": "Shows recent BuddyPress activity as cards, a timeline or a compact list.",
             "category": "essential-buddypress",
             "requires": [
                 "buddypress"
@@ -30,7 +30,7 @@
             "limits": [
                 "Needs BuddyPress with the Activity component active",
                 "Shows 1 to 50 items per load; visitors fetch more with a Load More button",
-                "Items load in the browser from the BuddyPress REST API after the page loads",
+                "Items load in the browser from the BuddyPress REST API after the page loads; placeholder cards hold the space until then",
                 "Liking and commenting work only for logged-in visitors"
             ],
             "attributes": {
@@ -234,7 +234,7 @@
         },
         "wbcom-essential/category-grid": {
             "title": "Category Grid",
-            "description": "Display WordPress categories in a customizable grid layout with images, post counts, and hover effects.",
+            "description": "Shows post categories as a grid of cards with a letter or image, post count and a link to each category.",
             "category": "essential-blog",
             "requires": [],
             "render": "dynamic",
@@ -257,7 +257,7 @@
             "limits": [
                 "Post categories only; other taxonomies are not supported",
                 "Up to 24 categories",
-                "The image comes from a thumbnail_id term meta that WordPress core does not set; without another plugin or theme setting it, cards have no image"
+                "The image comes from a thumbnail_id term meta that WordPress core does not set; with useLatestPostImage on, a category without one shows its newest post's featured image, otherwise a letter"
             ],
             "attributes": {
                 "useThemeColors": {
@@ -291,6 +291,10 @@
                 "showPostCount": {
                     "type": "boolean",
                     "default": true
+                },
+                "useLatestPostImage": {
+                    "type": "boolean",
+                    "default": false
                 },
                 "showImage": {
                     "type": "boolean",
@@ -1192,7 +1196,7 @@
                 "Needs Easy Digital Downloads",
                 "Logged-out visitors see a login form instead of the dashboard",
                 "The Licenses tab appears only with EDD Software Licensing, and the Subscriptions tab only with EDD Recurring Payments",
-                "The support button URL defaults to the Wbcom Designs support page; change supportUrl on other sites"
+                "The support link shows only when supportUrl is set; showFreePlugins hides the Free Plugins tab"
             ],
             "attributes": {
                 "showSupport": {
@@ -1213,7 +1217,11 @@
                 },
                 "supportUrl": {
                     "type": "string",
-                    "default": "https://wbcomdesigns.com/support/#submit-ticket-section"
+                    "default": ""
+                },
+                "showFreePlugins": {
+                    "type": "boolean",
+                    "default": true
                 },
                 "supportLabel": {
                     "type": "string",
@@ -5160,7 +5168,7 @@
         },
         "wbcom-essential/post-carousel": {
             "title": "Post Carousel",
-            "description": "Display WordPress posts in a carousel, slider, or grid with category filter and flexible card design.",
+            "description": "Shows posts from the categories you choose, as a carousel, slider or grid.",
             "category": "essential-blog",
             "requires": [],
             "render": "dynamic",
@@ -5183,7 +5191,7 @@
             ],
             "limits": [
                 "Up to 24 posts",
-                "Category selection works only when postType is post; there is no filter for visitors",
+                "Categories come from the post type's own category taxonomy (category, product_cat...); a post type without one shows all its posts; there is no filter for visitors",
                 "Grid mode has up to 4 columns"
             ],
             "attributes": {
@@ -6557,7 +6565,7 @@
         },
         "wbcom-essential/product-grid": {
             "title": "Product Grid",
-            "description": "Display WooCommerce products in a responsive CSS Grid with category filter, sale badge, star rating, and add-to-cart button.",
+            "description": "Shows WooCommerce products from the categories you choose in a grid, with sale badge, star rating and add-to-cart button.",
             "category": "essential-woocommerce",
             "requires": [
                 "woocommerce"
@@ -54925,7 +54933,7 @@
                 "wbcom-essential/countdown-timer"
             ],
             "limits": [
-                "One fixed due date; the count runs in the visitor's browser and timezone"
+                "One fixed due date; counts to the date in the site time zone, so every visitor sees the same end"
             ],
             "controls": {
                 "due_date": {
@@ -66566,12 +66574,10 @@
                 "adds",
                 "adds banner"
             ],
-            "requires": [
-                "woocommerce"
-            ],
+            "requires": [],
             "purpose": "Shows an image banner with a title, subtitle and one button, for promoting a sale or collection.",
             "use_when": [
-                "A shop page in Elementor should advertise a sale or collection next to products"
+                "An Elementor page should promote a sale, collection, course or event with an image and one button"
             ],
             "avoid_when": [
                 "The page is built in the block editor; use the wbcom-essential/promo-banner block"
@@ -66586,8 +66592,9 @@
                 "wbcom-countdown"
             ],
             "limits": [
-                "Registered only when WooCommerce is active, though the content is typed in and does not read store data",
-                "One button"
+                "Content is typed in by hand and does not read store data",
+                "One button, in the theme button colours unless the Style tab sets its own",
+                "Subtitle shows above the title by default; Text Order can put the title first"
             ],
             "controls": {
                 "banner_layout": {
@@ -66672,6 +66679,17 @@
                     "section": "banner-conent",
                     "label": "Banner Sub Title",
                     "default": ""
+                },
+                "text_order": {
+                    "type": "select",
+                    "tab": "content",
+                    "section": "banner-conent",
+                    "label": "Text Order",
+                    "default": "subtitle",
+                    "options": {
+                        "subtitle": "Subtitle first",
+                        "title": "Title first"
+                    }
                 },
                 "buttontxt": {
                     "type": "text",
@@ -66978,15 +66996,29 @@
                     "type": "color",
                     "tab": "style",
                     "section": "banner-style-section",
-                    "label": "Color",
-                    "default": "#404040"
+                    "label": "Text and Border Color",
+                    "default": ""
                 },
                 "button_hover_color": {
                     "type": "color",
                     "tab": "style",
                     "section": "banner-style-section",
-                    "label": "Hover Color",
-                    "default": "#404040"
+                    "label": "Hover Text and Border Color",
+                    "default": ""
+                },
+                "button_bg_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "banner-style-section",
+                    "label": "Background Color",
+                    "default": ""
+                },
+                "button_hover_bg_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "banner-style-section",
+                    "label": "Hover Background Color",
+                    "default": ""
                 },
                 "button_typography_typography": {
                     "type": "popover_toggle",
@@ -67130,16 +67162,14 @@
             "keywords": [
                 "review",
                 "testimonial",
-                "product review",
                 "customer review",
-                "client say"
-            ],
-            "requires": [
+                "client say",
                 "woocommerce"
             ],
+            "requires": [],
             "purpose": "Shows hand-written customer quotes with name, role, star rating and photo in one of four layouts, as a grid or slider.",
             "use_when": [
-                "A shop page in Elementor should show customer praise with star ratings"
+                "An Elementor page should show customer or client praise with star ratings"
             ],
             "avoid_when": [
                 "The quotes should be real WooCommerce product reviews; use the wbcom-essential/customer-reviews block"
@@ -67153,7 +67183,7 @@
                 "wbcom-customer-review"
             ],
             "limits": [
-                "Registered only when WooCommerce is active, but quotes are typed in by hand, not read from store reviews"
+                "Quotes and ratings are typed in by hand, not read from store reviews"
             ],
             "controls": {
                 "testimonial_layout": {
@@ -68276,15 +68306,13 @@
             "keywords": [
                 "review",
                 "customer",
-                "product review",
-                "customer review"
-            ],
-            "requires": [
+                "customer review",
                 "woocommerce"
             ],
+            "requires": [],
             "purpose": "Shows hand-written customer reviews with name, role, star rating and photo in a grid, in one of four layouts.",
             "use_when": [
-                "A shop page in Elementor should show a static set of reviews"
+                "An Elementor page should show a fixed set of customer reviews with star ratings"
             ],
             "avoid_when": [
                 "The reviews should come from WooCommerce product reviews; use the wbcom-essential/customer-reviews block",
@@ -68299,7 +68327,7 @@
                 "wbcom-wc-testimonial"
             ],
             "limits": [
-                "Registered only when WooCommerce is active, but reviews are typed in by hand, not read from the store",
+                "Reviews and ratings are typed in by hand, not read from the store",
                 "Grid only, no slider"
             ],
             "controls": {

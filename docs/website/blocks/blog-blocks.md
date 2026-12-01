@@ -35,6 +35,7 @@ Your WordPress categories in a grid, with an image, name, post count and hover e
 | Display Options | Show Post Count | Shows the number of posts on each card. | On |
 | Display Options | Show Image | Shows the category image. Turn it off for compact text tiles (name and post count) in the theme's card colours. | On |
 | Display Options | Image Ratio | Square (1:1), Portrait (3:4), Landscape (4:3) or Wide (16:9). | Portrait (3:4) |
+| Display Options | Use the newest post's image | Shown when Show Image is on. A category with no image of its own uses the featured image of its newest post that has one. | Off |
 | Color Settings | Use Theme Colors | Takes card colors from your theme palette instead of the custom colors below. | Off |
 | Color Settings | Card Background | Card background. Shown when Use Theme Colors is off. | Blank |
 | Color Settings | Category Name | Color of the name. Shown when Use Theme Colors is off. | Blank |
@@ -44,7 +45,7 @@ Your WordPress categories in a grid, with an image, name, post count and hover e
 
 ### Tips
 
-- The card image is read from a thumbnail saved on the category. Standard post categories have no image field. Their cards show no picture unless another plugin or your own code adds one.
+- The card image is read from a thumbnail saved on the category. Standard post categories have no image field. Their cards show no picture unless another plugin or your own code adds one, or you turn on **Use the newest post's image**.
 - The block says "No categories found" if no category matches.
 - A category without an image shows a faint capital letter of its name behind the name. With Use Theme Colors on, that letter and the card use your theme accent color.
 
@@ -54,7 +55,7 @@ Your WordPress categories in a grid, with an image, name, post count and hover e
 
 ## Post Carousel
 
-Your posts as a carousel, a one-at-a-time slider or a plain grid, with cards you can style.
+Posts from the categories you choose, as a carousel, a one-at-a-time slider or a plain grid, with cards you can style.
 
 **What it is for:** Use it to show your latest posts as a slider on your home page or any page.
 
@@ -68,7 +69,8 @@ Your posts as a carousel, a one-at-a-time slider or a plain grid, with cards you
 
 | Panel | Setting | What it does | Default |
 |-------|---------|--------------|---------|
-| Query Settings | Post Type | The post type to list. | Post |
+| Query Settings | Post Type | The post type to list. Changing it clears the categories you picked. | Post |
+| Query Settings | Select Categories | Shows posts from the categories you pick. The list matches the post type: blog categories for posts, product categories for products, course categories for courses. Hold Ctrl (Cmd on a Mac) to pick more than one. Leave empty for all. | All |
 | Query Settings | Posts Per Page | How many posts to show. | 6 |
 | Query Settings | Order By | Date, Title, Modified, Menu Order, Random or Comment Count. | Date |
 | Query Settings | Order | Descending (newest first) or Ascending (oldest first). | Descending |
@@ -93,6 +95,9 @@ Your posts as a carousel, a one-at-a-time slider or a plain grid, with cards you
 ### Tips
 
 - The block says "No posts found" if no post matches.
+- A post type without categories, such as Pages, shows "This post type has no categories." in place of the list.
+- Select Categories sets which posts appear. Visitors do not get a category filter on the page.
+
 ## Posts Ticker
 
 A horizontal news ticker that scrolls your latest post titles, with a label at the start.
@@ -136,7 +141,7 @@ View the page. You see your categories or posts as cards, or a news bar that scr
 
 ### Why do my category cards have no picture?
 
-Standard post categories have no image field. Another plugin or your own code must add one.
+Standard post categories have no image field. Turn on **Use the newest post's image** to show the featured image of each category's newest post. A category image added by another plugin or your own code always comes first.
 
 ### Can the Post Carousel show a plain grid?
 

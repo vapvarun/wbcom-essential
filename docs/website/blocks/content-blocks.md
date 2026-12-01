@@ -182,6 +182,10 @@ View the page. Questions open and close, tabs switch when clicked, the portfolio
 
 Yes. **Enable FAQ Schema (JSON-LD)** is on by default and tells search engines about your questions. If a page has several FAQ Accordion blocks, all their questions go into one FAQPage in the page footer. If a Yoast or Rank Math FAQ block is on the same page, Wbcom Essential prints none, so the page never carries two.
 
+### Can a question or answer contain code?
+
+Yes. Questions and answers can hold any text, including code samples such as `</script>`. The page and the search data stay intact.
+
 ### What does a logged-in member see in the Login Form?
 
 Whatever you choose in **When logged in**: nothing, a message or a member card.

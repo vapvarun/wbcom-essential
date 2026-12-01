@@ -19,6 +19,6 @@
 		"Needs Easy Digital Downloads",
 		"Logged-out visitors see a login form instead of the dashboard",
 		"The Licenses tab appears only with EDD Software Licensing, and the Subscriptions tab only with EDD Recurring Payments",
-		"The support button URL defaults to the Wbcom Designs support page; change supportUrl on other sites"
+		"The support link shows only when supportUrl is set; showFreePlugins hides the Free Plugins tab"
 	]
 }

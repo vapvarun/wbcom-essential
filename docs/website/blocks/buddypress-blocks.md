@@ -48,6 +48,8 @@ A BuddyPress activity stream with cards, type icons, relative timestamps and int
 
 - The block says "No activity to show yet" if there is no activity to show.
 - The feed includes a Load More button for older items.
+- While the feed loads, visitors see grey placeholder cards in its place, so the page does not jump when the activity appears.
+- An activity whose member account has been deleted shows "Someone" as the author.
 
 ## Group Carousel
 

@@ -1569,11 +1569,42 @@ span.wbcom-tip,
     margin: 35px 0;
 }
 
+/* A real button in the theme's button colours; the Style tab colours override them. */
 .wbcom-banner .banner_button {
-    border-bottom: 1px solid #000;
-    font-size: 12px;
+    background: var(--wbcom-button-bg, var(--wp--preset--color--contrast, var(--wbe-color-accent, #0073aa)));
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--wbcom-button-color, var(--wp--preset--color--base, #fff));
+    display: inline-block;
     font-weight: 600;
-    text-transform: uppercase;
+    line-height: 1.2;
+    padding: 12px 24px;
+    text-decoration: none;
+}
+
+.wbcom-banner .banner_button:hover,
+.wbcom-banner .banner_button:focus-visible {
+    background: var(--wbcom-color-primary-hover, var(--wbcom-button-bg, var(--wp--preset--color--contrast, var(--wbe-color-accent, #0073aa))));
+    text-decoration: none;
+}
+
+.wbcom-banner .banner_button:focus-visible {
+    outline: 2px solid var(--wbcom-color-primary, var(--wbe-color-accent, #0073aa));
+    outline-offset: 2px;
+}
+
+.wbcom-banner--btn-outline .banner_button,
+.wbcom-banner--btn-outline .banner_button:hover,
+.wbcom-banner--btn-outline .banner_button:focus-visible {
+    background: transparent;
+}
+
+.wbcom-banner--title-first .banner_title {
+    margin: 0 0 12px;
+}
+
+.wbcom-banner--title-first .banner_subtitle {
+    margin: 0 0 35px;
 }
 
 .wbcom-content-align-right .wbcom-banner-img {
@@ -2462,3 +2493,29 @@ span.wbcom-tip,
 
 /* Large Mobile :480px. */
 @media only screen and (min-width: 480px) and (max-width: 767px) {}
+/* Rating stars (WooCommerce Testimonial, Customer Review): drawn with a mask in the text colour, so the
+   widgets' Color and Size controls apply and no icon font is needed. */
+.wbe-star {
+    --wbe-star-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'/%3E%3C/svg%3E");
+    background: currentColor;
+    display: inline-block;
+    height: 1em;
+    vertical-align: middle;
+    width: 1em;
+    -webkit-mask: var(--wbe-star-full) center / contain no-repeat;
+    mask: var(--wbe-star-full) center / contain no-repeat;
+}
+
+.wbe-star--empty {
+    --wbe-star-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 16.77l-5.2 2.74.99-5.79-4.21-4.1 5.82-.85z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.wbe-star--half {
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    background: linear-gradient(90deg, currentColor 50%, color-mix(in srgb, currentColor 25%, transparent) 50%);
+}
+
+[dir="rtl"] .wbe-star--half {
+    background: linear-gradient(270deg, currentColor 50%, transparent 50%);
+    background: linear-gradient(270deg, currentColor 50%, color-mix(in srgb, currentColor 25%, transparent) 50%);
+}

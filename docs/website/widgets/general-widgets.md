@@ -60,7 +60,7 @@ Use it for a countdown timer (days, hours, minutes, seconds) to a sale, launch o
 
 | Setting | What it does |
 |---------|--------------|
-| Due Date | The date and time the countdown runs to. |
+| Due Date | The date and time the countdown runs to, in your site's time zone (**Settings > General > Timezone**). Every visitor sees it end at the same moment, wherever they are. |
 | Days, Hours, Minutes, Seconds | Show or hide each unit and edit its label. |
 | Message After Expire | Text shown when the countdown ends. |
 

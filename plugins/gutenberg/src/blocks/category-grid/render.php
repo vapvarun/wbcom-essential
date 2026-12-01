@@ -28,6 +28,7 @@ $exclude_empty       = isset( $attributes['excludeEmpty'] ) ? (bool) $attributes
 $max_categories      = isset( $attributes['maxCategories'] ) ? absint( $attributes['maxCategories'] ) : 8;
 $show_post_count     = isset( $attributes['showPostCount'] ) ? (bool) $attributes['showPostCount'] : true;
 $show_image          = isset( $attributes['showImage'] ) ? (bool) $attributes['showImage'] : true;
+$use_latest_image    = ! empty( $attributes['useLatestPostImage'] );
 $image_ratio         = isset( $attributes['imageRatio'] ) ? sanitize_text_field( $attributes['imageRatio'] ) : '0.75';
 $gap                 = isset( $attributes['gap'] ) ? absint( $attributes['gap'] ) : 24;
 $card_border_radius  = isset( $attributes['cardBorderRadius'] ) ? absint( $attributes['cardBorderRadius'] ) : 12;
@@ -109,6 +110,19 @@ $wrapper_attributes = get_block_wrapper_attributes(
 			$cat_name     = esc_html( $category->name );
 			$cat_count    = absint( $category->count );
 			$thumbnail_id = get_term_meta( $category->term_id, 'thumbnail_id', true );
+			if ( $show_image && empty( $thumbnail_id ) && $use_latest_image ) {
+				// shortcut: one small query per category (max 24), add a transient if this shows in profiling.
+				$latest       = get_posts(
+					array(
+						'cat'            => $category->term_id,
+						'posts_per_page' => 1,
+						'fields'         => 'ids',
+						'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Newest post that has a featured image.
+						'no_found_rows'  => true,
+					)
+				);
+				$thumbnail_id = $latest ? get_post_thumbnail_id( $latest[0] ) : 0;
+			}
 			$has_image    = $show_image && ! empty( $thumbnail_id );
 
 			// Generate a consistent hue from category ID for placeholder.

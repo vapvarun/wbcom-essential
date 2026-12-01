@@ -8,7 +8,6 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Text_Shadow;
-use Elementor\Utils;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -110,8 +109,8 @@ class Countdown extends \Elementor\Widget_Base {
 			'due_date',
 			array(
 				'label'       => esc_html__( 'Due Date', 'wbcom-essential' ),
-				/* translators: %s: Timezone string */
-				'description' => sprintf( esc_html__( 'Date set according to your timezone: %s.', 'wbcom-essential' ), Utils::get_timezone_string() ),
+				/* translators: %s: site time zone, for example UTC or Asia/Kolkata. */
+				'description' => sprintf( esc_html__( 'Counts down to this date and time in the site time zone (%s). Change it in Settings > General.', 'wbcom-essential' ), wp_timezone_string() ),
 				'default'     => gmdate( 'Y-m-d H:i', strtotime( '+1 month' ) + ( get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ) ),
 				'type'        => \Elementor\Controls_Manager::DATE_TIME,
 			)
@@ -1072,8 +1071,13 @@ class Countdown extends \Elementor\Widget_Base {
 	 */
 	protected function render() {
 		$settings = $this->get_settings_for_display();
+		// The saved date is site wall-clock time; with its offset every visitor counts to the same moment.
+		$due_date = wbcom_essential_site_datetime_to_iso( $settings['due_date'] );
+		if ( '' === $due_date ) {
+			$due_date = $settings['due_date'];
+		}
 		?>
-		<div class="wbcom-countdown <?php echo esc_attr( $settings['content_layout'] ); ?>" data-duedate="<?php echo esc_attr( $settings['due_date'] ); ?>">
+		<div class="wbcom-countdown <?php echo esc_attr( $settings['content_layout'] ); ?>" data-duedate="<?php echo esc_attr( $due_date ); ?>">
 			<?php if ( $settings['days_switcher'] ) { ?>
 			<div class="wbcom-countdown-days">
 				<span class="wbcom-countdown-value">00</span><span class="wbcom-countdown-label"><?php echo esc_html( $settings['days'] ); ?></span>

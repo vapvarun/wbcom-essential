@@ -10,7 +10,6 @@ import {
 	PanelBody, RangeControl, SelectControl, ToggleControl,
 	Spinner, Placeholder, __experimentalDivider as Divider,
 } from '@wordpress/components';
-import { useSelect } from '@wordpress/data';
 import ServerSideRender from '@wordpress/server-side-render';
 
 import {
@@ -18,6 +17,7 @@ import {
 	BoxShadowControl,
 	BorderRadiusControl,
 	DeviceVisibility,
+	TermSelect,
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
@@ -29,7 +29,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		uniqueId,
 		useThemeColors, columns, columnsTablet, columnsMobile,
 		selectedCategories, excludeEmpty, maxCategories,
-		showPostCount, showImage, imageRatio, gap, cardBorderRadius,
+		showPostCount, showImage, useLatestPostImage, imageRatio, gap, cardBorderRadius,
 		cardBgColor, nameColor, countColor, overlayColor,
 		orderBy, order,
 		padding,
@@ -61,19 +61,6 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		className: `wbe-block-${ uniqueId } wbcom-essential-category-grid-editor`,
 	} );
 
-	const categories = useSelect( ( select ) => {
-		const { getEntityRecords } = select( 'core' );
-		return getEntityRecords( 'taxonomy', 'category', {
-			per_page: -1,
-			hide_empty: false,
-		} );
-	}, [] );
-
-	const categoryOptions = ( categories || [] ).map( ( cat ) => ( {
-		value: String( cat.id ),
-		label: cat.name,
-	} ) );
-
 	const imageRatioOptions = [
 		{ value: '1',    label: __( 'Square (1:1)',    'wbcom-essential' ) },
 		{ value: '0.75', label: __( 'Portrait (3:4)',  'wbcom-essential' ) },
@@ -91,10 +78,6 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		{ value: 'ASC',  label: __( 'Ascending',  'wbcom-essential' ) },
 		{ value: 'DESC', label: __( 'Descending', 'wbcom-essential' ) },
 	];
-
-	const onChangeSelectedCategories = ( newValues ) => {
-		setAttributes( { selectedCategories: newValues.map( Number ) } );
-	};
 
 	return (
 		<>
@@ -118,16 +101,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Query', 'wbcom-essential' ) } initialOpen={ false }>
-					{ categories && categories.length > 0 && (
-						<SelectControl
-							multiple
-							label={ __( 'Select Categories', 'wbcom-essential' ) }
-							value={ selectedCategories.map( String ) }
-							options={ categoryOptions }
-							onChange={ onChangeSelectedCategories }
-							help={ __( 'Hold Ctrl/Cmd to select multiple. Leave empty for all.', 'wbcom-essential' ) }
-						/>
-					) }
+					<TermSelect taxonomy="category" value={ selectedCategories }
+						onChange={ ( ids ) => setAttributes( { selectedCategories: ids } ) } />
 					<RangeControl label={ __( 'Max Categories', 'wbcom-essential' ) }
 						value={ maxCategories } onChange={ ( v ) => setAttributes( { maxCategories: v } ) }
 						min={ 1 } max={ 24 } />
@@ -147,9 +122,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<ToggleControl label={ __( 'Show Image', 'wbcom-essential' ) }
 						checked={ showImage } onChange={ ( v ) => setAttributes( { showImage: v } ) } />
 					{ showImage && (
-						<SelectControl label={ __( 'Image Ratio', 'wbcom-essential' ) }
-							value={ imageRatio } options={ imageRatioOptions }
-							onChange={ ( v ) => setAttributes( { imageRatio: v } ) } />
+						<>
+							<SelectControl label={ __( 'Image Ratio', 'wbcom-essential' ) }
+								value={ imageRatio } options={ imageRatioOptions }
+								onChange={ ( v ) => setAttributes( { imageRatio: v } ) } />
+							<ToggleControl label={ __( "Use the newest post's image", 'wbcom-essential' ) }
+								help={ __( 'Used when a category has no image of its own.', 'wbcom-essential' ) }
+								checked={ useLatestPostImage } onChange={ ( v ) => setAttributes( { useLatestPostImage: v } ) } />
+						</>
 					) }
 				</PanelBody>
 

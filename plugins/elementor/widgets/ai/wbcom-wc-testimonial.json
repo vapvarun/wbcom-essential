@@ -1,7 +1,7 @@
 {
 	"purpose": "Shows hand-written customer quotes with name, role, star rating and photo in one of four layouts, as a grid or slider.",
 	"use_when": [
-		"A shop page in Elementor should show customer praise with star ratings"
+		"An Elementor page should show customer or client praise with star ratings"
 	],
 	"avoid_when": [
 		"The quotes should be real WooCommerce product reviews; use the wbcom-essential/customer-reviews block"
@@ -15,6 +15,6 @@
 		"wbcom-customer-review"
 	],
 	"limits": [
-		"Registered only when WooCommerce is active, but quotes are typed in by hand, not read from store reviews"
+		"Quotes and ratings are typed in by hand, not read from store reviews"
 	]
 }

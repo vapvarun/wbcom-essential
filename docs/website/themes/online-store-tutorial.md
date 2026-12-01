@@ -38,7 +38,7 @@ This tutorial builds a shop home page with a hero banner, a product slider, a sa
 ### Step 5: Product Grid
 
 1. Insert **Product Grid** from **Essential - WooCommerce**.
-2. Choose a category filter and the number of columns.
+2. Pick the product categories to show in **Select Categories**, then set the number of columns.
 
 ### Step 6: Customer Reviews
 

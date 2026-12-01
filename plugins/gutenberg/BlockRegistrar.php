@@ -185,6 +185,12 @@ final class BlockRegistrar {
 					$map[ 'aria-label="' . $english . '"' ]                    = 'aria-label="' . esc_attr( $translated ) . '"';
 					$map[ 'wbe-countdown-timer__label">' . $english . '<' ] = 'wbe-countdown-timer__label">' . esc_html( $translated ) . '<';
 				}
+				// The saved date has no time zone, so each browser read it in its own zone: send it in the site
+				// time zone instead, so every visitor counts to the same moment.
+				$iso = wbcom_essential_site_datetime_to_iso( $block['attrs']['targetDate'] );
+				if ( '' !== $iso ) {
+					$map[ 'data-target-date="' . esc_attr( $block['attrs']['targetDate'] ) . '"' ] = 'data-target-date="' . esc_attr( $iso ) . '"';
+				}
 				break;
 			case 'wbcom-essential/pricing-table':
 				$map = array(

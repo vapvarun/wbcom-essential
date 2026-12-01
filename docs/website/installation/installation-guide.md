@@ -51,7 +51,7 @@ Install these only for the features you need.
 |--------|------|
 | Elementor | The 43 Elementor widgets |
 | BuddyPress or BuddyBoss Platform | BuddyPress blocks and widgets |
-| WooCommerce | WooCommerce blocks and widgets |
+| WooCommerce | WooCommerce blocks and the Product Tab and Universal Product widgets |
 | Easy Digital Downloads | EDD blocks |
 | bbPress | Forums widgets |
 

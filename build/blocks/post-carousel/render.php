@@ -92,6 +92,26 @@ $query_args = array(
 
 if ( ! empty( $cat_ids ) && 'post' === $pc_post_type ) {
 	$query_args['category__in'] = $cat_ids;
+} elseif ( ! empty( $cat_ids ) ) {
+	// Other post types filter by their own category taxonomy; saved IDs from another taxonomy are ignored.
+	$pc_taxonomy = wbcom_essential_category_taxonomy( $pc_post_type );
+	$pc_terms    = $pc_taxonomy ? get_terms(
+		array(
+			'taxonomy'   => $pc_taxonomy,
+			'include'    => $cat_ids,
+			'fields'     => 'ids',
+			'hide_empty' => false,
+		)
+	) : array();
+	if ( $pc_terms && ! is_wp_error( $pc_terms ) ) {
+		$query_args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+			array(
+				'taxonomy' => $pc_taxonomy,
+				'field'    => 'term_id',
+				'terms'    => $pc_terms,
+			),
+		);
+	}
 }
 
 $query = new WP_Query( $query_args );

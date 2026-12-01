@@ -131,6 +131,8 @@ $config = array(
 		'postComment'        => __( 'Post', 'wbcom-essential' ),
 		'posting'            => __( 'Posting...', 'wbcom-essential' ),
 		'commentError'       => __( 'Could not post comment. Please try again.', 'wbcom-essential' ),
+		// Shown in place of the name when the member who posted has been deleted.
+		'unknownAuthor'      => __( 'Someone', 'wbcom-essential' ),
 	),
 );
 ?>
@@ -167,7 +169,14 @@ $config = array(
 								</div>
 							<?php endif; ?>
 							<?php if ( $show_action ) : ?>
-								<div class="wbe-af__header"><?php bp_activity_action(); ?></div>
+								<div class="wbe-af__header">
+									<?php
+									if ( ! bp_get_activity_user_id() ) {
+										echo '<strong>' . esc_html__( 'Someone', 'wbcom-essential' ) . '</strong> ';
+									}
+									bp_activity_action();
+									?>
+								</div>
 							<?php endif; ?>
 						</div>
 						<?php if ( $show_content && bp_activity_has_content() ) : ?>
@@ -202,8 +211,28 @@ $config = array(
 
 	<?php else : ?>
 		<?php // ── Frontend: JS-hydrated container ──────────────────────────── ?>
-		<div class="wbe-af__list" role="feed" aria-label="<?php esc_attr_e( 'Activity Feed', 'wbcom-essential' ); ?>" data-wbe-af-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
+		<div class="wbe-af__list" role="feed" aria-busy="true" aria-label="<?php esc_attr_e( 'Activity Feed', 'wbcom-essential' ); ?>" data-wbe-af-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
 			<div class="wbe-af__loading"><?php esc_html_e( 'Loading activity...', 'wbcom-essential' ); ?></div>
+			<?php
+			// Placeholder cards in the feed's own layout hold the space until view.js swaps in the activity.
+			$wbe_skeletons = min( $total, 10 );
+			for ( $wbe_i = 0; $wbe_i < $wbe_skeletons; $wbe_i++ ) :
+				?>
+				<article class="wbe-af__card wbe-af__card--skeleton" aria-hidden="true">
+					<?php if ( $show_type_icon ) : ?>
+						<div class="wbe-af__card-head"><span class="wbe-af__skel wbe-af__skel--label"></span></div>
+					<?php endif; ?>
+					<div class="wbe-af__item-head">
+						<?php if ( $show_avatar ) : ?>
+							<div class="wbe-af__avatar-wrap"><span class="wbe-af__skel wbe-af__skel--avatar"></span></div>
+						<?php endif; ?>
+						<div class="wbe-af__header"><span class="wbe-af__skel"></span><span class="wbe-af__skel wbe-af__skel--short"></span></div>
+					</div>
+					<?php if ( $show_content ) : ?>
+						<div class="wbe-af__body"><span class="wbe-af__skel"></span><span class="wbe-af__skel wbe-af__skel--short"></span></div>
+					<?php endif; ?>
+				</article>
+			<?php endfor; ?>
 		</div>
 	<?php endif; ?>
 </div>

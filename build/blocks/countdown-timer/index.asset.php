@@ -6,9 +6,10 @@
 		'wp-blocks',
 		'wp-components',
 		'wp-data',
+		'wp-date',
 		'wp-element',
 		'wp-i18n',
 		'wp-primitives'
 	),
-	'version' => '2d6c8109010cbbd41e40'
+	'version' => '4005ec6eb797684a6276'
 );

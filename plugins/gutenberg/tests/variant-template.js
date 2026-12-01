@@ -9,7 +9,7 @@
  *   {{path|text}}     text node            escapeHTML (& not starting an entity, <)
  *   {{path|attr}}     HTML attribute       escapeAttribute (&, ", <, >)
  *   {{path|raw}}      RichText.Content     as stored (the slot is an HTML attribute: the stored value is escaped text)
- *   {{path|json}}     JSON inside a script  JSON.stringify, quotes stripped
+ *   {{path|json}}     JSON inside a script  JSON.stringify, quotes stripped, <, > and & as \u003C \u003E \u0026
  *   {{path|jsonattr}} JSON in an attribute escapeAttribute( JSON )
  *   {{path|initial}}  first letter, upper  escapeHTML( value.charAt( 0 ).toUpperCase() )
  *   {{path|num}}      a number             String( number )
@@ -34,14 +34,16 @@ const FIXED = /(color|bg|avatar)$/i;
 const escAmp = ( v ) => v.replace( /&(?!([a-z0-9]+|#[0-9]+|#x[a-f0-9]+);)/gi, '&amp;' );
 export const escText = ( v ) => escAmp( v ).replace( /</g, '&lt;' );
 const escAttr = ( v ) => escAmp( v ).replace( /"/g, '&quot;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' );
-const json = ( v ) => JSON.stringify( v ).slice( 1, -1 );
+const rawJson = ( v ) => JSON.stringify( v ).slice( 1, -1 );
+// In a script element (FAQ schema) save() also escapes <, > and & so the text cannot close the script.
+const json = ( v ) => rawJson( v ).replace( /</g, '\\u003C' ).replace( />/g, '\\u003E' ).replace( /&/g, '\\u0026' );
 
 export const CONTEXTS = {
 	text: escText,
 	attr: escAttr,
 	raw: ( v ) => v,
 	json,
-	jsonattr: ( v ) => escAttr( json( v ) ),
+	jsonattr: ( v ) => escAttr( rawJson( v ) ),
 	initial: ( v ) => escText( v.charAt( 0 ).toUpperCase() ),
 	num: ( v ) => String( v ),
 };

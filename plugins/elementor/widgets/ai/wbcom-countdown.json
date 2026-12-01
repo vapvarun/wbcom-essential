@@ -16,7 +16,7 @@
 		"wbcom-essential/countdown-timer"
 	],
 	"limits": [
-		"One fixed due date; the count runs in the visitor's browser and timezone"
+		"One fixed due date; counts to the date in the site time zone, so every visitor sees the same end"
 	],
 	"example_settings": {
 		"due_date": "2027-01-01 00:00",

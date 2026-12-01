@@ -1,7 +1,7 @@
 {
 	"purpose": "Shows an image banner with a title, subtitle and one button, for promoting a sale or collection.",
 	"use_when": [
-		"A shop page in Elementor should advertise a sale or collection next to products"
+		"An Elementor page should promote a sale, collection, course or event with an image and one button"
 	],
 	"avoid_when": [
 		"The page is built in the block editor; use the wbcom-essential/promo-banner block"
@@ -16,7 +16,8 @@
 		"wbcom-countdown"
 	],
 	"limits": [
-		"Registered only when WooCommerce is active, though the content is typed in and does not read store data",
-		"One button"
+		"Content is typed in by hand and does not read store data",
+		"One button, in the theme button colours unless the Style tab sets its own",
+		"Subtitle shows above the title by default; Text Order can put the title first"
 	]
 }

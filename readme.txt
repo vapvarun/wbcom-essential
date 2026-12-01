@@ -111,12 +111,25 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 
 = 4.7.4 - December 2026 =
 
-Login Form fixes: each form on a page has its own fields, and its style settings now apply.
+Login Form, star ratings, countdown time zones and owner controls on eight blocks and widgets.
 
+* New      - AI abilities (WordPress 6.9+): AI assistants can list Essential's blocks and widgets, read how each one is used, and build a draft landing page from them. Drafts only, for editors and above.
+* New      - A catalog of every block and widget (what it is for, its settings and examples) ships with the plugin for AI tools.
+* New      - Post Carousel and Product Grid blocks: pick categories in the sidebar, for any post type with categories (product, course and post categories).
+* New      - Add Banner widget: button background colours and a Text order setting (subtitle or title first).
+* New      - Category Grid block: optional switch to use the newest post's image when a category has no image.
+* New      - EDD Account Dashboard block: switch to show or hide the Free Plugins tab.
 * Fix      - Login Form widget: label, field and button style settings apply. On sites without Paid Memberships Pro they never did, so a form you styled shows those colours and spacing after this update.
 * Fix      - Login Form widget and block: two forms on one page no longer share field ids, and every label opens its own field.
 * Fix      - Login Form widget: Start and End alignment follow the text direction on right-to-left sites.
 * Fix      - The update checker cron left by Wbcom Essential 3.9.4 and older is removed.
+* Fix      - WooCommerce Testimonial and Customer Review widgets: star ratings show filled, half and empty stars on every theme, cards in a row have the same height, and names no longer squeeze.
+* Fix      - WooCommerce Testimonial, Customer Review and Add Banner widgets work on sites without WooCommerce (their entries are typed by you).
+* Fix      - Add Banner widget: the link is a real button in your theme's button colours.
+* Fix      - Countdown block and widget count down to the date in your site's time zone, so every visitor sees the same end time.
+* Fix      - Activity Feed block holds its place with placeholder cards while loading, and an activity whose author is gone shows "Someone".
+* Fix      - EDD Account Dashboard block: the support link is hidden until you enter your own Support URL (it pointed to the Wbcom Designs support page), and tab labels show beside the icons when there is room.
+* Fix      - FAQ Accordion block: text such as code in a question or answer no longer breaks the page or the FAQ search data. Saved FAQs keep working.
 
 = 4.7.3 - November 2026 =
 

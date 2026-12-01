@@ -33,8 +33,9 @@ One My Account page for customers, with a sidebar menu, downloads, order history
 | Panel | Setting | What it does | Default |
 |-------|---------|--------------|---------|
 | Settings | Default Tab | The tab shown when the page first loads: Dashboard, Downloads, Order History, Free Plugins or Edit Profile. | Dashboard |
+| Settings | Show Free Plugins tab | Shows the Free Plugins tab. Turn it off if you do not give away free downloads. | On |
 | Settings | Show Support Link | Adds a support link to the sidebar. | On |
-| Settings | Support URL | Full URL of your support portal or helpdesk. Shown when Show Support Link is on. | The Wbcom Designs support page |
+| Settings | Support URL | Full URL of your support portal or helpdesk. Leave it empty and the support link stays hidden. | Empty |
 | Settings | Support Link Label | Text of the support link. Shown when Show Support Link is on. | Submit Ticket |
 | Settings | Show special offers banner | Shows the offers banner. | On |
 | Settings | Show What's New | Shows the What's New section. | On |
@@ -49,7 +50,7 @@ One My Account page for customers, with a sidebar menu, downloads, order history
 | Dashboard | A greeting, recent orders with invoice links, and the optional special offers banner, What's New and recommendations. |
 | Subscriptions | Needs EDD Recurring Payments. Each subscription shows its next renewal. Customers can upgrade, cancel (with an optional reason), reactivate and renew. After cancelling, access continues to the end of the billing period. The reason and comment are saved as a note on the subscription and emailed to the site admin address. |
 | Downloads | Every product the customer owns, 12 per page, with a search by product name, an All / Available / Expired filter and a sort by Recently purchased or Name (A-Z). A product whose licence has expired shows "License expired. Renew to download your files again." with a **Renew License** button, instead of a download link. |
-| Free Plugins | Your free downloads, each with a one-click claim. A claim creates a free order and the customer can download straight away. Each customer can make 10 new claims per hour. |
+| Free Plugins | Shown when Show Free Plugins tab is on. Your free downloads, each with a one-click claim. A claim creates a free order and the customer can download straight away. Each customer can make 10 new claims per hour. |
 | Licenses | Needs EDD Software Licensing. License keys, 10 per page, with a search by product name, an All / Active / Expired filter and a sort by Recently added, Expiry date or Status. Each licence shows its key, expiry (or Lifetime), the sites it is active on with a **Deactivate** link, and **Upgrade License** and **Renew License** buttons. |
 | Order History | Past orders with their status and an invoice link. |
 | Edit Profile | Name, display name, email address, billing address and a password change. Leaving the password fields blank keeps the current password. |
@@ -66,7 +67,8 @@ Search, filter and sort update the list without reloading the page. If a search 
 
 ### Tips
 
-- Change the Support URL to your own helpdesk. The default points to the Wbcom Designs support page.
+- Enter your own helpdesk address in Support URL. The support link appears only once a Support URL is set.
+- On a wide page the menu shows each tab's name beside its icon. On a narrow screen it shows the icons only.
 - Logged-out visitors see a login form that returns them to the same page. It has [login protection](../features/login-security.md) built in.
 - A Subscriptions tab appears when EDD Recurring Payments is active. A Licenses tab appears when EDD Software Licensing is active.
 

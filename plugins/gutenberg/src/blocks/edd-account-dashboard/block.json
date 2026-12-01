@@ -45,7 +45,11 @@
 		},
 		"supportUrl": {
 			"type": "string",
-			"default": "https://wbcomdesigns.com/support/#submit-ticket-section"
+			"default": ""
+		},
+		"showFreePlugins": {
+			"type": "boolean",
+			"default": true
 		},
 		"supportLabel": {
 			"type": "string",

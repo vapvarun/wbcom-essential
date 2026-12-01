@@ -24,12 +24,12 @@ Yes. The BuddyPress blocks build their data requests from the platform's own RES
 
 ## What if BuddyPress, WooCommerce or EDD is not active?
 
-The block still exists, but it shows a short notice such as "BuddyPress is required for this block" instead of content. Activate the plugin it needs. The Elementor widgets for BuddyPress and WooCommerce do not load at all until those plugins are active. The forum widgets also need bbPress.
+The block still exists, but it shows a short notice such as "BuddyPress is required for this block" instead of content. Activate the plugin it needs. The BuddyPress widgets, and the Product Tab and Universal Product widgets, do not load at all until BuddyPress or WooCommerce is active. The forum widgets also need bbPress.
 
 | Plugin | Blocks | Widgets |
 |--------|--------|---------|
 | BuddyPress or BuddyBoss Platform | 5 | 11 |
-| WooCommerce | 3 | 5 |
+| WooCommerce | 3 | 2 |
 | Easy Digital Downloads | 8 | - |
 
 ## Does it work with the Site Editor (FSE)?

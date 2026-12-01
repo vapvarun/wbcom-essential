@@ -511,22 +511,23 @@ class Plugin {
 				'name'  => 'wbcom-product-tab',
 				'class' => 'WooCommerce\ProductTab',
 			);
-
-			$elements['WooCommerce/AddBanner'] = array(
-				'name'  => 'wbcom-add-banner',
-				'class' => 'WooCommerce\AddBanner',
-			);
-
-			$elements['WooCommerce/WcTestimonial'] = array(
-				'name'  => 'wbcom-wc-testimonial',
-				'class' => 'WooCommerce\WcTestimonial',
-			);
-
-			$elements['WooCommerce/CustomerReview'] = array(
-				'name'  => 'wbcom-customer-review',
-				'class' => 'WooCommerce\CustomerReview',
-			);
 		}
+
+		// Typed by hand, no WooCommerce data: offered on every site.
+		$elements['WooCommerce/AddBanner'] = array(
+			'name'  => 'wbcom-add-banner',
+			'class' => 'WooCommerce\AddBanner',
+		);
+
+		$elements['WooCommerce/WcTestimonial'] = array(
+			'name'  => 'wbcom-wc-testimonial',
+			'class' => 'WooCommerce\WcTestimonial',
+		);
+
+		$elements['WooCommerce/CustomerReview'] = array(
+			'name'  => 'wbcom-customer-review',
+			'class' => 'WooCommerce\CustomerReview',
+		);
 
 		foreach ( $elements as &$element ) {
 			$element['template_base_path']   = WBCOM_ESSENTIAL_ELEMENTOR_WIDGET_PATH;

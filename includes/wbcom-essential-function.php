@@ -1069,3 +1069,43 @@ function wbcom_essential_prime_repeater_images( $items, $keys = array( 'image' )
 		_prime_post_caches( array_unique( $ids ), false, true );
 	}
 }
+
+/**
+ * The category-like taxonomy of a post type: the hierarchical REST taxonomy whose name has 'cat' in it,
+ * else the first hierarchical one (category, product_cat, ld_course_category...). '' when it has none.
+ *
+ * @since 4.7.4
+ *
+ * @param string $post_type Post type.
+ * @return string Taxonomy name or ''.
+ */
+function wbcom_essential_category_taxonomy( $post_type ) {
+	$found = '';
+	foreach ( get_object_taxonomies( (string) $post_type, 'objects' ) as $taxonomy ) {
+		if ( ! $taxonomy->hierarchical || ! $taxonomy->show_in_rest ) {
+			continue;
+		}
+		// A post type can have several (WooCommerce: product_brand and product_cat): prefer the category one.
+		if ( false !== strpos( $taxonomy->name, 'cat' ) ) {
+			return $taxonomy->name;
+		}
+		$found = '' !== $found ? $found : $taxonomy->name;
+	}
+	return $found;
+}
+
+/**
+ * A date and time saved without a time zone (e.g. '2026-12-04 18:00'), read in the site's time zone
+ * (Settings > General; not a per-member display zone, so the moment is the same for everyone),
+ * as an ISO 8601 string with offset, so every visitor's browser counts to the same moment.
+ *
+ * @since 4.7.4
+ *
+ * @param string $local Saved date and time.
+ * @return string ISO 8601 date, or '' when it cannot be read.
+ */
+function wbcom_essential_site_datetime_to_iso( $local ) {
+	$local = trim( (string) $local );
+	$date  = '' !== $local ? date_create_immutable( $local, wp_timezone() ) : false;
+	return $date ? $date->format( 'c' ) : '';
+}
