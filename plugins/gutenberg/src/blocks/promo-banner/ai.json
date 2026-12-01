@@ -21,5 +21,30 @@
 		"One button",
 		"One background image"
 	],
-	"variants": {}
+	"variants": {
+		"centered": {
+			"description": "Centred heading, line and button.",
+			"attributes": {
+				"contentAlign": "center"
+			},
+			"content": {
+				"heading": "Special Offer",
+				"description": "Save up to 50% on selected items",
+				"buttonText": "Shop Now",
+				"buttonUrl": "#"
+			}
+		},
+		"left": {
+			"description": "Left-aligned heading, line and button.",
+			"attributes": {
+				"contentAlign": "left"
+			},
+			"content": {
+				"heading": "Special Offer",
+				"description": "Save up to 50% on selected items",
+				"buttonText": "Shop Now",
+				"buttonUrl": "#"
+			}
+		}
+	}
 }

@@ -19,5 +19,29 @@
 		"Values are percentages from 0 to 100",
 		"Bars are horizontal only"
 	],
-	"variants": {}
+	"variants": {
+		"three-bars": {
+			"description": "Three labelled bars with percentages.",
+			"attributes": {},
+			"content": {
+				"bars": [
+					{
+						"label": "HTML/CSS",
+						"percentage": 95,
+						"color": "#667eea"
+					},
+					{
+						"label": "JavaScript",
+						"percentage": 85,
+						"color": "#764ba2"
+					},
+					{
+						"label": "React",
+						"percentage": 75,
+						"color": "#f5576c"
+					}
+				]
+			}
+		}
+	}
 }

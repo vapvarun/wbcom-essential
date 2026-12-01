@@ -6036,5 +6036,41 @@
         "detail": "docs/ present"
       }
     ]
+  },
+  "abilities": {
+    "category": "wbcom-essential",
+    "file": "includes/abilities.php",
+    "hooks": [
+      "wp_abilities_api_categories_init",
+      "wp_abilities_api_init"
+    ],
+    "catalog": "includes/ai/component-index.json",
+    "items": [
+      {
+        "name": "wbcom-essential/list-components",
+        "permission": "edit_posts",
+        "readonly": true,
+        "callback": "wbcom_essential_ability_list_components"
+      },
+      {
+        "name": "wbcom-essential/get-component",
+        "permission": "edit_posts",
+        "readonly": true,
+        "callback": "wbcom_essential_ability_get_component"
+      },
+      {
+        "name": "wbcom-essential/compose-page",
+        "permission": "edit_pages",
+        "readonly": false,
+        "callback": "wbcom_essential_ability_compose_page",
+        "writes": "new draft page only (wp_insert_post)"
+      }
+    ],
+    "meta": {
+      "show_in_rest": true,
+      "public": true,
+      "mcp.public": true
+    },
+    "theme_contract": "get_theme_support('wbcom-page-layout')['apply'] names an ability called with {post_id, preset}"
   }
 }

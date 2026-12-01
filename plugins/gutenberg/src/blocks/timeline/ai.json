@@ -20,5 +20,68 @@
 		"The icon is a text character or emoji, not an uploaded image",
 		"Description is plain text"
 	],
-	"variants": {}
+	"variants": {
+		"alternating": {
+			"description": "Four milestones alternating left and right of a centre line.",
+			"attributes": {
+				"layout": "alternating"
+			},
+			"content": {
+				"items": [
+					{
+						"date": "2024",
+						"title": "Founded",
+						"description": "Our company was founded with a vision.",
+						"icon": "🚀"
+					},
+					{
+						"date": "2025",
+						"title": "Growth",
+						"description": "Expanded to serve thousands of customers.",
+						"icon": "📈"
+					},
+					{
+						"date": "2026",
+						"title": "Innovation",
+						"description": "Launched our next-generation platform.",
+						"icon": "💡"
+					},
+					{
+						"date": "2027",
+						"title": "Global",
+						"description": "Opened offices on three continents.",
+						"icon": "🌍"
+					}
+				]
+			}
+		},
+		"left": {
+			"description": "Three milestones down one side.",
+			"attributes": {
+				"layout": "left"
+			},
+			"content": {
+				"items": [
+					{
+						"date": "2024",
+						"title": "Founded",
+						"description": "Our company was founded with a vision.",
+						"icon": "🚀"
+					},
+					{
+						"date": "2025",
+						"title": "Growth",
+						"description": "Expanded to serve thousands of customers.",
+						"icon": "📈"
+					},
+					{
+						"date": "2026",
+						"title": "Innovation",
+						"description": "Launched our next-generation platform.",
+						"icon": "💡"
+					}
+				]
+			}
+		}
+	}
 }

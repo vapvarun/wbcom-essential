@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T16:44:19+00:00\n"
+"POT-Creation-Date: 2026-12-01T03:03:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wbcom-essential\n"
@@ -17,6 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: loader.php
 #: admin/class-wbcom-essential-widget-showcase.php:148
+#: includes/abilities.php:32
 #: plugins/elementor/hooks/ElementorHooks.php:119
 #: plugins/elementor/wbcom-essential-elementor.php:100
 msgid "Wbcom Essential"
@@ -147,6 +148,18 @@ msgstr ""
 
 #: admin/class-wbcom-essential-widget-showcase.php:252
 msgid "BuddyPress (for community blocks)"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:257
+msgid "AI agents can list these components and compose draft pages with them:"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:258
+msgid "component catalog"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:259
+msgid "abilities endpoint"
 msgstr ""
 
 #: build/blocks/activity-feed/render.php:81
@@ -344,25 +357,25 @@ msgid "Please log in to access your purchases, downloads, and account settings."
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/render.php:98
-#: build/blocks/login-form/render.php:111
+#: build/blocks/login-form/render.php:116
 #: plugins/elementor/widgets/General/LoginForm.php:202
 msgid "Username or Email Address"
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/render.php:102
-#: build/blocks/login-form/render.php:112
+#: build/blocks/login-form/render.php:117
 #: plugins/elementor/widgets/General/LoginForm.php:209
 #: plugins/elementor/widgets/General/LoginForm.php:211
 msgid "Password"
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/render.php:111
-#: plugins/elementor/widgets/General/LoginForm.php:1699
+#: plugins/elementor/widgets/General/LoginForm.php:1719
 msgid "Website"
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/render.php:117
-#: build/blocks/login-form/render.php:113
+#: build/blocks/login-form/render.php:118
 #: plugins/elementor/widgets/General/LoginForm.php:218
 #: plugins/elementor/widgets/General/LoginForm.php:220
 #: plugins/elementor/widgets/General/LoginForm.php:323
@@ -377,7 +390,7 @@ msgid "Log In"
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/render.php:126
-#: build/blocks/login-form/render.php:125
+#: build/blocks/login-form/render.php:130
 msgid "Lost your password?"
 msgstr ""
 
@@ -756,7 +769,7 @@ msgstr ""
 msgid "View your profile"
 msgstr ""
 
-#: build/blocks/login-form/render.php:131
+#: build/blocks/login-form/render.php:136
 #: plugins/elementor/widgets/General/LoginForm.php:227
 #: plugins/elementor/widgets/General/LoginForm.php:229
 #: plugins/elementor/widgets/General/LoginForm.php:310
@@ -1021,6 +1034,130 @@ msgstr ""
 #: build/blocks/product-grid/render.php:205
 #: build/blocks/product-grid/render.php:206
 msgid "Sale"
+msgstr ""
+
+#: includes/abilities.php:33
+msgid "Read the Wbcom Essential blocks and widgets catalog and compose draft pages from it."
+msgstr ""
+
+#: includes/abilities.php:89
+msgid "List Wbcom Essential components"
+msgstr ""
+
+#: includes/abilities.php:90
+msgid "Lists the Wbcom Essential blocks and Elementor widgets with their purpose, the page sections they suit and the plugins they need. By default only components that work on this site are listed."
+msgstr ""
+
+#: includes/abilities.php:99
+msgid "Only blocks or only Elementor widgets."
+msgstr ""
+
+#: includes/abilities.php:103
+msgid "Only components suited to this page section, for example hero, pricing or faq."
+msgstr ""
+
+#: includes/abilities.php:108
+msgid "Leave out components whose plugin, theme or builder is not active. Default true."
+msgstr ""
+
+#: includes/abilities.php:133
+msgid "Get a Wbcom Essential component"
+msgstr ""
+
+#: includes/abilities.php:134
+msgid "Returns one catalog entry: its attributes or controls, guidance on when to use it, examples, and for static blocks the named variants with the text slots compose-page fills."
+msgstr ""
+
+#: includes/abilities.php:142
+msgid "Block name (wbcom-essential/hero) or widget name (wbcom-header-bar)."
+msgstr ""
+
+#: includes/abilities.php:164
+msgid "Compose a draft page"
+msgstr ""
+
+#: includes/abilities.php:165
+msgid "Creates a new draft page from Wbcom Essential blocks, top to bottom. Static blocks take a variant and plain-text content for its slots; dynamic blocks take attributes. Never publishes and never changes an existing page."
+msgstr ""
+
+#: includes/abilities.php:183
+msgid "Page layout preset, applied when the active theme offers one."
+msgstr ""
+
+#: includes/abilities.php:199
+msgid "Slot path => plain text, from the variant's slots. Missing slots keep the variant's sample text."
+msgstr ""
+
+#: includes/abilities.php:204
+msgid "Dynamic blocks only: attribute values from the catalog entry."
+msgstr ""
+
+#: includes/abilities.php:378
+msgid "No Wbcom Essential component has that slug. Use wbcom-essential/list-components."
+msgstr ""
+
+#. translators: %s: slot path.
+#: includes/abilities.php:430
+#, php-format
+msgid "Content \"%s\" is not a slot of this variant and was ignored."
+msgstr ""
+
+#. translators: %s: slot path.
+#: includes/abilities.php:447
+#, php-format
+msgid "Text for \"%s\" cannot contain \"<\": it is also written into the page's structured data."
+msgstr ""
+
+#. translators: %s: attribute name.
+#: includes/abilities.php:502
+#, php-format
+msgid "Attribute \"%s\" is not settable on this block and was dropped."
+msgstr ""
+
+#. translators: 1: attribute name, 2: validation message.
+#: includes/abilities.php:508
+#, php-format
+msgid "Attribute \"%1$s\" was dropped: %2$s"
+msgstr ""
+
+#: includes/abilities.php:543
+msgid "Composing Elementor pages is not supported yet. Use builder \"blocks\"."
+msgstr ""
+
+#: includes/abilities.php:559
+msgid "This is an Elementor widget; block pages take blocks."
+msgstr ""
+
+#: includes/abilities.php:560
+msgid "Unknown component. Use wbcom-essential/list-components."
+msgstr ""
+
+#. translators: %s: plugins the block needs.
+#: includes/abilities.php:563
+#, php-format
+msgid "Not available on this site; needs: %s."
+msgstr ""
+
+#. translators: 1: variant, 2: available variants.
+#: includes/abilities.php:569
+#, php-format
+msgid "Unknown variant \"%1$s\". Variants: %2$s."
+msgstr ""
+
+#: includes/abilities.php:572
+msgid "Attributes are ignored on static blocks; the variant sets the design."
+msgstr ""
+
+#: includes/abilities.php:582
+msgid "Dynamic blocks have no variants; pass attributes instead."
+msgstr ""
+
+#: includes/abilities.php:585
+msgid "Content is ignored on dynamic blocks; they show live site data."
+msgstr ""
+
+#: includes/abilities.php:607
+msgid "No section could be composed, so no page was created."
 msgstr ""
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:59
@@ -3407,10 +3544,10 @@ msgstr ""
 #: plugins/elementor/widgets/General/LoginForm.php:709
 #: plugins/elementor/widgets/General/LoginForm.php:797
 #: plugins/elementor/widgets/General/LoginForm.php:885
-#: plugins/elementor/widgets/General/LoginForm.php:963
-#: plugins/elementor/widgets/General/LoginForm.php:1224
-#: plugins/elementor/widgets/General/LoginForm.php:1485
-#: plugins/elementor/widgets/General/LoginForm.php:1586
+#: plugins/elementor/widgets/General/LoginForm.php:968
+#: plugins/elementor/widgets/General/LoginForm.php:1234
+#: plugins/elementor/widgets/General/LoginForm.php:1495
+#: plugins/elementor/widgets/General/LoginForm.php:1596
 #: plugins/elementor/widgets/General/PortfolioGrid.php:557
 #: plugins/elementor/widgets/General/PortfolioGrid.php:585
 #: plugins/elementor/widgets/General/PortfolioGrid.php:883
@@ -3526,10 +3663,10 @@ msgstr ""
 #: plugins/elementor/widgets/General/Heading.php:645
 #: plugins/elementor/widgets/General/LoginForm.php:494
 #: plugins/elementor/widgets/General/LoginForm.php:630
-#: plugins/elementor/widgets/General/LoginForm.php:1074
-#: plugins/elementor/widgets/General/LoginForm.php:1138
-#: plugins/elementor/widgets/General/LoginForm.php:1290
-#: plugins/elementor/widgets/General/LoginForm.php:1351
+#: plugins/elementor/widgets/General/LoginForm.php:1084
+#: plugins/elementor/widgets/General/LoginForm.php:1148
+#: plugins/elementor/widgets/General/LoginForm.php:1300
+#: plugins/elementor/widgets/General/LoginForm.php:1361
 #: plugins/elementor/widgets/General/PortfolioGrid.php:421
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1049
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1164
@@ -3784,7 +3921,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Heading.php:480
 #: plugins/elementor/widgets/General/Heading.php:604
 #: plugins/elementor/widgets/General/LoginForm.php:857
-#: plugins/elementor/widgets/General/LoginForm.php:1556
+#: plugins/elementor/widgets/General/LoginForm.php:1566
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1131
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1194
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1353
@@ -4121,10 +4258,10 @@ msgstr ""
 #: plugins/elementor/widgets/General/FlipBox.php:1372
 #: plugins/elementor/widgets/General/FlipBox.php:1476
 #: plugins/elementor/widgets/General/FlipBox.php:1548
-#: plugins/elementor/widgets/General/LoginForm.php:1053
-#: plugins/elementor/widgets/General/LoginForm.php:1117
-#: plugins/elementor/widgets/General/LoginForm.php:1270
-#: plugins/elementor/widgets/General/LoginForm.php:1331
+#: plugins/elementor/widgets/General/LoginForm.php:1063
+#: plugins/elementor/widgets/General/LoginForm.php:1127
+#: plugins/elementor/widgets/General/LoginForm.php:1280
+#: plugins/elementor/widgets/General/LoginForm.php:1341
 #: plugins/elementor/widgets/General/PortfolioGrid.php:400
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1143
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1207
@@ -4215,10 +4352,10 @@ msgstr ""
 #: plugins/elementor/widgets/General/Heading.php:159
 #: plugins/elementor/widgets/General/LoginForm.php:681
 #: plugins/elementor/widgets/General/LoginForm.php:769
-#: plugins/elementor/widgets/General/LoginForm.php:1029
-#: plugins/elementor/widgets/General/LoginForm.php:1105
-#: plugins/elementor/widgets/General/LoginForm.php:1259
-#: plugins/elementor/widgets/General/LoginForm.php:1320
+#: plugins/elementor/widgets/General/LoginForm.php:1039
+#: plugins/elementor/widgets/General/LoginForm.php:1115
+#: plugins/elementor/widgets/General/LoginForm.php:1269
+#: plugins/elementor/widgets/General/LoginForm.php:1330
 #: plugins/elementor/widgets/General/PostTimeline.php:1027
 #: plugins/elementor/widgets/General/PostTimeline.php:1100
 #: plugins/elementor/widgets/General/PostTimeline.php:1365
@@ -4269,10 +4406,10 @@ msgstr ""
 #: plugins/elementor/widgets/General/LoginForm.php:658
 #: plugins/elementor/widgets/General/LoginForm.php:734
 #: plugins/elementor/widgets/General/LoginForm.php:822
-#: plugins/elementor/widgets/General/LoginForm.php:923
-#: plugins/elementor/widgets/General/LoginForm.php:1183
-#: plugins/elementor/widgets/General/LoginForm.php:1394
-#: plugins/elementor/widgets/General/LoginForm.php:1532
+#: plugins/elementor/widgets/General/LoginForm.php:928
+#: plugins/elementor/widgets/General/LoginForm.php:1193
+#: plugins/elementor/widgets/General/LoginForm.php:1404
+#: plugins/elementor/widgets/General/LoginForm.php:1542
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1089
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1296
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1492
@@ -4447,10 +4584,10 @@ msgstr ""
 #: plugins/elementor/widgets/General/Heading.php:658
 #: plugins/elementor/widgets/General/LoginForm.php:507
 #: plugins/elementor/widgets/General/LoginForm.php:643
-#: plugins/elementor/widgets/General/LoginForm.php:1088
-#: plugins/elementor/widgets/General/LoginForm.php:1152
-#: plugins/elementor/widgets/General/LoginForm.php:1303
-#: plugins/elementor/widgets/General/LoginForm.php:1364
+#: plugins/elementor/widgets/General/LoginForm.php:1098
+#: plugins/elementor/widgets/General/LoginForm.php:1162
+#: plugins/elementor/widgets/General/LoginForm.php:1313
+#: plugins/elementor/widgets/General/LoginForm.php:1374
 #: plugins/elementor/widgets/General/PortfolioGrid.php:434
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1062
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1177
@@ -4760,11 +4897,11 @@ msgstr ""
 #: plugins/elementor/widgets/General/FlipBox.php:1581
 #: plugins/elementor/widgets/General/LoginForm.php:486
 #: plugins/elementor/widgets/General/LoginForm.php:622
-#: plugins/elementor/widgets/General/LoginForm.php:1066
-#: plugins/elementor/widgets/General/LoginForm.php:1130
-#: plugins/elementor/widgets/General/LoginForm.php:1282
-#: plugins/elementor/widgets/General/LoginForm.php:1343
-#: plugins/elementor/widgets/General/LoginForm.php:1524
+#: plugins/elementor/widgets/General/LoginForm.php:1076
+#: plugins/elementor/widgets/General/LoginForm.php:1140
+#: plugins/elementor/widgets/General/LoginForm.php:1292
+#: plugins/elementor/widgets/General/LoginForm.php:1353
+#: plugins/elementor/widgets/General/LoginForm.php:1534
 #: plugins/elementor/widgets/General/PortfolioGrid.php:413
 #: plugins/elementor/widgets/General/PortfolioGrid.php:604
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1041
@@ -4877,11 +5014,11 @@ msgstr ""
 #: plugins/elementor/widgets/General/LoginForm.php:522
 #: plugins/elementor/widgets/General/LoginForm.php:746
 #: plugins/elementor/widgets/General/LoginForm.php:834
-#: plugins/elementor/widgets/General/LoginForm.php:911
-#: plugins/elementor/widgets/General/LoginForm.php:1170
-#: plugins/elementor/widgets/General/LoginForm.php:1382
-#: plugins/elementor/widgets/General/LoginForm.php:1511
-#: plugins/elementor/widgets/General/LoginForm.php:1605
+#: plugins/elementor/widgets/General/LoginForm.php:916
+#: plugins/elementor/widgets/General/LoginForm.php:1180
+#: plugins/elementor/widgets/General/LoginForm.php:1392
+#: plugins/elementor/widgets/General/LoginForm.php:1521
+#: plugins/elementor/widgets/General/LoginForm.php:1620
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1077
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1284
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1480
@@ -5198,8 +5335,8 @@ msgstr ""
 #: plugins/elementor/widgets/General/FlipBox.php:281
 #: plugins/elementor/widgets/General/FlipBox.php:1457
 #: plugins/elementor/widgets/General/Heading.php:190
-#: plugins/elementor/widgets/General/LoginForm.php:1022
-#: plugins/elementor/widgets/General/LoginForm.php:1252
+#: plugins/elementor/widgets/General/LoginForm.php:1032
+#: plugins/elementor/widgets/General/LoginForm.php:1262
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1124
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1346
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1542
@@ -5261,7 +5398,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/DropdownButton.php:467
 #: plugins/elementor/widgets/General/DropdownButton.php:733
 #: plugins/elementor/widgets/General/FlipBox.php:1530
-#: plugins/elementor/widgets/General/LoginForm.php:1313
+#: plugins/elementor/widgets/General/LoginForm.php:1323
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1187
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1409
 #: plugins/elementor/widgets/General/PortfolioGrid.php:1605
@@ -6145,7 +6282,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/FlipBox.php:1149
 #: plugins/elementor/widgets/General/Heading.php:429
 #: plugins/elementor/widgets/General/Heading.php:553
-#: plugins/elementor/widgets/General/LoginForm.php:983
+#: plugins/elementor/widgets/General/LoginForm.php:993
 #: plugins/elementor/widgets/General/PostSlider.php:1208
 #: plugins/elementor/widgets/General/PricingTable.php:903
 #: plugins/elementor/widgets/General/Shape.php:330
@@ -6835,8 +6972,8 @@ msgstr ""
 #: plugins/elementor/widgets/General/FlipBox.php:984
 #: plugins/elementor/widgets/General/LoginForm.php:412
 #: plugins/elementor/widgets/General/LoginForm.php:587
-#: plugins/elementor/widgets/General/LoginForm.php:1216
-#: plugins/elementor/widgets/General/LoginForm.php:1477
+#: plugins/elementor/widgets/General/LoginForm.php:1226
+#: plugins/elementor/widgets/General/LoginForm.php:1487
 #: plugins/elementor/widgets/General/PostCarousel.php:774
 #: plugins/elementor/widgets/General/PostSlider.php:1583
 #: plugins/elementor/widgets/General/PricingTable.php:229
@@ -6876,10 +7013,10 @@ msgstr ""
 #: plugins/elementor/widgets/General/LoginForm.php:705
 #: plugins/elementor/widgets/General/LoginForm.php:793
 #: plugins/elementor/widgets/General/LoginForm.php:881
-#: plugins/elementor/widgets/General/LoginForm.php:959
-#: plugins/elementor/widgets/General/LoginForm.php:1220
-#: plugins/elementor/widgets/General/LoginForm.php:1481
-#: plugins/elementor/widgets/General/LoginForm.php:1582
+#: plugins/elementor/widgets/General/LoginForm.php:964
+#: plugins/elementor/widgets/General/LoginForm.php:1230
+#: plugins/elementor/widgets/General/LoginForm.php:1491
+#: plugins/elementor/widgets/General/LoginForm.php:1592
 #: plugins/elementor/widgets/General/PortfolioGrid.php:553
 #: plugins/elementor/widgets/General/PostCarousel.php:778
 #: plugins/elementor/widgets/General/PostCarousel.php:806
@@ -6944,10 +7081,10 @@ msgstr ""
 #: plugins/elementor/widgets/General/LoginForm.php:713
 #: plugins/elementor/widgets/General/LoginForm.php:801
 #: plugins/elementor/widgets/General/LoginForm.php:889
-#: plugins/elementor/widgets/General/LoginForm.php:967
-#: plugins/elementor/widgets/General/LoginForm.php:1228
-#: plugins/elementor/widgets/General/LoginForm.php:1489
-#: plugins/elementor/widgets/General/LoginForm.php:1590
+#: plugins/elementor/widgets/General/LoginForm.php:972
+#: plugins/elementor/widgets/General/LoginForm.php:1238
+#: plugins/elementor/widgets/General/LoginForm.php:1499
+#: plugins/elementor/widgets/General/LoginForm.php:1600
 #: plugins/elementor/widgets/General/PortfolioGrid.php:561
 #: plugins/elementor/widgets/General/PostCarousel.php:786
 #: plugins/elementor/widgets/General/PostCarousel.php:814
@@ -7261,7 +7398,7 @@ msgstr ""
 
 #: plugins/elementor/widgets/General/DropdownButton.php:604
 #: plugins/elementor/widgets/General/FlipBox.php:1632
-#: plugins/elementor/widgets/General/LoginForm.php:1406
+#: plugins/elementor/widgets/General/LoginForm.php:1416
 #: plugins/elementor/widgets/General/PostTimeline.php:1195
 #: plugins/elementor/widgets/General/PostTimeline.php:1533
 #: plugins/elementor/widgets/General/PricingTable.php:1967
@@ -7458,8 +7595,8 @@ msgstr ""
 #: plugins/elementor/widgets/General/LoginForm.php:701
 #: plugins/elementor/widgets/General/LoginForm.php:789
 #: plugins/elementor/widgets/General/LoginForm.php:877
-#: plugins/elementor/widgets/General/LoginForm.php:955
-#: plugins/elementor/widgets/General/LoginForm.php:1578
+#: plugins/elementor/widgets/General/LoginForm.php:960
+#: plugins/elementor/widgets/General/LoginForm.php:1588
 #: plugins/elementor/widgets/General/PortfolioGrid.php:577
 #: plugins/elementor/widgets/General/PortfolioGrid.php:875
 #: plugins/elementor/widgets/General/PostTimeline.php:588
@@ -7663,7 +7800,7 @@ msgstr ""
 
 #: plugins/elementor/widgets/General/LoginForm.php:335
 #: plugins/elementor/widgets/General/LoginForm.php:347
-#: plugins/elementor/widgets/General/LoginForm.php:1547
+#: plugins/elementor/widgets/General/LoginForm.php:1557
 msgid "Logged in Message"
 msgstr ""
 
@@ -7679,36 +7816,36 @@ msgstr ""
 msgid "Form Container"
 msgstr ""
 
-#: plugins/elementor/widgets/General/LoginForm.php:938
+#: plugins/elementor/widgets/General/LoginForm.php:943
 msgid "Input & Textarea"
 msgstr ""
 
-#: plugins/elementor/widgets/General/LoginForm.php:1041
+#: plugins/elementor/widgets/General/LoginForm.php:1051
 msgid "Placeholder Color"
 msgstr ""
 
-#: plugins/elementor/widgets/General/LoginForm.php:1098
+#: plugins/elementor/widgets/General/LoginForm.php:1108
 msgid "Focus"
 msgstr ""
 
-#: plugins/elementor/widgets/General/LoginForm.php:1199
+#: plugins/elementor/widgets/General/LoginForm.php:1209
 msgid "Submit Button"
 msgstr ""
 
-#: plugins/elementor/widgets/General/LoginForm.php:1435
+#: plugins/elementor/widgets/General/LoginForm.php:1445
 msgid "Links"
 msgstr ""
 
-#: plugins/elementor/widgets/General/LoginForm.php:1443
+#: plugins/elementor/widgets/General/LoginForm.php:1453
 #: build/blocks/login-form/index.js:2
 msgid "Link Color"
 msgstr ""
 
-#: plugins/elementor/widgets/General/LoginForm.php:1456
+#: plugins/elementor/widgets/General/LoginForm.php:1466
 msgid "Link Hover Color"
 msgstr ""
 
-#: plugins/elementor/widgets/General/LoginForm.php:1735
+#: plugins/elementor/widgets/General/LoginForm.php:1755
 msgid "(Logout)"
 msgstr ""
 
@@ -9499,11 +9636,11 @@ msgstr ""
 msgid "Number Posts For Page"
 msgstr ""
 
-#: plugins/elementor/widgets/General/PostsRevolution.php:1096
+#: plugins/elementor/widgets/General/PostsRevolution.php:1089
 msgid "Older posts"
 msgstr ""
 
-#: plugins/elementor/widgets/General/PostsRevolution.php:1097
+#: plugins/elementor/widgets/General/PostsRevolution.php:1090
 msgid "Newer posts"
 msgstr ""
 
@@ -11576,12 +11713,12 @@ msgstr ""
 msgid "Docs"
 msgstr ""
 
-#: wbcom-essential.php:205
-#: wbcom-essential.php:237
+#: wbcom-essential.php:208
+#: wbcom-essential.php:240
 msgid "Essential Widgets"
 msgstr ""
 
-#: wbcom-essential.php:241
+#: wbcom-essential.php:244
 msgid "35 Gutenberg blocks and 43 Elementor widgets for BuddyPress, WooCommerce, EDD and general websites."
 msgstr ""
 

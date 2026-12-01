@@ -21,5 +21,16 @@
 		"The date is saved without a timezone, so each visitor counts to that clock time in their own timezone",
 		"Runs in the browser and needs JavaScript"
 	],
-	"variants": {}
+	"variants": {
+		"boxes": {
+			"description": "Days, hours, minutes and seconds in boxes, with a message after the date passes.",
+			"attributes": {
+				"layout": "boxes"
+			},
+			"content": {
+				"targetDate": "2027-01-01T00:00",
+				"expireMessage": "This offer has expired!"
+			}
+		}
+	}
 }

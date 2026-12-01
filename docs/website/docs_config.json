@@ -184,7 +184,7 @@
     {
       "name": "Developer Guide",
       "folder": "developer-guide",
-      "description": "Hooks and filters, the REST routes, AJAX action and shortcode, and which templates a theme can override.",
+      "description": "Hooks and filters, the REST routes, AJAX action and shortcode, and which templates a theme can override, and the AI abilities that let an agent compose draft pages.",
       "pages": [
         {
           "slug": "hooks-and-filters",
@@ -197,6 +197,10 @@
         {
           "slug": "template-overrides",
           "title": "Template Overrides"
+        },
+        {
+          "slug": "ai-abilities",
+          "title": "AI Abilities (let an AI agent compose draft pages)"
         }
       ]
     },

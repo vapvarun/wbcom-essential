@@ -20,5 +20,104 @@
 		"One to four columns",
 		"The icon is a text character or emoji, not an uploaded image"
 	],
-	"variants": {}
+	"variants": {
+		"three-cards": {
+			"description": "Three raised cards in one row, each with an emoji icon, title and line.",
+			"attributes": {
+				"columns": 3,
+				"cardStyle": "elevated"
+			},
+			"content": {
+				"features": [
+					{
+						"icon": "⚡",
+						"title": "Lightning Fast",
+						"description": "Optimized for speed and performance."
+					},
+					{
+						"icon": "🔒",
+						"title": "Secure",
+						"description": "Built with security best practices."
+					},
+					{
+						"icon": "🎨",
+						"title": "Customizable",
+						"description": "Fully customizable to match your brand."
+					}
+				]
+			}
+		},
+		"six-cards": {
+			"description": "Six bordered cards in two rows of three.",
+			"attributes": {
+				"columns": 3,
+				"cardStyle": "bordered"
+			},
+			"content": {
+				"features": [
+					{
+						"icon": "⚡",
+						"title": "Lightning Fast",
+						"description": "Optimized for speed and performance."
+					},
+					{
+						"icon": "🔒",
+						"title": "Secure",
+						"description": "Built with security best practices."
+					},
+					{
+						"icon": "🎨",
+						"title": "Customizable",
+						"description": "Fully customizable to match your brand."
+					},
+					{
+						"icon": "📱",
+						"title": "Mobile Ready",
+						"description": "Looks right on every screen size."
+					},
+					{
+						"icon": "💬",
+						"title": "Helpful Support",
+						"description": "Real people answer your questions."
+					},
+					{
+						"icon": "🚀",
+						"title": "Easy Launch",
+						"description": "Go live in minutes, not weeks."
+					}
+				]
+			}
+		},
+		"four-cards-flat": {
+			"description": "Four flat cards in one row.",
+			"attributes": {
+				"columns": 4,
+				"cardStyle": "flat"
+			},
+			"content": {
+				"features": [
+					{
+						"icon": "⚡",
+						"title": "Lightning Fast",
+						"description": "Optimized for speed and performance."
+					},
+					{
+						"icon": "🔒",
+						"title": "Secure",
+						"description": "Built with security best practices."
+					},
+					{
+						"icon": "🎨",
+						"title": "Customizable",
+						"description": "Fully customizable to match your brand."
+					},
+					{
+						"icon": "📱",
+						"title": "Mobile Ready",
+						"description": "Looks right on every screen size."
+					}
+				]
+			}
+		}
+	}
 }

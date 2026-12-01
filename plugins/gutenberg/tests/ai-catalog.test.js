@@ -10,6 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 import { SRC, BLOCKS, STATIC_BLOCKS, defaults, renderSave } from './save-harness';
+import { buildVariant, fillVariant, commentAttributes } from './variant-template';
 
 const INDEX = path.join( __dirname, '../../../includes/ai/component-index.json' );
 
@@ -47,14 +48,7 @@ const serializeAttributes = ( attrs ) =>
  * @return {string} Serialized block.
  */
 function serializeBlock( metadata, attributes, html ) {
-	const comment = {};
-	Object.entries( metadata.attributes || {} ).forEach( ( [ name, schema ] ) => {
-		const value = attributes[ name ];
-		if ( undefined === value || schema.source || ( 'default' in schema && JSON.stringify( schema.default ) === JSON.stringify( value ) ) ) {
-			return;
-		}
-		comment[ name ] = value;
-	} );
+	const comment = commentAttributes( metadata, attributes );
 	const attrs = Object.keys( comment ).length ? serializeAttributes( comment ) + ' ' : '';
 	return null === html
 		? `<!-- wp:${ metadata.name } ${ attrs }/-->`
@@ -88,6 +82,11 @@ function buildEntry( slug ) {
 		requires: REQUIRES[ metadata.category ] || [],
 		render: isStatic ? 'static' : 'dynamic',
 		...sidecar,
+		...( isStatic && {
+			variants: Object.fromEntries(
+				Object.entries( sidecar.variants ).map( ( [ name, variant ] ) => [ name, buildVariant( slug, metadata, variant ) ] )
+			),
+		} ),
 		attributes,
 		supports: metadata.supports || {},
 		examples: {
@@ -116,10 +115,46 @@ describe( 'AI component catalog: blocks', () => {
 		sidecar.pairs_with
 			.filter( ( name ) => name.startsWith( 'wbcom-essential/' ) )
 			.forEach( ( name ) => expect( Object.keys( built ) ).toContain( name ) );
-		if ( sidecar.variants ) {
-			expect( sidecar.variants !== null && 'object' === typeof sidecar.variants && ! Array.isArray( sidecar.variants ) ).toBe( true );
+		if ( STATIC_BLOCKS.includes( slug ) ) {
+			// One to three named variants: a description, fixed design attributes and the content an agent fills.
+			const names = Object.keys( sidecar.variants );
+			expect( names.length ).toBeGreaterThanOrEqual( 1 );
+			expect( names.length ).toBeLessThanOrEqual( 3 );
+			names.forEach( ( name ) => {
+				expect( name ).toMatch( /^[a-z0-9-]+$/ );
+				expect( Object.keys( sidecar.variants[ name ] ).sort() ).toEqual( [ 'attributes', 'content', 'description' ] );
+				expect( Object.keys( built[ `wbcom-essential/${ slug }` ].variants[ name ].slots ).length ).toBeGreaterThan( 0 );
+			} );
 		}
 		expect( require( `../src/blocks/${ slug }/block.json` ).example ).toBeDefined();
+	} );
+
+	// The PHP compose fills these templates; a filled template must be exactly what save() writes for the same
+	// attributes, or the block editor flags the block as invalid.
+	const variantCases = STATIC_BLOCKS.flatMap( ( slug ) =>
+		Object.keys( built[ `wbcom-essential/${ slug }` ].variants ).map( ( name ) => [ slug, name ] )
+	);
+	it.each( variantCases )( '%s variant %s: filled slots equal save()', ( slug, name ) => {
+		const metadata = readJson( path.join( SRC, slug, 'block.json' ) );
+		const variant = built[ `wbcom-essential/${ slug }` ].variants[ name ];
+		const tricky = `Tom & "Jerry" <b>it's</b> &amp; 5 > 3 {{x|raw}} \\ \u2028 é`;
+		const sets = [
+			{},
+			Object.fromEntries(
+				Object.entries( variant.slots ).map( ( [ slotPath, slot ], i ) => {
+					if ( 'number' === slot.kind ) {
+						return [ slotPath, 40 + i ];
+					}
+					return [ slotPath, 'url' === slot.kind ? `https://example.com/?a=${ i }&b="q"` : `${ tricky } ${ i }` ];
+				} )
+			),
+		];
+		sets.forEach( ( values ) => {
+			const filled = fillVariant( variant, values, 'a1b2c3d4' );
+			const full = { ...defaults( metadata ), ...filled.attributes };
+			expect( filled.markup ).toBe( renderSave( slug, full, { generatedClass: true } ) );
+			expect( filled.markup ).not.toContain( 'wbeuid00' );
+		} );
 	} );
 
 	if ( process.env.AI_CATALOG_WRITE ) {

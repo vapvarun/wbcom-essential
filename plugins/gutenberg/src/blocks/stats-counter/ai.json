@@ -21,5 +21,68 @@
 		"Up to 6 stats",
 		"Numbers are typed in; they are not read from live data"
 	],
-	"variants": {}
+	"variants": {
+		"four-stats": {
+			"description": "Four numbers that count up, each with a suffix and label.",
+			"attributes": {
+				"columns": 4
+			},
+			"content": {
+				"stats": [
+					{
+						"number": 1500,
+						"prefix": "",
+						"suffix": "+",
+						"label": "Happy Clients"
+					},
+					{
+						"number": 200,
+						"prefix": "",
+						"suffix": "+",
+						"label": "Projects Done"
+					},
+					{
+						"number": 99,
+						"prefix": "",
+						"suffix": "%",
+						"label": "Satisfaction"
+					},
+					{
+						"number": 24,
+						"prefix": "",
+						"suffix": "/7",
+						"label": "Support"
+					}
+				]
+			}
+		},
+		"three-stats": {
+			"description": "Three numbers that count up, each with a suffix and label.",
+			"attributes": {
+				"columns": 3
+			},
+			"content": {
+				"stats": [
+					{
+						"number": 10000,
+						"prefix": "",
+						"suffix": "+",
+						"label": "Members"
+					},
+					{
+						"number": 500,
+						"prefix": "",
+						"suffix": "+",
+						"label": "Courses"
+					},
+					{
+						"number": 98,
+						"prefix": "",
+						"suffix": "%",
+						"label": "Would Recommend"
+					}
+				]
+			}
+		}
+	}
 }

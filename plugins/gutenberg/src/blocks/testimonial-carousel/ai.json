@@ -21,5 +21,66 @@
 		"The avatar is an image URL, not a media library pick",
 		"Up to 3 quotes visible at once on desktop"
 	],
-	"variants": {}
+	"variants": {
+		"single": {
+			"description": "One quote at a time with dots and arrows; three quotes.",
+			"attributes": {},
+			"content": {
+				"testimonials": [
+					{
+						"quote": "This product changed our business completely. Highly recommended!",
+						"name": "Sarah Johnson",
+						"role": "CEO, TechCorp",
+						"avatar": ""
+					},
+					{
+						"quote": "The best solution we've found. Outstanding support team.",
+						"name": "Michael Chen",
+						"role": "CTO, StartupXYZ",
+						"avatar": ""
+					},
+					{
+						"quote": "Incredible value for money. It paid for itself in a month.",
+						"name": "Emily Davis",
+						"role": "Founder, DesignCo",
+						"avatar": ""
+					}
+				]
+			}
+		},
+		"two-up": {
+			"description": "Two quotes side by side on wide screens; four quotes.",
+			"attributes": {
+				"slidesPerView": 2
+			},
+			"content": {
+				"testimonials": [
+					{
+						"quote": "This product changed our business completely. Highly recommended!",
+						"name": "Sarah Johnson",
+						"role": "CEO, TechCorp",
+						"avatar": ""
+					},
+					{
+						"quote": "The best solution we've found. Outstanding support team.",
+						"name": "Michael Chen",
+						"role": "CTO, StartupXYZ",
+						"avatar": ""
+					},
+					{
+						"quote": "Incredible value for money. It paid for itself in a month.",
+						"name": "Emily Davis",
+						"role": "Founder, DesignCo",
+						"avatar": ""
+					},
+					{
+						"quote": "Setup took an afternoon and our members loved it.",
+						"name": "David Lee",
+						"role": "Community Lead, MakersHub",
+						"avatar": ""
+					}
+				]
+			}
+		}
+	}
 }

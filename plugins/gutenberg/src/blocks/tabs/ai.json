@@ -20,5 +20,51 @@
 	"limits": [
 		"Tab content is plain text; no images, lists or other blocks inside a panel"
 	],
-	"variants": {}
+	"variants": {
+		"underline": {
+			"description": "Three tabs with an underline on the active tab.",
+			"attributes": {
+				"tabStyle": "underline"
+			},
+			"content": {
+				"tabs": [
+					{
+						"title": "Features",
+						"content": "Discover our powerful features designed to help you succeed."
+					},
+					{
+						"title": "Benefits",
+						"content": "Experience the benefits of choosing our solution."
+					},
+					{
+						"title": "Pricing",
+						"content": "Flexible pricing plans for businesses of all sizes."
+					}
+				]
+			}
+		},
+		"boxed": {
+			"description": "Three boxed tabs, centred.",
+			"attributes": {
+				"tabStyle": "boxed",
+				"tabAlign": "center"
+			},
+			"content": {
+				"tabs": [
+					{
+						"title": "Features",
+						"content": "Discover our powerful features designed to help you succeed."
+					},
+					{
+						"title": "Benefits",
+						"content": "Experience the benefits of choosing our solution."
+					},
+					{
+						"title": "Pricing",
+						"content": "Flexible pricing plans for businesses of all sizes."
+					}
+				]
+			}
+		}
+	}
 }

@@ -15,5 +15,33 @@
 		"One heading and one subheading; no lists or images inside the content area",
 		"Use once per page, at the top"
 	],
-	"variants": {}
+	"variants": {
+		"centered": {
+			"description": "Centred headline, supporting line and two buttons on the default gradient.",
+			"attributes": {
+				"contentAlign": "center"
+			},
+			"content": {
+				"heading": "Build Something Amazing",
+				"subheading": "Create beautiful websites with powerful tools",
+				"buttonOneText": "Get Started",
+				"buttonOneUrl": "#",
+				"buttonTwoText": "Learn More",
+				"buttonTwoUrl": "#"
+			}
+		},
+		"left-one-button": {
+			"description": "Left-aligned headline and supporting line with a single primary button.",
+			"attributes": {
+				"contentAlign": "left",
+				"buttonTwoText": ""
+			},
+			"content": {
+				"heading": "Build Something Amazing",
+				"subheading": "Create beautiful websites with powerful tools",
+				"buttonOneText": "Get Started",
+				"buttonOneUrl": "#"
+			}
+		}
+	}
 }

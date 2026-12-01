@@ -153,6 +153,9 @@ if ( ! class_exists( 'WBCOM_ESSENTIAL\WBCOMESSENTIAL' ) ) {
 			require_once WBCOM_ESSENTIAL_PATH . '/includes/edd-account-dashboard-functions.php';
 			require_once WBCOM_ESSENTIAL_PATH . '/includes/edd-account-marketing-functions.php';
 
+			// Abilities API (WordPress 6.9+): list, read and compose with the AI component catalog.
+			require_once WBCOM_ESSENTIAL_PATH . '/includes/abilities.php';
+
 			// Single post template settings and template loader.
 			require_once WBCOM_ESSENTIAL_PATH . '/includes/single-post/class-wbcom-single-post-settings.php';
 			require_once WBCOM_ESSENTIAL_PATH . '/includes/single-post/class-wbcom-single-post-templates.php';

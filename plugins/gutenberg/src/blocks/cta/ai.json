@@ -14,5 +14,32 @@
 		"One button",
 		"Heading and description are plain text; keep the description to one or two sentences"
 	],
-	"variants": {}
+	"variants": {
+		"stacked": {
+			"description": "Centred heading, one line and a button below it.",
+			"attributes": {
+				"layout": "stacked",
+				"contentAlign": "center"
+			},
+			"content": {
+				"heading": "Ready to Get Started?",
+				"description": "Join thousands of satisfied customers today.",
+				"buttonText": "Get Started Now",
+				"buttonUrl": "#"
+			}
+		},
+		"inline": {
+			"description": "Heading and line on the left, button on the right.",
+			"attributes": {
+				"layout": "inline",
+				"contentAlign": "left"
+			},
+			"content": {
+				"heading": "Ready to Get Started?",
+				"description": "Join thousands of satisfied customers today.",
+				"buttonText": "Get Started Now",
+				"buttonUrl": "#"
+			}
+		}
+	}
 }

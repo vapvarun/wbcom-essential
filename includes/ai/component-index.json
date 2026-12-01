@@ -484,7 +484,27 @@
                 "The date is saved without a timezone, so each visitor counts to that clock time in their own timezone",
                 "Runs in the browser and needs JavaScript"
             ],
-            "variants": {},
+            "variants": {
+                "boxes": {
+                    "description": "Days, hours, minutes and seconds in boxes, with a message after the date passes.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "targetDate": "{{targetDate}}",
+                        "expireMessage": "{{expireMessage}}"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-countdown-timer wbe-block-wbeuid00 wbe-countdown-timer wbe-countdown-timer--boxes\" data-target-date=\"{{targetDate|attr}}\" data-expire-message=\"{{expireMessage|attr}}\" data-show-days=\"true\" data-show-hours=\"true\" data-show-minutes=\"true\" data-show-seconds=\"true\" data-separator=\"colon\"><style>.wbe-block-wbeuid00 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 8px 8px 8px 8px;\n}\n</style><style>.wbe-block-wbeuid00 {\n}</style><div class=\"wbe-countdown-timer__expire\" aria-live=\"polite\" hidden>{{expireMessage|text}}</div><div class=\"wbe-countdown-timer__units\"><div class=\"wbe-countdown-timer__unit wbe-countdown-timer__unit--days\"><span class=\"wbe-countdown-timer__number\" aria-label=\"Days\">00</span><span class=\"wbe-countdown-timer__label\">Days</span></div><span class=\"wbe-countdown-timer__sep\" aria-hidden=\"true\">:</span><div class=\"wbe-countdown-timer__unit wbe-countdown-timer__unit--hours\"><span class=\"wbe-countdown-timer__number\" aria-label=\"Hours\">00</span><span class=\"wbe-countdown-timer__label\">Hours</span></div><span class=\"wbe-countdown-timer__sep\" aria-hidden=\"true\">:</span><div class=\"wbe-countdown-timer__unit wbe-countdown-timer__unit--minutes\"><span class=\"wbe-countdown-timer__number\" aria-label=\"Mins\">00</span><span class=\"wbe-countdown-timer__label\">Mins</span></div><span class=\"wbe-countdown-timer__sep\" aria-hidden=\"true\">:</span><div class=\"wbe-countdown-timer__unit wbe-countdown-timer__unit--seconds\"><span class=\"wbe-countdown-timer__number\" aria-label=\"Secs\">00</span><span class=\"wbe-countdown-timer__label\">Secs</span></div></div></div>",
+                    "slots": {
+                        "targetDate": {
+                            "kind": "text",
+                            "default": "2027-01-01T00:00"
+                        },
+                        "expireMessage": {
+                            "kind": "text",
+                            "default": "This offer has expired!"
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -689,7 +709,74 @@
                 "One button",
                 "Heading and description are plain text; keep the description to one or two sentences"
             ],
-            "variants": {},
+            "variants": {
+                "stacked": {
+                    "description": "Centred heading, one line and a button below it.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "heading": "{{heading}}",
+                        "description": "{{description}}",
+                        "buttonText": "{{buttonText}}",
+                        "buttonUrl": "{{buttonUrl}}"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-cta wbe-block-wbeuid00 wbe-cta wbe-cta--stacked wbe-cta--align-center\" style=\"background-color:\"><style>.wbe-block-wbeuid00 {\n  padding: 60px 32px 60px 32px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-cta__body\"><h2 class=\"wbe-cta__heading\" style=\"color:\">{{heading|raw}}</h2><p class=\"wbe-cta__description\" style=\"color:\">{{description|raw}}</p></div><div class=\"wbe-cta__action\"><a class=\"wbe-cta__btn\" href=\"{{buttonUrl|attr}}\">{{buttonText|raw}}</a></div></div>",
+                    "slots": {
+                        "heading": {
+                            "kind": "text",
+                            "default": "Ready to Get Started?",
+                            "html": true
+                        },
+                        "description": {
+                            "kind": "text",
+                            "default": "Join thousands of satisfied customers today.",
+                            "html": true
+                        },
+                        "buttonText": {
+                            "kind": "text",
+                            "default": "Get Started Now",
+                            "html": true
+                        },
+                        "buttonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        }
+                    }
+                },
+                "inline": {
+                    "description": "Heading and line on the left, button on the right.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "heading": "{{heading}}",
+                        "description": "{{description}}",
+                        "buttonText": "{{buttonText}}",
+                        "buttonUrl": "{{buttonUrl}}",
+                        "layout": "inline",
+                        "contentAlign": "left"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-cta wbe-block-wbeuid00 wbe-cta wbe-cta--inline wbe-cta--align-left\" style=\"background-color:\"><style>.wbe-block-wbeuid00 {\n  padding: 60px 32px 60px 32px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-cta__body\"><h2 class=\"wbe-cta__heading\" style=\"color:\">{{heading|raw}}</h2><p class=\"wbe-cta__description\" style=\"color:\">{{description|raw}}</p></div><div class=\"wbe-cta__action\"><a class=\"wbe-cta__btn\" href=\"{{buttonUrl|attr}}\">{{buttonText|raw}}</a></div></div>",
+                    "slots": {
+                        "heading": {
+                            "kind": "text",
+                            "default": "Ready to Get Started?",
+                            "html": true
+                        },
+                        "description": {
+                            "kind": "text",
+                            "default": "Join thousands of satisfied customers today.",
+                            "html": true
+                        },
+                        "buttonText": {
+                            "kind": "text",
+                            "default": "Get Started Now",
+                            "html": true
+                        },
+                        "buttonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -2353,7 +2440,127 @@
                 "Questions and answers are plain text",
                 "Turn off the schema option if another FAQ on the same page already outputs FAQPage data"
             ],
-            "variants": {},
+            "variants": {
+                "three-questions": {
+                    "description": "Three questions, the first open, with FAQ schema.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "faqs": [
+                            {
+                                "question": "{{faqs.0.question}}",
+                                "answer": "{{faqs.0.answer}}"
+                            },
+                            {
+                                "question": "{{faqs.1.question}}",
+                                "answer": "{{faqs.1.answer}}"
+                            },
+                            {
+                                "question": "{{faqs.2.question}}",
+                                "answer": "{{faqs.2.answer}}"
+                            }
+                        ]
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-faq-accordion wbe-block-wbeuid00 wbe-faq-accordion\" data-allow-multi=\"false\" data-first-open=\"true\" data-icon-style=\"chevron\"><style>.wbe-block-wbeuid00 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-faq-icon-color: #667eea;\n}</style><div class=\"wbe-faq-accordion__list\"><div class=\"wbe-faq-accordion__item is-open\"><button id=\"wbe-faq-wbeuid00-0\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"true\" aria-controls=\"wbe-faq-panel-wbeuid00-0\"><span class=\"wbe-faq-accordion__question-text\">{{faqs.0.question|text}}</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">▶</span></button><div id=\"wbe-faq-panel-wbeuid00-0\" role=\"region\" aria-labelledby=\"wbe-faq-wbeuid00-0\" class=\"wbe-faq-accordion__answer\"><p>{{faqs.0.answer|text}}</p></div></div><div class=\"wbe-faq-accordion__item\"><button id=\"wbe-faq-wbeuid00-1\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"false\" aria-controls=\"wbe-faq-panel-wbeuid00-1\"><span class=\"wbe-faq-accordion__question-text\">{{faqs.1.question|text}}</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">▶</span></button><div id=\"wbe-faq-panel-wbeuid00-1\" role=\"region\" aria-labelledby=\"wbe-faq-wbeuid00-1\" class=\"wbe-faq-accordion__answer\" hidden><p>{{faqs.1.answer|text}}</p></div></div><div class=\"wbe-faq-accordion__item\"><button id=\"wbe-faq-wbeuid00-2\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"false\" aria-controls=\"wbe-faq-panel-wbeuid00-2\"><span class=\"wbe-faq-accordion__question-text\">{{faqs.2.question|text}}</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">▶</span></button><div id=\"wbe-faq-panel-wbeuid00-2\" role=\"region\" aria-labelledby=\"wbe-faq-wbeuid00-2\" class=\"wbe-faq-accordion__answer\" hidden><p>{{faqs.2.answer|text}}</p></div></div></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"{{faqs.0.question|json}}\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"{{faqs.0.answer|json}}\"}},{\"@type\":\"Question\",\"name\":\"{{faqs.1.question|json}}\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"{{faqs.1.answer|json}}\"}},{\"@type\":\"Question\",\"name\":\"{{faqs.2.question|json}}\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"{{faqs.2.answer|json}}\"}}]}</script></div>",
+                    "slots": {
+                        "faqs.0.question": {
+                            "kind": "text",
+                            "default": "What is this product?"
+                        },
+                        "faqs.0.answer": {
+                            "kind": "text",
+                            "default": "A complete solution for your needs."
+                        },
+                        "faqs.1.question": {
+                            "kind": "text",
+                            "default": "How does pricing work?"
+                        },
+                        "faqs.1.answer": {
+                            "kind": "text",
+                            "default": "We offer flexible monthly and annual plans."
+                        },
+                        "faqs.2.question": {
+                            "kind": "text",
+                            "default": "Is there a free trial?"
+                        },
+                        "faqs.2.answer": {
+                            "kind": "text",
+                            "default": "Yes, every plan starts with a 14-day free trial."
+                        }
+                    }
+                },
+                "five-questions": {
+                    "description": "Five questions with plus icons, the first open, with FAQ schema.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "faqs": [
+                            {
+                                "question": "{{faqs.0.question}}",
+                                "answer": "{{faqs.0.answer}}"
+                            },
+                            {
+                                "question": "{{faqs.1.question}}",
+                                "answer": "{{faqs.1.answer}}"
+                            },
+                            {
+                                "question": "{{faqs.2.question}}",
+                                "answer": "{{faqs.2.answer}}"
+                            },
+                            {
+                                "question": "{{faqs.3.question}}",
+                                "answer": "{{faqs.3.answer}}"
+                            },
+                            {
+                                "question": "{{faqs.4.question}}",
+                                "answer": "{{faqs.4.answer}}"
+                            }
+                        ],
+                        "iconStyle": "plus"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-faq-accordion wbe-block-wbeuid00 wbe-faq-accordion\" data-allow-multi=\"false\" data-first-open=\"true\" data-icon-style=\"plus\"><style>.wbe-block-wbeuid00 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-faq-icon-color: #667eea;\n}</style><div class=\"wbe-faq-accordion__list\"><div class=\"wbe-faq-accordion__item is-open\"><button id=\"wbe-faq-wbeuid00-0\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"true\" aria-controls=\"wbe-faq-panel-wbeuid00-0\"><span class=\"wbe-faq-accordion__question-text\">{{faqs.0.question|text}}</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">+</span></button><div id=\"wbe-faq-panel-wbeuid00-0\" role=\"region\" aria-labelledby=\"wbe-faq-wbeuid00-0\" class=\"wbe-faq-accordion__answer\"><p>{{faqs.0.answer|text}}</p></div></div><div class=\"wbe-faq-accordion__item\"><button id=\"wbe-faq-wbeuid00-1\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"false\" aria-controls=\"wbe-faq-panel-wbeuid00-1\"><span class=\"wbe-faq-accordion__question-text\">{{faqs.1.question|text}}</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">+</span></button><div id=\"wbe-faq-panel-wbeuid00-1\" role=\"region\" aria-labelledby=\"wbe-faq-wbeuid00-1\" class=\"wbe-faq-accordion__answer\" hidden><p>{{faqs.1.answer|text}}</p></div></div><div class=\"wbe-faq-accordion__item\"><button id=\"wbe-faq-wbeuid00-2\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"false\" aria-controls=\"wbe-faq-panel-wbeuid00-2\"><span class=\"wbe-faq-accordion__question-text\">{{faqs.2.question|text}}</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">+</span></button><div id=\"wbe-faq-panel-wbeuid00-2\" role=\"region\" aria-labelledby=\"wbe-faq-wbeuid00-2\" class=\"wbe-faq-accordion__answer\" hidden><p>{{faqs.2.answer|text}}</p></div></div><div class=\"wbe-faq-accordion__item\"><button id=\"wbe-faq-wbeuid00-3\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"false\" aria-controls=\"wbe-faq-panel-wbeuid00-3\"><span class=\"wbe-faq-accordion__question-text\">{{faqs.3.question|text}}</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">+</span></button><div id=\"wbe-faq-panel-wbeuid00-3\" role=\"region\" aria-labelledby=\"wbe-faq-wbeuid00-3\" class=\"wbe-faq-accordion__answer\" hidden><p>{{faqs.3.answer|text}}</p></div></div><div class=\"wbe-faq-accordion__item\"><button id=\"wbe-faq-wbeuid00-4\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"false\" aria-controls=\"wbe-faq-panel-wbeuid00-4\"><span class=\"wbe-faq-accordion__question-text\">{{faqs.4.question|text}}</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">+</span></button><div id=\"wbe-faq-panel-wbeuid00-4\" role=\"region\" aria-labelledby=\"wbe-faq-wbeuid00-4\" class=\"wbe-faq-accordion__answer\" hidden><p>{{faqs.4.answer|text}}</p></div></div></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"{{faqs.0.question|json}}\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"{{faqs.0.answer|json}}\"}},{\"@type\":\"Question\",\"name\":\"{{faqs.1.question|json}}\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"{{faqs.1.answer|json}}\"}},{\"@type\":\"Question\",\"name\":\"{{faqs.2.question|json}}\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"{{faqs.2.answer|json}}\"}},{\"@type\":\"Question\",\"name\":\"{{faqs.3.question|json}}\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"{{faqs.3.answer|json}}\"}},{\"@type\":\"Question\",\"name\":\"{{faqs.4.question|json}}\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"{{faqs.4.answer|json}}\"}}]}</script></div>",
+                    "slots": {
+                        "faqs.0.question": {
+                            "kind": "text",
+                            "default": "What is this product?"
+                        },
+                        "faqs.0.answer": {
+                            "kind": "text",
+                            "default": "A complete solution for your needs."
+                        },
+                        "faqs.1.question": {
+                            "kind": "text",
+                            "default": "How does pricing work?"
+                        },
+                        "faqs.1.answer": {
+                            "kind": "text",
+                            "default": "We offer flexible monthly and annual plans."
+                        },
+                        "faqs.2.question": {
+                            "kind": "text",
+                            "default": "Is there a free trial?"
+                        },
+                        "faqs.2.answer": {
+                            "kind": "text",
+                            "default": "Yes, every plan starts with a 14-day free trial."
+                        },
+                        "faqs.3.question": {
+                            "kind": "text",
+                            "default": "Can I cancel anytime?"
+                        },
+                        "faqs.3.answer": {
+                            "kind": "text",
+                            "default": "Yes, cancel from your account with one click."
+                        },
+                        "faqs.4.question": {
+                            "kind": "text",
+                            "default": "Do you offer support?"
+                        },
+                        "faqs.4.answer": {
+                            "kind": "text",
+                            "default": "Our team answers every message within one business day."
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -2563,7 +2770,291 @@
                 "One to four columns",
                 "The icon is a text character or emoji, not an uploaded image"
             ],
-            "variants": {},
+            "variants": {
+                "three-cards": {
+                    "description": "Three raised cards in one row, each with an emoji icon, title and line.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "features": [
+                            {
+                                "icon": "{{features.0.icon}}",
+                                "title": "{{features.0.title}}",
+                                "description": "{{features.0.description}}"
+                            },
+                            {
+                                "icon": "{{features.1.icon}}",
+                                "title": "{{features.1.title}}",
+                                "description": "{{features.1.description}}"
+                            },
+                            {
+                                "icon": "{{features.2.icon}}",
+                                "title": "{{features.2.title}}",
+                                "description": "{{features.2.description}}"
+                            }
+                        ]
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-feature-grid wbe-block-wbeuid00 wbe-feature-grid\"><style>.wbe-block-wbeuid00 {\n  padding: 48px 24px 48px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-feature-grid__grid wbe-feature-grid__grid--style-elevated\" style=\"--wbe-feature-cols:3\"><div class=\"wbe-feature-grid__card wbe-feature-grid__card--elevated\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.0.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.0.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.0.description|raw}}</p></div><div class=\"wbe-feature-grid__card wbe-feature-grid__card--elevated\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.1.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.1.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.1.description|raw}}</p></div><div class=\"wbe-feature-grid__card wbe-feature-grid__card--elevated\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.2.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.2.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.2.description|raw}}</p></div></div></div>",
+                    "slots": {
+                        "features.0.icon": {
+                            "kind": "text",
+                            "default": "⚡"
+                        },
+                        "features.0.title": {
+                            "kind": "text",
+                            "default": "Lightning Fast",
+                            "html": true
+                        },
+                        "features.0.description": {
+                            "kind": "text",
+                            "default": "Optimized for speed and performance.",
+                            "html": true
+                        },
+                        "features.1.icon": {
+                            "kind": "text",
+                            "default": "🔒"
+                        },
+                        "features.1.title": {
+                            "kind": "text",
+                            "default": "Secure",
+                            "html": true
+                        },
+                        "features.1.description": {
+                            "kind": "text",
+                            "default": "Built with security best practices.",
+                            "html": true
+                        },
+                        "features.2.icon": {
+                            "kind": "text",
+                            "default": "🎨"
+                        },
+                        "features.2.title": {
+                            "kind": "text",
+                            "default": "Customizable",
+                            "html": true
+                        },
+                        "features.2.description": {
+                            "kind": "text",
+                            "default": "Fully customizable to match your brand.",
+                            "html": true
+                        }
+                    }
+                },
+                "six-cards": {
+                    "description": "Six bordered cards in two rows of three.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "cardStyle": "bordered",
+                        "features": [
+                            {
+                                "icon": "{{features.0.icon}}",
+                                "title": "{{features.0.title}}",
+                                "description": "{{features.0.description}}"
+                            },
+                            {
+                                "icon": "{{features.1.icon}}",
+                                "title": "{{features.1.title}}",
+                                "description": "{{features.1.description}}"
+                            },
+                            {
+                                "icon": "{{features.2.icon}}",
+                                "title": "{{features.2.title}}",
+                                "description": "{{features.2.description}}"
+                            },
+                            {
+                                "icon": "{{features.3.icon}}",
+                                "title": "{{features.3.title}}",
+                                "description": "{{features.3.description}}"
+                            },
+                            {
+                                "icon": "{{features.4.icon}}",
+                                "title": "{{features.4.title}}",
+                                "description": "{{features.4.description}}"
+                            },
+                            {
+                                "icon": "{{features.5.icon}}",
+                                "title": "{{features.5.title}}",
+                                "description": "{{features.5.description}}"
+                            }
+                        ]
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-feature-grid wbe-block-wbeuid00 wbe-feature-grid\"><style>.wbe-block-wbeuid00 {\n  padding: 48px 24px 48px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-feature-grid__grid wbe-feature-grid__grid--style-bordered\" style=\"--wbe-feature-cols:3\"><div class=\"wbe-feature-grid__card wbe-feature-grid__card--bordered\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.0.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.0.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.0.description|raw}}</p></div><div class=\"wbe-feature-grid__card wbe-feature-grid__card--bordered\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.1.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.1.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.1.description|raw}}</p></div><div class=\"wbe-feature-grid__card wbe-feature-grid__card--bordered\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.2.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.2.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.2.description|raw}}</p></div><div class=\"wbe-feature-grid__card wbe-feature-grid__card--bordered\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.3.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.3.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.3.description|raw}}</p></div><div class=\"wbe-feature-grid__card wbe-feature-grid__card--bordered\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.4.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.4.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.4.description|raw}}</p></div><div class=\"wbe-feature-grid__card wbe-feature-grid__card--bordered\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.5.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.5.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.5.description|raw}}</p></div></div></div>",
+                    "slots": {
+                        "features.0.icon": {
+                            "kind": "text",
+                            "default": "⚡"
+                        },
+                        "features.0.title": {
+                            "kind": "text",
+                            "default": "Lightning Fast",
+                            "html": true
+                        },
+                        "features.0.description": {
+                            "kind": "text",
+                            "default": "Optimized for speed and performance.",
+                            "html": true
+                        },
+                        "features.1.icon": {
+                            "kind": "text",
+                            "default": "🔒"
+                        },
+                        "features.1.title": {
+                            "kind": "text",
+                            "default": "Secure",
+                            "html": true
+                        },
+                        "features.1.description": {
+                            "kind": "text",
+                            "default": "Built with security best practices.",
+                            "html": true
+                        },
+                        "features.2.icon": {
+                            "kind": "text",
+                            "default": "🎨"
+                        },
+                        "features.2.title": {
+                            "kind": "text",
+                            "default": "Customizable",
+                            "html": true
+                        },
+                        "features.2.description": {
+                            "kind": "text",
+                            "default": "Fully customizable to match your brand.",
+                            "html": true
+                        },
+                        "features.3.icon": {
+                            "kind": "text",
+                            "default": "📱"
+                        },
+                        "features.3.title": {
+                            "kind": "text",
+                            "default": "Mobile Ready",
+                            "html": true
+                        },
+                        "features.3.description": {
+                            "kind": "text",
+                            "default": "Looks right on every screen size.",
+                            "html": true
+                        },
+                        "features.4.icon": {
+                            "kind": "text",
+                            "default": "💬"
+                        },
+                        "features.4.title": {
+                            "kind": "text",
+                            "default": "Helpful Support",
+                            "html": true
+                        },
+                        "features.4.description": {
+                            "kind": "text",
+                            "default": "Real people answer your questions.",
+                            "html": true
+                        },
+                        "features.5.icon": {
+                            "kind": "text",
+                            "default": "🚀"
+                        },
+                        "features.5.title": {
+                            "kind": "text",
+                            "default": "Easy Launch",
+                            "html": true
+                        },
+                        "features.5.description": {
+                            "kind": "text",
+                            "default": "Go live in minutes, not weeks.",
+                            "html": true
+                        }
+                    }
+                },
+                "four-cards-flat": {
+                    "description": "Four flat cards in one row.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "columns": 4,
+                        "cardStyle": "flat",
+                        "features": [
+                            {
+                                "icon": "{{features.0.icon}}",
+                                "title": "{{features.0.title}}",
+                                "description": "{{features.0.description}}"
+                            },
+                            {
+                                "icon": "{{features.1.icon}}",
+                                "title": "{{features.1.title}}",
+                                "description": "{{features.1.description}}"
+                            },
+                            {
+                                "icon": "{{features.2.icon}}",
+                                "title": "{{features.2.title}}",
+                                "description": "{{features.2.description}}"
+                            },
+                            {
+                                "icon": "{{features.3.icon}}",
+                                "title": "{{features.3.title}}",
+                                "description": "{{features.3.description}}"
+                            }
+                        ]
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-feature-grid wbe-block-wbeuid00 wbe-feature-grid\"><style>.wbe-block-wbeuid00 {\n  padding: 48px 24px 48px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-feature-grid__grid wbe-feature-grid__grid--style-flat\" style=\"--wbe-feature-cols:4\"><div class=\"wbe-feature-grid__card wbe-feature-grid__card--flat\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.0.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.0.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.0.description|raw}}</p></div><div class=\"wbe-feature-grid__card wbe-feature-grid__card--flat\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.1.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.1.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.1.description|raw}}</p></div><div class=\"wbe-feature-grid__card wbe-feature-grid__card--flat\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.2.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.2.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.2.description|raw}}</p></div><div class=\"wbe-feature-grid__card wbe-feature-grid__card--flat\" style=\"background-color:\"><div class=\"wbe-feature-grid__icon\" style=\"font-size:48px\" aria-hidden=\"true\">{{features.3.icon|text}}</div><h3 class=\"wbe-feature-grid__title\" style=\"color:\">{{features.3.title|raw}}</h3><p class=\"wbe-feature-grid__description\" style=\"color:\">{{features.3.description|raw}}</p></div></div></div>",
+                    "slots": {
+                        "features.0.icon": {
+                            "kind": "text",
+                            "default": "⚡"
+                        },
+                        "features.0.title": {
+                            "kind": "text",
+                            "default": "Lightning Fast",
+                            "html": true
+                        },
+                        "features.0.description": {
+                            "kind": "text",
+                            "default": "Optimized for speed and performance.",
+                            "html": true
+                        },
+                        "features.1.icon": {
+                            "kind": "text",
+                            "default": "🔒"
+                        },
+                        "features.1.title": {
+                            "kind": "text",
+                            "default": "Secure",
+                            "html": true
+                        },
+                        "features.1.description": {
+                            "kind": "text",
+                            "default": "Built with security best practices.",
+                            "html": true
+                        },
+                        "features.2.icon": {
+                            "kind": "text",
+                            "default": "🎨"
+                        },
+                        "features.2.title": {
+                            "kind": "text",
+                            "default": "Customizable",
+                            "html": true
+                        },
+                        "features.2.description": {
+                            "kind": "text",
+                            "default": "Fully customizable to match your brand.",
+                            "html": true
+                        },
+                        "features.3.icon": {
+                            "kind": "text",
+                            "default": "📱"
+                        },
+                        "features.3.title": {
+                            "kind": "text",
+                            "default": "Mobile Ready",
+                            "html": true
+                        },
+                        "features.3.description": {
+                            "kind": "text",
+                            "default": "Looks right on every screen size.",
+                            "html": true
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -2773,7 +3264,97 @@
                 "Fixed card height, up to 600px",
                 "One button, on the back face only"
             ],
-            "variants": {},
+            "variants": {
+                "horizontal": {
+                    "description": "A card that flips sideways on hover to reveal a line and a button.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "frontTitle": "{{frontTitle}}",
+                        "frontDescription": "{{frontDescription}}",
+                        "frontIcon": "{{frontIcon}}",
+                        "backTitle": "{{backTitle}}",
+                        "backDescription": "{{backDescription}}",
+                        "backButtonText": "{{backButtonText}}",
+                        "backButtonUrl": "{{backButtonUrl}}"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-flip-box wbe-block-wbeuid00 wbe-flip-box wbe-flip-box--horizontal\"><style>.wbe-block-wbeuid00 {\n  padding: 0px 0px 0px 0px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 12px 12px 12px 12px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-flip-height: 300px;\n  --wbe-flip-radius: 12px 12px 12px 12px;\n  --wbe-flip-shadow: none;\n}</style><div class=\"wbe-flip-box__inner\" aria-hidden=\"false\"><div class=\"wbe-flip-box__front\" aria-label=\"{{frontTitle|attr}}\"><span class=\"wbe-flip-box__icon\" aria-hidden=\"true\">{{frontIcon|text}}</span><h3 class=\"wbe-flip-box__title\">{{frontTitle|text}}</h3><p class=\"wbe-flip-box__description\">{{frontDescription|text}}</p></div><div class=\"wbe-flip-box__back\" aria-label=\"{{backTitle|attr}}\"><h3 class=\"wbe-flip-box__title\">{{backTitle|text}}</h3><p class=\"wbe-flip-box__description\">{{backDescription|text}}</p><a href=\"{{backButtonUrl|attr}}\" class=\"wbe-flip-box__btn\">{{backButtonText|text}}</a></div></div></div>",
+                    "slots": {
+                        "frontIcon": {
+                            "kind": "text",
+                            "default": "⚡"
+                        },
+                        "frontTitle": {
+                            "kind": "text",
+                            "default": "Fast Setup"
+                        },
+                        "frontDescription": {
+                            "kind": "text",
+                            "default": "Hover to see how"
+                        },
+                        "backTitle": {
+                            "kind": "text",
+                            "default": "Live in Minutes"
+                        },
+                        "backDescription": {
+                            "kind": "text",
+                            "default": "Import a demo and swap in your content."
+                        },
+                        "backButtonText": {
+                            "kind": "text",
+                            "default": "Learn More"
+                        },
+                        "backButtonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        }
+                    }
+                },
+                "vertical": {
+                    "description": "A card that flips upward on hover to reveal a line and a button.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "frontTitle": "{{frontTitle}}",
+                        "frontDescription": "{{frontDescription}}",
+                        "frontIcon": "{{frontIcon}}",
+                        "backTitle": "{{backTitle}}",
+                        "backDescription": "{{backDescription}}",
+                        "backButtonText": "{{backButtonText}}",
+                        "backButtonUrl": "{{backButtonUrl}}",
+                        "flipDirection": "vertical"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-flip-box wbe-block-wbeuid00 wbe-flip-box wbe-flip-box--vertical\"><style>.wbe-block-wbeuid00 {\n  padding: 0px 0px 0px 0px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 12px 12px 12px 12px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-flip-height: 300px;\n  --wbe-flip-radius: 12px 12px 12px 12px;\n  --wbe-flip-shadow: none;\n}</style><div class=\"wbe-flip-box__inner\" aria-hidden=\"false\"><div class=\"wbe-flip-box__front\" aria-label=\"{{frontTitle|attr}}\"><span class=\"wbe-flip-box__icon\" aria-hidden=\"true\">{{frontIcon|text}}</span><h3 class=\"wbe-flip-box__title\">{{frontTitle|text}}</h3><p class=\"wbe-flip-box__description\">{{frontDescription|text}}</p></div><div class=\"wbe-flip-box__back\" aria-label=\"{{backTitle|attr}}\"><h3 class=\"wbe-flip-box__title\">{{backTitle|text}}</h3><p class=\"wbe-flip-box__description\">{{backDescription|text}}</p><a href=\"{{backButtonUrl|attr}}\" class=\"wbe-flip-box__btn\">{{backButtonText|text}}</a></div></div></div>",
+                    "slots": {
+                        "frontIcon": {
+                            "kind": "text",
+                            "default": "🎯"
+                        },
+                        "frontTitle": {
+                            "kind": "text",
+                            "default": "Our Mission"
+                        },
+                        "frontDescription": {
+                            "kind": "text",
+                            "default": "Hover to read it"
+                        },
+                        "backTitle": {
+                            "kind": "text",
+                            "default": "Why We Exist"
+                        },
+                        "backDescription": {
+                            "kind": "text",
+                            "default": "We help small teams build real communities."
+                        },
+                        "backButtonText": {
+                            "kind": "text",
+                            "default": "About Us"
+                        },
+                        "backButtonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -3421,7 +4002,85 @@
                 "One heading and one subheading; no lists or images inside the content area",
                 "Use once per page, at the top"
             ],
-            "variants": {},
+            "variants": {
+                "centered": {
+                    "description": "Centred headline, supporting line and two buttons on the default gradient.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "heading": "{{heading}}",
+                        "subheading": "{{subheading}}",
+                        "buttonOneText": "{{buttonOneText}}",
+                        "buttonOneUrl": "{{buttonOneUrl}}",
+                        "buttonTwoText": "{{buttonTwoText}}",
+                        "buttonTwoUrl": "{{buttonTwoUrl}}"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-hero wbe-block-wbeuid00 wbe-hero\" style=\"min-height:500px;background:linear-gradient(135deg, #5a6fce 0%, #68428f 100%)\"><style>.wbe-block-wbeuid00 {\n  padding: 80px 24px 80px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-hero__content wbe-hero__content--center\"><h1 class=\"wbe-hero__heading\" style=\"color:#ffffff\">{{heading|raw}}</h1><p class=\"wbe-hero__subheading\" style=\"color:#ffffff\">{{subheading|raw}}</p><div class=\"wbe-hero__buttons\"><a class=\"wbe-hero__btn wbe-hero__btn--primary\" href=\"{{buttonOneUrl|attr}}\" style=\"background-color:#ffffff;color:#1e1e2e\">{{buttonOneText|raw}}</a><a class=\"wbe-hero__btn wbe-hero__btn--secondary\" href=\"{{buttonTwoUrl|attr}}\" style=\"background-color:transparent;color:#ffffff;border:2px solid #ffffff\">{{buttonTwoText|raw}}</a></div></div></div>",
+                    "slots": {
+                        "heading": {
+                            "kind": "text",
+                            "default": "Build Something Amazing",
+                            "html": true
+                        },
+                        "subheading": {
+                            "kind": "text",
+                            "default": "Create beautiful websites with powerful tools",
+                            "html": true
+                        },
+                        "buttonOneText": {
+                            "kind": "text",
+                            "default": "Get Started",
+                            "html": true
+                        },
+                        "buttonOneUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        },
+                        "buttonTwoText": {
+                            "kind": "text",
+                            "default": "Learn More",
+                            "html": true
+                        },
+                        "buttonTwoUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        }
+                    }
+                },
+                "left-one-button": {
+                    "description": "Left-aligned headline and supporting line with a single primary button.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "heading": "{{heading}}",
+                        "subheading": "{{subheading}}",
+                        "buttonOneText": "{{buttonOneText}}",
+                        "buttonOneUrl": "{{buttonOneUrl}}",
+                        "buttonTwoText": "",
+                        "contentAlign": "left"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-hero wbe-block-wbeuid00 wbe-hero\" style=\"min-height:500px;background:linear-gradient(135deg, #5a6fce 0%, #68428f 100%)\"><style>.wbe-block-wbeuid00 {\n  padding: 80px 24px 80px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-hero__content wbe-hero__content--left\"><h1 class=\"wbe-hero__heading\" style=\"color:#ffffff\">{{heading|raw}}</h1><p class=\"wbe-hero__subheading\" style=\"color:#ffffff\">{{subheading|raw}}</p><div class=\"wbe-hero__buttons\"><a class=\"wbe-hero__btn wbe-hero__btn--primary\" href=\"{{buttonOneUrl|attr}}\" style=\"background-color:#ffffff;color:#1e1e2e\">{{buttonOneText|raw}}</a></div></div></div>",
+                    "slots": {
+                        "heading": {
+                            "kind": "text",
+                            "default": "Build Something Amazing",
+                            "html": true
+                        },
+                        "subheading": {
+                            "kind": "text",
+                            "default": "Create beautiful websites with powerful tools",
+                            "html": true
+                        },
+                        "buttonOneText": {
+                            "kind": "text",
+                            "default": "Get Started",
+                            "html": true
+                        },
+                        "buttonOneUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -4987,7 +5646,276 @@
                 "One currency symbol for the whole table",
                 "Prices and features are typed text, not read from a store"
             ],
-            "variants": {},
+            "variants": {
+                "three-plans": {
+                    "description": "Three plans with the middle one marked Most Popular.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "plans": [
+                            {
+                                "name": "{{plans.0.name}}",
+                                "price": "{{plans.0.price}}",
+                                "period": "{{plans.0.period}}",
+                                "features": [
+                                    "{{plans.0.features.0}}",
+                                    "{{plans.0.features.1}}",
+                                    "{{plans.0.features.2}}"
+                                ],
+                                "buttonText": "{{plans.0.buttonText}}",
+                                "buttonUrl": "{{plans.0.buttonUrl}}",
+                                "featured": false
+                            },
+                            {
+                                "name": "{{plans.1.name}}",
+                                "price": "{{plans.1.price}}",
+                                "period": "{{plans.1.period}}",
+                                "features": [
+                                    "{{plans.1.features.0}}",
+                                    "{{plans.1.features.1}}",
+                                    "{{plans.1.features.2}}",
+                                    "{{plans.1.features.3}}"
+                                ],
+                                "buttonText": "{{plans.1.buttonText}}",
+                                "buttonUrl": "{{plans.1.buttonUrl}}",
+                                "featured": true
+                            },
+                            {
+                                "name": "{{plans.2.name}}",
+                                "price": "{{plans.2.price}}",
+                                "period": "{{plans.2.period}}",
+                                "features": [
+                                    "{{plans.2.features.0}}",
+                                    "{{plans.2.features.1}}",
+                                    "{{plans.2.features.2}}",
+                                    "{{plans.2.features.3}}"
+                                ],
+                                "buttonText": "{{plans.2.buttonText}}",
+                                "buttonUrl": "{{plans.2.buttonUrl}}",
+                                "featured": false
+                            }
+                        ],
+                        "currency": "{{currency}}"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-pricing-table wbe-block-wbeuid00 wbe-pricing-cards\"><style>.wbe-block-wbeuid00 {\n  padding: 48px 24px 48px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-pricing-cards__grid\" style=\"--wbe-pricing-cols:3\"><div class=\"wbe-pricing-cards__card\" style=\"color:inherit\"><div class=\"wbe-pricing-cards__header\"><div class=\"wbe-pricing-cards__name\">{{plans.0.name|text}}</div><div class=\"wbe-pricing-cards__price\"><span class=\"wbe-pricing-cards__currency\">{{currency|text}}</span><span class=\"wbe-pricing-cards__amount\">{{plans.0.price|text}}</span><span class=\"wbe-pricing-cards__period\">{{plans.0.period|text}}</span></div></div><ul class=\"wbe-pricing-cards__features\"><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.0.features.0|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.0.features.1|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.0.features.2|text}}</li></ul><div class=\"wbe-pricing-cards__footer\"><a class=\"wbe-pricing-cards__btn\" href=\"{{plans.0.buttonUrl|attr}}\" role=\"button\">{{plans.0.buttonText|text}}</a></div></div><div class=\"wbe-pricing-cards__card wbe-pricing-cards__card--featured\"><div class=\"wbe-pricing-cards__badge\">Most Popular</div><div class=\"wbe-pricing-cards__header\"><div class=\"wbe-pricing-cards__name\">{{plans.1.name|text}}</div><div class=\"wbe-pricing-cards__price\"><span class=\"wbe-pricing-cards__currency\">{{currency|text}}</span><span class=\"wbe-pricing-cards__amount\">{{plans.1.price|text}}</span><span class=\"wbe-pricing-cards__period\">{{plans.1.period|text}}</span></div></div><ul class=\"wbe-pricing-cards__features\"><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.1.features.0|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.1.features.1|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.1.features.2|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.1.features.3|text}}</li></ul><div class=\"wbe-pricing-cards__footer\"><a class=\"wbe-pricing-cards__btn\" href=\"{{plans.1.buttonUrl|attr}}\" role=\"button\">{{plans.1.buttonText|text}}</a></div></div><div class=\"wbe-pricing-cards__card\" style=\"color:inherit\"><div class=\"wbe-pricing-cards__header\"><div class=\"wbe-pricing-cards__name\">{{plans.2.name|text}}</div><div class=\"wbe-pricing-cards__price\"><span class=\"wbe-pricing-cards__currency\">{{currency|text}}</span><span class=\"wbe-pricing-cards__amount\">{{plans.2.price|text}}</span><span class=\"wbe-pricing-cards__period\">{{plans.2.period|text}}</span></div></div><ul class=\"wbe-pricing-cards__features\"><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.2.features.0|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.2.features.1|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.2.features.2|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.2.features.3|text}}</li></ul><div class=\"wbe-pricing-cards__footer\"><a class=\"wbe-pricing-cards__btn\" href=\"{{plans.2.buttonUrl|attr}}\" role=\"button\">{{plans.2.buttonText|text}}</a></div></div></div></div>",
+                    "slots": {
+                        "currency": {
+                            "kind": "text",
+                            "default": "$"
+                        },
+                        "plans.0.name": {
+                            "kind": "text",
+                            "default": "Basic"
+                        },
+                        "plans.0.price": {
+                            "kind": "text",
+                            "default": "9"
+                        },
+                        "plans.0.period": {
+                            "kind": "text",
+                            "default": "/mo"
+                        },
+                        "plans.0.features.0": {
+                            "kind": "text",
+                            "default": "5 Projects"
+                        },
+                        "plans.0.features.1": {
+                            "kind": "text",
+                            "default": "10GB Storage"
+                        },
+                        "plans.0.features.2": {
+                            "kind": "text",
+                            "default": "Email Support"
+                        },
+                        "plans.0.buttonText": {
+                            "kind": "text",
+                            "default": "Choose Basic"
+                        },
+                        "plans.0.buttonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        },
+                        "plans.1.name": {
+                            "kind": "text",
+                            "default": "Pro"
+                        },
+                        "plans.1.price": {
+                            "kind": "text",
+                            "default": "29"
+                        },
+                        "plans.1.period": {
+                            "kind": "text",
+                            "default": "/mo"
+                        },
+                        "plans.1.features.0": {
+                            "kind": "text",
+                            "default": "25 Projects"
+                        },
+                        "plans.1.features.1": {
+                            "kind": "text",
+                            "default": "100GB Storage"
+                        },
+                        "plans.1.features.2": {
+                            "kind": "text",
+                            "default": "Priority Support"
+                        },
+                        "plans.1.features.3": {
+                            "kind": "text",
+                            "default": "API Access"
+                        },
+                        "plans.1.buttonText": {
+                            "kind": "text",
+                            "default": "Choose Pro"
+                        },
+                        "plans.1.buttonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        },
+                        "plans.2.name": {
+                            "kind": "text",
+                            "default": "Enterprise"
+                        },
+                        "plans.2.price": {
+                            "kind": "text",
+                            "default": "99"
+                        },
+                        "plans.2.period": {
+                            "kind": "text",
+                            "default": "/mo"
+                        },
+                        "plans.2.features.0": {
+                            "kind": "text",
+                            "default": "Unlimited Projects"
+                        },
+                        "plans.2.features.1": {
+                            "kind": "text",
+                            "default": "1TB Storage"
+                        },
+                        "plans.2.features.2": {
+                            "kind": "text",
+                            "default": "Dedicated Support"
+                        },
+                        "plans.2.features.3": {
+                            "kind": "text",
+                            "default": "Custom Integrations"
+                        },
+                        "plans.2.buttonText": {
+                            "kind": "text",
+                            "default": "Contact Sales"
+                        },
+                        "plans.2.buttonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        }
+                    }
+                },
+                "two-plans": {
+                    "description": "A free plan next to a paid plan marked Most Popular.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "columns": 2,
+                        "plans": [
+                            {
+                                "name": "{{plans.0.name}}",
+                                "price": "{{plans.0.price}}",
+                                "period": "{{plans.0.period}}",
+                                "features": [
+                                    "{{plans.0.features.0}}",
+                                    "{{plans.0.features.1}}",
+                                    "{{plans.0.features.2}}"
+                                ],
+                                "buttonText": "{{plans.0.buttonText}}",
+                                "buttonUrl": "{{plans.0.buttonUrl}}",
+                                "featured": false
+                            },
+                            {
+                                "name": "{{plans.1.name}}",
+                                "price": "{{plans.1.price}}",
+                                "period": "{{plans.1.period}}",
+                                "features": [
+                                    "{{plans.1.features.0}}",
+                                    "{{plans.1.features.1}}",
+                                    "{{plans.1.features.2}}"
+                                ],
+                                "buttonText": "{{plans.1.buttonText}}",
+                                "buttonUrl": "{{plans.1.buttonUrl}}",
+                                "featured": true
+                            }
+                        ],
+                        "currency": "{{currency}}"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-pricing-table wbe-block-wbeuid00 wbe-pricing-cards\"><style>.wbe-block-wbeuid00 {\n  padding: 48px 24px 48px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-pricing-cards__grid\" style=\"--wbe-pricing-cols:2\"><div class=\"wbe-pricing-cards__card\" style=\"color:inherit\"><div class=\"wbe-pricing-cards__header\"><div class=\"wbe-pricing-cards__name\">{{plans.0.name|text}}</div><div class=\"wbe-pricing-cards__price\"><span class=\"wbe-pricing-cards__currency\">{{currency|text}}</span><span class=\"wbe-pricing-cards__amount\">{{plans.0.price|text}}</span><span class=\"wbe-pricing-cards__period\">{{plans.0.period|text}}</span></div></div><ul class=\"wbe-pricing-cards__features\"><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.0.features.0|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.0.features.1|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.0.features.2|text}}</li></ul><div class=\"wbe-pricing-cards__footer\"><a class=\"wbe-pricing-cards__btn\" href=\"{{plans.0.buttonUrl|attr}}\" role=\"button\">{{plans.0.buttonText|text}}</a></div></div><div class=\"wbe-pricing-cards__card wbe-pricing-cards__card--featured\"><div class=\"wbe-pricing-cards__badge\">Most Popular</div><div class=\"wbe-pricing-cards__header\"><div class=\"wbe-pricing-cards__name\">{{plans.1.name|text}}</div><div class=\"wbe-pricing-cards__price\"><span class=\"wbe-pricing-cards__currency\">{{currency|text}}</span><span class=\"wbe-pricing-cards__amount\">{{plans.1.price|text}}</span><span class=\"wbe-pricing-cards__period\">{{plans.1.period|text}}</span></div></div><ul class=\"wbe-pricing-cards__features\"><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.1.features.0|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.1.features.1|text}}</li><li class=\"wbe-pricing-cards__feature\"><span class=\"wbe-pricing-cards__feature-check\" aria-hidden=\"true\">✓</span>{{plans.1.features.2|text}}</li></ul><div class=\"wbe-pricing-cards__footer\"><a class=\"wbe-pricing-cards__btn\" href=\"{{plans.1.buttonUrl|attr}}\" role=\"button\">{{plans.1.buttonText|text}}</a></div></div></div></div>",
+                    "slots": {
+                        "currency": {
+                            "kind": "text",
+                            "default": "$"
+                        },
+                        "plans.0.name": {
+                            "kind": "text",
+                            "default": "Starter"
+                        },
+                        "plans.0.price": {
+                            "kind": "text",
+                            "default": "0"
+                        },
+                        "plans.0.period": {
+                            "kind": "text",
+                            "default": "/mo"
+                        },
+                        "plans.0.features.0": {
+                            "kind": "text",
+                            "default": "1 Project"
+                        },
+                        "plans.0.features.1": {
+                            "kind": "text",
+                            "default": "1GB Storage"
+                        },
+                        "plans.0.features.2": {
+                            "kind": "text",
+                            "default": "Community Support"
+                        },
+                        "plans.0.buttonText": {
+                            "kind": "text",
+                            "default": "Start Free"
+                        },
+                        "plans.0.buttonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        },
+                        "plans.1.name": {
+                            "kind": "text",
+                            "default": "Pro"
+                        },
+                        "plans.1.price": {
+                            "kind": "text",
+                            "default": "19"
+                        },
+                        "plans.1.period": {
+                            "kind": "text",
+                            "default": "/mo"
+                        },
+                        "plans.1.features.0": {
+                            "kind": "text",
+                            "default": "Unlimited Projects"
+                        },
+                        "plans.1.features.1": {
+                            "kind": "text",
+                            "default": "50GB Storage"
+                        },
+                        "plans.1.features.2": {
+                            "kind": "text",
+                            "default": "Priority Support"
+                        },
+                        "plans.1.buttonText": {
+                            "kind": "text",
+                            "default": "Go Pro"
+                        },
+                        "plans.1.buttonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -5893,7 +6821,58 @@
                 "Values are percentages from 0 to 100",
                 "Bars are horizontal only"
             ],
-            "variants": {},
+            "variants": {
+                "three-bars": {
+                    "description": "Three labelled bars with percentages.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "bars": [
+                            {
+                                "label": "{{bars.0.label}}",
+                                "percentage": "{{bars.0.percentage}}",
+                                "color": "#667eea"
+                            },
+                            {
+                                "label": "{{bars.1.label}}",
+                                "percentage": "{{bars.1.percentage}}",
+                                "color": "#764ba2"
+                            },
+                            {
+                                "label": "{{bars.2.label}}",
+                                "percentage": "{{bars.2.percentage}}",
+                                "color": "#f5576c"
+                            }
+                        ]
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-progress-bar wbe-block-wbeuid00 wbe-progress-bar\" data-animate=\"true\"><style>.wbe-block-wbeuid00 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-pb-height: 12px;\n  --wbe-pb-radius: 6px;\n}</style><div class=\"wbe-progress-bar__list\"><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">{{bars.0.label|text}}</span><span class=\"wbe-progress-bar__percent\">{{bars.0.percentage|num}}%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"{{bars.0.percentage|num}}\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"{{bars.0.label|attr}}\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"{{bars.0.percentage|num}}\" style=\"width:0;background:#667eea\"></div></div></div><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">{{bars.1.label|text}}</span><span class=\"wbe-progress-bar__percent\">{{bars.1.percentage|num}}%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"{{bars.1.percentage|num}}\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"{{bars.1.label|attr}}\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"{{bars.1.percentage|num}}\" style=\"width:0;background:#764ba2\"></div></div></div><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">{{bars.2.label|text}}</span><span class=\"wbe-progress-bar__percent\">{{bars.2.percentage|num}}%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"{{bars.2.percentage|num}}\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"{{bars.2.label|attr}}\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"{{bars.2.percentage|num}}\" style=\"width:0;background:#f5576c\"></div></div></div></div></div>",
+                    "slots": {
+                        "bars.0.label": {
+                            "kind": "text",
+                            "default": "HTML/CSS"
+                        },
+                        "bars.0.percentage": {
+                            "kind": "number",
+                            "default": 95
+                        },
+                        "bars.1.label": {
+                            "kind": "text",
+                            "default": "JavaScript"
+                        },
+                        "bars.1.percentage": {
+                            "kind": "number",
+                            "default": 85
+                        },
+                        "bars.2.label": {
+                            "kind": "text",
+                            "default": "React"
+                        },
+                        "bars.2.percentage": {
+                            "kind": "number",
+                            "default": 75
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -6103,7 +7082,73 @@
                 "One button",
                 "One background image"
             ],
-            "variants": {},
+            "variants": {
+                "centered": {
+                    "description": "Centred heading, line and button.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "heading": "{{heading}}",
+                        "description": "{{description}}",
+                        "buttonText": "{{buttonText}}",
+                        "buttonUrl": "{{buttonUrl}}"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-promo-banner wbe-block-wbeuid00 wbe-promo-banner wbe-promo-banner--overlay\" style=\"min-height:300px\"><style>.wbe-block-wbeuid00 {\n  padding: 48px 24px 48px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 8px 8px 8px 8px;\n}\n</style><div class=\"wbe-promo-banner__content wbe-promo-banner__content--center\"><h2 class=\"wbe-promo-banner__heading\" style=\"color:#ffffff\">{{heading|raw}}</h2><p class=\"wbe-promo-banner__description\" style=\"color:rgba(255,255,255,0.9)\">{{description|raw}}</p><div class=\"wbe-promo-banner__cta\"><a class=\"wbe-promo-banner__btn\" href=\"{{buttonUrl|attr}}\" style=\"background-color:#ffffff;color:#1e1e2e\">{{buttonText|raw}}</a></div></div></div>",
+                    "slots": {
+                        "heading": {
+                            "kind": "text",
+                            "default": "Special Offer",
+                            "html": true
+                        },
+                        "description": {
+                            "kind": "text",
+                            "default": "Save up to 50% on selected items",
+                            "html": true
+                        },
+                        "buttonText": {
+                            "kind": "text",
+                            "default": "Shop Now",
+                            "html": true
+                        },
+                        "buttonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        }
+                    }
+                },
+                "left": {
+                    "description": "Left-aligned heading, line and button.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "heading": "{{heading}}",
+                        "description": "{{description}}",
+                        "buttonText": "{{buttonText}}",
+                        "buttonUrl": "{{buttonUrl}}",
+                        "contentAlign": "left"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-promo-banner wbe-block-wbeuid00 wbe-promo-banner wbe-promo-banner--overlay\" style=\"min-height:300px\"><style>.wbe-block-wbeuid00 {\n  padding: 48px 24px 48px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 8px 8px 8px 8px;\n}\n</style><div class=\"wbe-promo-banner__content wbe-promo-banner__content--left\"><h2 class=\"wbe-promo-banner__heading\" style=\"color:#ffffff\">{{heading|raw}}</h2><p class=\"wbe-promo-banner__description\" style=\"color:rgba(255,255,255,0.9)\">{{description|raw}}</p><div class=\"wbe-promo-banner__cta\"><a class=\"wbe-promo-banner__btn\" href=\"{{buttonUrl|attr}}\" style=\"background-color:#ffffff;color:#1e1e2e\">{{buttonText|raw}}</a></div></div></div>",
+                    "slots": {
+                        "heading": {
+                            "kind": "text",
+                            "default": "Special Offer",
+                            "html": true
+                        },
+                        "description": {
+                            "kind": "text",
+                            "default": "Save up to 50% on selected items",
+                            "html": true
+                        },
+                        "buttonText": {
+                            "kind": "text",
+                            "default": "Shop Now",
+                            "html": true
+                        },
+                        "buttonUrl": {
+                            "kind": "url",
+                            "default": "#"
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -6307,7 +7352,157 @@
                 "Up to 6 stats",
                 "Numbers are typed in; they are not read from live data"
             ],
-            "variants": {},
+            "variants": {
+                "four-stats": {
+                    "description": "Four numbers that count up, each with a suffix and label.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "stats": [
+                            {
+                                "number": "{{stats.0.number}}",
+                                "prefix": "",
+                                "suffix": "{{stats.0.suffix}}",
+                                "label": "{{stats.0.label}}"
+                            },
+                            {
+                                "number": "{{stats.1.number}}",
+                                "prefix": "",
+                                "suffix": "{{stats.1.suffix}}",
+                                "label": "{{stats.1.label}}"
+                            },
+                            {
+                                "number": "{{stats.2.number}}",
+                                "prefix": "",
+                                "suffix": "{{stats.2.suffix}}",
+                                "label": "{{stats.2.label}}"
+                            },
+                            {
+                                "number": "{{stats.3.number}}",
+                                "prefix": "",
+                                "suffix": "{{stats.3.suffix}}",
+                                "label": "{{stats.3.label}}"
+                            }
+                        ]
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-stats-counter wbe-block-wbeuid00 wbe-stats-counter\"><style>.wbe-block-wbeuid00 {\n  padding: 40px 24px 40px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-sc-columns: 4;\n}</style><div class=\"wbe-stats-counter__grid\"><div class=\"wbe-stats-counter__item\" data-target=\"{{stats.0.number|num}}\" data-duration=\"2000\"><div class=\"wbe-stats-counter__number-wrap\"><span class=\"wbe-stats-counter__number\" aria-label=\"{{stats.0.number|num}}\">0</span><span class=\"wbe-stats-counter__suffix\">{{stats.0.suffix|text}}</span></div><div class=\"wbe-stats-counter__label\">{{stats.0.label|text}}</div></div><div class=\"wbe-stats-counter__item\" data-target=\"{{stats.1.number|num}}\" data-duration=\"2000\"><div class=\"wbe-stats-counter__number-wrap\"><span class=\"wbe-stats-counter__number\" aria-label=\"{{stats.1.number|num}}\">0</span><span class=\"wbe-stats-counter__suffix\">{{stats.1.suffix|text}}</span></div><div class=\"wbe-stats-counter__label\">{{stats.1.label|text}}</div></div><div class=\"wbe-stats-counter__item\" data-target=\"{{stats.2.number|num}}\" data-duration=\"2000\"><div class=\"wbe-stats-counter__number-wrap\"><span class=\"wbe-stats-counter__number\" aria-label=\"{{stats.2.number|num}}\">0</span><span class=\"wbe-stats-counter__suffix\">{{stats.2.suffix|text}}</span></div><div class=\"wbe-stats-counter__label\">{{stats.2.label|text}}</div></div><div class=\"wbe-stats-counter__item\" data-target=\"{{stats.3.number|num}}\" data-duration=\"2000\"><div class=\"wbe-stats-counter__number-wrap\"><span class=\"wbe-stats-counter__number\" aria-label=\"{{stats.3.number|num}}\">0</span><span class=\"wbe-stats-counter__suffix\">{{stats.3.suffix|text}}</span></div><div class=\"wbe-stats-counter__label\">{{stats.3.label|text}}</div></div></div></div>",
+                    "slots": {
+                        "stats.0.number": {
+                            "kind": "number",
+                            "default": 1500
+                        },
+                        "stats.0.suffix": {
+                            "kind": "text",
+                            "default": "+"
+                        },
+                        "stats.0.label": {
+                            "kind": "text",
+                            "default": "Happy Clients"
+                        },
+                        "stats.1.number": {
+                            "kind": "number",
+                            "default": 200
+                        },
+                        "stats.1.suffix": {
+                            "kind": "text",
+                            "default": "+"
+                        },
+                        "stats.1.label": {
+                            "kind": "text",
+                            "default": "Projects Done"
+                        },
+                        "stats.2.number": {
+                            "kind": "number",
+                            "default": 99
+                        },
+                        "stats.2.suffix": {
+                            "kind": "text",
+                            "default": "%"
+                        },
+                        "stats.2.label": {
+                            "kind": "text",
+                            "default": "Satisfaction"
+                        },
+                        "stats.3.number": {
+                            "kind": "number",
+                            "default": 24
+                        },
+                        "stats.3.suffix": {
+                            "kind": "text",
+                            "default": "/7"
+                        },
+                        "stats.3.label": {
+                            "kind": "text",
+                            "default": "Support"
+                        }
+                    }
+                },
+                "three-stats": {
+                    "description": "Three numbers that count up, each with a suffix and label.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "columns": 3,
+                        "stats": [
+                            {
+                                "number": "{{stats.0.number}}",
+                                "prefix": "",
+                                "suffix": "{{stats.0.suffix}}",
+                                "label": "{{stats.0.label}}"
+                            },
+                            {
+                                "number": "{{stats.1.number}}",
+                                "prefix": "",
+                                "suffix": "{{stats.1.suffix}}",
+                                "label": "{{stats.1.label}}"
+                            },
+                            {
+                                "number": "{{stats.2.number}}",
+                                "prefix": "",
+                                "suffix": "{{stats.2.suffix}}",
+                                "label": "{{stats.2.label}}"
+                            }
+                        ]
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-stats-counter wbe-block-wbeuid00 wbe-stats-counter\"><style>.wbe-block-wbeuid00 {\n  padding: 40px 24px 40px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-sc-columns: 3;\n}</style><div class=\"wbe-stats-counter__grid\"><div class=\"wbe-stats-counter__item\" data-target=\"{{stats.0.number|num}}\" data-duration=\"2000\"><div class=\"wbe-stats-counter__number-wrap\"><span class=\"wbe-stats-counter__number\" aria-label=\"{{stats.0.number|num}}\">0</span><span class=\"wbe-stats-counter__suffix\">{{stats.0.suffix|text}}</span></div><div class=\"wbe-stats-counter__label\">{{stats.0.label|text}}</div></div><div class=\"wbe-stats-counter__item\" data-target=\"{{stats.1.number|num}}\" data-duration=\"2000\"><div class=\"wbe-stats-counter__number-wrap\"><span class=\"wbe-stats-counter__number\" aria-label=\"{{stats.1.number|num}}\">0</span><span class=\"wbe-stats-counter__suffix\">{{stats.1.suffix|text}}</span></div><div class=\"wbe-stats-counter__label\">{{stats.1.label|text}}</div></div><div class=\"wbe-stats-counter__item\" data-target=\"{{stats.2.number|num}}\" data-duration=\"2000\"><div class=\"wbe-stats-counter__number-wrap\"><span class=\"wbe-stats-counter__number\" aria-label=\"{{stats.2.number|num}}\">0</span><span class=\"wbe-stats-counter__suffix\">{{stats.2.suffix|text}}</span></div><div class=\"wbe-stats-counter__label\">{{stats.2.label|text}}</div></div></div></div>",
+                    "slots": {
+                        "stats.0.number": {
+                            "kind": "number",
+                            "default": 10000
+                        },
+                        "stats.0.suffix": {
+                            "kind": "text",
+                            "default": "+"
+                        },
+                        "stats.0.label": {
+                            "kind": "text",
+                            "default": "Members"
+                        },
+                        "stats.1.number": {
+                            "kind": "number",
+                            "default": 500
+                        },
+                        "stats.1.suffix": {
+                            "kind": "text",
+                            "default": "+"
+                        },
+                        "stats.1.label": {
+                            "kind": "text",
+                            "default": "Courses"
+                        },
+                        "stats.2.number": {
+                            "kind": "number",
+                            "default": 98
+                        },
+                        "stats.2.suffix": {
+                            "kind": "text",
+                            "default": "%"
+                        },
+                        "stats.2.label": {
+                            "kind": "text",
+                            "default": "Would Recommend"
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -6513,7 +7708,104 @@
             "limits": [
                 "Tab content is plain text; no images, lists or other blocks inside a panel"
             ],
-            "variants": {},
+            "variants": {
+                "underline": {
+                    "description": "Three tabs with an underline on the active tab.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "tabs": [
+                            {
+                                "title": "{{tabs.0.title}}",
+                                "content": "{{tabs.0.content}}"
+                            },
+                            {
+                                "title": "{{tabs.1.title}}",
+                                "content": "{{tabs.1.content}}"
+                            },
+                            {
+                                "title": "{{tabs.2.title}}",
+                                "content": "{{tabs.2.content}}"
+                            }
+                        ]
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-tabs wbe-block-wbeuid00 wbe-tabs wbe-tabs--underline wbe-tabs--align-left\"><style>.wbe-block-wbeuid00 {\n  padding: 0px 0px 0px 0px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-wbeuid00 {\n}</style><div class=\"wbe-tabs__nav\" role=\"tablist\"><button id=\"wbe-tab-wbeuid00-0\" role=\"tab\" type=\"button\" class=\"wbe-tabs__tab components-button is-active\" aria-selected=\"true\" aria-controls=\"wbe-panel-wbeuid00-0\" tabindex=\"0\">{{tabs.0.title|text}}</button><button id=\"wbe-tab-wbeuid00-1\" role=\"tab\" type=\"button\" class=\"wbe-tabs__tab components-button\" aria-selected=\"false\" aria-controls=\"wbe-panel-wbeuid00-1\" tabindex=\"-1\">{{tabs.1.title|text}}</button><button id=\"wbe-tab-wbeuid00-2\" role=\"tab\" type=\"button\" class=\"wbe-tabs__tab components-button\" aria-selected=\"false\" aria-controls=\"wbe-panel-wbeuid00-2\" tabindex=\"-1\">{{tabs.2.title|text}}</button></div><div class=\"wbe-tabs__panels\"><div id=\"wbe-panel-wbeuid00-0\" role=\"tabpanel\" aria-labelledby=\"wbe-tab-wbeuid00-0\" class=\"wbe-tabs__panel is-active\" tabindex=\"0\"><p>{{tabs.0.content|text}}</p></div><div id=\"wbe-panel-wbeuid00-1\" role=\"tabpanel\" aria-labelledby=\"wbe-tab-wbeuid00-1\" class=\"wbe-tabs__panel\" hidden tabindex=\"0\"><p>{{tabs.1.content|text}}</p></div><div id=\"wbe-panel-wbeuid00-2\" role=\"tabpanel\" aria-labelledby=\"wbe-tab-wbeuid00-2\" class=\"wbe-tabs__panel\" hidden tabindex=\"0\"><p>{{tabs.2.content|text}}</p></div></div></div>",
+                    "slots": {
+                        "tabs.0.title": {
+                            "kind": "text",
+                            "default": "Features"
+                        },
+                        "tabs.0.content": {
+                            "kind": "text",
+                            "default": "Discover our powerful features designed to help you succeed."
+                        },
+                        "tabs.1.title": {
+                            "kind": "text",
+                            "default": "Benefits"
+                        },
+                        "tabs.1.content": {
+                            "kind": "text",
+                            "default": "Experience the benefits of choosing our solution."
+                        },
+                        "tabs.2.title": {
+                            "kind": "text",
+                            "default": "Pricing"
+                        },
+                        "tabs.2.content": {
+                            "kind": "text",
+                            "default": "Flexible pricing plans for businesses of all sizes."
+                        }
+                    }
+                },
+                "boxed": {
+                    "description": "Three boxed tabs, centred.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "tabs": [
+                            {
+                                "title": "{{tabs.0.title}}",
+                                "content": "{{tabs.0.content}}"
+                            },
+                            {
+                                "title": "{{tabs.1.title}}",
+                                "content": "{{tabs.1.content}}"
+                            },
+                            {
+                                "title": "{{tabs.2.title}}",
+                                "content": "{{tabs.2.content}}"
+                            }
+                        ],
+                        "tabStyle": "boxed",
+                        "tabAlign": "center"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-tabs wbe-block-wbeuid00 wbe-tabs wbe-tabs--boxed wbe-tabs--align-center\"><style>.wbe-block-wbeuid00 {\n  padding: 0px 0px 0px 0px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-wbeuid00 {\n}</style><div class=\"wbe-tabs__nav\" role=\"tablist\"><button id=\"wbe-tab-wbeuid00-0\" role=\"tab\" type=\"button\" class=\"wbe-tabs__tab components-button is-active\" aria-selected=\"true\" aria-controls=\"wbe-panel-wbeuid00-0\" tabindex=\"0\">{{tabs.0.title|text}}</button><button id=\"wbe-tab-wbeuid00-1\" role=\"tab\" type=\"button\" class=\"wbe-tabs__tab components-button\" aria-selected=\"false\" aria-controls=\"wbe-panel-wbeuid00-1\" tabindex=\"-1\">{{tabs.1.title|text}}</button><button id=\"wbe-tab-wbeuid00-2\" role=\"tab\" type=\"button\" class=\"wbe-tabs__tab components-button\" aria-selected=\"false\" aria-controls=\"wbe-panel-wbeuid00-2\" tabindex=\"-1\">{{tabs.2.title|text}}</button></div><div class=\"wbe-tabs__panels\"><div id=\"wbe-panel-wbeuid00-0\" role=\"tabpanel\" aria-labelledby=\"wbe-tab-wbeuid00-0\" class=\"wbe-tabs__panel is-active\" tabindex=\"0\"><p>{{tabs.0.content|text}}</p></div><div id=\"wbe-panel-wbeuid00-1\" role=\"tabpanel\" aria-labelledby=\"wbe-tab-wbeuid00-1\" class=\"wbe-tabs__panel\" hidden tabindex=\"0\"><p>{{tabs.1.content|text}}</p></div><div id=\"wbe-panel-wbeuid00-2\" role=\"tabpanel\" aria-labelledby=\"wbe-tab-wbeuid00-2\" class=\"wbe-tabs__panel\" hidden tabindex=\"0\"><p>{{tabs.2.content|text}}</p></div></div></div>",
+                    "slots": {
+                        "tabs.0.title": {
+                            "kind": "text",
+                            "default": "Features"
+                        },
+                        "tabs.0.content": {
+                            "kind": "text",
+                            "default": "Discover our powerful features designed to help you succeed."
+                        },
+                        "tabs.1.title": {
+                            "kind": "text",
+                            "default": "Benefits"
+                        },
+                        "tabs.1.content": {
+                            "kind": "text",
+                            "default": "Experience the benefits of choosing our solution."
+                        },
+                        "tabs.2.title": {
+                            "kind": "text",
+                            "default": "Pricing"
+                        },
+                        "tabs.2.content": {
+                            "kind": "text",
+                            "default": "Flexible pricing plans for businesses of all sizes."
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -6712,7 +8004,157 @@
                 "The avatar is an image URL, not a media library pick",
                 "Up to 3 quotes visible at once on desktop"
             ],
-            "variants": {},
+            "variants": {
+                "single": {
+                    "description": "One quote at a time with dots and arrows; three quotes.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "testimonials": [
+                            {
+                                "quote": "{{testimonials.0.quote}}",
+                                "name": "{{testimonials.0.name}}",
+                                "role": "{{testimonials.0.role}}",
+                                "avatar": ""
+                            },
+                            {
+                                "quote": "{{testimonials.1.quote}}",
+                                "name": "{{testimonials.1.name}}",
+                                "role": "{{testimonials.1.role}}",
+                                "avatar": ""
+                            },
+                            {
+                                "quote": "{{testimonials.2.quote}}",
+                                "name": "{{testimonials.2.name}}",
+                                "role": "{{testimonials.2.role}}",
+                                "avatar": ""
+                            }
+                        ]
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-testimonial-carousel wbe-block-wbeuid00 wbe-testimonial-carousel\"><style>.wbe-block-wbeuid00 {\n  padding: 0px 0px 0px 0px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 12px 12px 12px 12px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-tc-card-radius: 12px 12px 12px 12px;\n  --wbe-tc-card-shadow: none;\n}</style><div class=\"swiper\" data-autoplay=\"true\" data-delay=\"5000\" data-loop=\"true\" data-slides=\"1\" data-show-dots=\"true\" data-show-arrows=\"true\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\"><div class=\"wbe-testimonial-carousel__card\"><blockquote class=\"wbe-testimonial-carousel__quote\"><p>{{testimonials.0.quote|text}}</p></blockquote><div class=\"wbe-testimonial-carousel__author\"><div class=\"wbe-testimonial-carousel__avatar-placeholder\" aria-hidden=\"true\">{{testimonials.0.name|initial}}</div><div class=\"wbe-testimonial-carousel__author-info\"><strong class=\"wbe-testimonial-carousel__name\">{{testimonials.0.name|text}}</strong><span class=\"wbe-testimonial-carousel__role\">{{testimonials.0.role|text}}</span></div></div></div></div><div class=\"swiper-slide\"><div class=\"wbe-testimonial-carousel__card\"><blockquote class=\"wbe-testimonial-carousel__quote\"><p>{{testimonials.1.quote|text}}</p></blockquote><div class=\"wbe-testimonial-carousel__author\"><div class=\"wbe-testimonial-carousel__avatar-placeholder\" aria-hidden=\"true\">{{testimonials.1.name|initial}}</div><div class=\"wbe-testimonial-carousel__author-info\"><strong class=\"wbe-testimonial-carousel__name\">{{testimonials.1.name|text}}</strong><span class=\"wbe-testimonial-carousel__role\">{{testimonials.1.role|text}}</span></div></div></div></div><div class=\"swiper-slide\"><div class=\"wbe-testimonial-carousel__card\"><blockquote class=\"wbe-testimonial-carousel__quote\"><p>{{testimonials.2.quote|text}}</p></blockquote><div class=\"wbe-testimonial-carousel__author\"><div class=\"wbe-testimonial-carousel__avatar-placeholder\" aria-hidden=\"true\">{{testimonials.2.name|initial}}</div><div class=\"wbe-testimonial-carousel__author-info\"><strong class=\"wbe-testimonial-carousel__name\">{{testimonials.2.name|text}}</strong><span class=\"wbe-testimonial-carousel__role\">{{testimonials.2.role|text}}</span></div></div></div></div></div><div class=\"swiper-pagination\" aria-label=\"Testimonial navigation\"></div><button class=\"swiper-button-prev\" aria-label=\"Previous testimonial\"></button><button class=\"swiper-button-next\" aria-label=\"Next testimonial\"></button></div></div>",
+                    "slots": {
+                        "testimonials.0.quote": {
+                            "kind": "text",
+                            "default": "This product changed our business completely. Highly recommended!"
+                        },
+                        "testimonials.0.name": {
+                            "kind": "text",
+                            "default": "Sarah Johnson"
+                        },
+                        "testimonials.0.role": {
+                            "kind": "text",
+                            "default": "CEO, TechCorp"
+                        },
+                        "testimonials.1.quote": {
+                            "kind": "text",
+                            "default": "The best solution we've found. Outstanding support team."
+                        },
+                        "testimonials.1.name": {
+                            "kind": "text",
+                            "default": "Michael Chen"
+                        },
+                        "testimonials.1.role": {
+                            "kind": "text",
+                            "default": "CTO, StartupXYZ"
+                        },
+                        "testimonials.2.quote": {
+                            "kind": "text",
+                            "default": "Incredible value for money. It paid for itself in a month."
+                        },
+                        "testimonials.2.name": {
+                            "kind": "text",
+                            "default": "Emily Davis"
+                        },
+                        "testimonials.2.role": {
+                            "kind": "text",
+                            "default": "Founder, DesignCo"
+                        }
+                    }
+                },
+                "two-up": {
+                    "description": "Two quotes side by side on wide screens; four quotes.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "testimonials": [
+                            {
+                                "quote": "{{testimonials.0.quote}}",
+                                "name": "{{testimonials.0.name}}",
+                                "role": "{{testimonials.0.role}}",
+                                "avatar": ""
+                            },
+                            {
+                                "quote": "{{testimonials.1.quote}}",
+                                "name": "{{testimonials.1.name}}",
+                                "role": "{{testimonials.1.role}}",
+                                "avatar": ""
+                            },
+                            {
+                                "quote": "{{testimonials.2.quote}}",
+                                "name": "{{testimonials.2.name}}",
+                                "role": "{{testimonials.2.role}}",
+                                "avatar": ""
+                            },
+                            {
+                                "quote": "{{testimonials.3.quote}}",
+                                "name": "{{testimonials.3.name}}",
+                                "role": "{{testimonials.3.role}}",
+                                "avatar": ""
+                            }
+                        ],
+                        "slidesPerView": 2
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-testimonial-carousel wbe-block-wbeuid00 wbe-testimonial-carousel\"><style>.wbe-block-wbeuid00 {\n  padding: 0px 0px 0px 0px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 12px 12px 12px 12px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-tc-card-radius: 12px 12px 12px 12px;\n  --wbe-tc-card-shadow: none;\n}</style><div class=\"swiper\" data-autoplay=\"true\" data-delay=\"5000\" data-loop=\"true\" data-slides=\"2\" data-show-dots=\"true\" data-show-arrows=\"true\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\"><div class=\"wbe-testimonial-carousel__card\"><blockquote class=\"wbe-testimonial-carousel__quote\"><p>{{testimonials.0.quote|text}}</p></blockquote><div class=\"wbe-testimonial-carousel__author\"><div class=\"wbe-testimonial-carousel__avatar-placeholder\" aria-hidden=\"true\">{{testimonials.0.name|initial}}</div><div class=\"wbe-testimonial-carousel__author-info\"><strong class=\"wbe-testimonial-carousel__name\">{{testimonials.0.name|text}}</strong><span class=\"wbe-testimonial-carousel__role\">{{testimonials.0.role|text}}</span></div></div></div></div><div class=\"swiper-slide\"><div class=\"wbe-testimonial-carousel__card\"><blockquote class=\"wbe-testimonial-carousel__quote\"><p>{{testimonials.1.quote|text}}</p></blockquote><div class=\"wbe-testimonial-carousel__author\"><div class=\"wbe-testimonial-carousel__avatar-placeholder\" aria-hidden=\"true\">{{testimonials.1.name|initial}}</div><div class=\"wbe-testimonial-carousel__author-info\"><strong class=\"wbe-testimonial-carousel__name\">{{testimonials.1.name|text}}</strong><span class=\"wbe-testimonial-carousel__role\">{{testimonials.1.role|text}}</span></div></div></div></div><div class=\"swiper-slide\"><div class=\"wbe-testimonial-carousel__card\"><blockquote class=\"wbe-testimonial-carousel__quote\"><p>{{testimonials.2.quote|text}}</p></blockquote><div class=\"wbe-testimonial-carousel__author\"><div class=\"wbe-testimonial-carousel__avatar-placeholder\" aria-hidden=\"true\">{{testimonials.2.name|initial}}</div><div class=\"wbe-testimonial-carousel__author-info\"><strong class=\"wbe-testimonial-carousel__name\">{{testimonials.2.name|text}}</strong><span class=\"wbe-testimonial-carousel__role\">{{testimonials.2.role|text}}</span></div></div></div></div><div class=\"swiper-slide\"><div class=\"wbe-testimonial-carousel__card\"><blockquote class=\"wbe-testimonial-carousel__quote\"><p>{{testimonials.3.quote|text}}</p></blockquote><div class=\"wbe-testimonial-carousel__author\"><div class=\"wbe-testimonial-carousel__avatar-placeholder\" aria-hidden=\"true\">{{testimonials.3.name|initial}}</div><div class=\"wbe-testimonial-carousel__author-info\"><strong class=\"wbe-testimonial-carousel__name\">{{testimonials.3.name|text}}</strong><span class=\"wbe-testimonial-carousel__role\">{{testimonials.3.role|text}}</span></div></div></div></div></div><div class=\"swiper-pagination\" aria-label=\"Testimonial navigation\"></div><button class=\"swiper-button-prev\" aria-label=\"Previous testimonial\"></button><button class=\"swiper-button-next\" aria-label=\"Next testimonial\"></button></div></div>",
+                    "slots": {
+                        "testimonials.0.quote": {
+                            "kind": "text",
+                            "default": "This product changed our business completely. Highly recommended!"
+                        },
+                        "testimonials.0.name": {
+                            "kind": "text",
+                            "default": "Sarah Johnson"
+                        },
+                        "testimonials.0.role": {
+                            "kind": "text",
+                            "default": "CEO, TechCorp"
+                        },
+                        "testimonials.1.quote": {
+                            "kind": "text",
+                            "default": "The best solution we've found. Outstanding support team."
+                        },
+                        "testimonials.1.name": {
+                            "kind": "text",
+                            "default": "Michael Chen"
+                        },
+                        "testimonials.1.role": {
+                            "kind": "text",
+                            "default": "CTO, StartupXYZ"
+                        },
+                        "testimonials.2.quote": {
+                            "kind": "text",
+                            "default": "Incredible value for money. It paid for itself in a month."
+                        },
+                        "testimonials.2.name": {
+                            "kind": "text",
+                            "default": "Emily Davis"
+                        },
+                        "testimonials.2.role": {
+                            "kind": "text",
+                            "default": "Founder, DesignCo"
+                        },
+                        "testimonials.3.quote": {
+                            "kind": "text",
+                            "default": "Setup took an afternoon and our members loved it."
+                        },
+                        "testimonials.3.name": {
+                            "kind": "text",
+                            "default": "David Lee"
+                        },
+                        "testimonials.3.role": {
+                            "kind": "text",
+                            "default": "Community Lead, MakersHub"
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -6934,7 +8376,81 @@
                 "One line: fixed text before, rotating words, fixed text after",
                 "Plain text only"
             ],
-            "variants": {},
+            "variants": {
+                "fade": {
+                    "description": "A sentence whose middle word fades between three words.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "beforeText": "{{beforeText}}",
+                        "rotatingTexts": [
+                            "{{rotatingTexts.0}}",
+                            "{{rotatingTexts.1}}",
+                            "{{rotatingTexts.2}}"
+                        ],
+                        "afterText": "{{afterText}}"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-text-rotator wbe-block-wbeuid00 wbe-text-rotator\"><style>.wbe-block-wbeuid00 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n  font-size: 36px;\n}\n@media (max-width: 1024px) {\n  .wbe-block-wbeuid00 {\n    font-size: 28px;\n  }\n}\n@media (max-width: 767px) {\n  .wbe-block-wbeuid00 {\n    font-size: 22px;\n  }\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-tr-font-size: 36px;\n  --wbe-tr-font-size-tablet: 28px;\n  --wbe-tr-font-size-mobile: 22px;\n  --wbe-tr-text-align: center;\n}</style><p class=\"wbe-text-rotator__sentence\"><span class=\"wbe-text-rotator__before\">{{beforeText|text}} </span><span class=\"wbe-text-rotator__rotating\" data-texts=\"[&quot;{{rotatingTexts.0|jsonattr}}&quot;,&quot;{{rotatingTexts.1|jsonattr}}&quot;,&quot;{{rotatingTexts.2|jsonattr}}&quot;]\" data-animation=\"fade\" data-speed=\"2000\">{{rotatingTexts.0|text}}</span><span class=\"wbe-text-rotator__after\"> {{afterText|text}}</span></p></div>",
+                    "slots": {
+                        "beforeText": {
+                            "kind": "text",
+                            "default": "We are"
+                        },
+                        "rotatingTexts.0": {
+                            "kind": "text",
+                            "default": "Creative"
+                        },
+                        "rotatingTexts.1": {
+                            "kind": "text",
+                            "default": "Innovative"
+                        },
+                        "rotatingTexts.2": {
+                            "kind": "text",
+                            "default": "Passionate"
+                        },
+                        "afterText": {
+                            "kind": "text",
+                            "default": "designers."
+                        }
+                    }
+                },
+                "typing": {
+                    "description": "A sentence whose middle word is typed out, three words.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "beforeText": "{{beforeText}}",
+                        "rotatingTexts": [
+                            "{{rotatingTexts.0}}",
+                            "{{rotatingTexts.1}}",
+                            "{{rotatingTexts.2}}"
+                        ],
+                        "afterText": "{{afterText}}",
+                        "animationType": "typing"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-text-rotator wbe-block-wbeuid00 wbe-text-rotator\"><style>.wbe-block-wbeuid00 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n  font-size: 36px;\n}\n@media (max-width: 1024px) {\n  .wbe-block-wbeuid00 {\n    font-size: 28px;\n  }\n}\n@media (max-width: 767px) {\n  .wbe-block-wbeuid00 {\n    font-size: 22px;\n  }\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-tr-font-size: 36px;\n  --wbe-tr-font-size-tablet: 28px;\n  --wbe-tr-font-size-mobile: 22px;\n  --wbe-tr-text-align: center;\n}</style><p class=\"wbe-text-rotator__sentence\"><span class=\"wbe-text-rotator__before\">{{beforeText|text}} </span><span class=\"wbe-text-rotator__rotating\" data-texts=\"[&quot;{{rotatingTexts.0|jsonattr}}&quot;,&quot;{{rotatingTexts.1|jsonattr}}&quot;,&quot;{{rotatingTexts.2|jsonattr}}&quot;]\" data-animation=\"typing\" data-speed=\"2000\">{{rotatingTexts.0|text}}</span><span class=\"wbe-text-rotator__after\"> {{afterText|text}}</span></p></div>",
+                    "slots": {
+                        "beforeText": {
+                            "kind": "text",
+                            "default": "Built for"
+                        },
+                        "rotatingTexts.0": {
+                            "kind": "text",
+                            "default": "creators"
+                        },
+                        "rotatingTexts.1": {
+                            "kind": "text",
+                            "default": "communities"
+                        },
+                        "rotatingTexts.2": {
+                            "kind": "text",
+                            "default": "teams"
+                        },
+                        "afterText": {
+                            "kind": "text",
+                            "default": "who ship."
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",
@@ -7143,7 +8659,185 @@
                 "The icon is a text character or emoji, not an uploaded image",
                 "Description is plain text"
             ],
-            "variants": {},
+            "variants": {
+                "alternating": {
+                    "description": "Four milestones alternating left and right of a centre line.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "items": [
+                            {
+                                "date": "{{items.0.date}}",
+                                "title": "{{items.0.title}}",
+                                "description": "{{items.0.description}}",
+                                "icon": "{{items.0.icon}}"
+                            },
+                            {
+                                "date": "{{items.1.date}}",
+                                "title": "{{items.1.title}}",
+                                "description": "{{items.1.description}}",
+                                "icon": "{{items.1.icon}}"
+                            },
+                            {
+                                "date": "{{items.2.date}}",
+                                "title": "{{items.2.title}}",
+                                "description": "{{items.2.description}}",
+                                "icon": "{{items.2.icon}}"
+                            },
+                            {
+                                "date": "{{items.3.date}}",
+                                "title": "{{items.3.title}}",
+                                "description": "{{items.3.description}}",
+                                "icon": "{{items.3.icon}}"
+                            }
+                        ]
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-timeline wbe-block-wbeuid00 wbe-timeline wbe-timeline--alternating\"><style>.wbe-block-wbeuid00 {\n  padding: 0px 0px 0px 0px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 8px 8px 8px 8px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-tl-dot-size: 40px;\n  --wbe-tl-card-radius: 8px 8px 8px 8px;\n  --wbe-tl-card-shadow: none;\n}</style><div class=\"wbe-timeline__track\"><div class=\"wbe-timeline__item wbe-timeline__item--1\"><div class=\"wbe-timeline__dot\" aria-hidden=\"true\"><span class=\"wbe-timeline__dot-icon\">{{items.0.icon|text}}</span></div><div class=\"wbe-timeline__card\"><time class=\"wbe-timeline__date\" datetime=\"{{items.0.date|attr}}\">{{items.0.date|text}}</time><h3 class=\"wbe-timeline__title\">{{items.0.title|text}}</h3><p class=\"wbe-timeline__description\">{{items.0.description|text}}</p></div></div><div class=\"wbe-timeline__item wbe-timeline__item--2\"><div class=\"wbe-timeline__dot\" aria-hidden=\"true\"><span class=\"wbe-timeline__dot-icon\">{{items.1.icon|text}}</span></div><div class=\"wbe-timeline__card\"><time class=\"wbe-timeline__date\" datetime=\"{{items.1.date|attr}}\">{{items.1.date|text}}</time><h3 class=\"wbe-timeline__title\">{{items.1.title|text}}</h3><p class=\"wbe-timeline__description\">{{items.1.description|text}}</p></div></div><div class=\"wbe-timeline__item wbe-timeline__item--3\"><div class=\"wbe-timeline__dot\" aria-hidden=\"true\"><span class=\"wbe-timeline__dot-icon\">{{items.2.icon|text}}</span></div><div class=\"wbe-timeline__card\"><time class=\"wbe-timeline__date\" datetime=\"{{items.2.date|attr}}\">{{items.2.date|text}}</time><h3 class=\"wbe-timeline__title\">{{items.2.title|text}}</h3><p class=\"wbe-timeline__description\">{{items.2.description|text}}</p></div></div><div class=\"wbe-timeline__item wbe-timeline__item--4\"><div class=\"wbe-timeline__dot\" aria-hidden=\"true\"><span class=\"wbe-timeline__dot-icon\">{{items.3.icon|text}}</span></div><div class=\"wbe-timeline__card\"><time class=\"wbe-timeline__date\" datetime=\"{{items.3.date|attr}}\">{{items.3.date|text}}</time><h3 class=\"wbe-timeline__title\">{{items.3.title|text}}</h3><p class=\"wbe-timeline__description\">{{items.3.description|text}}</p></div></div></div></div>",
+                    "slots": {
+                        "items.0.date": {
+                            "kind": "text",
+                            "default": "2024"
+                        },
+                        "items.0.title": {
+                            "kind": "text",
+                            "default": "Founded"
+                        },
+                        "items.0.description": {
+                            "kind": "text",
+                            "default": "Our company was founded with a vision."
+                        },
+                        "items.0.icon": {
+                            "kind": "text",
+                            "default": "🚀"
+                        },
+                        "items.1.date": {
+                            "kind": "text",
+                            "default": "2025"
+                        },
+                        "items.1.title": {
+                            "kind": "text",
+                            "default": "Growth"
+                        },
+                        "items.1.description": {
+                            "kind": "text",
+                            "default": "Expanded to serve thousands of customers."
+                        },
+                        "items.1.icon": {
+                            "kind": "text",
+                            "default": "📈"
+                        },
+                        "items.2.date": {
+                            "kind": "text",
+                            "default": "2026"
+                        },
+                        "items.2.title": {
+                            "kind": "text",
+                            "default": "Innovation"
+                        },
+                        "items.2.description": {
+                            "kind": "text",
+                            "default": "Launched our next-generation platform."
+                        },
+                        "items.2.icon": {
+                            "kind": "text",
+                            "default": "💡"
+                        },
+                        "items.3.date": {
+                            "kind": "text",
+                            "default": "2027"
+                        },
+                        "items.3.title": {
+                            "kind": "text",
+                            "default": "Global"
+                        },
+                        "items.3.description": {
+                            "kind": "text",
+                            "default": "Opened offices on three continents."
+                        },
+                        "items.3.icon": {
+                            "kind": "text",
+                            "default": "🌍"
+                        }
+                    }
+                },
+                "left": {
+                    "description": "Three milestones down one side.",
+                    "attributes": {
+                        "uniqueId": "wbeuid00",
+                        "items": [
+                            {
+                                "date": "{{items.0.date}}",
+                                "title": "{{items.0.title}}",
+                                "description": "{{items.0.description}}",
+                                "icon": "{{items.0.icon}}"
+                            },
+                            {
+                                "date": "{{items.1.date}}",
+                                "title": "{{items.1.title}}",
+                                "description": "{{items.1.description}}",
+                                "icon": "{{items.1.icon}}"
+                            },
+                            {
+                                "date": "{{items.2.date}}",
+                                "title": "{{items.2.title}}",
+                                "description": "{{items.2.description}}",
+                                "icon": "{{items.2.icon}}"
+                            }
+                        ],
+                        "layout": "left"
+                    },
+                    "markup": "<div class=\"wp-block-wbcom-essential-timeline wbe-block-wbeuid00 wbe-timeline wbe-timeline--left\"><style>.wbe-block-wbeuid00 {\n  padding: 0px 0px 0px 0px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 8px 8px 8px 8px;\n}\n</style><style>.wbe-block-wbeuid00 {\n  --wbe-tl-dot-size: 40px;\n  --wbe-tl-card-radius: 8px 8px 8px 8px;\n  --wbe-tl-card-shadow: none;\n}</style><div class=\"wbe-timeline__track\"><div class=\"wbe-timeline__item wbe-timeline__item--1\"><div class=\"wbe-timeline__dot\" aria-hidden=\"true\"><span class=\"wbe-timeline__dot-icon\">{{items.0.icon|text}}</span></div><div class=\"wbe-timeline__card\"><time class=\"wbe-timeline__date\" datetime=\"{{items.0.date|attr}}\">{{items.0.date|text}}</time><h3 class=\"wbe-timeline__title\">{{items.0.title|text}}</h3><p class=\"wbe-timeline__description\">{{items.0.description|text}}</p></div></div><div class=\"wbe-timeline__item wbe-timeline__item--2\"><div class=\"wbe-timeline__dot\" aria-hidden=\"true\"><span class=\"wbe-timeline__dot-icon\">{{items.1.icon|text}}</span></div><div class=\"wbe-timeline__card\"><time class=\"wbe-timeline__date\" datetime=\"{{items.1.date|attr}}\">{{items.1.date|text}}</time><h3 class=\"wbe-timeline__title\">{{items.1.title|text}}</h3><p class=\"wbe-timeline__description\">{{items.1.description|text}}</p></div></div><div class=\"wbe-timeline__item wbe-timeline__item--3\"><div class=\"wbe-timeline__dot\" aria-hidden=\"true\"><span class=\"wbe-timeline__dot-icon\">{{items.2.icon|text}}</span></div><div class=\"wbe-timeline__card\"><time class=\"wbe-timeline__date\" datetime=\"{{items.2.date|attr}}\">{{items.2.date|text}}</time><h3 class=\"wbe-timeline__title\">{{items.2.title|text}}</h3><p class=\"wbe-timeline__description\">{{items.2.description|text}}</p></div></div></div></div>",
+                    "slots": {
+                        "items.0.date": {
+                            "kind": "text",
+                            "default": "2024"
+                        },
+                        "items.0.title": {
+                            "kind": "text",
+                            "default": "Founded"
+                        },
+                        "items.0.description": {
+                            "kind": "text",
+                            "default": "Our company was founded with a vision."
+                        },
+                        "items.0.icon": {
+                            "kind": "text",
+                            "default": "🚀"
+                        },
+                        "items.1.date": {
+                            "kind": "text",
+                            "default": "2025"
+                        },
+                        "items.1.title": {
+                            "kind": "text",
+                            "default": "Growth"
+                        },
+                        "items.1.description": {
+                            "kind": "text",
+                            "default": "Expanded to serve thousands of customers."
+                        },
+                        "items.1.icon": {
+                            "kind": "text",
+                            "default": "📈"
+                        },
+                        "items.2.date": {
+                            "kind": "text",
+                            "default": "2026"
+                        },
+                        "items.2.title": {
+                            "kind": "text",
+                            "default": "Innovation"
+                        },
+                        "items.2.description": {
+                            "kind": "text",
+                            "default": "Launched our next-generation platform."
+                        },
+                        "items.2.icon": {
+                            "kind": "text",
+                            "default": "💡"
+                        }
+                    }
+                }
+            },
             "attributes": {
                 "uniqueId": {
                     "type": "string",

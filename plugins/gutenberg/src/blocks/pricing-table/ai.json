@@ -15,5 +15,95 @@
 		"One currency symbol for the whole table",
 		"Prices and features are typed text, not read from a store"
 	],
-	"variants": {}
+	"variants": {
+		"three-plans": {
+			"description": "Three plans with the middle one marked Most Popular.",
+			"attributes": {
+				"columns": 3
+			},
+			"content": {
+				"currency": "$",
+				"plans": [
+					{
+						"name": "Basic",
+						"price": "9",
+						"period": "/mo",
+						"features": [
+							"5 Projects",
+							"10GB Storage",
+							"Email Support"
+						],
+						"buttonText": "Choose Basic",
+						"buttonUrl": "#",
+						"featured": false
+					},
+					{
+						"name": "Pro",
+						"price": "29",
+						"period": "/mo",
+						"features": [
+							"25 Projects",
+							"100GB Storage",
+							"Priority Support",
+							"API Access"
+						],
+						"buttonText": "Choose Pro",
+						"buttonUrl": "#",
+						"featured": true
+					},
+					{
+						"name": "Enterprise",
+						"price": "99",
+						"period": "/mo",
+						"features": [
+							"Unlimited Projects",
+							"1TB Storage",
+							"Dedicated Support",
+							"Custom Integrations"
+						],
+						"buttonText": "Contact Sales",
+						"buttonUrl": "#",
+						"featured": false
+					}
+				]
+			}
+		},
+		"two-plans": {
+			"description": "A free plan next to a paid plan marked Most Popular.",
+			"attributes": {
+				"columns": 2
+			},
+			"content": {
+				"currency": "$",
+				"plans": [
+					{
+						"name": "Starter",
+						"price": "0",
+						"period": "/mo",
+						"features": [
+							"1 Project",
+							"1GB Storage",
+							"Community Support"
+						],
+						"buttonText": "Start Free",
+						"buttonUrl": "#",
+						"featured": false
+					},
+					{
+						"name": "Pro",
+						"price": "19",
+						"period": "/mo",
+						"features": [
+							"Unlimited Projects",
+							"50GB Storage",
+							"Priority Support"
+						],
+						"buttonText": "Go Pro",
+						"buttonUrl": "#",
+						"featured": true
+					}
+				]
+			}
+		}
+	}
 }
