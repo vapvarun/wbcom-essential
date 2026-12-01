@@ -1,8 +1,8 @@
 {
-  "release_version": "4.7.3",
-  "walked_commit": "936b59f609153f2de6d1248298604ded47145b84",
-  "walked_at": "2026-11-20",
-  "walker": "QA session (independent of the developer), final pre-release walk",
+  "release_version": "4.7.4",
+  "walked_commit": "3882b70d1b3c5d6defae2736fba51ff0b0eb793a",
+  "walked_at": "2026-12-01",
+  "walker": "QA session (independent of the developer): every 4.7.4 card walked on the bench and the Docker labs, all cards Done (owner statement, 2026-12-01)",
   "runbook": "docs/qa/AGENT_SMOKE_RUNBOOK.md",
   "records": "docs/qa/walks/",
   "journeys": {
@@ -53,11 +53,9 @@
     "untested": 0
   },
   "failures": [],
-  "fixed_before_tag": [
-    "F1: fr_FR and nl_NL had no Plural-Forms header; added, .mo and block JSON rebuilt; local-ci I1 now runs msgfmt -c"
-  ],
+  "fixed_before_tag": [],
   "notes": [
-    "F4 login form shows core's messages (info)",
-    "F5 block default content stays English in fr/nl editors (info, 4.7.4)"
+    "Card-level walk of the 4.7.4 changes (Login Form, AI catalog and abilities, eight block and widget fixes, Twenty Twenty-Five fixes, Activity Feed first page, Category Grid label). The 4.7.3 journey counts above are carried over from the last full journey walk and were not re-run for 4.7.4.",
+    "fr_FR and nl_NL ship with 49 untranslated strings: owner accepted this for 4.7.4, Cursor translates later."
   ]
 }
