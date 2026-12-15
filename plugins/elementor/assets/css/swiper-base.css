@@ -92,6 +92,11 @@
     touch-action: pan-x;
 }
 
+/* Dots follow the widget's text colour (light in dark mode); Elementor's Swiper CSS reads the same variable. */
+:where([class*="elementor-widget-wbcom-"]) {
+    --swiper-pagination-bullet-inactive-color: currentColor;
+}
+
 /* Arrows */
 :where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-prev,
 :where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-next {

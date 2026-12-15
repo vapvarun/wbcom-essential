@@ -118,9 +118,12 @@ Fixes for carousels, the FAQ chevron, blog layouts and dark mode.
 * Fix      - Post Carousel block: posts without a featured image show as text cards instead of a grey box.
 * Fix      - FAQ Accordion block: the chevron keeps one shape and size and turns when an item opens.
 * Fix      - Category Grid block: long category names in text tiles wrap instead of being cut off.
+* Fix      - Category Grid block: text tiles stay readable in dark mode.
 * Fix      - Blog settings: the Content Sections fields no longer overlap.
 * Fix      - Blog layouts: Grid, List, Magazine and Newspaper sit beside the theme's sidebar on Reign 8.1.4 and later.
+* Fix      - Magazine layout: titles in the compact list no longer touch their thumbnails.
 * Fix      - Post Carousel widget: cards without an image have space around the text.
+* Fix      - Post Carousel and Group Carousel widgets: dots are visible in dark mode, and the Dots Color setting now applies.
 * Fix      - Group Carousel widget: arrows are visible on light pages, and hidden groups show their card to members who can see them.
 * Fix      - Members Carousel widget: arrows are visible on light pages.
 * Fix      - Forums Activity widget: the View My Discussions button no longer covers the widget above it.

@@ -220,6 +220,7 @@
 .wbcom-post--compact {
 	display: grid;
 	grid-template-columns: 88px minmax(0, 1fr);
+	column-gap: 16px;
 	align-items: center;
 	background: none;
 	border: 0;

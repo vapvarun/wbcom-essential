@@ -25,6 +25,11 @@
 		--cat-overlay-color: rgba(0, 0, 0, 0.45);
 	}
 
+	// Dark mode: the light default tile would sit behind light theme text. A colour the owner picked is inline and still wins.
+	html[data-bx-mode="dark"] & {
+		--cat-card-bg: var(--wbcom-card-bg, #2d313c);
+	}
+
 	&__empty {
 		padding: 2rem;
 		text-align: center;

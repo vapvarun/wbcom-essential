@@ -270,7 +270,8 @@
     width: 20px;
     height: 20px;
     display: inline-block;
-    background: #000;
+    /* The Dots Color control sets color on the bullet. */
+    background: currentColor;
     opacity: 0.25;
     border-radius: 50%;
     cursor: pointer
