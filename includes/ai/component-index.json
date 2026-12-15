@@ -62203,7 +62203,7 @@
                     "tab": "style",
                     "section": "universal_product_style_section",
                     "label": "Border Color",
-                    "default": "#f1f1f1"
+                    "default": "var(--wbcom-card-border, #f1f1f1)"
                 },
                 "product_inner_box_shadow_box_shadow_type": {
                     "type": "popover_toggle",
@@ -62255,7 +62255,7 @@
                     "tab": "style",
                     "section": "universal_product_style_section",
                     "label": "Background Color",
-                    "default": "#ffffff"
+                    "default": "var(--wbcom-card-bg, #ffffff)"
                 },
                 "product_content_area_border_border": {
                     "type": "select",
@@ -62574,7 +62574,7 @@
                     "tab": "style",
                     "section": "universal_product_style_section",
                     "label": "Category Color",
-                    "default": "#444444"
+                    "default": "var(--wbcom-text-color, #444444)"
                 },
                 "product_category_hover_color": {
                     "type": "color",
@@ -62722,7 +62722,7 @@
                     "tab": "style",
                     "section": "universal_product_style_section",
                     "label": "Title Color",
-                    "default": "#444444"
+                    "default": "var(--wbcom-heading-color, #444444)"
                 },
                 "product_title_hover_color": {
                     "type": "color",
@@ -62750,7 +62750,7 @@
                     "tab": "style",
                     "section": "universal_product_style_section",
                     "label": "Sale Price Color",
-                    "default": "#444444"
+                    "default": "var(--wbcom-text-color, #444444)"
                 },
                 "product_sale_price_typography_typography": {
                     "type": "popover_toggle",
@@ -62877,7 +62877,7 @@
                     "tab": "style",
                     "section": "universal_product_style_section",
                     "label": "Regular Price Color",
-                    "default": "#444444"
+                    "default": "var(--wbcom-text-color, #444444)"
                 },
                 "product_regular_price_typography_typography": {
                     "type": "popover_toggle",

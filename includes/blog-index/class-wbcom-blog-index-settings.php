@@ -476,10 +476,10 @@ class Wbcom_Blog_Index_Settings {
 			.wbcom-section-row__remove:hover { opacity: 1; }
 			.wbcom-section-row__fields { display: flex; gap: 12px; padding: 14px; flex-wrap: wrap; }
 			.wbcom-section-row__fields label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #6b7280; flex: 1; min-width: 140px; }
-			.wbcom-section-row__fields select, .wbcom-section-row__fields input { font-size: 13px; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 4px; }
+			.wbcom-section-row__fields select, .wbcom-section-row__fields input { font-size: 13px; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 4px; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
 			.wbcom-section-row--placeholder { height: 80px; background: #e0e7ff; border: 2px dashed #6366f1; border-radius: 8px; margin-bottom: 12px; }
 			.wbcom-layout-options label { display: block; margin-bottom: 8px; font-size: 14px; }
-			.wbcom-layout-options label input { margin-right: 6px; }
+			.wbcom-layout-options label input { margin-inline-end: 6px; }
 		';
 	}
 

@@ -179,10 +179,9 @@ function wbe_post_carousel_card( $post, $show_image, $show_category, $show_excer
 	ob_start();
 	?>
 	<article class="wbe-post-carousel__card" aria-label="<?php echo esc_attr( $title ); ?>">
-		<?php if ( $show_image ) : ?>
+		<?php if ( $show_image && $thumb_url ) : // No featured image: a text card, not a grey box. ?>
 		<div class="wbe-post-carousel__image-wrap">
 			<a href="<?php echo esc_url( $permalink ); ?>" tabindex="-1">
-				<?php if ( $thumb_url ) : ?>
 				<img
 					src="<?php echo esc_url( $thumb_url ); ?>"
 					alt=""
@@ -190,9 +189,6 @@ function wbe_post_carousel_card( $post, $show_image, $show_category, $show_excer
 					loading="lazy"
 					decoding="async"
 				/>
-				<?php else : ?>
-				<div class="wbe-post-carousel__image wbe-post-carousel__image--placeholder" aria-hidden="true"></div>
-				<?php endif; ?>
 			</a>
 		</div>
 		<?php endif; ?>

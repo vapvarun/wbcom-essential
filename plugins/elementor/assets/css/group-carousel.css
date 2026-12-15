@@ -22,3 +22,8 @@
 .swiper:not(.swiper-initialized)>.swiper-wrapper.elementor-group-carousel {
     overflow: visible;
 }
+
+/* BuddyPress prints the group status as a class; bbPress's global .hidden { display: none } emptied hidden groups' slides for members who can see them. */
+.elementor-group-carousel .swiper-slide > .hidden {
+	display: block;
+}

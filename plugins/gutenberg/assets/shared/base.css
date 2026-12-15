@@ -10,6 +10,11 @@
 	box-sizing: inherit;
 }
 
+/* Swiper sets content-box on its wrapper; through the inherit reset above that reached every carousel card. */
+[class*="wp-block-wbcom-essential-"] .swiper-wrapper {
+	box-sizing: border-box;
+}
+
 /* Device visibility — toggled by DeviceVisibility component */
 .wbe-hide-desktop {
 	/* visible by default, hidden at desktop via media query below */

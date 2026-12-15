@@ -67,6 +67,8 @@ Under **Blog Index**, set how your posts page and archives look.
 | Layout Options | Extra switches for the chosen layout, described below. |
 | Content Sections | The sections of a Magazine or Newspaper layout, described below. |
 
+On Reign 8.1.4 and later, every layout sits beside your theme's sidebar, the same as the theme's own blog page. Reign's sidebar setting for archives decides which side it is on, or whether there is one. To give Magazine or Newspaper the full page width, set that sidebar setting to full width in Reign.
+
 ### Layout options
 
 | Layout | Option | What it does |

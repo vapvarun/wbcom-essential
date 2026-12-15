@@ -189,7 +189,7 @@
 
 .wbe-testimonial-carousel .swiper-button-prev::after,
 .wbe-testimonial-carousel .swiper-button-next::after {
-	font-size: 1.25rem;
+	display: none; /* the arrow is the SVG background; a later Swiper font glyph would draw a second one */
 }
 
 /* ---- Editor-only static preview dots ---- */

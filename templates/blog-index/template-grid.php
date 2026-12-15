@@ -15,6 +15,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
+/**
+ * Fires after the header, before an Essential blog layout. A theme prints its content wrapper and left sidebar here.
+ *
+ * @since 4.7.5
+ * @param string $layout Layout slug: grid, list, magazine or newspaper.
+ */
+do_action( 'wbcom_essential_before_blog_layout', 'grid' );
+
 global $wp_query;
 ?>
 
@@ -39,4 +47,12 @@ global $wp_query;
 </div>
 
 <?php
+/**
+ * Fires after an Essential blog layout, before the footer. A theme closes its wrapper and prints its right sidebar here.
+ *
+ * @since 4.7.5
+ * @param string $layout Layout slug: grid, list, magazine or newspaper.
+ */
+do_action( 'wbcom_essential_after_blog_layout', 'grid' );
+
 get_footer();

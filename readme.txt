@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: elementor, gutenberg, buddypress, woocommerce, blocks
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 4.7.4
+Stable tag: 4.7.5
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -108,6 +108,27 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Privacy policy: https://wbcomdesigns.com/privacy-policy/
 
 == Changelog ==
+
+= 4.7.5 - December 2026 =
+
+Fixes for carousels, the FAQ chevron, blog layouts and dark mode.
+
+* Fix      - Posts Ticker block: keyboard and screen reader users reach each post link once, not twice.
+* Fix      - Carousel blocks: slides outside the view no longer take keyboard focus, and autoplay pauses while focus is inside the carousel.
+* Fix      - Post Carousel block: posts without a featured image show as text cards instead of a grey box.
+* Fix      - FAQ Accordion block: the chevron keeps one shape and size and turns when an item opens.
+* Fix      - Category Grid block: long category names in text tiles wrap instead of being cut off.
+* Fix      - Blog settings: the Content Sections fields no longer overlap.
+* Fix      - Blog layouts: Grid, List, Magazine and Newspaper sit beside the theme's sidebar on Reign 8.1.4 and later.
+* Fix      - Post Carousel widget: cards without an image have space around the text.
+* Fix      - Group Carousel widget: arrows are visible on light pages, and hidden groups show their card to members who can see them.
+* Fix      - Members Carousel widget: arrows are visible on light pages.
+* Fix      - Forums Activity widget: the View My Discussions button no longer covers the widget above it.
+* Fix      - Universal Product widget: cards follow the theme's colours in dark mode.
+* Fix      - Testimonial Carousel block: no second arrow when another plugin loads its own carousel styles.
+* Fix      - Customer Reviews block: the product link no longer sits under the dots on phones.
+* Fix      - Carousel arrow styles apply only to Essential's own carousels, not to other plugins' sliders.
+* Dev      - New actions wbcom_essential_before_blog_layout and wbcom_essential_after_blog_layout.
 
 = 4.7.4 - December 2026 =
 

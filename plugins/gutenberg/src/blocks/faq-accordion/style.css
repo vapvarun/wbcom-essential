@@ -94,8 +94,16 @@
 }
 
 .wbe-faq-accordion__item.is-open .wbe-faq-accordion__icon {
-	/* view.js updates text content; CSS can reinforce rotation for chevron */
 	transform: none;
+}
+
+/* Chevron: one glyph (▶) that turns down when open, so its size never changes. */
+.wbe-faq-accordion[data-icon-style="chevron"] .wbe-faq-accordion__item.is-open .wbe-faq-accordion__icon {
+	transform: rotate( 90deg );
+}
+
+[dir="rtl"] .wbe-faq-accordion[data-icon-style="chevron"] .wbe-faq-accordion__item:not( .is-open ) .wbe-faq-accordion__icon {
+	transform: scaleX( -1 );
 }
 
 /* ---- Answer Panel ---- */

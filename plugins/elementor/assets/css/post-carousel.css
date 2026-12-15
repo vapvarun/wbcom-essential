@@ -384,3 +384,15 @@
     margin: 0;
     padding: 0
 }
+/* No image: give the text the inset the image area would have framed. Owner padding ({{WRAPPER}}) still wins. */
+.wbcom-posts-card--no-thumb .wbcom-posts-card-body {
+	padding: 20px 20px 0;
+}
+
+.wbcom-posts-card--no-thumb .wbcom-posts-card-footer {
+	padding: 12px 20px 20px;
+}
+
+.wbcom-posts-card--no-thumb > .wbcom-posts-card-body-wrapper {
+	flex-grow: 1;
+}

@@ -110,15 +110,6 @@
 	transform: scale( 1.04 );
 }
 
-.wbe-post-carousel__image--placeholder {
-	background: #f0f0f0;
-}
-
-/* Dark mode: the theme's secondary surface instead of a light tile. Light mode is unchanged. */
-html[data-bx-mode="dark"] .wbe-post-carousel__image--placeholder {
-	background: var(--wbe-color-surface-alt);
-}
-
 /* ── Card body ────────────────────────────────────────────────────────────── */
 .wbe-post-carousel__body {
 	padding: 20px;

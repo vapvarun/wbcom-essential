@@ -170,11 +170,11 @@ $wrapper_attrs = get_block_wrapper_attributes( array(
  * @return string
  */
 if ( ! function_exists( 'wbe_ticker_item' ) ) :
-function wbe_ticker_item( $post_data, $show_date, $show_category, $sep_char ) {
+function wbe_ticker_item( $post_data, $show_date, $show_category, $sep_char, $is_clone = false ) {
 	ob_start();
 	$first_cat = ! empty( $post_data['categories'] ) ? $post_data['categories'][0] : null;
 	?>
-	<span class="wbe-posts-ticker__item">
+	<span class="wbe-posts-ticker__item"<?php echo $is_clone ? ' aria-hidden="true"' : ''; ?>>
 		<?php if ( $show_category && $first_cat ) : ?>
 		<a
 			href="<?php echo esc_url( get_category_link( $first_cat->term_id ) ); ?>"
@@ -189,6 +189,7 @@ function wbe_ticker_item( $post_data, $show_date, $show_category, $sep_char ) {
 		<a
 			href="<?php echo esc_url( $post_data['permalink'] ); ?>"
 			class="wbe-posts-ticker__link"
+			<?php echo $is_clone ? 'tabindex="-1"' : ''; ?>
 		>
 			<?php echo esc_html( $post_data['title'] ); ?>
 		</a>
@@ -230,10 +231,10 @@ endif;
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo wbe_ticker_item( $post_data, $show_date, $show_category, $sep_char );
 			}
-			// Duplicate copy for seamless loop.
+			// Duplicate copy for seamless loop: hidden from keyboard and screen readers (each post is reached once).
 			foreach ( $ticker_posts as $post_data ) {
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				echo wbe_ticker_item( $post_data, $show_date, $show_category, $sep_char );
+				echo wbe_ticker_item( $post_data, $show_date, $show_category, $sep_char, true );
 			}
 			?>
 		</div>

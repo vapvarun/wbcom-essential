@@ -41,7 +41,7 @@
 			auto-fill,
 			minmax(
 				max(
-					min( 130px, 100% ),
+					min( var( --cat-min-tile, 130px ), 100% ),
 					calc( ( 100% - ( var( --cat-columns-now ) - 1 ) * var( --cat-gap ) ) / var( --cat-columns-now ) )
 				),
 				1fr
@@ -129,13 +129,25 @@
 		}
 	}
 
+	// Text tiles need room for a two-word category name.
+	&__items--text {
+		--cat-min-tile: 180px;
+	}
+
 	// Images turned off: a plain text tile in the theme's card colours.
 	&__card.is-text {
 		padding: 1rem 1.25rem;
+
+		// The tile already pads; the content box would pad a second time.
+		.wbcom-essential-category-grid__content {
+			padding: 0;
+		}
 		border: 1px solid var(--wbcom-card-border, var(--wbcom-color-border, #e5e7eb));
 
 		.wbcom-essential-category-grid__name {
 			color: var(--wbcom-heading-color, #1e1e2e);
+			overflow-wrap: anywhere;
+			hyphens: auto;
 		}
 
 		.wbcom-essential-category-grid__count {

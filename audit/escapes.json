@@ -51,7 +51,7 @@
 		},
 		{
 			"card": "10528307412",
-			"title": "Post Carousel and Woo product placeholders were a white or #f0f0f0 tile in dark mode",
+			"title": "Post Carousel and Woo product placeholders were a white or #f0f0f0 tile in dark mode (4.7.5: Post Carousel shows no placeholder at all, card 10603420289)",
 			"class": 5,
 			"guard": "static:block-placeholder-surface",
 			"added": "2026-11-19"

@@ -820,7 +820,7 @@ class UniversalProduct extends \Elementor\Widget_Base {
 				array(
 					'label'     => __( 'Border Color', 'wbcom-essential' ),
 					'type'      => Controls_Manager::COLOR,
-					'default'   => '#f1f1f1',
+					'default'   => 'var(--wbcom-card-border, #f1f1f1)',
 					'selectors' => array(
 						'{{WRAPPER}} .wb-products .wb-product .wb-product-inner' => 'border-color: {{VALUE}};',
 					),
@@ -862,7 +862,7 @@ class UniversalProduct extends \Elementor\Widget_Base {
 				array(
 					'label'     => __( 'Background Color', 'wbcom-essential' ),
 					'type'      => Controls_Manager::COLOR,
-					'default'   => wbcom_get_option( 'content_area_bg', 'wbcom_style_tabs', '#ffffff' ),
+					'default'   => wbcom_get_option( 'content_area_bg', 'wbcom_style_tabs', 'var(--wbcom-card-bg, #ffffff)' ),
 					'selectors' => array(
 						'{{WRAPPER}} .wb-products .wb-product .wb-product-inner .wb-product-content' => 'background-color: {{VALUE}};',
 					),
@@ -964,7 +964,7 @@ class UniversalProduct extends \Elementor\Widget_Base {
 				array(
 					'label'     => __( 'Category Color', 'wbcom-essential' ),
 					'type'      => Controls_Manager::COLOR,
-					'default'   => wbcom_get_option( 'category_color', 'wbcom_style_tabs', '#444444' ),
+					'default'   => wbcom_get_option( 'category_color', 'wbcom_style_tabs', 'var(--wbcom-text-color, #444444)' ),
 					'selectors' => array(
 						'{{WRAPPER}} .wb-products .wb-product .wb-product-inner .wb-product-content .wb-product-content-inner .wb-product-categories a' => 'color: {{VALUE}};',
 						'{{WRAPPER}} .wb-products .wb-product .wb-product-inner .wb-product-content .wb-product-content-inner .wb-product-categories::before' => 'background-color: {{VALUE}};',
@@ -1019,7 +1019,7 @@ class UniversalProduct extends \Elementor\Widget_Base {
 				array(
 					'label'     => __( 'Title Color', 'wbcom-essential' ),
 					'type'      => Controls_Manager::COLOR,
-					'default'   => wbcom_get_option( 'title_color', 'wbcom_style_tabs', '#444444' ),
+					'default'   => wbcom_get_option( 'title_color', 'wbcom_style_tabs', 'var(--wbcom-heading-color, #444444)' ),
 					'selectors' => array(
 						'{{WRAPPER}} .wb-products .wb-product .wb-product-inner .wb-product-content .wb-product-content-inner .wb-product-title a' => 'color: {{VALUE}};',
 					),
@@ -1065,7 +1065,7 @@ class UniversalProduct extends \Elementor\Widget_Base {
 				array(
 					'label'     => __( 'Sale Price Color', 'wbcom-essential' ),
 					'type'      => Controls_Manager::COLOR,
-					'default'   => wbcom_get_option( 'sale_price_color', 'wbcom_style_tabs', '#444444' ),
+					'default'   => wbcom_get_option( 'sale_price_color', 'wbcom_style_tabs', 'var(--wbcom-text-color, #444444)' ),
 					'selectors' => array(
 						'{{WRAPPER}} .wb-products .wb-product .wb-product-inner .wb-product-content .wb-product-content-inner .wb-product-price span' => 'color: {{VALUE}};',
 					),
@@ -1086,7 +1086,7 @@ class UniversalProduct extends \Elementor\Widget_Base {
 					'label'     => __( 'Regular Price Color', 'wbcom-essential' ),
 					'type'      => Controls_Manager::COLOR,
 					'separator' => 'before',
-					'default'   => wbcom_get_option( 'regular_price_color', 'wbcom_style_tabs', '#444444' ),
+					'default'   => wbcom_get_option( 'regular_price_color', 'wbcom_style_tabs', 'var(--wbcom-text-color, #444444)' ),
 					'selectors' => array(
 						'{{WRAPPER}} .wb-products .wb-product .wb-product-inner .wb-product-content .wb-product-content-inner .wb-product-price span del span,{{WRAPPER}} .wb-products .wb-product .wb-product-inner .wb-product-content .wb-product-content-inner .wb-product-price span del' => 'color: {{VALUE}};',
 					),
