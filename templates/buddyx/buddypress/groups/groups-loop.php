@@ -62,7 +62,7 @@ bp_nouveau_before_loop(); ?>
 						<p class="last-activity item-meta">
 							<?php
 							printf(
-								/* translators: %s = last activity timestamp (e.g. "active 1 hour ago") */
+								/* translators: %s: how long ago the group was last active, e.g. "2 hours ago". */
 								__( 'active %s', 'wbcom-essential' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 								bp_get_group_last_active() // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							);

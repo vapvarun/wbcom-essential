@@ -676,7 +676,7 @@ class GroupsLists extends \Elementor\Widget_Base {
 													} elseif ( 'popular' === $k ) {
 														bp_group_member_count();
 													} else {
-														/* translators: %s: Get group last active */
+														/* translators: %s: how long ago the group was last active, e.g. "2 hours ago". */
 														printf( esc_html__( 'active %s', 'wbcom-essential' ), esc_html( bp_get_group_last_active() ) );
 													}
 													?>

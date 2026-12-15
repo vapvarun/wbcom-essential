@@ -126,7 +126,7 @@ $is_editor = defined( 'REST_REQUEST' ) && REST_REQUEST;
 									<span class="wbe-groups-grid__active">
 										<?php
 										printf(
-											/* translators: %s: Group last active time */
+											/* translators: %s: how long ago the member or group was last active, e.g. "2 hours ago". */
 											esc_html__( 'Active %s', 'wbcom-essential' ),
 											esc_html( bp_get_group_last_active() )
 										);
@@ -177,7 +177,7 @@ $is_editor = defined( 'REST_REQUEST' ) && REST_REQUEST;
 				'empty'             => __( 'No groups found.', 'wbcom-essential' ),
 				'member'            => __( 'Member', 'wbcom-essential' ),
 				'members'           => __( 'Members', 'wbcom-essential' ),
-				/* translators: %s: time since the group was last active, e.g. "2 hours ago". */
+				/* translators: %s: how long ago the member or group was last active, e.g. "2 hours ago". */
 				'activeAgo'         => __( 'Active %s', 'wbcom-essential' ),
 				'joinGroup'         => __( 'Join Group', 'wbcom-essential' ),
 				'joined'            => __( 'Joined', 'wbcom-essential' ),
