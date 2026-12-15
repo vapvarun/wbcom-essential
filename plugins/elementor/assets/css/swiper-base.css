@@ -95,6 +95,7 @@
 /* Dots follow the widget's text colour (light in dark mode); Elementor's Swiper CSS reads the same variable. */
 :where([class*="elementor-widget-wbcom-"]) {
     --swiper-pagination-bullet-inactive-color: currentColor;
+    --swiper-pagination-color: currentColor;
 }
 
 /* Arrows */
