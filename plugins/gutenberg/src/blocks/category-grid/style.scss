@@ -115,8 +115,15 @@
 
 	// Small tiles (a narrow theme content column) get a tighter label and a smaller name, so a word such as
 	// "Community" stays whole and a two-line name still leaves the photo showing above it.
-	&__card.has-image {
+	&__card {
 		container-type: inline-size;
+	}
+
+	// Under 200px (four columns beside a sidebar) a long word such as "Entrepreneurship" fits whole at this size.
+	@container (max-width: 200px) {
+		&__card &__name {
+			font-size: 0.9375rem;
+		}
 	}
 
 	@container (max-width: 160px) {
@@ -244,6 +251,9 @@
 		font-weight: 600;
 		line-height: 1.3;
 		color: var(--cat-name-color);
+		// A long single word ("Entrepreneurship") in a narrow tile: hyphenate where the language allows, never overflow.
+		overflow-wrap: anywhere;
+		hyphens: auto;
 	}
 
 	&__count {

@@ -116,8 +116,9 @@ Fixes for carousels, the FAQ chevron, blog layouts and dark mode.
 * Fix      - Posts Ticker block: keyboard and screen reader users reach each post link once, not twice.
 * Fix      - Carousel blocks: slides outside the view no longer take keyboard focus, and autoplay pauses while focus is inside the carousel.
 * Fix      - Post Carousel block: posts without a featured image show as text cards instead of a grey box.
+* Fix      - Post Carousel block: the dots are visible in dark mode.
 * Fix      - FAQ Accordion block: the chevron keeps one shape and size and turns when an item opens.
-* Fix      - Category Grid block: long category names in text tiles wrap instead of being cut off.
+* Fix      - Category Grid block: long category names fit their tile instead of being cut off or split mid-word.
 * Fix      - Category Grid block: text tiles stay readable in dark mode.
 * Fix      - Blog settings: the Content Sections fields no longer overlap.
 * Fix      - Blog layouts: Grid, List, Magazine and Newspaper sit beside the theme's sidebar on Reign 8.1.4 and later.

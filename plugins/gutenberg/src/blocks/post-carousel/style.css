@@ -193,6 +193,8 @@
 
 /* ── Swiper customization ─────────────────────────────────────────────────── */
 .wbe-post-carousel .swiper-pagination-bullet {
+	/* The bundled Swiper paints dots #000, invisible in dark mode; the accent matches the other carousel blocks. */
+	background: var(--wbe-pc-accent);
 	opacity: 0.3;
 	transition: opacity 0.2s, transform 0.2s;
 }
