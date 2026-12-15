@@ -42,8 +42,9 @@
 }
 
 @media ( min-width: 1025px ) {
-	.wbe-post-carousel--carousel .swiper {
-		margin-inline: 52px;
+	/* Padding on the stage, not margin on the track: a theme or plugin rule giving .swiper width:100% can't push it under the arrows. */
+	.wbe-post-carousel--carousel .wbe-post-carousel__stage {
+		padding-inline: 52px;
 	}
 }
 

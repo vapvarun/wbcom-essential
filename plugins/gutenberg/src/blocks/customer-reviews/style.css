@@ -212,8 +212,10 @@
 
 /* Arrows sit in their own gutters beside the cards, never over the review text. */
 @media (min-width: 1025px) {
-	.wbe-customer-reviews.has-arrows .wbe-customer-reviews__swiper {
-		margin-inline: 52px;
+	/* Padding on the wrapper, not margin on the track: a theme or plugin rule giving .swiper width:100% can't push it under the arrows. */
+	.wbe-customer-reviews.has-arrows {
+		box-sizing: border-box;
+		padding-inline: 52px;
 	}
 }
 

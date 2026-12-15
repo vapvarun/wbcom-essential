@@ -130,6 +130,7 @@ Fixes for carousels, the FAQ chevron, blog layouts and dark mode.
 * Fix      - Universal Product widget: cards follow the theme's colours in dark mode.
 * Fix      - Testimonial Carousel block: no second arrow when another plugin loads its own carousel styles.
 * Fix      - Customer Reviews block: the product link no longer sits under the dots on phones.
+* Fix      - Customer Reviews and Post Carousel blocks: the arrows keep their own space beside the cards on desktop, whatever the theme sets.
 * Fix      - Carousel arrow styles apply only to Essential's own carousels, not to other plugins' sliders.
 * Dev      - New actions wbcom_essential_before_blog_layout and wbcom_essential_after_blog_layout.
 
