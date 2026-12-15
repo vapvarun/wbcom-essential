@@ -68,6 +68,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	const blockProps = useBlockProps( {
 		className: `wbe-block-${ uniqueId } wbe-faq-accordion`,
+		'data-icon-style': iconStyle,
 	} );
 
 	const css = generateBlockCSS( uniqueId, attributes );
@@ -113,7 +114,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				return isOpen ? '↓' : '→';
 			case 'chevron':
 			default:
-				return isOpen ? '▼' : '▶';
+				return '▶'; // Turned by CSS when open.
 		}
 	};
 

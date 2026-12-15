@@ -118,8 +118,15 @@ function SpacingInputs( {
 	onUnitChange,
 } ) {
 	const [ linked, setLinked ] = useState( () => allEqual( values ) );
-	/* translators: 1: side such as Top, 2: device such as Tablet. */
-	const withDevice = ( text ) => ( device ? sprintf( __( '%1$s (%2$s)', 'wbcom-essential' ), text, device ) : text );
+	const withDevice = ( text ) =>
+		device
+			? sprintf(
+					/* translators: 1: side such as Top, 2: device such as Tablet. */
+					__( '%1$s (%2$s)', 'wbcom-essential' ),
+					text,
+					device
+			  )
+			: text;
 
 	const handleChange = ( side, val ) => {
 		const num = val !== '' ? Number( val ) : 0;

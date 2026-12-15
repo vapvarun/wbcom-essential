@@ -25,6 +25,11 @@
 		--cat-overlay-color: rgba(0, 0, 0, 0.45);
 	}
 
+	// Dark mode: the light default tile would sit behind light theme text. A colour the owner picked is inline and still wins.
+	html[data-bx-mode="dark"] & {
+		--cat-card-bg: var(--wbcom-card-bg, #2d313c);
+	}
+
 	&__empty {
 		padding: 2rem;
 		text-align: center;
@@ -41,7 +46,7 @@
 			auto-fill,
 			minmax(
 				max(
-					min( 130px, 100% ),
+					min( var( --cat-min-tile, 130px ), 100% ),
 					calc( ( 100% - ( var( --cat-columns-now ) - 1 ) * var( --cat-gap ) ) / var( --cat-columns-now ) )
 				),
 				1fr
@@ -110,8 +115,15 @@
 
 	// Small tiles (a narrow theme content column) get a tighter label and a smaller name, so a word such as
 	// "Community" stays whole and a two-line name still leaves the photo showing above it.
-	&__card.has-image {
+	&__card {
 		container-type: inline-size;
+	}
+
+	// Under 200px (four columns beside a sidebar) a long word such as "Entrepreneurship" fits whole at this size.
+	@container (max-width: 200px) {
+		&__card &__name {
+			font-size: 0.9375rem;
+		}
 	}
 
 	@container (max-width: 160px) {
@@ -129,13 +141,25 @@
 		}
 	}
 
+	// Text tiles need room for a two-word category name.
+	&__items--text {
+		--cat-min-tile: 180px;
+	}
+
 	// Images turned off: a plain text tile in the theme's card colours.
 	&__card.is-text {
 		padding: 1rem 1.25rem;
+
+		// The tile already pads; the content box would pad a second time.
+		.wbcom-essential-category-grid__content {
+			padding: 0;
+		}
 		border: 1px solid var(--wbcom-card-border, var(--wbcom-color-border, #e5e7eb));
 
 		.wbcom-essential-category-grid__name {
 			color: var(--wbcom-heading-color, #1e1e2e);
+			overflow-wrap: anywhere;
+			hyphens: auto;
 		}
 
 		.wbcom-essential-category-grid__count {
@@ -227,6 +251,9 @@
 		font-weight: 600;
 		line-height: 1.3;
 		color: var(--cat-name-color);
+		// A long single word ("Entrepreneurship") in a narrow tile: hyphenate where the language allows, never overflow.
+		overflow-wrap: anywhere;
+		hyphens: auto;
 	}
 
 	&__count {

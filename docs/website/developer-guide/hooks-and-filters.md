@@ -86,6 +86,8 @@ add_filter( 'wbcom_essential_product_catalog_public_permission', function () {
 | `wbcom_essential_posts_revolution_elementor_format_icon` | Filter | The post format icon in Posts Revolution. Receives `$return`, `$format`. |
 | `wbcom_essential_wp_cron_disabled` | Filter | Whether the background licence activation should treat WP-Cron as unusable. Return `false` if you run a real system cron with `DISABLE_WP_CRON`. |
 | `wbcom_essential_header_user_menu_items` | Action | Runs inside the Header Bar user menu, so you can add items. |
+| `wbcom_essential_before_blog_layout` | Action | Runs after `get_header()` in the Grid, List, Magazine and Newspaper blog layouts. Receives `$layout`. A theme opens its content wrapper and prints its left sidebar here. Since 4.7.5. |
+| `wbcom_essential_after_blog_layout` | Action | Runs before `get_footer()` in the same layouts. Receives `$layout`. A theme closes its wrapper and prints its right sidebar here. Since 4.7.5. |
 
 Load the Members Grid loop from your own folder, `my-templates/` in the child theme, when the file exists.
 

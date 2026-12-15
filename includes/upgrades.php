@@ -38,6 +38,7 @@ function wbcom_essential_get_upgrade_routines() {
 		'4.7.1' => 'wbcom_essential_upgrade_471_template_library_cache',
 		'4.7.3' => 'wbcom_essential_upgrade_473_elementor_css',
 		'4.7.4' => 'wbcom_essential_upgrade_474',
+		'4.7.5' => 'wbcom_essential_upgrade_473_elementor_css', // Universal Product colour defaults changed: rebuild cached widget CSS.
 	);
 }
 

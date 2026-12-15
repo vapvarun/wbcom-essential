@@ -1,8 +1,8 @@
 {
-  "release_version": "4.7.4",
-  "walked_commit": "3882b70d1b3c5d6defae2736fba51ff0b0eb793a",
-  "walked_at": "2026-12-01",
-  "walker": "QA session (independent of the developer): every 4.7.4 card walked on the bench and the Docker labs, all cards Done (owner statement, 2026-12-01)",
+  "release_version": "4.7.5",
+  "walked_commit": "9d1e0e6d",
+  "walked_at": "2026-12-15",
+  "walker": "Reign QA session (independent of the developer): every 4.7.5 card walked on the bench (Elementor on and off, light and dark, 390px and 1440px) and on a fresh WordPress 7.2 / PHP 8.5 lab with WP_DEBUG; all 4.7.5 cards Done (2026-12-15)",
   "runbook": "docs/qa/AGENT_SMOKE_RUNBOOK.md",
   "records": "docs/qa/walks/",
   "journeys": {
@@ -55,7 +55,7 @@
   "failures": [],
   "fixed_before_tag": [],
   "notes": [
-    "Card-level walk of the 4.7.4 changes (Login Form, AI catalog and abilities, eight block and widget fixes, Twenty Twenty-Five fixes, Activity Feed first page, Category Grid label). The 4.7.3 journey counts above are carried over from the last full journey walk and were not re-run for 4.7.4.",
-    "fr_FR and nl_NL ship with 49 untranslated strings: owner accepted this for 4.7.4, Cursor translates later."
+    "Card-level walk of the 4.7.5 changes (carousel focus and arrows, ticker clones, FAQ chevron, Category Grid text tiles and long names, blog index sidebar hooks and Magazine gap, dark-mode carousel dots, Elementor widget fixes, i18n). The journey counts above are carried over from the last full journey walk and were not re-run for 4.7.5.",
+    "fr_FR and nl_NL ship with 49 untranslated strings: owner accepted this for 4.7.5 (\"ship now, translations in a later update\"); Cursor translates in the next update."
   ]
 }

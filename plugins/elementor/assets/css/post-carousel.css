@@ -270,7 +270,8 @@
     width: 20px;
     height: 20px;
     display: inline-block;
-    background: #000;
+    /* The Dots Color control sets color on the bullet. */
+    background: currentColor;
     opacity: 0.25;
     border-radius: 50%;
     cursor: pointer
@@ -383,4 +384,16 @@
 .wbcom-slider-product-cats li {
     margin: 0;
     padding: 0
+}
+/* No image: give the text the inset the image area would have framed. Owner padding ({{WRAPPER}}) still wins. */
+.wbcom-posts-card--no-thumb .wbcom-posts-card-body {
+	padding: 20px 20px 0;
+}
+
+.wbcom-posts-card--no-thumb .wbcom-posts-card-footer {
+	padding: 12px 20px 20px;
+}
+
+.wbcom-posts-card--no-thumb > .wbcom-posts-card-body-wrapper {
+	flex-grow: 1;
 }

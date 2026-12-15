@@ -21,5 +21,67 @@ export default function guardLoop( swiperEl, config ) {
 	if ( count <= Math.max( ...perView ) ) {
 		config.loop = false;
 	}
+	keepFocusInView( swiperEl, config );
 	return config;
+}
+
+/**
+ * Slides outside the view must not take keyboard focus, and autoplay stops while focus is inside.
+ *
+ * Observed rather than driven by Swiper events or options, so it works on the bundled Swiper 5
+ * and on Elementor's Swiper 8, which may be registered under the same handle.
+ *
+ * @param {HTMLElement} swiperEl The .swiper element.
+ * @param {Object}      config   Swiper options; `on` is merged, not replaced.
+ */
+function keepFocusInView( swiperEl, config ) {
+	if ( typeof IntersectionObserver !== 'undefined' ) {
+		const io = new IntersectionObserver(
+			( entries ) => entries.forEach( ( entry ) => {
+				entry.target.inert = entry.intersectionRatio < 0.98;
+			} ),
+			{ root: swiperEl, threshold: [ 0, 0.98 ] }
+		);
+		const on = config.on || {};
+		config.on = Object.assign( {}, on, {
+			// Loop clones exist by now, so they are observed too.
+			init( ...args ) {
+				swiperEl.querySelectorAll( '.swiper-slide' ).forEach( ( slide ) => io.observe( slide ) );
+				if ( on.init ) {
+					on.init.apply( this, args );
+				}
+			},
+			// fit-carousel rebuilds the instance on resize; a new observer comes with the new config.
+			beforeDestroy( ...args ) {
+				io.disconnect();
+				if ( on.beforeDestroy ) {
+					on.beforeDestroy.apply( this, args );
+				}
+			},
+		} );
+	}
+
+	if ( swiperEl._wbeFocusPause ) {
+		return;
+	}
+	swiperEl._wbeFocusPause = true;
+	// Restart only what focus paused: a visitor's own stop (disableOnInteraction) stays stopped.
+	let pausedByFocus = false;
+	swiperEl.addEventListener( 'focusin', () => {
+		const swiper = swiperEl.swiper;
+		if ( swiper && swiper.autoplay && swiper.autoplay.running ) {
+			swiper.autoplay.stop();
+			pausedByFocus = true;
+		}
+	} );
+	swiperEl.addEventListener( 'focusout', ( event ) => {
+		const swiper = swiperEl.swiper;
+		if ( ! pausedByFocus || swiperEl.contains( event.relatedTarget ) ) {
+			return;
+		}
+		pausedByFocus = false;
+		if ( swiper && swiper.autoplay ) {
+			swiper.autoplay.start();
+		}
+	} );
 }

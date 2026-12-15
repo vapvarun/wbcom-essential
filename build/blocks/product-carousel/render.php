@@ -219,7 +219,7 @@ $swiper_options = array(
 							</h3>
 
 							<?php if ( $show_rating && $rating_count > 0 ) : ?>
-							<div class="wbe-product-carousel__rating" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: average product rating, e.g. 4.5. */ __( 'Rated %s out of 5', 'wbcom-essential' ), number_format_i18n( $rating, 1 ) ) ); ?>">
+							<div class="wbe-product-carousel__rating" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: average star rating, e.g. 4.5. */ __( 'Rated %s out of 5', 'wbcom-essential' ), number_format_i18n( $rating, 1 ) ) ); ?>">
 								<?php
 								for ( $i = 1; $i <= 5; $i++ ) :
 									if ( $rating >= $i ) {

@@ -770,7 +770,7 @@ class CustomerReview extends \Elementor\Widget_Base {
 			$rating          = (float) $ratting_num;
 			$rating_whole    = floor( $rating );
 			$rating_fraction = $rating - $rating_whole;
-			/* translators: %s: star rating, for example 4.5. */
+			/* translators: %s: average star rating, e.g. 4.5. */
 			$label = sprintf( __( 'Rated %s out of 5', 'wbcom-essential' ), number_format_i18n( $rating, $rating_fraction ? 1 : 0 ) );
 			echo '<ul class="rating" role="img" aria-label="' . esc_attr( $label ) . '">';
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- All strings are hardcoded HTML with no user data.

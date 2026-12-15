@@ -42,8 +42,9 @@
 }
 
 @media ( min-width: 1025px ) {
-	.wbe-post-carousel--carousel .swiper {
-		margin-inline: 52px;
+	/* Padding on the stage, not margin on the track: a theme or plugin rule giving .swiper width:100% can't push it under the arrows. */
+	.wbe-post-carousel--carousel .wbe-post-carousel__stage {
+		padding-inline: 52px;
 	}
 }
 
@@ -108,15 +109,6 @@
 
 .wbe-post-carousel__card:hover .wbe-post-carousel__image {
 	transform: scale( 1.04 );
-}
-
-.wbe-post-carousel__image--placeholder {
-	background: #f0f0f0;
-}
-
-/* Dark mode: the theme's secondary surface instead of a light tile. Light mode is unchanged. */
-html[data-bx-mode="dark"] .wbe-post-carousel__image--placeholder {
-	background: var(--wbe-color-surface-alt);
 }
 
 /* ── Card body ────────────────────────────────────────────────────────────── */
@@ -201,6 +193,8 @@ html[data-bx-mode="dark"] .wbe-post-carousel__image--placeholder {
 
 /* ── Swiper customization ─────────────────────────────────────────────────── */
 .wbe-post-carousel .swiper-pagination-bullet {
+	/* The bundled Swiper paints dots #000, invisible in dark mode; the accent matches the other carousel blocks. */
+	background: var(--wbe-pc-accent);
 	opacity: 0.3;
 	transition: opacity 0.2s, transform 0.2s;
 }

@@ -25,7 +25,7 @@
 				return isOpen ? '\u2193' : '\u2192'; // ↓  →
 			case 'chevron':
 			default:
-				return isOpen ? '\u25BC' : '\u25BA'; // ▼  ▶
+				return '\u25B6'; // ▶, turned by CSS when open
 		}
 	}
 
@@ -66,7 +66,8 @@
 		btn.setAttribute( 'aria-expanded', 'true' );
 		item.classList.add( 'is-open' );
 
-		if ( icon ) {
+		// Chevron keeps the saved ▶ and turns with CSS: one glyph, one width.
+		if ( icon && iconStyle !== 'chevron' ) {
 			icon.textContent = getIcon( iconStyle, true );
 		}
 
@@ -114,7 +115,7 @@
 		btn.setAttribute( 'aria-expanded', 'false' );
 		item.classList.remove( 'is-open' );
 
-		if ( icon ) {
+		if ( icon && iconStyle !== 'chevron' ) {
 			icon.textContent = getIcon( iconStyle, false );
 		}
 

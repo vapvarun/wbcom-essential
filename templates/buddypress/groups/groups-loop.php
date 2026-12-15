@@ -58,7 +58,7 @@ bp_nouveau_before_loop(); ?>
 							<p class="last-activity item-meta">
 								<?php
 									printf(
-										/* translators: %s: last activity timestamp (e.g. "Active 1 hour ago") */
+										/* translators: %s: how long ago the member or group was last active, e.g. "2 hours ago". */
 										esc_html__( 'Active %s', 'wbcom-essential' ),
 										sprintf(
 											'<span data-livestamp="%1$s">%2$s</span>',

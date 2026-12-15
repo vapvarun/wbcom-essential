@@ -92,9 +92,15 @@
     touch-action: pan-x;
 }
 
+/* Dots follow the widget's text colour (light in dark mode); Elementor's Swiper CSS reads the same variable. */
+:where([class*="elementor-widget-wbcom-"]) {
+    --swiper-pagination-bullet-inactive-color: currentColor;
+    --swiper-pagination-color: currentColor;
+}
+
 /* Arrows */
-.swiper-button-prev,
-.swiper-button-next {
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-prev,
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-next {
     position: absolute;
     top: 50%;
     width: 27px;
@@ -106,8 +112,8 @@
     background: no-repeat center;
 }
 
-.swiper-button-prev.swiper-button-disabled,
-.swiper-button-next.swiper-button-disabled {
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-prev.swiper-button-disabled,
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-next.swiper-button-disabled {
     opacity: 0.35;
     cursor: auto;
     pointer-events: none;
@@ -119,37 +125,37 @@
     display: none !important;
 }
 
-.swiper-button-prev,
-.swiper-container-rtl .swiper-button-next {
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-prev,
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-container-rtl .swiper-button-next {
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2027%2044'%3E%3Cpath%20d%3D'M0%2C22L22%2C0l2.1%2C2.1L4.2%2C22l19.9%2C19.9L22%2C44L0%2C22L0%2C22L0%2C22z'%20fill%3D'%23007aff'%2F%3E%3C%2Fsvg%3E");
     left: 10px;
     right: auto;
 }
 
-.swiper-button-prev.swiper-button-black,
-.swiper-container-rtl .swiper-button-next.swiper-button-black {
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-prev.swiper-button-black,
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-container-rtl .swiper-button-next.swiper-button-black {
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2027%2044'%3E%3Cpath%20d%3D'M0%2C22L22%2C0l2.1%2C2.1L4.2%2C22l19.9%2C19.9L22%2C44L0%2C22L0%2C22L0%2C22z'%20fill%3D'%23000000'%2F%3E%3C%2Fsvg%3E");
 }
 
-.swiper-button-prev.swiper-button-white,
-.swiper-container-rtl .swiper-button-next.swiper-button-white {
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-prev.swiper-button-white,
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-container-rtl .swiper-button-next.swiper-button-white {
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2027%2044'%3E%3Cpath%20d%3D'M0%2C22L22%2C0l2.1%2C2.1L4.2%2C22l19.9%2C19.9L22%2C44L0%2C22L0%2C22L0%2C22z'%20fill%3D'%23ffffff'%2F%3E%3C%2Fsvg%3E");
 }
 
-.swiper-button-next,
-.swiper-container-rtl .swiper-button-prev {
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-next,
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-container-rtl .swiper-button-prev {
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2027%2044'%3E%3Cpath%20d%3D'M27%2C22L27%2C22L5%2C44l-2.1-2.1L22.8%2C22L2.9%2C2.1L5%2C0L27%2C22L27%2C22z'%20fill%3D'%23007aff'%2F%3E%3C%2Fsvg%3E");
     right: 10px;
     left: auto;
 }
 
-.swiper-button-next.swiper-button-black,
-.swiper-container-rtl .swiper-button-prev.swiper-button-black {
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-next.swiper-button-black,
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-container-rtl .swiper-button-prev.swiper-button-black {
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2027%2044'%3E%3Cpath%20d%3D'M27%2C22L27%2C22L5%2C44l-2.1-2.1L22.8%2C22L2.9%2C2.1L5%2C0L27%2C22L27%2C22z'%20fill%3D'%23000000'%2F%3E%3C%2Fsvg%3E");
 }
 
-.swiper-button-next.swiper-button-white,
-.swiper-container-rtl .swiper-button-prev.swiper-button-white {
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-button-next.swiper-button-white,
+:where([class*="wp-block-wbcom-essential-"], [class*="elementor-widget-wbcom-"]) .swiper-container-rtl .swiper-button-prev.swiper-button-white {
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2027%2044'%3E%3Cpath%20d%3D'M27%2C22L27%2C22L5%2C44l-2.1-2.1L22.8%2C22L2.9%2C2.1L5%2C0L27%2C22L27%2C22z'%20fill%3D'%23ffffff'%2F%3E%3C%2Fsvg%3E");
 }
 
@@ -536,36 +542,36 @@ button.swiper-pagination-bullet {
     width: 100%;
 }
 
-.elementor-swiper-button {
+:where([class*="elementor-widget-wbcom-"]) .elementor-swiper-button {
     position: absolute;
     display: inline-flex;
     z-index: 1;
     cursor: pointer;
     font-size: 25px;
-    color: rgba(238, 238, 238, 0.9);
+    color: var(--wbcom-heading-color, inherit); /* near-white arrows vanished on light pages */
     top: 50%;
     transform: translateY(-50%);
 }
 
-.elementor-swiper-button svg {
-    fill: rgba(238, 238, 238, 0.9);
+:where([class*="elementor-widget-wbcom-"]) .elementor-swiper-button svg {
+    fill: currentColor;
     height: 1em;
     width: 1em;
 }
 
-.elementor-swiper-button-prev {
+:where([class*="elementor-widget-wbcom-"]) .elementor-swiper-button-prev {
     left: 10px;
 }
 
-.elementor-swiper-button-next {
+:where([class*="elementor-widget-wbcom-"]) .elementor-swiper-button-next {
     right: 10px;
 }
 
-.elementor-swiper-button.swiper-button-disabled {
+:where([class*="elementor-widget-wbcom-"]) .elementor-swiper-button.swiper-button-disabled {
     opacity: 0.3;
 }
 
-.swiper-container-cube .elementor-swiper-button {
+:where([class*="elementor-widget-wbcom-"]) .swiper-container-cube .elementor-swiper-button {
     transform: translate3d(0, -50%, 1px);
 }
 

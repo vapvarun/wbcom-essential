@@ -2242,7 +2242,7 @@ class PostCarousel extends \Elementor\Widget_Base {
 } else { echo 'class="wbcom-carousel-item"'; /* phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded HTML attribute string. */ }
 ?>
 >
-				<div class="wbcom-posts-card wbcom-posts-<?php echo esc_attr($settings['card_layout']); ?>">
+				<div class="wbcom-posts-card wbcom-posts-<?php echo esc_attr($settings['card_layout']); ?><?php echo ( has_post_thumbnail() && $settings['display_thumbnail'] ) ? '' : ' wbcom-posts-card--no-thumb'; ?>">
 				<?php if ((has_post_thumbnail()) && ($settings['display_thumbnail'])) { ?>
 				<?php
 				$tmeposts_thumb_id = get_post_thumbnail_id();

@@ -72,7 +72,7 @@
 			},
 			{
 				"id": "block-placeholder-surface",
-				"run": "bad=''; grep -q 'html\\[data-bx-mode=\"dark\"\\] .wbe-post-carousel__image--placeholder' plugins/gutenberg/src/blocks/post-carousel/style.css || bad=\"$bad post-carousel\"; for b in product-grid product-carousel; do grep -q 'is-placeholder' plugins/gutenberg/src/blocks/$b/render.php && grep -q \"html\\[data-bx-mode=\\\"dark\\\"\\] .wbe-${b}__image.is-placeholder\" plugins/gutenberg/src/blocks/$b/style.css || bad=\"$bad $b\"; grep -qE \"^\\.wbe-${b}__image\\.is-placeholder\" plugins/gutenberg/src/blocks/$b/style.css && bad=\"$bad $b-light-changed\"; done; [ -z \"$bad\" ] || echo \"FAIL: block image placeholders are a light tile in dark mode, or light mode was changed:$bad\""
+				"run": "bad=''; grep -q 'image--placeholder' plugins/gutenberg/src/blocks/post-carousel/render.php && bad=\"$bad post-carousel-grey-box\"; for b in product-grid product-carousel; do grep -q 'is-placeholder' plugins/gutenberg/src/blocks/$b/render.php && grep -q \"html\\[data-bx-mode=\\\"dark\\\"\\] .wbe-${b}__image.is-placeholder\" plugins/gutenberg/src/blocks/$b/style.css || bad=\"$bad $b\"; grep -qE \"^\\.wbe-${b}__image\\.is-placeholder\" plugins/gutenberg/src/blocks/$b/style.css && bad=\"$bad $b-light-changed\"; done; [ -z \"$bad\" ] || echo \"FAIL: Post Carousel prints a grey no-image box, or a product placeholder is a light tile in dark mode / light mode changed:$bad\""
 			},
 			{
 				"id": "wb-columns-phone-default",

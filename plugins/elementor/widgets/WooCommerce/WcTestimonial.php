@@ -1332,7 +1332,7 @@ class WcTestimonial extends \Elementor\Widget_Base {
 			$rating          = (float) $ratting_num;
 			$rating_whole    = floor( $rating );
 			$rating_fraction = $rating - $rating_whole;
-			/* translators: %s: star rating, for example 4.5. */
+			/* translators: %s: average star rating, e.g. 4.5. */
 			$label        = sprintf( __( 'Rated %s out of 5', 'wbcom-essential' ), number_format_i18n( $rating, $rating_fraction ? 1 : 0 ) );
 			$ratting_html = '<div class="wb-client-rating" role="img" aria-label="' . esc_attr( $label ) . '"><ul>';
 			for ( $i = 1; $i <= 5; $i++ ) {
