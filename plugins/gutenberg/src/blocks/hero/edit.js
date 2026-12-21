@@ -59,6 +59,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		buttonTwoBg,
 		buttonTwoColor,
 		contentAlign,
+		headingLevel,
+		contentWidth,
 		minHeight,
 		minHeightUnit,
 		padding,
@@ -135,6 +137,27 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							{ value: 'right', label: __( 'Right', 'wbcom-essential' ) },
 						] }
 						onChange={ ( value ) => setAttributes( { contentAlign: value } ) }
+					/>
+					<RangeControl
+						label={ __( 'Content Width (px)', 'wbcom-essential' ) }
+						value={ contentWidth }
+						onChange={ ( value ) => setAttributes( { contentWidth: value || 860 } ) }
+						min={ 480 }
+						max={ 1400 }
+						step={ 10 }
+						allowReset
+						resetFallbackValue={ 860 }
+					/>
+					<SelectControl
+						label={ __( 'Heading Level', 'wbcom-essential' ) }
+						help={ __( 'Use H2 when the page already shows its title as the H1.', 'wbcom-essential' ) }
+						value={ headingLevel }
+						options={ [
+							{ value: 'h1', label: 'H1' },
+							{ value: 'h2', label: 'H2' },
+							{ value: 'h3', label: 'H3' },
+						] }
+						onChange={ ( value ) => setAttributes( { headingLevel: value } ) }
 					/>
 					<RangeControl
 						label={ __( 'Min Height', 'wbcom-essential' ) }
@@ -366,9 +389,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						style={ { backgroundColor: overlayColor, opacity: overlayOpacity / 100 } }
 					/>
 				) }
-				<div className={ `wbe-hero__content wbe-hero__content--${ contentAlign }` }>
+				<div
+					className={ `wbe-hero__content wbe-hero__content--${ contentAlign }` }
+					style={ contentWidth && contentWidth !== 860 ? { maxWidth: `${ contentWidth }px` } : undefined }
+				>
 					<RichText
-						tagName="h1"
+						tagName={ headingLevel || 'h1' }
 						className="wbe-hero__heading"
 						value={ heading }
 						onChange={ ( value ) => setAttributes( { heading: value } ) }

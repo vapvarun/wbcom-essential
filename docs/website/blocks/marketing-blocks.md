@@ -117,18 +117,20 @@ A full-width hero with a gradient, solid color or image background, a heading, a
 |-------|---------|--------------|---------|
 | Content | Button 1 URL | Where the first button links. | # |
 | Content | Button 2 URL | Where the second button links. | # |
-| Layout | Content Alignment | Left, Center or Right. | Center |
+| Layout | Content Alignment | Left, Center or Right. Left and Right move the content to that side of the hero (mirrored on right-to-left sites). | Center |
+| Layout | Content Width (px) | Widest the heading, text and buttons get. | 860 |
+| Layout | Heading Level | H1, H2 or H3. Pick H2 when the page already shows its title as the main heading, so the page keeps one H1. | H1 |
 | Layout | Min Height | Minimum height of the hero. | 500 |
 | Layout | Height Unit | Unit for Min Height. | px |
 | Style | Background Type | Gradient, Solid Color or Image. | Gradient |
-| Style | Gradient Start Color | Start of the gradient. | #667eea |
-| Style | Gradient End Color | End of the gradient. | #764ba2 |
+| Style | Gradient Start Color | Start of the gradient. | #5a6fce |
+| Style | Gradient End Color | End of the gradient. | #68428f |
 | Style | Background Color | Background for the Solid Color type. | #1e1e2e |
 | Style | Background Image | Image for the Image type. | None |
 | Style | Overlay Color | Color laid over the image. | rgba(0,0,0,0.5) |
 | Style | Overlay Opacity (%) | Strength of the overlay. | 50 |
 | Style | Heading Color | Color of the heading. | #ffffff |
-| Style | Subheading Color | Color of the subheading. | rgba(255,255,255,0.8) |
+| Style | Subheading Color | Color of the subheading. | #ffffff |
 | Style | Button 1 Background | First button background. | #ffffff |
 | Style | Button 1 Text Color | First button text. | #1e1e2e |
 | Style | Button 2 Background | Second button background. | transparent |

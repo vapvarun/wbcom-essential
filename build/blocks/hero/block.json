@@ -109,6 +109,19 @@
       "type": "string",
       "default": "center"
     },
+    "headingLevel": {
+      "type": "string",
+      "enum": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "default": "h1"
+    },
+    "contentWidth": {
+      "type": "number",
+      "default": 860
+    },
     "minHeight": {
       "type": "number",
       "default": 500

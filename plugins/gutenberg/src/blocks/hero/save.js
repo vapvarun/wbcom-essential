@@ -30,6 +30,8 @@ export default function save( { attributes } ) {
 		buttonTwoBg,
 		buttonTwoColor,
 		contentAlign,
+		headingLevel,
+		contentWidth,
 		minHeight,
 		minHeightUnit,
 		hideOnDesktop,
@@ -75,9 +77,12 @@ export default function save( { attributes } ) {
 					style={ { backgroundColor: overlayColor, opacity: overlayOpacity / 100 } }
 				/>
 			) }
-			<div className={ `wbe-hero__content wbe-hero__content--${ contentAlign }` }>
+			<div
+				className={ `wbe-hero__content wbe-hero__content--${ contentAlign }` }
+				style={ contentWidth && contentWidth !== 860 ? { maxWidth: `${ contentWidth }px` } : undefined }
+			>
 				<RichText.Content
-					tagName="h1"
+					tagName={ headingLevel || 'h1' }
 					className="wbe-hero__heading"
 					value={ heading }
 					style={ { color: headingColor } }

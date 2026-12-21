@@ -33,9 +33,11 @@
 	box-sizing: border-box;
 }
 
+/* Left and right alignment move the content box to that side, not only its text. */
 .wbe-hero__content--left {
-	text-align: left;
+	text-align: start;
 	align-items: flex-start;
+	margin-inline-start: 0;
 }
 
 .wbe-hero__content--center {
@@ -46,7 +48,8 @@
 }
 
 .wbe-hero__content--right {
-	text-align: right;
+	margin-inline-end: 0;
+	text-align: end;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-end;
