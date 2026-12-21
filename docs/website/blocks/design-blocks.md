@@ -4,7 +4,7 @@
 
 This page covers four blocks that add motion to a page. They are **Flip Box** (a flip card), **Progress Bar** (skill bars), **Stats Counter** (counting numbers) and **Text Rotator** (a headline with changing words). They appear in the block inserter under **Essential - Design** and need no other plugin.
 
-Every block here also has the Spacing and Advanced settings described in [Blocks Overview](blocks-overview.md).
+Every block here also has the Spacing and Visibility settings described in [Blocks Overview](blocks-overview.md).
 
 ## Flip Box
 

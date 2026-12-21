@@ -26,7 +26,7 @@ BuddyPress, WooCommerce and EDD blocks work only when their plugin is active. Un
 
 ## Settings shared by all blocks
 
-Most blocks have the same Spacing, Style and Advanced controls in the block sidebar.
+Most blocks have the same Spacing, Style and Visibility controls in the block sidebar.
 
 | Setting | What it does |
 |---------|--------------|
@@ -36,7 +36,7 @@ Most blocks have the same Spacing, Style and Advanced controls in the block side
 | Box Shadow | Turns a shadow on, then sets X, Y, Blur, Spread and Shadow Color. |
 | Device Visibility | Hide on Desktop, Hide on Tablet and Hide on Mobile. |
 
-Some blocks show these under Style or Spacing, others under one Advanced panel. The four EDD checkout section blocks have only Padding and Device Visibility.
+Some blocks show these under Style or Spacing, others under one **Spacing, Border & Visibility** panel. Blocks that keep spacing elsewhere have a **Visibility** panel for Device Visibility. The four EDD checkout section blocks have only Padding and Device Visibility. The **Advanced** panel at the bottom is the WordPress one, with the HTML anchor and extra CSS classes.
 
 ## Settings for each screen size
 

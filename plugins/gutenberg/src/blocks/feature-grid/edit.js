@@ -193,8 +193,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					</BaseControl>
 				</PanelBody>
 
-				{ /* Advanced Panel */ }
-				<PanelBody title={ __( 'Advanced', 'wbcom-essential' ) } initialOpen={ false }>
+				{ /* Spacing, Border & Visibility panel */ }
+				<PanelBody title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) } initialOpen={ false }>
 					<SpacingControl
 						label={ __( 'Padding', 'wbcom-essential' ) }
 						values={ padding }

@@ -279,7 +279,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 
-				{ /* Advanced Panel */ }
+				{ /* Visibility panel */ }
 				<PanelBody
 					title={ __( 'Spacing', 'wbcom-essential' ) }
 					initialOpen={ false }
@@ -302,7 +302,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Advanced', 'wbcom-essential' ) }
+					title={ __( 'Visibility', 'wbcom-essential' ) }
 					initialOpen={ false }
 				>
 					<DeviceVisibility

@@ -180,7 +180,7 @@ registerBlockType( 'wbcom-essential/product-catalog', {
 					</PanelBody>
 
 					<PanelBody
-						title={ __( 'Advanced', 'wbcom-essential' ) }
+						title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) }
 						initialOpen={ false }
 					>
 						<SpacingControl

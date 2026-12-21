@@ -6,7 +6,7 @@ This page covers five blocks that show your community. They are **Activity Feed*
 
 If BuddyPress is not active, these blocks show a notice that says "BuddyPress is required for this block".
 
-Every block here also has the Spacing and Advanced settings described in [Blocks Overview](blocks-overview.md).
+Every block here also has the Spacing and Visibility settings described in [Blocks Overview](blocks-overview.md).
 
 ## Activity Feed
 

@@ -251,7 +251,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				{ /* Advanced */ }
-				<PanelBody title={ __( 'Advanced', 'wbcom-essential' ) } initialOpen={ false }>
+				<PanelBody title={ __( 'Visibility', 'wbcom-essential' ) } initialOpen={ false }>
 					<DeviceVisibility
 						hideOnDesktop={ hideOnDesktop }
 						hideOnTablet={ hideOnTablet }

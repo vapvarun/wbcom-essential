@@ -4,7 +4,7 @@
 
 This page covers five blocks that organise information. They are **FAQ Accordion** (questions and answers), **Login Form** (a log in box), **Portfolio Grid** (a filterable project grid), **Tabs** and **Timeline**. They appear in the block inserter under **Essential - Content** and need no other plugin.
 
-Every block here also has the Spacing and Advanced settings described in [Blocks Overview](blocks-overview.md).
+Every block here also has the Spacing and Visibility settings described in [Blocks Overview](blocks-overview.md).
 
 ## FAQ Accordion
 

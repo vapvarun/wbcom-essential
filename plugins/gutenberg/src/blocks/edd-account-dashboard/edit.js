@@ -217,7 +217,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Advanced', 'wbcom-essential' ) }
+					title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) }
 					initialOpen={ false }
 				>
 					<SpacingControl

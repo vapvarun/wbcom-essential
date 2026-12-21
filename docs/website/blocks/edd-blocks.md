@@ -14,7 +14,7 @@ They appear in the block inserter under **Essential - EDD**. They need Easy Digi
 
 If Easy Digital Downloads is not active, these blocks show a notice that says "Easy Digital Downloads is required for this block".
 
-Four blocks are checkout extras: Checkout Progress, Recommendations, Social Proof and Trust Badges. They sit inside the EDD Checkout block. They have only padding and device visibility, with no margin or shadow. The other blocks have the shared Spacing and Advanced settings described in [Blocks Overview](blocks-overview.md).
+Four blocks are checkout extras: Checkout Progress, Recommendations, Social Proof and Trust Badges. They sit inside the EDD Checkout block. They have only padding and device visibility, with no margin or shadow. The other blocks have the shared Spacing and Visibility settings described in [Blocks Overview](blocks-overview.md).
 
 ## EDD Account Dashboard
 
@@ -40,8 +40,8 @@ One My Account page for customers, with a sidebar menu, downloads, order history
 | Settings | Show special offers banner | Shows the offers banner. | On |
 | Settings | Show What's New | Shows the What's New section. | On |
 | Settings | Show recommendations | Shows product recommendations. | On |
-| Advanced | Padding, Margin, Box Shadow, Border Radius | Spacing, shadow and corners of the block. | Shadow off |
-| Advanced | Device Visibility | Hide on Desktop, Tablet or Mobile. | All shown |
+| Spacing, Border & Visibility | Padding, Margin, Box Shadow, Border Radius | Spacing, shadow and corners of the block. | Shadow off |
+| Spacing, Border & Visibility | Device Visibility | Hide on Desktop, Tablet or Mobile. | All shown |
 
 ### What customers see in each tab
 
@@ -213,8 +213,8 @@ A purchase confirmation page with a success header, the order receipt and next-s
 | Success Header | Success Message | The main heading shown after purchase. | Thank you for your purchase! |
 | What's Next Section | Show What's Next Cards | Shows cards for downloads, licenses and the account. | On |
 | What's Next Section | Account Page URL | URL of your purchase history or account page. Leave blank to use the EDD default. | Blank |
-| Advanced | Padding, Margin, Box Shadow, Border Radius | Spacing, shadow and corners of the block. | Shadow off |
-| Advanced | Device Visibility | Hide on Desktop, Tablet or Mobile. | All shown |
+| Spacing, Border & Visibility | Padding, Margin, Box Shadow, Border Radius | Spacing, shadow and corners of the block. | Shadow off |
+| Spacing, Border & Visibility | Device Visibility | Hide on Desktop, Tablet or Mobile. | All shown |
 
 ### Tips
 
@@ -246,8 +246,8 @@ A product grid for your EDD downloads with search, category, price and sort filt
 | Filters | Price filter | Shows the price filter. | On |
 | Filters | Sort dropdown | Shows the sort menu. | On |
 | Filters | Default sort | Title (A-Z), Newest first, Price: Low to High, Price: High to Low or Most Popular. | Title (A-Z) |
-| Advanced | Padding, Margin, Box Shadow, Border Radius | Spacing, shadow and corners of the block. | Shadow off |
-| Advanced | Device Visibility | Hide on Desktop, Tablet or Mobile. | All shown |
+| Spacing, Border & Visibility | Padding, Margin, Box Shadow, Border Radius | Spacing, shadow and corners of the block. | Shadow off |
+| Spacing, Border & Visibility | Device Visibility | Hide on Desktop, Tablet or Mobile. | All shown |
 
 
 ![Product Catalog with the search, category, price and sort filters](../images/edd-product-catalog-filters.webp)

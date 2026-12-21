@@ -281,7 +281,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Advanced', 'wbcom-essential' ) }
+					title={ __( 'Visibility', 'wbcom-essential' ) }
 					initialOpen={ false }
 				>
 					<DeviceVisibility

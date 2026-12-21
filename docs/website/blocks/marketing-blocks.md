@@ -4,7 +4,7 @@
 
 This page covers seven blocks that help you promote and sell. They are **Countdown Timer**, **CTA Section** (a call to action), **Feature Grid** and **Hero Section** (a hero banner). The rest are **Pricing Table**, **Promo Banner** and **Testimonial Carousel** (a testimonial slider). They appear in the block inserter under **Essential - Marketing** and need no other plugin.
 
-Every block here also has the Spacing and Advanced settings described in [Blocks Overview](blocks-overview.md).
+Every block here also has the Spacing and Visibility settings described in [Blocks Overview](blocks-overview.md).
 
 ## Countdown Timer
 
