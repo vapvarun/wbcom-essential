@@ -109,6 +109,10 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 
 == Changelog ==
 
+= 4.8.0 - In development =
+
+* Fix      - Carousels and sliders (blocks and Elementor widgets) no longer stop after one move when the visitor's device asks for reduced motion; autoplay stays off and slides change instantly.
+
 = 4.7.5 - December 2026 =
 
 Fixes for carousels, the FAQ chevron, blog layouts and dark mode.

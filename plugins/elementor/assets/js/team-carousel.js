@@ -95,10 +95,15 @@
 				};
 			}
 
+			// Reduced motion: no autoplay, and each move is instant (speed 0 does not wait for transitionend).
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				swiperOptions.speed = 0;
+				swiperOptions.autoplay = false;
+			}
 			var swiperInstance = new Swiper($this.get(0), swiperOptions);
 
 			// Pause on Hover
-			if (elementSettings.autoplay === 'yes') {
+			if (elementSettings.autoplay === 'yes' && swiperOptions.autoplay) {
 				$this.on('mouseenter', function() {
 					if (swiperInstance.autoplay) {
 						swiperInstance.autoplay.stop();
