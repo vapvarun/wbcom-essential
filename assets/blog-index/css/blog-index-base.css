@@ -128,15 +128,23 @@
 }
 
 .wbcom-post__media {
+	position: relative;
 	display: block;
 	aspect-ratio: 16 / 9;
 	overflow: hidden;
 }
 
+/*
+ * Pinned to the box so the picture always fills it. !important because some themes write an inline
+ * size on every post thumbnail (Twenty Twenty-One: style="height:56.25%"), which leaves a gap otherwise.
+ */
 .wbcom-post__media img {
+	position: absolute;
+	inset: 0;
 	display: block;
-	width: 100%;
-	height: 100%;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
 	object-fit: cover;
 	transition: transform 0.3s ease;
 }
@@ -183,10 +191,28 @@
 .wbcom-post__meta {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 4px 12px;
+	gap: 4px 16px;
 	font-size: 0.8125rem;
 	color: var(--wbcom-text-color, inherit);
 	opacity: 0.75;
+}
+
+/*
+ * A dot between details, whatever the owner switched on. Each dot sits in the gap before its item;
+ * the first item of every line has its dot outside the box, where overflow clips it.
+ */
+.wbcom-post__meta {
+	overflow: hidden;
+}
+
+.wbcom-post__meta > * {
+	position: relative;
+}
+
+.wbcom-post__meta > *::before {
+	content: "\00B7";
+	position: absolute;
+	inset-inline-start: -10px;
 }
 
 .wbcom-post__excerpt {
@@ -304,5 +330,41 @@
 
 	.wbcom-post--feature .wbcom-post__title {
 		font-size: 1.25rem;
+	}
+}
+
+/* Themes without their own blog wrapper (not Reign, BuddyX or BuddyX Pro): posts beside the theme's sidebar. */
+.wbcom-blog-layout {
+	display: flex;
+	gap: 40px;
+	max-width: 1200px;
+	margin-inline: auto;
+	padding-inline: 20px;
+	box-sizing: border-box;
+}
+
+.wbcom-blog-layout__main {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.wbcom-blog-layout__main .wbcom-blog__container {
+	padding-inline: 0;
+}
+
+.wbcom-blog-layout > :not(.wbcom-blog-layout__main) {
+	flex: 0 0 300px;
+	min-width: 0;
+	padding-block: 32px;
+}
+
+@media (max-width: 1024px) {
+	.wbcom-blog-layout {
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.wbcom-blog-layout > :not(.wbcom-blog-layout__main) {
+		flex-basis: auto;
 	}
 }

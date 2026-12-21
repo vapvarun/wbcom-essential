@@ -65,9 +65,15 @@ Under **Blog Index**, set how your posts page and archives look.
 | Blog Layout | None (Use Theme Default), Grid (Card Layout), List (Horizontal Cards), Magazine (Multi-Section) or Newspaper (Breaking News). Applies to the main blog page and to category, tag, author and date archives. Magazine and Newspaper are built for the main blog page. On archives they show that archive's posts as a grid. |
 | Posts Per Page | How many posts per page, 0 to 50. 0 uses the WordPress default. Applies to the Grid and List layouts, and to archives. In Magazine and Newspaper each section sets its own count, and the last section carries the page numbers. |
 | Layout Options | Extra switches for the chosen layout, described below. |
+| Post details on cards | Which details each post card shows: Category, Author, Date, Comments and Reading time. Category, Author and Date are on by default. Every layout and card size shows the same details in the same order. Comments are left out on a post with comments closed and none posted. Reading time is worked out from the post's length. |
 | Content Sections | The sections of a Magazine or Newspaper layout, described below. |
 
-On Reign 8.1.4 and later, every layout sits beside your theme's sidebar, the same as the theme's own blog page. Reign's sidebar setting for archives decides which side it is on, or whether there is one. To give Magazine or Newspaper the full page width, set that sidebar setting to full width in Reign.
+Every layout keeps your theme's sidebar, the same as the theme's own blog page:
+
+- **Reign** (8.1.4 and later): Reign's sidebar setting for archives decides which side it is on, or whether there is one. To give Magazine or Newspaper the full page width, set that sidebar setting to full width.
+- **BuddyX and BuddyX Pro**: the theme's sidebar setting decides, and on BuddyX Pro its Blog archive sidebar setting comes first when set.
+- **Other classic themes**: the theme's main sidebar shows beside the posts, and below them on screens narrower than 1024px.
+- **Block themes** (such as Twenty Twenty-Five) have no sidebar, so the posts use the full width.
 
 ### Layout options
 

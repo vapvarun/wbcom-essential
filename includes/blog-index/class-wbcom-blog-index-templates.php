@@ -35,6 +35,7 @@ class Wbcom_Blog_Index_Templates {
 		add_filter( 'body_class', array( $this, 'add_body_classes' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'pre_get_posts', array( $this, 'modify_posts_per_page' ) );
+		add_action( 'template_redirect', array( $this, 'add_theme_wrapper' ) );
 	}
 
 	/**
@@ -82,6 +83,95 @@ class Wbcom_Blog_Index_Templates {
 		}
 
 		return $template;
+	}
+
+	/**
+	 * Keeps the theme's blog sidebar around an Essential layout.
+	 *
+	 * A theme that hooks the wbcom_essential_before/after_blog_layout seam (Reign) prints its own wrapper.
+	 * BuddyX and BuddyX Pro get their archive markup here; any other classic theme gets a two-column
+	 * wrapper with get_sidebar(). Never both, so the sidebar is never printed twice.
+	 */
+	public function add_theme_wrapper() {
+		if ( ! $this->is_blog_page() || ! $this->get_resolved_layout() || has_action( 'wbcom_essential_before_blog_layout' ) ) {
+			return;
+		}
+
+		if ( function_exists( '\BuddyxPro\BuddyxPro\buddyxpro' ) || function_exists( '\BuddyX\Buddyx\buddyx' ) ) {
+			add_action( 'wbcom_essential_before_blog_layout', array( $this, 'open_buddyx_layout' ) );
+			add_action( 'wbcom_essential_after_blog_layout', array( $this, 'close_buddyx_layout' ) );
+		} elseif ( ! wp_is_block_theme() ) {
+			add_action( 'wbcom_essential_before_blog_layout', array( $this, 'open_fallback_layout' ) );
+			add_action( 'wbcom_essential_after_blog_layout', array( $this, 'close_fallback_layout' ) );
+		}
+	}
+
+	/**
+	 * BuddyX / BuddyX Pro template tags and the blog sidebar side (none, left, right or both), as their archive.php resolves it.
+	 *
+	 * @return array{0: object, 1: string}
+	 */
+	private function buddyx_context() {
+		$pro  = function_exists( '\BuddyxPro\BuddyxPro\buddyxpro' );
+		$tags = $pro ? \BuddyxPro\BuddyxPro\buddyxpro() : \BuddyX\Buddyx\buddyx();
+		$side = (string) get_theme_mod( 'sidebar_option', function_exists( 'buddyx_defaults' ) ? buddyx_defaults( 'sidebar-option' ) : 'right' );
+		if ( $pro ) {
+			$override = (string) get_theme_mod( 'blog_archive_sidebar', '' );
+			if ( in_array( $override, array( 'none', 'left', 'right', 'both' ), true ) ) {
+				$side = $override;
+			}
+		}
+		return array( $tags, $side );
+	}
+
+	/**
+	 * Opens a BuddyX / BuddyX Pro layout like the theme's archive.php: styles, left sidebar, main column.
+	 */
+	public function open_buddyx_layout() {
+		list( $tags, $side ) = $this->buddyx_context();
+		$prefix              = function_exists( '\BuddyxPro\BuddyxPro\buddyxpro' ) ? 'buddyxpro' : 'buddyx';
+		$tags->print_styles( $prefix . '-content' );
+		$tags->print_styles( $prefix . '-sidebar', $prefix . '-widgets' );
+
+		/** This action is documented in the BuddyX theme's 404.php. */
+		do_action( 'buddyx_before_content' );
+		if ( in_array( $side, array( 'left', 'both' ), true ) ) {
+			echo '<aside id="secondary-left" class="left-sidebar widget-area"><div class="sticky-sidebar">';
+			$tags->display_left_sidebar();
+			echo '</div></aside>';
+		}
+		echo '<main id="primary" class="site-main">';
+	}
+
+	/**
+	 * Closes a BuddyX / BuddyX Pro layout: main column, right sidebar.
+	 */
+	public function close_buddyx_layout() {
+		list( $tags, $side ) = $this->buddyx_context();
+		echo '</main>';
+		if ( in_array( $side, array( 'right', 'both' ), true ) ) {
+			echo '<aside id="secondary" class="primary-sidebar widget-area"><div class="sticky-sidebar">';
+			$tags->display_right_sidebar();
+			echo '</div></aside>';
+		}
+		/** This action is documented in the BuddyX theme's 404.php. */
+		do_action( 'buddyx_after_content' );
+	}
+
+	/**
+	 * Opens the two-column wrapper for other classic themes.
+	 */
+	public function open_fallback_layout() {
+		echo '<div class="wbcom-blog-layout"><div class="wbcom-blog-layout__main">';
+	}
+
+	/**
+	 * Closes the wrapper and prints the theme's sidebar.php beside the posts.
+	 */
+	public function close_fallback_layout() {
+		echo '</div>';
+		get_sidebar();
+		echo '</div>';
 	}
 
 	/**
@@ -328,6 +418,16 @@ class Wbcom_Blog_Index_Templates {
 	}
 
 	/**
+	 * Post details shown on every card, in display order (Blog Index > Post details on cards).
+	 *
+	 * @return string[] Subset of category, author, date, comments, reading.
+	 */
+	public static function post_meta_items() {
+		$items = get_option( 'wbcom_essential_blog_post_meta', Wbcom_Blog_Index_Settings::POST_META_DEFAULT );
+		return is_array( $items ) ? $items : Wbcom_Blog_Index_Settings::POST_META_DEFAULT;
+	}
+
+	/**
 	 * One post card.
 	 *
 	 * @param \WP_Post $post  Post.
@@ -340,7 +440,8 @@ class Wbcom_Blog_Index_Templates {
 		$title     = get_the_title( $post );
 		$has_image = 'text' !== $style && has_post_thumbnail( $post );
 		$size      = in_array( $style, array( 'compact' ), true ) ? 'thumbnail' : ( 'feature' === $style ? 'large' : 'medium_large' );
-		$category  = 'compact' !== $style && 'text' !== $style ? get_the_category( $post->ID ) : array();
+		$show      = self::post_meta_items();
+		$category  = in_array( 'category', $show, true ) ? get_the_category( $post->ID ) : array();
 		$excerpt   = $args['excerpt'] && in_array( $style, array( 'feature', 'card', 'row' ), true )
 			? wp_trim_words( get_the_excerpt( $post ), (int) $args['excerpt_words'] )
 			: '';
@@ -357,12 +458,27 @@ class Wbcom_Blog_Index_Templates {
 					<a class="wbcom-post__category" href="<?php echo esc_url( get_category_link( $category[0] ) ); ?>"><?php echo esc_html( $category[0]->name ); ?></a>
 				<?php endif; ?>
 				<<?php echo esc_html( $tag ); ?> class="wbcom-post__title"><a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( wp_strip_all_tags( $title ) ); ?></a></<?php echo esc_html( $tag ); ?>>
-				<div class="wbcom-post__meta">
-					<time datetime="<?php echo esc_attr( get_the_date( 'c', $post ) ); ?>"><?php echo esc_html( get_the_date( '', $post ) ); ?></time>
-					<?php if ( in_array( $style, array( 'feature', 'row' ), true ) ) : ?>
-						<span class="wbcom-post__author"><?php echo esc_html( get_the_author_meta( 'display_name', (int) $post->post_author ) ); ?></span>
-					<?php endif; ?>
-				</div>
+				<?php
+				$meta = array();
+				if ( in_array( 'author', $show, true ) ) {
+					$meta[] = '<span class="wbcom-post__author">' . esc_html( get_the_author_meta( 'display_name', (int) $post->post_author ) ) . '</span>';
+				}
+				if ( in_array( 'date', $show, true ) ) {
+					$meta[] = '<time datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">' . esc_html( get_the_date( '', $post ) ) . '</time>';
+				}
+				if ( in_array( 'comments', $show, true ) && ( comments_open( $post ) || $post->comment_count > 0 ) ) {
+					/* translators: %s: number of comments. */
+					$meta[] = '<span class="wbcom-post__comments">' . esc_html( sprintf( _n( '%s comment', '%s comments', (int) $post->comment_count, 'wbcom-essential' ), number_format_i18n( (int) $post->comment_count ) ) ) . '</span>';
+				}
+				if ( in_array( 'reading', $show, true ) ) {
+					$minutes = max( 1, (int) ceil( str_word_count( wp_strip_all_tags( $post->post_content ) ) / 200 ) );
+					/* translators: %s: reading time in minutes. */
+					$meta[] = '<span class="wbcom-post__reading">' . esc_html( sprintf( _n( '%s min read', '%s min read', $minutes, 'wbcom-essential' ), number_format_i18n( $minutes ) ) ) . '</span>';
+				}
+				if ( $meta ) {
+					echo '<div class="wbcom-post__meta">' . implode( '', $meta ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each part escaped above.
+				}
+				?>
 				<?php if ( $excerpt ) : ?>
 					<p class="wbcom-post__excerpt"><?php echo esc_html( $excerpt ); ?></p>
 				<?php endif; ?>

@@ -20,6 +20,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Wbcom_Blog_Index_Settings {
 
 	/**
+	 * Post details shown on cards until the owner saves the setting.
+	 *
+	 * @var string[]
+	 */
+	const POST_META_DEFAULT = array( 'category', 'author', 'date' );
+
+	/**
 	 * Layout choices.
 	 *
 	 * @var array
@@ -215,6 +222,16 @@ class Wbcom_Blog_Index_Settings {
 			)
 		);
 
+		register_setting(
+			'wbcom_essential_settings',
+			'wbcom_essential_blog_post_meta',
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( $this, 'sanitize_post_meta' ),
+				'default'           => self::POST_META_DEFAULT,
+			)
+		);
+
 		add_settings_section(
 			'wbcom_essential_blog_index_section',
 			__( 'Blog Index', 'wbcom-essential' ),
@@ -242,6 +259,14 @@ class Wbcom_Blog_Index_Settings {
 			'wbcom_essential_blog_layout_options',
 			__( 'Layout Options', 'wbcom-essential' ),
 			array( $this, 'render_layout_options_field' ),
+			'wbcom-essential',
+			'wbcom_essential_blog_index_section'
+		);
+
+		add_settings_field(
+			'wbcom_essential_blog_post_meta',
+			__( 'Post details on cards', 'wbcom-essential' ),
+			array( $this, 'render_post_meta_field' ),
 			'wbcom-essential',
 			'wbcom_essential_blog_index_section'
 		);
@@ -310,6 +335,46 @@ class Wbcom_Blog_Index_Settings {
 			</p>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Post details a card can show, in display order.
+	 *
+	 * @return array<string,string> Key => label.
+	 */
+	public static function post_meta_choices() {
+		return array(
+			'category' => __( 'Category', 'wbcom-essential' ),
+			'author'   => __( 'Author', 'wbcom-essential' ),
+			'date'     => __( 'Date', 'wbcom-essential' ),
+			'comments' => __( 'Comments (hidden when comments are closed and there are none)', 'wbcom-essential' ),
+			'reading'  => __( 'Reading time', 'wbcom-essential' ),
+		);
+	}
+
+	/**
+	 * Keeps only known post detail keys, in display order. An empty list (all unchecked) is kept.
+	 *
+	 * @param mixed $value Submitted value.
+	 * @return string[]
+	 */
+	public function sanitize_post_meta( $value ) {
+		$value = is_array( $value ) ? array_map( 'sanitize_key', $value ) : array();
+		return array_values( array_intersect( array_keys( self::post_meta_choices() ), $value ) );
+	}
+
+	/**
+	 * Render the post details checkboxes.
+	 */
+	public function render_post_meta_field() {
+		$current = Wbcom_Blog_Index_Templates::post_meta_items();
+		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Post details on cards', 'wbcom-essential' ) . '</legend>';
+		// Hidden empty value so unchecking every box saves an empty list instead of keeping the old one.
+		echo '<input type="hidden" name="wbcom_essential_blog_post_meta[]" value="" />';
+		foreach ( self::post_meta_choices() as $key => $label ) {
+			echo '<label style="display:block;margin-block-end:6px"><input type="checkbox" name="wbcom_essential_blog_post_meta[]" value="' . esc_attr( $key ) . '" ' . checked( in_array( $key, $current, true ), true, false ) . ' /> ' . esc_html( $label ) . '</label>';
+		}
+		echo '</fieldset><p class="description">' . esc_html__( 'Every layout and card size shows the same details, in this order.', 'wbcom-essential' ) . '</p>';
 	}
 
 	/**

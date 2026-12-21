@@ -1700,6 +1700,14 @@
         "line": 208
       },
       {
+        "optionName": "wbcom_essential_blog_post_meta",
+        "group": "wbcom_essential_settings",
+        "sanitizeCallback": "sanitize_post_meta",
+        "default": ["category", "author", "date"],
+        "file": "includes/blog-index/class-wbcom-blog-index-settings.php",
+        "note": "Post details on cards, read by Wbcom_Blog_Index_Templates::post_meta_items()."
+      },
+      {
         "optionName": "wbcom_essential_single_post_template",
         "group": "wbcom_essential_settings",
         "sanitizeCallback": "",
