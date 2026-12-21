@@ -89,8 +89,9 @@ class Wbcom_Blog_Index_Templates {
 	 * Keeps the theme's blog sidebar around an Essential layout.
 	 *
 	 * A theme that hooks the wbcom_essential_before/after_blog_layout seam (Reign) prints its own wrapper.
-	 * BuddyX and BuddyX Pro get their archive markup here; any other classic theme gets a two-column
-	 * wrapper with get_sidebar(). Never both, so the sidebar is never printed twice.
+	 * BuddyX and BuddyX Pro get their archive markup here; any other classic theme with a sidebar.php gets
+	 * a two-column wrapper with get_sidebar(). A theme without one (Twenty Twenty-One prints its widgets in
+	 * the footer) gets none: core's fallback sidebar would print them twice. Never both wrappers.
 	 */
 	public function add_theme_wrapper() {
 		if ( ! $this->is_blog_page() || ! $this->get_resolved_layout() || has_action( 'wbcom_essential_before_blog_layout' ) ) {
@@ -100,7 +101,8 @@ class Wbcom_Blog_Index_Templates {
 		if ( function_exists( '\BuddyxPro\BuddyxPro\buddyxpro' ) || function_exists( '\BuddyX\Buddyx\buddyx' ) ) {
 			add_action( 'wbcom_essential_before_blog_layout', array( $this, 'open_buddyx_layout' ) );
 			add_action( 'wbcom_essential_after_blog_layout', array( $this, 'close_buddyx_layout' ) );
-		} elseif ( ! wp_is_block_theme() ) {
+		} elseif ( ! wp_is_block_theme() && ( file_exists( get_stylesheet_directory() . '/sidebar.php' ) || file_exists( get_template_directory() . '/sidebar.php' ) ) ) {
+			// The theme's own sidebar.php only: locate_template() also finds core's theme-compat fallback.
 			add_action( 'wbcom_essential_before_blog_layout', array( $this, 'open_fallback_layout' ) );
 			add_action( 'wbcom_essential_after_blog_layout', array( $this, 'close_fallback_layout' ) );
 		}
@@ -170,7 +172,10 @@ class Wbcom_Blog_Index_Templates {
 	 */
 	public function close_fallback_layout() {
 		echo '</div>';
-		get_sidebar();
+		// A theme that already printed its sidebar on this page (Twenty Fifteen does in header.php) keeps that one.
+		if ( ! did_action( 'get_sidebar' ) ) {
+			get_sidebar();
+		}
 		echo '</div>';
 	}
 
