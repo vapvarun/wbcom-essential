@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-get_header();
+wbcom_essential_get_header();
 
 $wbcom_partials = WBCOM_ESSENTIAL_PATH . 'templates/single-post/partials/';
 ?>
@@ -150,4 +150,4 @@ $wbcom_partials = WBCOM_ESSENTIAL_PATH . 'templates/single-post/partials/';
 </div>
 
 <?php
-get_footer();
+wbcom_essential_get_footer();

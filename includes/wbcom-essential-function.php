@@ -1240,3 +1240,56 @@ function wbcom_essential_profile_progress( $user_id, $args = array() ) {
 	$cache[ $key ] = (array) apply_filters( 'wbcom_essential_profile_progress', $result, $user_id, $args );
 	return $cache[ $key ];
 }
+
+if ( ! function_exists( 'wbcom_essential_get_header' ) ) {
+	/**
+	 * Opens an Essential page template. A classic theme gets get_header(); a block theme has no header.php,
+	 * so this prints the document and the theme's header template part, as core's template-canvas.php does.
+	 *
+	 * @since 4.8.0
+	 */
+	function wbcom_essential_get_header() {
+		if ( ! wp_is_block_theme() ) {
+			get_header();
+			return;
+		}
+		// Rendered before wp_head() so the part's block styles print in the head.
+		$header = do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' );
+		if ( ! has_action( 'wp_head', '_block_template_viewport_meta_tag' ) ) {
+			add_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
+		}
+		?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>" />
+		<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+		<?php wp_body_open(); ?>
+<div class="wp-site-blocks">
+		<?php
+		echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup.
+	}
+}
+
+if ( ! function_exists( 'wbcom_essential_get_footer' ) ) {
+	/**
+	 * Closes an Essential page template: get_footer() on a classic theme, the footer template part on a block theme.
+	 *
+	 * @since 4.8.0
+	 */
+	function wbcom_essential_get_footer() {
+		if ( ! wp_is_block_theme() ) {
+			get_footer();
+			return;
+		}
+		echo do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup.
+		?>
+</div>
+		<?php wp_footer(); ?>
+</body>
+</html>
+		<?php
+	}
+}

@@ -131,6 +131,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Improve  - Blog Index cards load every author in one query instead of one per card.
 * Improve  - Blocks no longer show two panels called Advanced: the block's own panel is now Visibility, or Spacing, Border & Visibility, and Advanced is the WordPress panel (HTML anchor, CSS classes).
 * Improve  - Elementor Profile Completion widget lists one row per profile field group, and shares its progress count with the new block.
+* Fix      - Blog Index layouts and single post templates keep the theme's header, menu and footer on block themes such as Twenty Twenty-Five.
 * Fix      - Community Header Bar: Sign in brings the visitor back to the page they were on (profiles, groups, forums, archives, search), not the home page.
 * Fix      - The list-pages ability now returns the last-modified time of new drafts.
 * Fix      - Carousels and sliders (blocks and Elementor widgets) no longer stop after one move when the visitor's device asks for reduced motion; autoplay stays off and slides change instantly.
