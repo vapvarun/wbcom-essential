@@ -118,10 +118,19 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * New      - Hero block: Heading Level (H1, H2 or H3) and Content Width settings. Existing heroes keep H1 and 860px.
 * New      - Translations in Arabic, Dutch, French, German (informal and formal), Italian, Portuguese (Brazil), Russian, Spanish and Turkish, for every admin screen, block and widget.
 * New      - Blog Index setting Post details on cards: choose Category, Author, Date, Comments and Reading time; every layout and card size shows the same details in the same order.
+* New      - Forums block: a list of bbPress forums with their topic and reply counts and latest activity.
+* New      - Profile completion block: shows members how complete their profile is as a bar or a ring, with a link to each missing step; you choose which steps count.
+* New      - Community header bar block: search, messages, friend requests, notifications, cart and the member menu in one bar, with sign in and register links for visitors.
+* New      - Write with AI on the Hero, Call to action, FAQ accordion and Pricing table blocks: describe the section and the block's text is written for you, using the AI provider connected in WordPress (WordPress 7.0, Settings > Connectors).
+* New      - Members grid and Groups grid blocks: choose a Grid or List layout.
+* New      - Blocks: per-part text and hover controls (colour, size, weight) for headings, buttons, names and other parts of each block.
+* New      - Buttons in blocks can open their link in a new tab, and blocks take an HTML anchor so menus can link to them.
+* New      - AI abilities: agents can list your pages, read a page's blocks, change the settings of a Wbcom Essential block on an existing page (a revision is saved first) and count site content; draft pages can use your block patterns.
 * Improve  - Blog page and post layout choices show a small drawing of each layout.
 * Improve  - The Wbcom Designs menu opens the Essential panel; the old Dashboard page with its sales tabs is gone.
 * Improve  - Blog Index cards load every author in one query instead of one per card.
 * Improve  - Blocks no longer show two panels called Advanced: the block's own panel is now Visibility, or Spacing, Border & Visibility, and Advanced is the WordPress panel (HTML anchor, CSS classes).
+* Improve  - Elementor Profile Completion widget lists one row per profile field group, and shares its progress count with the new block.
 * Fix      - Carousels and sliders (blocks and Elementor widgets) no longer stop after one move when the visitor's device asks for reduced motion; autoplay stays off and slides change instantly.
 * Fix      - Hero block: Left and Right content alignment now move the content to that side of the hero, not only its text.
 * Fix      - Blog Index layouts keep the theme's sidebar on BuddyX, BuddyX Pro and other classic themes that have one, not only on Reign, and never print it twice.
@@ -133,6 +142,8 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Deleting the plugin also removes the Post details on cards setting.
 * Fix      - Blog Index card pictures fill their box on themes that size post thumbnails inline, such as Twenty Twenty-One.
 * Dev      - Filters wbcom_essential_integrations and wbcom_essential_settings_sections add a supported plugin or a settings screen to the panel without editing Essential.
+* Dev      - Filter wbcom_essential_profile_progress replaces wbcom_essential_user_progress_formatted; it receives the full progress (percent, steps, edit link) and the user ID.
+* Dev      - REST route POST /wbcom-essential/v1/ai-draft writes block text through the WordPress AI client; there are no plugin API keys.
 * Compat   - Requires PHP 8.1 or newer, the same as the Reign theme.
 
 = 4.7.5 - December 2026 =

@@ -5,9 +5,9 @@
   "generated_at": "2026-11-19",
   "generator": "wp-plugin-qa-mcp write-manifest.mjs (stub packs excluded)",
   "counts": {
-    "blocks": 35,
+    "blocks": 38,
     "elementor_widgets": 43,
-    "rest_routes": 6,
+    "rest_routes": 7,
     "ajax_actions": 2,
     "admin_pages": 6,
     "cron": 3,
@@ -25,5 +25,6 @@
     "capabilities": "CAPABILITIES.md",
     "roles": "audit/ROLE_MATRIX.md",
     "qa": "docs/qa/"
-  }
+  },
+  "note_4_8_0": "Targeted delta on branch 4.8.0 (blocks, ai-draft route, abilities, profile filter); full refresh runs at release."
 }

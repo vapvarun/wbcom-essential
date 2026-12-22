@@ -1569,7 +1569,19 @@
         "permissionCallback": "__return_true",
         "file": "plugins/gutenberg/includes/activity-feed.php",
         "line": 214,
-        "requestArgs": ["page", "per_page", "type", "avatarSize", "showAvatar", "showTime", "showAction", "showContent", "showTypeIcon", "showFavoriteBtn", "showCommentCount"]
+        "requestArgs": [
+          "page",
+          "per_page",
+          "type",
+          "avatarSize",
+          "showAvatar",
+          "showTime",
+          "showAction",
+          "showContent",
+          "showTypeIcon",
+          "showFavoriteBtn",
+          "showCommentCount"
+        ]
       },
       {
         "namespace": "wbcom-essential/v1",
@@ -1703,7 +1715,11 @@
         "optionName": "wbcom_essential_blog_post_meta",
         "group": "wbcom_essential_blog",
         "sanitizeCallback": "sanitize_post_meta",
-        "default": ["category", "author", "date"],
+        "default": [
+          "category",
+          "author",
+          "date"
+        ],
         "file": "includes/blog-index/class-wbcom-blog-index-settings.php",
         "note": "Post details on cards, read by Wbcom_Blog_Index_Templates::post_meta_items()."
       },
@@ -2834,7 +2850,7 @@
         "listeners": []
       },
       {
-        "hook": "wbcom_essential_user_progress_formatted",
+        "hook": "wbcom_essential_profile_progress",
         "listeners": []
       },
       {
@@ -3747,9 +3763,9 @@
         },
         {
           "type": "filter",
-          "hookName": "wbcom_essential_user_progress_formatted",
-          "file": "plugins/elementor/widgets/Buddypress/ProfileCompletion.php",
-          "line": 1225
+          "hookName": "wbcom_essential_profile_progress",
+          "file": "includes/wbcom-essential-function.php",
+          "line": 1240
         },
         {
           "type": "action",
@@ -5227,6 +5243,15 @@
         "permission": "closure",
         "gated_by": null,
         "file": "plugins/gutenberg/gutenberg.php:248"
+      },
+      {
+        "route": "/wbcom-essential/v1/ai-draft",
+        "methods": [
+          "POST"
+        ],
+        "permission": "edit_posts",
+        "gated_by": "WordPress AI client: 503 ai_unavailable unless wp_supports_ai() and a text provider is connected",
+        "file": "plugins/gutenberg/includes/ai-draft.php:224"
       }
     ]
   },
@@ -5598,9 +5623,9 @@
       "file": "plugins/elementor/widgets/Buddypress/MembersGrid.php:316"
     },
     {
-      "hook": "wbcom_essential_user_progress_formatted",
+      "hook": "wbcom_essential_profile_progress",
       "type": "filter",
-      "file": "plugins/elementor/widgets/Buddypress/ProfileCompletion.php:1225"
+      "file": "includes/wbcom-essential-function.php:1240"
     },
     {
       "hook": "wbcom_essential_header_user_menu_items",
@@ -5841,6 +5866,7 @@
   "blocks": [
     "wbcom-essential/activity-feed",
     "wbcom-essential/category-grid",
+    "wbcom-essential/community-bar",
     "wbcom-essential/countdown-timer",
     "wbcom-essential/cta",
     "wbcom-essential/customer-reviews",
@@ -5854,6 +5880,7 @@
     "wbcom-essential/faq-accordion",
     "wbcom-essential/feature-grid",
     "wbcom-essential/flip-box",
+    "wbcom-essential/forums",
     "wbcom-essential/group-carousel",
     "wbcom-essential/groups-grid",
     "wbcom-essential/hero",
@@ -5867,6 +5894,7 @@
     "wbcom-essential/product-carousel",
     "wbcom-essential/product-catalog",
     "wbcom-essential/product-grid",
+    "wbcom-essential/profile-completion",
     "wbcom-essential/progress-bar",
     "wbcom-essential/promo-banner",
     "wbcom-essential/stats-counter",
@@ -6093,7 +6121,33 @@
         "permission": "edit_pages",
         "readonly": false,
         "callback": "wbcom_essential_ability_compose_page",
-        "writes": "new draft page only (wp_insert_post)"
+        "writes": "new draft page only (wp_insert_post); sections may copy a registered block pattern"
+      },
+      {
+        "name": "wbcom-essential/list-pages",
+        "permission": "edit_pages",
+        "readonly": true,
+        "callback": "wbcom_essential_ability_list_pages",
+        "note": "WP_Query perm=editable: only pages the user may edit"
+      },
+      {
+        "name": "wbcom-essential/get-page-blocks",
+        "permission": "edit_post (per post)",
+        "readonly": true,
+        "callback": "wbcom_essential_ability_get_page_blocks"
+      },
+      {
+        "name": "wbcom-essential/update-block",
+        "permission": "edit_post (per post)",
+        "readonly": false,
+        "callback": "wbcom_essential_ability_update_block",
+        "writes": "attributes of one dynamic Wbcom Essential block on an existing post; revision saved first; refuses (409 post_locked) while another user edits"
+      },
+      {
+        "name": "wbcom-essential/site-counts",
+        "permission": "edit_posts",
+        "readonly": true,
+        "callback": "wbcom_essential_ability_site_counts"
       }
     ],
     "meta": {
@@ -6122,5 +6176,17 @@
       "hasNonceCheck": true,
       "file": "admin/class-wbcom-essential-settings.php:51"
     }
-  ]
+  ],
+  "ai_draft": {
+    "file": "plugins/gutenberg/includes/ai-draft.php",
+    "editor": "plugins/gutenberg/src/shared/components/AiDraftPanel.js",
+    "blocks": [
+      "hero",
+      "cta",
+      "faq-accordion",
+      "pricing-table"
+    ],
+    "model_call": "wp_ai_client_prompt() only; no plugin keys",
+    "editor_flag": "window.wbeEditor.aiDraft"
+  }
 }

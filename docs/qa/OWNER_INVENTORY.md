@@ -168,7 +168,7 @@ BuddyPress notifications: 0 · WooCommerce emails: 0 · mail filters: 4
 - `wbcom_essential/members-loop/before/template` — plugins/elementor/widgets/Buddypress/MembersGrid.php
 - `wbcom_essential/members-loop/after/template` — plugins/elementor/widgets/Buddypress/MembersGrid.php
 - `bp_group_widget_user_id` — plugins/elementor/widgets/Buddypress/GroupsLists.php
-- `wbcom_essential_user_progress_formatted` — plugins/elementor/widgets/Buddypress/ProfileCompletion.php
+- `wbcom_essential_profile_progress` — includes/wbcom-essential-function.php
 - `wbcom_essential/groups-loop/before/template` — plugins/elementor/widgets/Buddypress/GroupGrid.php
 - `wbcom_essential/groups-loop/after/template` — plugins/elementor/widgets/Buddypress/GroupGrid.php
 - `bp_core_get_table_prefix` — plugins/elementor/widgets/Buddypress/header-bar/templates/messages-dropdown.php

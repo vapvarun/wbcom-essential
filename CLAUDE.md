@@ -5,9 +5,9 @@
 ## Project Overview
 
 **Plugin**: Wbcom Essential
-**Version**: 4.7.5
+**Version**: 4.8.0
 **Purpose**: Companion plugin for BuddyX theme providing Elementor widgets and Gutenberg blocks for BuddyPress, WooCommerce, and general WordPress functionality.
-**Branch**: one development branch per release, named for the version (currently `4.7.5`); main changes only through the release PR
+**Branch**: one development branch per release, named for the version (currently `4.8.0`); main changes only through the release PR
 
 ## Architecture Documentation
 
@@ -15,31 +15,6 @@ Full architecture documentation available in `docs/architecture/`:
 - [PLUGIN_ARCHITECTURE.md](docs/architecture/PLUGIN_ARCHITECTURE.md) - Complete reference
 - [FINAL_REPORT.md](docs/architecture/FINAL_REPORT.md) - Validation report
 - [manifest/](docs/architecture/manifest/) - Index files (classes, blocks, hooks, etc.)
-
-## Recent Changes
-
-| Date | Description |
-|------|-------------|
-| 2026-06-20 | EDD account findability: added a search + filter + sort + result-count toolbar to the Downloads and License Keys tabs (power customers own 100+ items). Downloads: name search, Available/Expired filter, Recently-purchased/Name sort (PHP-side). Licenses: name search (title→download_id), Active/Expired filter, Recently-added/Expiry/Status sort - all DB-level so `count()` + pagination stay correct at scale. Instant AJAX (results-region swap keeps search focus); degrades to full reload without JS. Downloads perf restructure: build a light index → filter/sort/slice → resolve signed file URLs for the visible 12 ONLY (was signing URLs + license-checking all 100+ per render). New `data-edd-*` attrs whitelisted in `wbcom_essential_kses_form()`. Verified at 137 orders / 135 licenses. Scale seeder: `scripts/seed-edd-scale.php`. |
-| 2026-06-09 | Fix: EDD account Downloads tab served the "Expired License" HTML error page (saved as a file via the `download` attr) instead of a ZIP when a licensed product/bundle's license was expired. Now gates file links through EDD SL `license_can_download()` and shows a "License expired - Renew" state. Access follows LICENSE validity, not subscription status, so a cancelled-but-still-valid subscription keeps downloading. Applies to bundle children + regular items; empty-URL anchors guarded. Same `license_can_download()` guard added to the claim-free REST endpoint (free plugins can carry a lifetime license). |
-| 2026-06-04 | v4.6.0: EDD account marketing — Free Plugins tab with one-click $0-order claims (`POST wbcom/v1/edd-account/claim-free`, idempotent + rate-limited), special-offers banner from flagged discounts, What's New + Recommended for You (pro-counterpart upsell via `_wbcom_pro_counterpart` meta), section toggles as block attributes, mobile minimal icon-rail sidebar (container queries) + edge-to-edge layout + stacked order cards |
-| 2026-04-18 | Drop `product-filter` block (redundant with `product-catalog`'s built-in filters); a11y wrap-up; EDD Invoices button fix on purchases tab; REST permission hardening; uninstall.php + lifecycle hooks; npm transitive CVE overrides |
-| 2026-04-08 | UX audit: 14 fixes — XSS, flip-box touch/keyboard, visibility CSS consolidation, focus-visible, EDD empty states + mobile nav + i18n, BP notices, a11y |
-| 2026-04-07 | Bug fix: 12 Basecamp cards resolved — block styles, Swiper handle, EDD profile, product filter, BoxShadowControl |
-| 2026-04-05 | v4.5.0: V2 block rebuild — 32 blocks rebuilt from shared infrastructure, 21 legacy blocks removed, competitive audit quality standard |
-| 2026-03-05 | v4.3.0: Category Grid block, magazine patterns, single post templates, Posts Revolution category mapping UX |
-| 2026-02-03 | v4.2.1: Fix PHP 8+ TypeError in Elementor AJAX handler, harden type safety across license and template APIs |
-| 2026-01-20 | Fix admin page: block count 38→45, fix URLs (developer.wbcomdesigns.com→correct domains) |
-| 2026-01-14 | Fix hover secondary button UI with cta box block |
-| 2026-01-14 | Fix block failed during npm run build:blocks |
-| 2026-01-14 | Manage header bar friend list action button UI |
-| 2026-01-14 | Fix icon is not showing after being changed in backend |
-| 2026-01-13 | fix(header-bar): Add AJAX handler for Mark as Read notifications |
-| 2026-01-13 | Fix forum box border is not working |
-| 2026-01-13 | Manage header bar cart and search UI |
-| 2026-01-13 | fix(header-bar): Dark mode icon visibility improvements |
-| 2026-01-13 | fix(post-carousel): enable adaptive height for Slick carousel |
-| 2026-01-13 | Manage member carousel Slides to Scroll |
 
 ## Project Management
 
@@ -59,7 +34,7 @@ Full architecture documentation available in `docs/architecture/`:
 wbcom-essential/
 ├── admin/                      # Admin panel functionality
 ├── build/                      # Compiled block assets (generated)
-│   └── blocks/                 # Built block JS/CSS (35 blocks)
+│   └── blocks/                 # Built block JS/CSS
 ├── includes/                   # Core plugin functionality
 │   ├── shared-admin/           # Shared admin components
 │   └── wbcom-essential-function.php  # Shared helper functions
@@ -72,7 +47,7 @@ wbcom-essential/
 │   └── gutenberg/              # Gutenberg V2 blocks
 │       ├── src/
 │       │   ├── shared/         # Shared infrastructure (components, hooks, utils, tokens)
-│       │   └── blocks/         # 35 block source folders
+│       │   └── blocks/         # one folder per block
 │       ├── includes/           # PHP infrastructure (WBE_CSS, WBE_Schema, WBE_Fonts)
 │       ├── patterns/           # 13 block patterns
 │       ├── BlockRegistrar.php  # Auto-register from build/blocks/
@@ -90,90 +65,30 @@ wbcom-essential/
 
 ---
 
-## V2 Block Inventory (35 blocks)
+## Block Inventory (38 blocks)
 
-**Last Updated**: April 2026
-**Quality Standard**: `plan/audit/QUALITY-STANDARD.md` (derived from Kadence, Stackable, Spectra, Otter audit)
-**Shared Infrastructure**: `plugins/gutenberg/src/shared/` (7 components, 2 hooks, 3 utils)
+Run `ls plugins/gutenberg/src/blocks` for the live list; `includes/ai/component-index.json` (built by `npm run build:ai-catalog`) holds what each block does. Category comes from each block.json.
 
-### Summary
+| Category | Blocks |
+|----------|--------|
+| `essential-marketing` | countdown-timer, cta, feature-grid, hero, pricing-table, promo-banner, testimonial-carousel |
+| `essential-content` | faq-accordion, login-form, portfolio-grid, tabs, timeline |
+| `essential-blog` | category-grid, post-carousel, posts-ticker |
+| `essential-design` | flip-box, progress-bar, stats-counter, text-rotator |
+| `essential-buddypress` (BuddyPress) | activity-feed, community-bar, group-carousel, groups-grid, members-carousel, members-grid, profile-completion |
+| `essential-forums` (bbPress) | forums |
+| `essential-woocommerce` (WooCommerce) | customer-reviews, product-carousel, product-grid |
+| `essential-edd` (EDD) | edd-account-dashboard, edd-checkout-enhanced, edd-checkout-progress, edd-checkout-recommendations, edd-checkout-social, edd-checkout-trust, edd-order-success, product-catalog |
 
-| Category | Block Count |
-|----------|------------|
-| Essential - Marketing | 7 |
-| Essential - Content | 5 |
-| Essential - Blog | 3 |
-| Essential - Design | 4 |
-| Essential - BuddyPress (conditional) | 5 |
-| Essential - WooCommerce (conditional) | 3 |
-| Essential - EDD (conditional) | 8 |
-| **Total** | **35** |
+Inserter rules (gutenberg.php, `register_block_type_args`): profile-completion is hidden when BuddyNext is active; community-bar is hidden on Reign, BuddyX and BuddyX Pro, which have their own header bar. Owners switch blocks off in Wbcom Designs > Essential > Blocks (option `wbcom_essential_disabled_blocks`).
 
-### Blocks (35 total)
-
-| # | Block Slug | Category | Type |
-|---|-----------|----------|------|
-| 1 | `countdown-timer` | Marketing | Static + viewScript |
-| 2 | `cta` | Marketing | Static |
-| 3 | `feature-grid` | Marketing | Static |
-| 4 | `hero` | Marketing | Static |
-| 5 | `pricing-table` | Marketing | Static |
-| 6 | `promo-banner` | Marketing | Static |
-| 7 | `testimonial-carousel` | Marketing | Static + viewScript |
-| 8 | `faq-accordion` | Content | Static + viewScript |
-| 9 | `login-form` | Content | Dynamic |
-| 10 | `portfolio-grid` | Content | Dynamic + viewScript |
-| 11 | `tabs` | Content | Static + viewScript |
-| 12 | `timeline` | Content | Static |
-| 13 | `category-grid` | Blog | Dynamic |
-| 14 | `post-carousel` | Blog | Dynamic + viewScript |
-| 15 | `posts-ticker` | Blog | Dynamic + viewScript |
-| 16 | `flip-box` | Design | Static + viewScript |
-| 17 | `progress-bar` | Design | Static + viewScript |
-| 18 | `stats-counter` | Design | Static + viewScript |
-| 19 | `text-rotator` | Design | Static + viewScript |
-| 20 | `activity-feed` | BuddyPress | Dynamic + viewScript |
-| 21 | `group-carousel` | BuddyPress | Dynamic + viewScript |
-| 22 | `groups-grid` | BuddyPress | Dynamic + viewScript |
-| 23 | `members-carousel` | BuddyPress | Dynamic + viewScript |
-| 24 | `members-grid` | BuddyPress | Dynamic + viewScript |
-| 25 | `customer-reviews` | WooCommerce | Dynamic + viewScript |
-| 26 | `product-carousel` | WooCommerce | Dynamic + viewScript |
-| 27 | `product-grid` | WooCommerce | Dynamic |
-| 28 | `edd-account-dashboard` | EDD | Dynamic + viewScript |
-| 29 | `edd-checkout-enhanced` | EDD | Dynamic |
-| 30 | `edd-checkout-progress` | EDD | Dynamic |
-| 31 | `edd-checkout-recommendations` | EDD | Dynamic |
-| 32 | `edd-checkout-social` | EDD | Dynamic |
-| 33 | `edd-checkout-trust` | EDD | Dynamic |
-| 34 | `edd-order-success` | EDD | Dynamic |
-| 35 | `product-catalog` | EDD | Dynamic + viewScript |
-
-### Blocks Removed in V2 (21 merged/replaced)
-
-`heading`, `branding`, `site-logo`, `shape`, `slider`, `smart-menu`, `divider`, `social-icons`, `star-rating`, `icon-box`, `header-bar`, `mini-cart`, `dashboard-intro`, `forums`, `forums-activity`, `groups-lists`, `members-lists`, `dropdown-button`, `posts-revolution`, `post-slider`, `posts-carousel`, `counter`, `cta-box`, `accordion`, `advanced-tabs`, `countdown`, `post-timeline`, `testimonial`, `team-carousel`, `profile-completion`
-
----
-
-## Block Categories
-
-| Category Slug | Display Name | Block Count |
-|--------------|--------------|-------------|
-| `essential-marketing` | Essential - Marketing | 7 |
-| `essential-content` | Essential - Content | 5 |
-| `essential-blog` | Essential - Blog | 3 |
-| `essential-design` | Essential - Design | 6 |
-| `essential-buddypress` | Essential - BuddyPress | 5 |
-| `essential-woocommerce` | Essential - WooCommerce | 4 |
-| `wbcom-essential` | WBcom Essential | (fallback) |
-
----
+AI: `includes/abilities.php` registers the WordPress abilities; `plugins/gutenberg/includes/ai-draft.php` is the only place that calls a model, through `wp_ai_client_prompt()` (WordPress 7.0). No plugin keys or providers.
 
 ## Technical Features (V2)
 
 ### Shared Infrastructure
 
-All 31 blocks inherit from shared components in `plugins/gutenberg/src/shared/`:
+Every block uses the shared components in `plugins/gutenberg/src/shared/`:
 
 | Component | Purpose |
 |-----------|---------|
@@ -184,6 +99,9 @@ All 31 blocks inherit from shared components in `plugins/gutenberg/src/shared/`:
 | `BorderRadiusControl.js` | Per-corner radius control |
 | `ColorHoverControl.js` | Color picker with Normal/Hover tabs |
 | `DeviceVisibility.js` | Hide on desktop/tablet/mobile toggles |
+| `ElementStyles.js` | Per-part text and hover styles, declared as `wbeElements` in block.json and printed by `includes/class-wbe-elements.php` |
+| `TermSelect.js` | Taxonomy term picker |
+| `AiDraftPanel.js` | "Write with AI" panel; import it directly (not via the index) so only the blocks that use it load `wp-api-fetch` |
 | `useUniqueId.js` | Auto-generate unique ID on insert |
 | `useResponsiveValue.js` | Get value for current preview device |
 | `attributes.js` | Standard attribute schemas |
@@ -210,7 +128,7 @@ src/blocks/{block-name}/
 ### Build System
 
 ```bash
-npm run build:blocks     # Build all 31 blocks (src/blocks → build/blocks)
+npm run build:blocks     # Build every block (src/blocks → build/blocks)
 npm run dev:blocks       # Development with watch
 npm run clean:blocks     # Remove build/blocks
 ```
