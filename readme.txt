@@ -5,7 +5,7 @@ Tags: elementor, gutenberg, buddypress, woocommerce, blocks
 Requires at least: 6.0
 Tested up to: 7.1
 Stable tag: 4.7.5
-Requires PHP: 8.0
+Requires PHP: 8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,6 +127,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Reading time counts words in every language, so Russian, Greek and other posts no longer show 1 min read, and Chinese and Japanese are counted by characters; cards and single posts use the same 250 words a minute.
 * Fix      - Deleting the plugin also removes the Post details on cards setting.
 * Fix      - Blog Index card pictures fill their box on themes that size post thumbnails inline, such as Twenty Twenty-One.
+* Compat   - Requires PHP 8.1 or newer, the same as the Reign theme.
 
 = 4.7.5 - December 2026 =
 
