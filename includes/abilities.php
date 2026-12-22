@@ -840,11 +840,14 @@ function wbcom_essential_ability_compose_page( $input = array() ) {
  * @return array{total: int, pages: array<int, array<string, mixed>>}
  */
 function wbcom_essential_ability_list_pages( $input = array() ) {
-	$input = (array) $input;
-	$query = new WP_Query(
+	$input  = (array) $input;
+	$status = (string) ( $input['status'] ?? 'any' );
+	$query  = new WP_Query(
 		array(
 			'post_type'              => 'page',
-			'post_status'            => $input['status'] ?? 'any',
+			// An explicit list, because WP_Query ignores perm for "any".
+			'post_status'            => 'any' === $status ? array( 'publish', 'draft', 'pending', 'private', 'future' ) : $status,
+			'perm'                   => 'editable', // Only pages this user may edit: no one else's drafts or private pages.
 			's'                      => (string) ( $input['search'] ?? '' ),
 			'paged'                  => (int) ( $input['page'] ?? 1 ),
 			'posts_per_page'         => (int) ( $input['per_page'] ?? 20 ),
@@ -853,11 +856,11 @@ function wbcom_essential_ability_list_pages( $input = array() ) {
 			'update_post_term_cache' => false,
 		)
 	);
-	$pages = array();
+	$pages  = array();
 	foreach ( $query->posts as $page ) {
 		$pages[] = array(
 			'id'               => $page->ID,
-			'title'            => get_the_title( $page ),
+			'title'            => $page->post_title,
 			'status'           => $page->post_status,
 			'modified'         => (string) get_post_modified_time( DATE_ATOM, true, $page ),
 			'url'              => (string) get_permalink( $page ),
