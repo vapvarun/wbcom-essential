@@ -19,6 +19,11 @@
 	"textdomain": "wbcom-essential",
 	"example": {},
 	"attributes": {
+		"cardLayout": {
+			"type": "string",
+			"enum": [ "grid", "list" ],
+			"default": "grid"
+		},
 		"uniqueId": {
 			"type": "string",
 			"default": ""

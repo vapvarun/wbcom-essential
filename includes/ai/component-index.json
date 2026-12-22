@@ -3829,6 +3829,14 @@
                 "The join button shows only to logged-in visitors"
             ],
             "attributes": {
+                "cardLayout": {
+                    "type": "string",
+                    "enum": [
+                        "grid",
+                        "list"
+                    ],
+                    "default": "grid"
+                },
                 "uniqueId": {
                     "type": "string",
                     "default": ""
@@ -4821,6 +4829,14 @@
                 "The friend button appears only when the Friends component is active and the visitor is logged in"
             ],
             "attributes": {
+                "cardLayout": {
+                    "type": "string",
+                    "enum": [
+                        "grid",
+                        "list"
+                    ],
+                    "default": "grid"
+                },
                 "uniqueId": {
                     "type": "string",
                     "default": ""
