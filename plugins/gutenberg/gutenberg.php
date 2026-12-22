@@ -240,12 +240,15 @@ add_filter(
  * Blocks a platform already ships its own version of stay out of the inserter there.
  * A block already placed on a page keeps rendering.
  *
- * BuddyNext has its own Profile completion bar block.
+ * BuddyNext has its own Profile completion bar block. Reign, BuddyX and BuddyX Pro print their
+ * own member header.
  */
 add_filter(
 	'register_block_type_args',
 	static function ( $args, $name ) {
-		if ( 'wbcom-essential/profile-completion' === $name && defined( 'BUDDYNEXT_VERSION' ) ) {
+		$hidden = ( 'wbcom-essential/profile-completion' === $name && defined( 'BUDDYNEXT_VERSION' ) )
+			|| ( 'wbcom-essential/community-bar' === $name && in_array( get_template(), array( 'reign-theme', 'buddyx', 'buddyx-pro' ), true ) );
+		if ( $hidden ) {
 			$args['supports']             = (array) ( $args['supports'] ?? array() );
 			$args['supports']['inserter'] = false;
 		}

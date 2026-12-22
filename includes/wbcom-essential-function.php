@@ -1164,11 +1164,7 @@ function wbcom_essential_profile_progress( $user_id, $args = array() ) {
 	}
 
 	$url = static function ( $chunks ) use ( $user_id ) {
-		if ( function_exists( 'bp_members_get_user_url' ) && function_exists( 'bp_members_get_path_chunks' ) ) {
-			return bp_members_get_user_url( $user_id, bp_members_get_path_chunks( $chunks ) );
-		}
-		// BuddyBoss and BuddyPress before 12.
-		return trailingslashit( bp_core_get_user_domain( $user_id ) . implode( '/', $chunks ) );
+		return trailingslashit( trailingslashit( wbcom_essential_get_user_domain( $user_id ) ) . implode( '/', $chunks ) );
 	};
 
 	$steps = array();

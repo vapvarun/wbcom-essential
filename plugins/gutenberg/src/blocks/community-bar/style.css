@@ -1,0 +1,336 @@
+/**
+ * Community Header Bar Block - Frontend + Editor Styles
+ *
+ * Panels are native popovers placed under their button with CSS anchor positioning.
+ * Browsers without it fall back to a panel pinned near the top of the screen.
+ *
+ * @package wbcom-essential
+ */
+
+.wbe-community-bar {
+	--wbe-cb-icon: var( --wbe-text, #1e1e2e );
+	--wbe-cb-badge: var( --wbe-color-danger, #dc2626 );
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+}
+
+.wbe-community-bar--start {
+	justify-content: flex-start;
+}
+
+.wbe-community-bar--center {
+	justify-content: center;
+}
+
+.wbe-community-bar--end {
+	justify-content: flex-end;
+}
+
+.wbe-community-bar__item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Icon buttons */
+.wbe-community-bar__icon,
+.wbe-community-bar__user {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-width: 40px;
+	min-height: 40px;
+	margin: 0;
+	padding: 0 8px;
+	font: inherit;
+	color: var( --wbe-cb-icon );
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+	border-radius: var( --wbe-radius-full, 9999px );
+}
+
+.wbe-community-bar__icon:focus-visible,
+.wbe-community-bar__user:focus-visible,
+.wbe-community-bar__panel a:focus-visible {
+	outline: 2px solid var( --wbe-color-accent, #2563eb );
+	outline-offset: 2px;
+}
+
+.wbe-community-bar__svg {
+	flex: none;
+}
+
+.wbe-community-bar__user .wbe-community-bar__svg {
+	width: 16px;
+	height: 16px;
+}
+
+.wbe-community-bar__avatar {
+	display: block;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.wbe-community-bar__name {
+	max-width: 14ch;
+	overflow: hidden;
+	font-size: var( --wbe-font-sm, 14px );
+	font-weight: var( --wbe-weight-semibold, 600 );
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.wbe-community-bar__badge {
+	position: absolute;
+	inset-block-start: 2px;
+	inset-inline-end: 0;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	font-size: 11px;
+	font-weight: var( --wbe-weight-bold, 700 );
+	line-height: 18px;
+	color: #ffffff;
+	text-align: center;
+	background: var( --wbe-cb-badge );
+	border-radius: var( --wbe-radius-full, 9999px );
+}
+
+/* WooCommerce mini cart: same icon and badge colours as the other items (Woo leaves its badge transparent). */
+.wbe-community-bar .wc-block-mini-cart__button {
+	color: var( --wbe-cb-icon );
+}
+
+.wbe-community-bar .wc-block-mini-cart__badge {
+	color: #ffffff;
+	background-color: var( --wbe-cb-badge );
+}
+
+/* Panel (native popover) */
+.wbe-community-bar__panel {
+	position: fixed;
+	position-area: block-end span-inline-start;
+	position-try-fallbacks: flip-inline;
+	box-sizing: border-box;
+	width: min( 340px, calc( 100vw - 16px ) );
+	max-height: min( 480px, 80vh );
+	inset: auto;
+	margin: 8px 0 0;
+	padding: 16px;
+	overflow: auto;
+	color: var( --wbe-text, #1e1e2e );
+	text-align: start;
+	background: var( --wbe-surface, #ffffff );
+	border: 1px solid var( --wbe-border, #e2e8f0 );
+	border-radius: var( --wbe-radius-lg, 12px );
+	box-shadow: var( --wbe-shadow-lg, 0 12px 32px rgba( 15, 23, 42, 0.16 ) );
+}
+
+@supports not ( position-area: block-end ) {
+	.wbe-community-bar__panel {
+		inset-block-start: 64px;
+		inset-inline-end: 8px;
+	}
+}
+
+.wbe-community-bar__panel-title {
+	margin: 0 0 8px;
+	font-size: var( --wbe-font-md, 16px );
+	font-weight: var( --wbe-weight-semibold, 600 );
+}
+
+.wbe-community-bar__list,
+.wbe-community-bar__menu {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wbe-community-bar__row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 0;
+	border-block-start: 1px solid var( --wbe-border, #e2e8f0 );
+}
+
+.wbe-community-bar__row img {
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+}
+
+.wbe-community-bar__row-text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	font-size: var( --wbe-font-sm, 14px );
+	color: inherit;
+	text-decoration: none;
+}
+
+.wbe-community-bar__row-text a {
+	color: inherit;
+}
+
+.wbe-community-bar__row-text strong {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.wbe-community-bar__row-text > span {
+	overflow: hidden;
+	font-size: var( --wbe-font-xs, 12px );
+	color: var( --wbe-text-muted, #6c757d );
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.wbe-community-bar__row.is-unread strong::before {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-inline-end: 6px;
+	content: "";
+	vertical-align: middle;
+	background: var( --wbe-color-accent, #2563eb );
+	border-radius: 50%;
+}
+
+.wbe-community-bar__actions {
+	display: flex;
+	flex: none;
+	gap: 6px;
+}
+
+.wbe-community-bar__action {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 10px;
+	font-size: var( --wbe-font-xs, 12px );
+	font-weight: var( --wbe-weight-semibold, 600 );
+	color: var( --wbe-text, #1e1e2e );
+	text-decoration: none;
+	border: 1px solid var( --wbe-border, #e2e8f0 );
+	border-radius: var( --wbe-radius-md, 8px );
+}
+
+.wbe-community-bar__action.is-primary {
+	color: var( --wbe-surface, #ffffff );
+	background: var( --wbe-color-accent, #2563eb );
+	border-color: var( --wbe-color-accent, #2563eb );
+}
+
+.wbe-community-bar__empty {
+	margin: 0;
+	padding: 12px 0;
+	font-size: var( --wbe-font-sm, 14px );
+	color: var( --wbe-text-muted, #6c757d );
+}
+
+.wbe-community-bar__all {
+	display: block;
+	padding-block-start: 10px;
+	font-size: var( --wbe-font-sm, 14px );
+	font-weight: var( --wbe-weight-semibold, 600 );
+	color: var( --wbe-color-accent-text, var( --wbe-color-accent, #2563eb ) );
+	border-block-start: 1px solid var( --wbe-border, #e2e8f0 );
+}
+
+/* Member menu */
+.wbe-community-bar__me {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-block-end: 12px;
+}
+
+.wbe-community-bar__me img {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+}
+
+.wbe-community-bar__me span {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.wbe-community-bar__me a {
+	font-size: var( --wbe-font-sm, 14px );
+	color: var( --wbe-color-accent-text, var( --wbe-color-accent, #2563eb ) );
+}
+
+.wbe-community-bar__menu a {
+	display: flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 8px;
+	font-size: var( --wbe-font-sm, 14px );
+	color: inherit;
+	text-decoration: none;
+	border-radius: var( --wbe-radius-md, 8px );
+}
+
+.wbe-community-bar__logout {
+	margin-block-start: 6px;
+	padding-block-start: 6px;
+	border-block-start: 1px solid var( --wbe-border, #e2e8f0 );
+}
+
+/* Visitors */
+.wbe-community-bar__signin,
+.wbe-community-bar__register {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 16px;
+	font-size: var( --wbe-font-sm, 14px );
+	font-weight: var( --wbe-weight-semibold, 600 );
+	text-decoration: none;
+	border-radius: var( --wbe-radius-md, 8px );
+}
+
+.wbe-community-bar__signin {
+	color: var( --wbe-cb-icon );
+}
+
+.wbe-community-bar__register {
+	color: var( --wbe-surface, #ffffff );
+	background: var( --wbe-color-accent, #2563eb );
+}
+
+@media ( hover: hover ) {
+	.wbe-community-bar__icon:hover,
+	.wbe-community-bar__user:hover,
+	.wbe-community-bar__menu a:hover {
+		background: color-mix( in srgb, currentColor 8%, transparent );
+	}
+}
+
+@media screen and ( max-width: 640px ) {
+	/* Phones: panels open as a full-width sheet under the bar. */
+	.wbe-community-bar__panel {
+		position-area: none;
+		width: auto;
+		inset-inline: 8px;
+		inset-block-start: calc( anchor( bottom ) + 8px );
+		margin: 0;
+	}
+
+	.wbe-community-bar__name {
+		display: none;
+	}
+}

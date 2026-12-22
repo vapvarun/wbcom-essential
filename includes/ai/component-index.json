@@ -462,6 +462,202 @@
                 "rich": "<!-- wp:wbcom-essential/category-grid /-->"
             }
         },
+        "wbcom-essential/community-bar": {
+            "title": "Community Header Bar",
+            "description": "Search, messages, friend requests, notifications, cart and the member menu for a site header. Visitors get Sign in and Register.",
+            "category": "essential-buddypress",
+            "requires": [
+                "buddypress"
+            ],
+            "render": "dynamic",
+            "purpose": "A site header strip with search, messages, friend requests, notifications, the WooCommerce cart and the member menu; visitors get Sign in and Register.",
+            "use_when": [
+                "A block theme or a header template part needs community account controls",
+                "A theme without its own member header needs one"
+            ],
+            "avoid_when": [
+                "The theme already prints a member header (Reign, BuddyX and BuddyX Pro do; the block is hidden from the inserter there)"
+            ],
+            "sections": [
+                "header"
+            ],
+            "pairs_with": [
+                "core/site-logo",
+                "core/navigation"
+            ],
+            "limits": [
+                "Each panel lists the latest 5 items and links to the full page",
+                "Parts whose BuddyPress component is off are left out"
+            ],
+            "attributes": {
+                "uniqueId": {
+                    "type": "string",
+                    "default": ""
+                },
+                "justify": {
+                    "type": "string",
+                    "enum": [
+                        "start",
+                        "center",
+                        "end"
+                    ],
+                    "default": "end"
+                },
+                "showSearch": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "showMessages": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "showFriends": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "showNotifications": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "showCart": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "showUserMenu": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "showUserName": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "showRegister": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "iconColor": {
+                    "type": "string",
+                    "default": ""
+                },
+                "badgeColor": {
+                    "type": "string",
+                    "default": ""
+                },
+                "padding": {
+                    "type": "object",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    }
+                },
+                "paddingTablet": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "default": null
+                },
+                "paddingMobile": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "default": null
+                },
+                "paddingUnit": {
+                    "type": "string",
+                    "default": "px"
+                },
+                "margin": {
+                    "type": "object",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    }
+                },
+                "marginTablet": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "default": null
+                },
+                "marginMobile": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "default": null
+                },
+                "marginUnit": {
+                    "type": "string",
+                    "default": "px"
+                },
+                "boxShadow": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "shadowHorizontal": {
+                    "type": "number",
+                    "default": 0
+                },
+                "shadowVertical": {
+                    "type": "number",
+                    "default": 4
+                },
+                "shadowBlur": {
+                    "type": "number",
+                    "default": 8
+                },
+                "shadowSpread": {
+                    "type": "number",
+                    "default": 0
+                },
+                "shadowColor": {
+                    "type": "string",
+                    "default": "rgba(0, 0, 0, 0.12)"
+                },
+                "borderRadius": {
+                    "type": "object",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    }
+                },
+                "borderRadiusUnit": {
+                    "type": "string",
+                    "default": "px"
+                },
+                "hideOnDesktop": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "hideOnTablet": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "hideOnMobile": {
+                    "type": "boolean",
+                    "default": false
+                }
+            },
+            "supports": {
+                "anchor": true,
+                "html": false,
+                "color": false,
+                "spacing": false
+            },
+            "examples": {
+                "minimal": "<!-- wp:wbcom-essential/community-bar /-->",
+                "rich": "<!-- wp:wbcom-essential/community-bar /-->"
+            }
+        },
         "wbcom-essential/countdown-timer": {
             "title": "Countdown Timer",
             "description": "Animated live countdown to a target date and time with expiry message.",
