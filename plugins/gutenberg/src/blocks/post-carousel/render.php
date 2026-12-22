@@ -250,8 +250,8 @@ endif;
 			data-delay="<?php echo esc_attr( $autoplay_delay ); ?>"
 			data-loop="true"
 			data-slides="<?php echo esc_attr( $swiper_slides ); ?>"
-			data-slides-tablet="<?php echo esc_attr( absint( $attributes['slidesPerViewTablet'] ?? 0 ) ); ?>"
-			data-slides-mobile="<?php echo esc_attr( absint( $attributes['slidesPerViewMobile'] ?? 0 ) ); ?>"
+			data-slides-tablet="<?php echo absint( $attributes['slidesPerViewTablet'] ?? 0 ); ?>"
+			data-slides-mobile="<?php echo absint( $attributes['slidesPerViewMobile'] ?? 0 ); ?>"
 			data-mode="<?php echo esc_attr( $display_mode ); ?>"
 		>
 			<div class="swiper-wrapper">

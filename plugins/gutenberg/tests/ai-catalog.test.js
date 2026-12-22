@@ -19,6 +19,7 @@ const SIDECAR_LISTS = [ 'use_when', 'avoid_when', 'sections', 'pairs_with', 'lim
 // A block's category names the plugin it needs; the rest work on any site.
 const REQUIRES = {
 	'essential-buddypress': [ 'buddypress' ],
+	'essential-forums': [ 'bbpress' ],
 	'essential-woocommerce': [ 'woocommerce' ],
 	'essential-edd': [ 'edd' ],
 };

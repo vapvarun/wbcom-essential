@@ -160,7 +160,7 @@ $empty = array(
 								<span>
 									<?php
 									/* translators: %s: reply author's name. */
-									echo esc_html( sprintf( __( '%s replied', 'wbcom-essential' ), get_the_author_meta( 'display_name', $item->post_author ) ) );
+									echo esc_html( sprintf( __( '%s replied', 'wbcom-essential' ), get_the_author_meta( 'display_name', (int) $item->post_author ) ) );
 									?>
 								</span>
 							<?php endif; ?>

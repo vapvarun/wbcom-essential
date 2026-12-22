@@ -3776,7 +3776,9 @@
             "title": "Forums",
             "description": "Shows bbPress forums, recent topics or recent replies, with paging.",
             "category": "essential-forums",
-            "requires": [],
+            "requires": [
+                "bbpress"
+            ],
             "render": "dynamic",
             "purpose": "Shows bbPress content in a page: the forum list, the most recent topics or the most recent replies, with paging.",
             "use_when": [
@@ -9776,15 +9778,9 @@
                     "section": "section_content",
                     "label": "Menu",
                     "options": {
-                        "qa-8-1-3-main": "QA 8.1.3 Main",
-                        "qa-8-1-3-panel": "QA 8.1.3 Panel",
-                        "qa-8-1-3-panel-visitor": "QA 8.1.3 Panel Visitor",
-                        "qa-left-panel": "QA Left Panel",
-                        "qa-left-panel-visitor": "QA Left Panel Visitor",
-                        "qa-primary": "QA Primary",
-                        "qa-elw-empty-menu": "QA-ELW Empty menu"
+                        "main": "Main"
                     },
-                    "default": "qa-8-1-3-main"
+                    "default": "main"
                 },
                 "element_separator": {
                     "type": "switcher",
@@ -9873,26 +9869,6 @@
                     "tab": "content",
                     "section": "section_icons",
                     "label": "Cart Icon",
-                    "default": {
-                        "value": "",
-                        "library": ""
-                    }
-                },
-                "dark_icon": {
-                    "type": "icons",
-                    "tab": "content",
-                    "section": "section_icons",
-                    "label": "Dark Mode Icon",
-                    "default": {
-                        "value": "",
-                        "library": ""
-                    }
-                },
-                "sidebartoggle_icon": {
-                    "type": "icons",
-                    "tab": "content",
-                    "section": "section_icons",
-                    "label": "Toggle Sidebar Icon",
                     "default": {
                         "value": "",
                         "library": ""
@@ -10056,20 +10032,6 @@
                     "tab": "style",
                     "section": "section_style_icons",
                     "label": "Cart Icon",
-                    "default": ""
-                },
-                "dark_icon_color": {
-                    "type": "color",
-                    "tab": "style",
-                    "section": "section_style_icons",
-                    "label": "Dark Icon",
-                    "default": ""
-                },
-                "sidebartoggle_icon_color": {
-                    "type": "color",
-                    "tab": "style",
-                    "section": "section_style_icons",
-                    "label": "Sidebar Toggle Icon",
                     "default": ""
                 },
                 "typography_user_link_typography": {
@@ -10841,11 +10803,25 @@
                     "label": "Base",
                     "default": "yes"
                 },
+                "profile_field_2": {
+                    "type": "switcher",
+                    "tab": "content",
+                    "section": "section_content_layout",
+                    "label": "Single Fields",
+                    "default": "yes"
+                },
                 "profile_field_3": {
                     "type": "switcher",
                     "tab": "content",
                     "section": "section_content_layout",
-                    "label": "About",
+                    "label": "Choice Fields",
+                    "default": "yes"
+                },
+                "profile_field_4": {
+                    "type": "switcher",
+                    "tab": "content",
+                    "section": "section_content_layout",
+                    "label": "Special Fields",
                     "default": "yes"
                 },
                 "profile_photo": {
@@ -11992,7 +11968,13 @@
                     "tab": "content",
                     "section": "section_content_layout",
                     "label": "Profile Types",
-                    "options": [],
+                    "options": {
+                        "student": "Student",
+                        "teacher": "Teacher",
+                        "professional": "Professional",
+                        "alumni": "Alumni",
+                        "moderator": "Moderator"
+                    },
                     "default": ""
                 },
                 "members_count": {
@@ -12886,6 +12868,429 @@
                         "wbtm-member-directory-type-3": "Layout 3",
                         "wbtm-member-directory-type-4": "Layout 4"
                     }
+                },
+                "wbe_card_name_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_name_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_name_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_name_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_name_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_name_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_name_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Colour",
+                    "default": ""
+                },
+                "wbe_card_name_hover_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Colour on hover",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_meta_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_meta_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_meta_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_meta_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Colour",
+                    "default": ""
+                },
+                "wbe_card_button_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_button_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_button_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_button_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_button_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_button_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_button_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_button_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_button_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_button_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_button_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Colour",
+                    "default": ""
+                },
+                "wbe_card_button_hover_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Colour on hover",
+                    "default": ""
+                },
+                "wbe_card_button_bg": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Background",
+                    "default": ""
+                },
+                "wbe_card_button_hover_bg": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Background on hover",
+                    "default": ""
+                },
+                "wbe_card_button_radius": {
+                    "type": "dimensions",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Corner radius",
+                    "default": {
+                        "unit": "px",
+                        "top": "",
+                        "right": "",
+                        "bottom": "",
+                        "left": "",
+                        "isLinked": true
+                    }
                 }
             },
             "examples": {
@@ -13099,6 +13504,267 @@
                         "ltr": "Left",
                         "rtl": "Right"
                     }
+                },
+                "wbe_card_name_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_name_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_name_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_name_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_name_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_name_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_name_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Colour",
+                    "default": ""
+                },
+                "wbe_card_name_hover_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Colour on hover",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_meta_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_meta_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_meta_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_meta_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Colour",
+                    "default": ""
                 }
             },
             "examples": {
@@ -14284,6 +14950,556 @@
                         "wbtm-group-directory-type-3": "Layout 3",
                         "wbtm-group-directory-type-4": "Layout 4"
                     }
+                },
+                "wbe_card_name_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_name_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_name_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_name_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_name_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_name_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_name_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Colour",
+                    "default": ""
+                },
+                "wbe_card_name_hover_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Colour on hover",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_meta_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_meta_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_meta_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_meta_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Colour",
+                    "default": ""
+                },
+                "wbe_card_desc_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_desc_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_desc_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_desc_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_desc_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_desc_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_desc_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_desc_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_desc_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_desc_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_desc_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_desc_style",
+                    "label": "Colour",
+                    "default": ""
+                },
+                "wbe_card_button_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_button_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_button_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_button_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_button_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_button_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_button_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_button_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_button_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_button_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_button_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Colour",
+                    "default": ""
+                },
+                "wbe_card_button_hover_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Colour on hover",
+                    "default": ""
+                },
+                "wbe_card_button_bg": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Background",
+                    "default": ""
+                },
+                "wbe_card_button_hover_bg": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Background on hover",
+                    "default": ""
+                },
+                "wbe_card_button_radius": {
+                    "type": "dimensions",
+                    "tab": "style",
+                    "section": "wbe_card_button_style",
+                    "label": "Corner radius",
+                    "default": {
+                        "unit": "px",
+                        "top": "",
+                        "right": "",
+                        "bottom": "",
+                        "left": "",
+                        "isLinked": true
+                    }
                 }
             },
             "examples": {
@@ -14490,6 +15706,267 @@
                         "ltr": "Left",
                         "rtl": "Right"
                     }
+                },
+                "wbe_card_name_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_name_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_name_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_name_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_name_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_name_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_name_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_name_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Colour",
+                    "default": ""
+                },
+                "wbe_card_name_hover_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_name_style",
+                    "label": "Colour on hover",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_typography": {
+                    "type": "popover_toggle",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Typography",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_font_family": {
+                    "type": "font",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Family",
+                    "default": ""
+                },
+                "wbe_card_meta_typography_font_size": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_font_weight": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Weight",
+                    "default": "",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)",
+                        "": "Default",
+                        "normal": "Normal",
+                        "bold": "Bold"
+                    }
+                },
+                "wbe_card_meta_typography_text_transform": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Transform",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "uppercase": "Uppercase",
+                        "lowercase": "Lowercase",
+                        "capitalize": "Capitalize",
+                        "none": "Normal"
+                    }
+                },
+                "wbe_card_meta_typography_font_style": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Style",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "normal": "Normal",
+                        "italic": "Italic",
+                        "oblique": "Oblique"
+                    }
+                },
+                "wbe_card_meta_typography_text_decoration": {
+                    "type": "select",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Decoration",
+                    "default": "",
+                    "options": {
+                        "": "Default",
+                        "underline": "Underline",
+                        "overline": "Overline",
+                        "line-through": "Line Through",
+                        "none": "None"
+                    }
+                },
+                "wbe_card_meta_typography_line_height": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Line Height",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_letter_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Letter Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_typography_word_spacing": {
+                    "type": "slider",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Word Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": "",
+                        "sizes": []
+                    }
+                },
+                "wbe_card_meta_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "wbe_card_meta_style",
+                    "label": "Colour",
+                    "default": ""
                 }
             },
             "examples": {
@@ -18299,9 +19776,10 @@
                     "label": "Select Post Type Source",
                     "options": {
                         "forum": "Forums",
-                        "topic": "Topics",
+                        "topic": "Discussions",
                         "reply": "Replies",
                         "e-floating-buttons": "Floating Elements",
+                        "elementor_component": "Components",
                         "elementor_library": "My Templates",
                         "product": "Products",
                         "product_variation": "Variations",
@@ -18309,19 +19787,11 @@
                         "shop_order_refund": "Refunds",
                         "shop_coupon": "Coupons",
                         "shop_order_placehold": "Posts",
-                        "sfwd-courses": "Courses",
-                        "sfwd-lessons": "Lessons",
-                        "sfwd-topic": "Topics",
-                        "sfwd-quiz": "Quizzes",
-                        "sfwd-question": "Questions",
-                        "ld-exam": "Challenge Exams",
-                        "sfwd-certificates": "Certificates",
-                        "groups": "Groups",
-                        "buddypress": "BuddyPress Directories",
-                        "bp-email": "BuddyPress Emails",
-                        "sfwd-essays": "Submitted Essays",
-                        "sfwd-assignment": "Assignments",
-                        "ld-notification": "Notifications"
+                        "bb_reaction": "Reactions",
+                        "bp-email": "Email Templates",
+                        "bp-invite": "Email Invites",
+                        "e_global_class": "Global Classes",
+                        "e_default_style": "Default Styles"
                     },
                     "default": ""
                 },
@@ -18333,10 +19803,9 @@
                     "options": {
                         "community": "Community",
                         "design": "Design",
-                        "learning": "Learning",
-                        "online-store": "Online Store",
-                        "qa-rft-ticker-img": "QA-RFT-ticker-img",
-                        "qa-rft-ticker-noimg": "QA-RFT-ticker-noimg",
+                        "food": "Food",
+                        "guides": "Guides",
+                        "travel": "Travel",
                         "uncategorized": "Uncategorized"
                     },
                     "default": ""
@@ -18698,9 +20167,10 @@
                     "label": "Select Post Type Source",
                     "options": {
                         "forum": "Forums",
-                        "topic": "Topics",
+                        "topic": "Discussions",
                         "reply": "Replies",
                         "e-floating-buttons": "Floating Elements",
+                        "elementor_component": "Components",
                         "elementor_library": "My Templates",
                         "product": "Products",
                         "product_variation": "Variations",
@@ -18708,19 +20178,11 @@
                         "shop_order_refund": "Refunds",
                         "shop_coupon": "Coupons",
                         "shop_order_placehold": "Posts",
-                        "sfwd-courses": "Courses",
-                        "sfwd-lessons": "Lessons",
-                        "sfwd-topic": "Topics",
-                        "sfwd-quiz": "Quizzes",
-                        "sfwd-question": "Questions",
-                        "ld-exam": "Challenge Exams",
-                        "sfwd-certificates": "Certificates",
-                        "groups": "Groups",
-                        "buddypress": "BuddyPress Directories",
-                        "bp-email": "BuddyPress Emails",
-                        "sfwd-essays": "Submitted Essays",
-                        "sfwd-assignment": "Assignments",
-                        "ld-notification": "Notifications"
+                        "bb_reaction": "Reactions",
+                        "bp-email": "Email Templates",
+                        "bp-invite": "Email Invites",
+                        "e_global_class": "Global Classes",
+                        "e_default_style": "Default Styles"
                     },
                     "default": ""
                 },
@@ -18732,10 +20194,9 @@
                     "options": {
                         "community": "Community",
                         "design": "Design",
-                        "learning": "Learning",
-                        "online-store": "Online Store",
-                        "qa-rft-ticker-img": "QA-RFT-ticker-img",
-                        "qa-rft-ticker-noimg": "QA-RFT-ticker-noimg",
+                        "food": "Food",
+                        "guides": "Guides",
+                        "travel": "Travel",
                         "uncategorized": "Uncategorized"
                     },
                     "default": ""
@@ -19066,9 +20527,10 @@
                     "label": "Select Post Type Source",
                     "options": {
                         "forum": "Forums",
-                        "topic": "Topics",
+                        "topic": "Discussions",
                         "reply": "Replies",
                         "e-floating-buttons": "Floating Elements",
+                        "elementor_component": "Components",
                         "elementor_library": "My Templates",
                         "product": "Products",
                         "product_variation": "Variations",
@@ -19076,19 +20538,11 @@
                         "shop_order_refund": "Refunds",
                         "shop_coupon": "Coupons",
                         "shop_order_placehold": "Posts",
-                        "sfwd-courses": "Courses",
-                        "sfwd-lessons": "Lessons",
-                        "sfwd-topic": "Topics",
-                        "sfwd-quiz": "Quizzes",
-                        "sfwd-question": "Questions",
-                        "ld-exam": "Challenge Exams",
-                        "sfwd-certificates": "Certificates",
-                        "groups": "Groups",
-                        "buddypress": "BuddyPress Directories",
-                        "bp-email": "BuddyPress Emails",
-                        "sfwd-essays": "Submitted Essays",
-                        "sfwd-assignment": "Assignments",
-                        "ld-notification": "Notifications"
+                        "bb_reaction": "Reactions",
+                        "bp-email": "Email Templates",
+                        "bp-invite": "Email Invites",
+                        "e_global_class": "Global Classes",
+                        "e_default_style": "Default Styles"
                     },
                     "default": ""
                 },
@@ -19100,10 +20554,9 @@
                     "options": {
                         "community": "Community",
                         "design": "Design",
-                        "learning": "Learning",
-                        "online-store": "Online Store",
-                        "qa-rft-ticker-img": "QA-RFT-ticker-img",
-                        "qa-rft-ticker-noimg": "QA-RFT-ticker-noimg",
+                        "food": "Food",
+                        "guides": "Guides",
+                        "travel": "Travel",
                         "uncategorized": "Uncategorized"
                     },
                     "default": ""
@@ -26631,13 +28084,7 @@
                     "section": "section_settings",
                     "label": "Select a Menu",
                     "options": {
-                        "197": "QA 8.1.3 Main",
-                        "198": "QA 8.1.3 Panel",
-                        "199": "QA 8.1.3 Panel Visitor",
-                        "147": "QA Left Panel",
-                        "148": "QA Left Panel Visitor",
-                        "146": "QA Primary",
-                        "174": "QA-ELW Empty menu"
+                        "34": "Main"
                     },
                     "default": ""
                 },
@@ -28800,6 +30247,27 @@
                     "default": ""
                 },
                 "title_bg_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "section_title_style",
+                    "label": "Background Color",
+                    "default": ""
+                },
+                "title_hover_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "section_title_style",
+                    "label": "Color",
+                    "default": ""
+                },
+                "title_hover_border_color": {
+                    "type": "color",
+                    "tab": "style",
+                    "section": "section_title_style",
+                    "label": "Border Color",
+                    "default": ""
+                },
+                "title_hover_bg_color": {
                     "type": "color",
                     "tab": "style",
                     "section": "section_title_style",
@@ -31224,17 +32692,7 @@
                         "reply": "reply",
                         "e-floating-buttons": "e-floating-buttons",
                         "elementor_library": "elementor_library",
-                        "product": "product",
-                        "sfwd-courses": "sfwd-courses",
-                        "sfwd-lessons": "sfwd-lessons",
-                        "sfwd-topic": "sfwd-topic",
-                        "sfwd-quiz": "sfwd-quiz",
-                        "ld-exam": "ld-exam",
-                        "sfwd-certificates": "sfwd-certificates",
-                        "groups": "groups",
-                        "buddypress": "buddypress",
-                        "sfwd-essays": "sfwd-essays",
-                        "sfwd-assignment": "sfwd-assignment"
+                        "product": "product"
                     }
                 },
                 "order": {
@@ -31268,13 +32726,11 @@
                     "label": "Categories",
                     "default": "",
                     "options": {
-                        "192": "Community",
-                        "193": "Design",
-                        "194": "Learning",
-                        "195": "Online Store",
-                        "190": "QA-RFT-ticker-img",
-                        "191": "QA-RFT-ticker-noimg",
-                        "1": "Uncategorized"
+                        "27": "Community",
+                        "25": "Design",
+                        "24": "Food",
+                        "23": "Guides",
+                        "26": "Travel"
                     }
                 },
                 "tags": {
@@ -31283,7 +32739,14 @@
                     "section": "content_section",
                     "label": "Tags",
                     "default": "",
-                    "options": []
+                    "options": {
+                        "33": "community",
+                        "31": "design",
+                        "30": "food",
+                        "28": "guides",
+                        "29": "harbor &amp; pine",
+                        "32": "travel"
+                    }
                 },
                 "authors": {
                     "type": "select2",
@@ -31292,7 +32755,9 @@
                     "label": "Authors",
                     "default": "",
                     "options": {
-                        "1": "varundubey"
+                        "2": "Maya Chen",
+                        "1": "Daniel Reyes",
+                        "17": "Robert Jones"
                     }
                 },
                 "max": {
@@ -31397,7 +32862,7 @@
                     "section": "slider_section",
                     "label": "Default Image",
                     "default": {
-                        "url": "http://localhost:10048/wp-content/plugins/elementor/assets/images/placeholder.png",
+                        "url": "http://reign-theme.local/wp-content/plugins/elementor/assets/images/placeholder.png",
                         "id": "",
                         "size": ""
                     }
@@ -33123,17 +34588,7 @@
                         "reply": "reply",
                         "e-floating-buttons": "e-floating-buttons",
                         "elementor_library": "elementor_library",
-                        "product": "product",
-                        "sfwd-courses": "sfwd-courses",
-                        "sfwd-lessons": "sfwd-lessons",
-                        "sfwd-topic": "sfwd-topic",
-                        "sfwd-quiz": "sfwd-quiz",
-                        "ld-exam": "ld-exam",
-                        "sfwd-certificates": "sfwd-certificates",
-                        "groups": "groups",
-                        "buddypress": "buddypress",
-                        "sfwd-essays": "sfwd-essays",
-                        "sfwd-assignment": "sfwd-assignment"
+                        "product": "product"
                     }
                 },
                 "order": {
@@ -33167,13 +34622,11 @@
                     "label": "Categories",
                     "default": "",
                     "options": {
-                        "192": "Community",
-                        "193": "Design",
-                        "194": "Learning",
-                        "195": "Online Store",
-                        "190": "QA-RFT-ticker-img",
-                        "191": "QA-RFT-ticker-noimg",
-                        "1": "Uncategorized"
+                        "27": "Community",
+                        "25": "Design",
+                        "24": "Food",
+                        "23": "Guides",
+                        "26": "Travel"
                     }
                 },
                 "tags": {
@@ -33182,7 +34635,14 @@
                     "section": "section_posts",
                     "label": "Tags",
                     "default": "",
-                    "options": []
+                    "options": {
+                        "33": "community",
+                        "31": "design",
+                        "30": "food",
+                        "28": "guides",
+                        "29": "harbor &amp; pine",
+                        "32": "travel"
+                    }
                 },
                 "authors": {
                     "type": "select2",
@@ -33191,7 +34651,9 @@
                     "label": "Authors",
                     "default": "",
                     "options": {
-                        "1": "varundubey"
+                        "2": "Maya Chen",
+                        "1": "Daniel Reyes",
+                        "17": "Robert Jones"
                     }
                 },
                 "max": {
@@ -35884,17 +37346,7 @@
                         "reply": "reply",
                         "e-floating-buttons": "e-floating-buttons",
                         "elementor_library": "elementor_library",
-                        "product": "product",
-                        "sfwd-courses": "sfwd-courses",
-                        "sfwd-lessons": "sfwd-lessons",
-                        "sfwd-topic": "sfwd-topic",
-                        "sfwd-quiz": "sfwd-quiz",
-                        "ld-exam": "ld-exam",
-                        "sfwd-certificates": "sfwd-certificates",
-                        "groups": "groups",
-                        "buddypress": "buddypress",
-                        "sfwd-essays": "sfwd-essays",
-                        "sfwd-assignment": "sfwd-assignment"
+                        "product": "product"
                     }
                 },
                 "order": {
@@ -35928,13 +37380,11 @@
                     "label": "Categories",
                     "default": "",
                     "options": {
-                        "192": "Community",
-                        "193": "Design",
-                        "194": "Learning",
-                        "195": "Online Store",
-                        "190": "QA-RFT-ticker-img",
-                        "191": "QA-RFT-ticker-noimg",
-                        "1": "Uncategorized"
+                        "27": "Community",
+                        "25": "Design",
+                        "24": "Food",
+                        "23": "Guides",
+                        "26": "Travel"
                     }
                 },
                 "tags": {
@@ -35943,7 +37393,14 @@
                     "section": "section_posts",
                     "label": "Tags",
                     "default": "",
-                    "options": []
+                    "options": {
+                        "33": "community",
+                        "31": "design",
+                        "30": "food",
+                        "28": "guides",
+                        "29": "harbor &amp; pine",
+                        "32": "travel"
+                    }
                 },
                 "authors": {
                     "type": "select2",
@@ -35952,7 +37409,9 @@
                     "label": "Authors",
                     "default": "",
                     "options": {
-                        "1": "varundubey"
+                        "2": "Maya Chen",
+                        "1": "Daniel Reyes",
+                        "17": "Robert Jones"
                     }
                 },
                 "max": {
@@ -52642,7 +54101,7 @@
                     "section": "logo_section",
                     "label": "Link",
                     "default": {
-                        "url": "http://localhost:10048/",
+                        "url": "http://reign-theme.local/",
                         "is_external": false,
                         "nofollow": false,
                         "custom_attributes": ""
@@ -62491,29 +63950,9 @@
                     "tab": "content",
                     "section": "wbcom-products",
                     "label": "Select Product",
-                    "options": {
-                        "0": "Select",
-                        "2015": "Community Launch Playbook (PDF)",
-                        "2014": "Stoneware Mug",
-                        "2012": "Field Camera Strap",
-                        "2010": "Brass Bookmark Set",
-                        "2008": "Wool Throw Blanket",
-                        "2006": "Walnut Desk Organiser",
-                        "2004": "Linen Notebook, A5",
-                        "2002": "Ceramic Pour-Over Set",
-                        "2000": "Canvas Tote Bag",
-                        "1858": "QA-RFT attr product 40",
-                        "1857": "QA-RFT attr product 39",
-                        "1856": "QA-RFT attr product 38",
-                        "1855": "QA-RFT attr product 37",
-                        "1854": "QA-RFT attr product 36",
-                        "1853": "QA-RFT attr product 35",
-                        "1852": "QA-RFT attr product 34",
-                        "1851": "QA-RFT attr product 33",
-                        "1850": "QA-RFT attr product 32",
-                        "1849": "QA-RFT attr product 31",
-                        "1848": "QA-RFT attr product 30"
-                    },
+                    "options": [
+                        "No posts found"
+                    ],
                     "default": ""
                 },
                 "wbcom_product_ids_manually": {
@@ -62535,16 +63974,9 @@
                     "tab": "content",
                     "section": "wbcom-products",
                     "label": "Product Categories",
-                    "options": {
-                        "books": "Books",
-                        "essentials": "Essentials",
-                        "getting-started-kits": "Getting Started Kits",
-                        "intensive-glow-treatments": "Intensive Glow Treatments",
-                        "introduction-packs": "Introduction Packs",
-                        "item": "Item",
-                        "studio-goods": "Studio Goods",
-                        "workshops-and-masterclasses": "Workshops and Masterclasses"
-                    },
+                    "options": [
+                        "No terms found"
+                    ],
                     "default": ""
                 },
                 "hidden_outofstock": {
@@ -66059,16 +67491,9 @@
                     "tab": "content",
                     "section": "wbcom-products",
                     "label": "Product Categories",
-                    "options": {
-                        "books": "Books",
-                        "essentials": "Essentials",
-                        "getting-started-kits": "Getting Started Kits",
-                        "intensive-glow-treatments": "Intensive Glow Treatments",
-                        "introduction-packs": "Introduction Packs",
-                        "item": "Item",
-                        "studio-goods": "Studio Goods",
-                        "workshops-and-masterclasses": "Workshops and Masterclasses"
-                    },
+                    "options": [
+                        "No terms found"
+                    ],
                     "default": ""
                 },
                 "custom_order": {

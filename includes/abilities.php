@@ -428,8 +428,9 @@ function wbcom_essential_ai_dependencies( $entry ) {
 /**
  * Whether a component works on this site.
  *
- * Blocks: registered (BlockRegistrar skips blocks whose plugin is inactive). Widgets: Elementor loaded and every
- * gate from Plugins.php get_elements() met; the catalog stores class_exists() gates as the lower-cased class name.
+ * Blocks: registered, and the plugin each one reads is active (every block registers; one without its plugin
+ * shows visitors nothing). Widgets: Elementor loaded and every gate from Plugins.php get_elements() met; the
+ * catalog stores class_exists() gates as the lower-cased class name.
  *
  * @param string               $type  block or widget.
  * @param string               $slug  Component slug.
@@ -438,6 +439,17 @@ function wbcom_essential_ai_dependencies( $entry ) {
  */
 function wbcom_essential_ai_available( $type, $slug, $entry ) {
 	if ( 'block' === $type ) {
+		$active = array(
+			'buddypress'  => function_exists( 'buddypress' ),
+			'bbpress'     => function_exists( 'bbpress' ),
+			'woocommerce' => class_exists( 'WooCommerce' ),
+			'edd'         => function_exists( 'EDD' ),
+		);
+		foreach ( (array) ( $entry['requires'] ?? array() ) as $need ) {
+			if ( empty( $active[ $need ] ) ) {
+				return false;
+			}
+		}
 		return WP_Block_Type_Registry::get_instance()->is_registered( $slug );
 	}
 	if ( ! did_action( 'elementor/loaded' ) ) {

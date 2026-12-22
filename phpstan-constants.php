@@ -11,6 +11,7 @@
  * @package Wbcom_Essential
  */
 
+define( 'WP_MEMORY_LIMIT', '40M' ); // Core, defined in wp-includes/default-constants.php.
 define( 'WBCOM_ESSENTIAL_VERSION', '4.8.0' );
 define( 'WBCOM_ESSENTIAL_PREVIOUS_STABLE_VERSION', '4.7.0' );
 define( 'WBCOM_ESSENTIAL_FILE', __DIR__ . '/loader.php' );
