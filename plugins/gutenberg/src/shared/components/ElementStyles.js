@@ -38,6 +38,11 @@ const LABELS = {
 	badge: __( 'Badge', 'wbcom-essential' ),
 	date: __( 'Date', 'wbcom-essential' ),
 	field: __( 'Fields', 'wbcom-essential' ),
+	pager: __( 'Page numbers', 'wbcom-essential' ),
+	percent: __( 'Percentage', 'wbcom-essential' ),
+	step: __( 'Steps', 'wbcom-essential' ),
+	icon: __( 'Icons', 'wbcom-essential' ),
+	panelTitle: __( 'Panel titles', 'wbcom-essential' ),
 };
 
 /**

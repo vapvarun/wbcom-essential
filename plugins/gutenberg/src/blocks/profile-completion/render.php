@@ -51,11 +51,11 @@ $todo          = wp_list_filter( $progress['steps'], array( 'done' => false ) );
 $left          = count( $todo );
 $next_url      = $todo ? reset( $todo )['link'] : $progress['edit_url'];
 
-$style = '--wbe-pc-percent:' . $progress['percent'] . ';';
+$style = '--wbe-pcb-percent:' . $progress['percent'] . ';';
 foreach ( array(
-	'progressColor' => '--wbe-pc-progress',
-	'trackColor'    => '--wbe-pc-track',
-	'cardBg'        => '--wbe-pc-card-bg',
+	'progressColor' => '--wbe-pcb-progress',
+	'trackColor'    => '--wbe-pcb-track',
+	'cardBg'        => '--wbe-pcb-card-bg',
 ) as $attr => $var ) {
 	if ( \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::is_color( $attributes[ $attr ] ?? '' ) ) {
 		$style .= $var . ':' . $attributes[ $attr ] . ';';

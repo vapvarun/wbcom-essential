@@ -998,6 +998,9 @@ function wbcom_essential_ability_update_block( $input = array() ) {
 	if ( is_wp_error( $updated ) ) {
 		return $updated;
 	}
+	if ( ! wp_revisions_enabled( $post ) ) {
+		$notes[] = __( 'Revisions are turned off for this content type, so this change cannot be undone from the editor.', 'wbcom-essential' );
+	}
 
 	return array(
 		'post_id'     => $post->ID,

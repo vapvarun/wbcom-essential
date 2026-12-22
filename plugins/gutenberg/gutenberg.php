@@ -345,13 +345,8 @@ function wbe_get_forums() {
  * @return WP_REST_Response
  */
 function wbe_get_xprofile_groups() {
-	$groups = array();
-
-	if ( ! function_exists( 'bp_xprofile_get_groups' ) ) {
-		return rest_ensure_response( $groups );
-	}
-
-	$profile_groups = bp_xprofile_get_groups();
+	$groups         = array();
+	$profile_groups = function_exists( 'bp_xprofile_get_groups' ) ? bp_xprofile_get_groups() : array();
 
 	if ( ! empty( $profile_groups ) ) {
 		foreach ( $profile_groups as $group ) {

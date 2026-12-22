@@ -5,11 +5,11 @@
  */
 
 .wbe-profile-completion {
-	--wbe-pc-progress: var( --wbe-color-accent, #2563eb );
-	--wbe-pc-track: var( --wbe-border, #e2e8f0 );
-	--wbe-pc-card-bg: var( --wbe-surface, #ffffff );
-	--wbe-pc-done: var( --wbe-color-success, #16a34a );
-	background: var( --wbe-pc-card-bg );
+	--wbe-pcb-progress: var( --wbe-color-accent, #2563eb );
+	--wbe-pcb-track: var( --wbe-border, #e2e8f0 );
+	--wbe-pcb-card-bg: var( --wbe-surface, #ffffff );
+	--wbe-pcb-done: var( --wbe-color-success, #16a34a );
+	background: var( --wbe-pcb-card-bg );
 	border: 1px solid var( --wbe-border, #e2e8f0 );
 	border-radius: var( --wbe-radius-lg, 12px );
 }
@@ -42,7 +42,7 @@
 .wbe-profile-completion__percent {
 	font-size: var( --wbe-font-lg, 18px );
 	font-weight: var( --wbe-weight-bold, 700 );
-	color: var( --wbe-pc-progress );
+	color: var( --wbe-pcb-progress );
 	font-variant-numeric: tabular-nums;
 }
 
@@ -51,15 +51,15 @@
 	height: 10px;
 	margin-block-start: 12px;
 	overflow: hidden;
-	background: var( --wbe-pc-track );
+	background: var( --wbe-pcb-track );
 	border-radius: var( --wbe-radius-full, 9999px );
 }
 
 .wbe-profile-completion__fill {
 	display: block;
-	width: calc( var( --wbe-pc-percent ) * 1% );
+	width: calc( var( --wbe-pcb-percent ) * 1% );
 	height: 100%;
-	background: var( --wbe-pc-progress );
+	background: var( --wbe-pcb-progress );
 	border-radius: inherit;
 }
 
@@ -71,7 +71,7 @@
 	place-items: center;
 	width: 64px;
 	height: 64px;
-	background: conic-gradient( var( --wbe-pc-progress ) calc( var( --wbe-pc-percent ) * 1% ), var( --wbe-pc-track ) 0 );
+	background: conic-gradient( var( --wbe-pcb-progress ) calc( var( --wbe-pcb-percent ) * 1% ), var( --wbe-pcb-track ) 0 );
 	border-radius: 50%;
 }
 
@@ -79,7 +79,7 @@
 	position: absolute;
 	inset: 7px;
 	content: "";
-	background: var( --wbe-pc-card-bg );
+	background: var( --wbe-pcb-card-bg );
 	border-radius: 50%;
 }
 
@@ -99,13 +99,13 @@
 	font-weight: var( --wbe-weight-semibold, 600 );
 	color: var( --wbe-surface, #ffffff );
 	text-decoration: none;
-	background: var( --wbe-pc-progress );
+	background: var( --wbe-pcb-progress );
 	border-radius: var( --wbe-radius-md, 8px );
 }
 
 .wbe-profile-completion__button:focus-visible,
 .wbe-profile-completion__step-link:focus-visible {
-	outline: 2px solid var( --wbe-pc-progress );
+	outline: 2px solid var( --wbe-pcb-progress );
 	outline-offset: 2px;
 }
 
@@ -128,14 +128,14 @@
 	flex: none;
 	width: 18px;
 	height: 18px;
-	border: 2px solid var( --wbe-pc-track );
+	border: 2px solid var( --wbe-pcb-track );
 	border-radius: 50%;
 }
 
 .wbe-profile-completion__step.is-done .wbe-profile-completion__check {
-	background: var( --wbe-pc-done );
-	border-color: var( --wbe-pc-done );
-	box-shadow: inset 0 0 0 3px var( --wbe-pc-card-bg );
+	background: var( --wbe-pcb-done );
+	border-color: var( --wbe-pcb-done );
+	box-shadow: inset 0 0 0 3px var( --wbe-pcb-card-bg );
 }
 
 .wbe-profile-completion__step-label {
