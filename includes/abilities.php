@@ -858,11 +858,13 @@ function wbcom_essential_ability_list_pages( $input = array() ) {
 	);
 	$pages  = array();
 	foreach ( $query->posts as $page ) {
-		$pages[] = array(
+		// A new draft has no GMT modified time; get_post_datetime() reads the local one with the site timezone.
+		$modified = get_post_datetime( $page, 'modified' );
+		$pages[]  = array(
 			'id'               => $page->ID,
 			'title'            => $page->post_title,
 			'status'           => $page->post_status,
-			'modified'         => (string) get_post_modified_time( DATE_ATOM, true, $page ),
+			'modified'         => $modified ? $modified->format( DATE_ATOM ) : '',
 			'url'              => (string) get_permalink( $page ),
 			'essential_blocks' => substr_count( $page->post_content, '<!-- wp:wbcom-essential/' ),
 		);

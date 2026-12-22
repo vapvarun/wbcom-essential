@@ -220,8 +220,10 @@ if ( $cb_user_id && ! empty( $attributes['showUserMenu'] ) ) {
 }
 
 if ( ! $cb_user_id ) {
-	$cb_redirect = ( is_singular() || is_archive() || is_home() ) ? get_permalink() : home_url( '/' );
-	$cb_auth     = '<a class="wbe-community-bar__signin" href="' . esc_url( wp_login_url( $cb_redirect ? $cb_redirect : home_url( '/' ) ) ) . '">' . esc_html__( 'Sign in', 'wbcom-essential' ) . '</a>';
+	// Back to the page the visitor is on (profiles, groups, forums, archives, search), as core's wp_login_form() does.
+	// Login sends it through wp_safe_redirect(), so a forged host cannot leave the site.
+	$cb_redirect = ( is_ssl() ? 'https://' : 'http://' ) . sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ?? '' ) ) . esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ) );
+	$cb_auth     = '<a class="wbe-community-bar__signin" href="' . esc_url( wp_login_url( $cb_redirect ) ) . '">' . esc_html__( 'Sign in', 'wbcom-essential' ) . '</a>';
 	$cb_signups  = function_exists( 'bp_get_signup_allowed' ) ? bp_get_signup_allowed() : (bool) get_option( 'users_can_register' );
 	if ( ! empty( $attributes['showRegister'] ) && $cb_signups ) {
 		$cb_auth .= '<a class="wbe-community-bar__register" href="' . esc_url( wp_registration_url() ) . '">' . esc_html__( 'Register', 'wbcom-essential' ) . '</a>';
