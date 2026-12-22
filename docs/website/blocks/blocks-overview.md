@@ -48,6 +48,8 @@ Every block except the hidden EDD Enhanced Checkout block lists its text parts, 
 3. Open the panel of the part you want to change, for example **Title** or **Button**.
 4. Change the settings you need.
 
+![The Styles tab of a Hero block with the Heading panel open: font, size, weight, line height, letter spacing and letter case](../images/block-styles-per-part.webp)
+
 | Setting | What it does |
 |---------|--------------|
 | Font | Picks one of your theme's fonts. Shown only when the theme has font presets. |
