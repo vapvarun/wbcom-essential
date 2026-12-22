@@ -75,11 +75,7 @@ module.exports = function (grunt) {
 								// there must be added here too or it still ships.
 								'!phpcs.xml.dist',
 								'!phpcs.xml',
-								'!phpstan.neon.dist',
-								'!phpstan.neon',
-								'!phpstan-baseline.neon',
-								'!phpstan-constants.php',
-								'!phpstan-edd-stubs.php',
+								'!phpstan*', // config, baseline, constants and every stub file
 								'!.phpstan-stubs/**',
 								'!composer.json',
 								'!composer.lock',
@@ -108,8 +104,7 @@ module.exports = function (grunt) {
 								'!Gruntfile.js',
 								'!phpcs.xml',
 								'!phpcs.xml.dist',
-								'!phpstan.neon',
-								'!phpstan.neon.dist',
+								'!phpstan*',
 								'!phpunit.xml',
 								'!phpunit.xml.dist',
 								'!webpack.config.js',
