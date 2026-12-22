@@ -143,9 +143,10 @@ function wbcom_essential_ai_draft_pick( $value, $schema ) {
 		return $out;
 	}
 	if ( 'array' === $schema['type'] ) {
-		return array_map( static fn( $item ) => wbcom_essential_ai_draft_pick( $item, $schema['items'] ), array_values( (array) $value ) );
+		$items = array_slice( array_values( (array) $value ), 0, $schema['maxItems'] ?? 8 );
+		return array_map( static fn( $item ) => wbcom_essential_ai_draft_pick( $item, $schema['items'] ), $items );
 	}
-	return sanitize_textarea_field( (string) $value );
+	return is_scalar( $value ) ? sanitize_textarea_field( (string) $value ) : '';
 }
 
 /**
@@ -193,7 +194,8 @@ function wbcom_essential_ai_draft( WP_REST_Request $request ) {
 	$prompt = $spec['task'] . "\n\n"
 		. 'Site: ' . get_bloginfo( 'name' ) . ' - ' . get_bloginfo( 'description' ) . "\n"
 		. 'Brief from the site owner: ' . sanitize_textarea_field( (string) $request['brief'] ) . "\n"
-		. 'Current text, for tone and context: ' . wp_json_encode( $current );
+		// Only the block's own text fields go to the model, and only so much of them.
+		. 'Current text, for tone and context: ' . mb_substr( (string) wp_json_encode( wbcom_essential_ai_draft_pick( $current, $spec['schema'] ) ), 0, 4000 );
 
 	try {
 		$text = wp_ai_client_prompt( $prompt )
@@ -204,7 +206,7 @@ function wbcom_essential_ai_draft( WP_REST_Request $request ) {
 		return new WP_Error( 'ai_failed', __( 'The AI provider did not answer. Try again in a moment.', 'wbcom-essential' ), array( 'status' => 502 ) );
 	}
 	if ( is_wp_error( $text ) ) {
-		return new WP_Error( 'ai_failed', $text->get_error_message(), array( 'status' => 502 ) );
+		return new WP_Error( 'ai_failed', __( 'The AI provider did not answer. Try again in a moment.', 'wbcom-essential' ), array( 'status' => 502 ) );
 	}
 
 	// Some providers wrap JSON in a code fence.
