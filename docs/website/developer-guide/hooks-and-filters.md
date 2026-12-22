@@ -110,7 +110,7 @@ The panel at **Wbcom Designs > Essential** is built from two lists. Add to eithe
 
 | Hook | Type | Purpose |
 |------|------|---------|
-| `wbcom_essential_integrations` | Filter | The plugins Essential supports. Each entry: `label`, `active` (bool), `desc`, `url`, `block_categories` (block category slugs) and `widgets` (Elementor widget names). Blocks in those categories and those widgets are grouped under the plugin on the Blocks and Elementor widgets screens, and show **Needs** and the plugin name while it is inactive. |
+| `wbcom_essential_integrations` | Filter | The plugins Essential supports. Each entry: `label`, `icon` (a panel icon name, default `plug`), `active` (bool), `desc`, `url`, `block_categories` (block category slugs) and `widgets` (Elementor widget names). Blocks in those categories and those widgets are grouped under the plugin on the Blocks and Elementor widgets screens, and show **Needs** and the plugin name while it is inactive. |
 | `wbcom_essential_settings_sections` | Filter | The panel's menu items. Each entry: `label`, `icon`, `desc`, `group` (`site`, `build`, `content`, `integrations` or `support`), `requires` (an integration id; the item hides while that plugin is inactive), `keywords` (extra search words), and either `render` (a callback that prints the screen) or `fields`. |
 
 A section with `fields` needs no render code. Each field is registered with `register_setting()` and shown in the REST API, saved to the option `wbcom_essential_{section}_{key}`, and checked by its type: `toggle`, `select` (`choices`), `number` (`min`, `max`), `color` or `text`. Read it back with `\WBCOM_ESSENTIAL\Wbcom_Essential_Settings::get( $section, $key )`. Add the filter when your plugin loads: the panel reads both lists on `init`.

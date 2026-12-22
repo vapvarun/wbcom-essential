@@ -189,23 +189,6 @@ class Wbcom_Essential_Widget_Showcase {
 	}
 
 	/**
-	 * Icon for an integration.
-	 *
-	 * @param string $integration Integration id.
-	 * @return string
-	 */
-	private static function integration_icon( $integration ) {
-		$map = array(
-			'buddypress'  => 'users',
-			'bbpress'     => 'chat',
-			'woocommerce' => 'cart',
-			'edd'         => 'cart',
-			'elementor'   => 'box',
-		);
-		return self::icon( $map[ $integration ] ?? 'plug' );
-	}
-
-	/**
 	 * Sections the menu shows on this site.
 	 *
 	 * @return array
@@ -523,14 +506,14 @@ class Wbcom_Essential_Widget_Showcase {
 	 * Blocks.
 	 */
 	public static function screen_blocks() {
-		self::library( 'blocks', Wbcom_Essential_Settings::blocks(), Wbcom_Essential_Settings::block_usage() );
+		self::library( 'blocks', Wbcom_Essential_Settings::blocks(), Wbcom_Essential_Settings::usage( 'blocks' ) );
 	}
 
 	/**
 	 * Elementor widgets.
 	 */
 	public static function screen_widgets() {
-		self::library( 'widgets', Wbcom_Essential_Settings::widgets(), Wbcom_Essential_Settings::widget_usage() );
+		self::library( 'widgets', Wbcom_Essential_Settings::widgets(), Wbcom_Essential_Settings::usage( 'widgets' ) );
 	}
 
 	/**
@@ -580,7 +563,7 @@ class Wbcom_Essential_Widget_Showcase {
 				esc_attr( $int ),
 				esc_attr( strtolower( $item['title'] ) ),
 				$uses ? ' data-used="1"' : '',
-				'' === $int ? self::icon( 'blocks' === $kind ? 'grid' : 'box' ) : self::integration_icon( $int ), // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG.
+				'' === $int ? self::icon( 'blocks' === $kind ? 'grid' : 'box' ) : self::icon( Wbcom_Essential_Settings::integrations()[ $int ]['icon'] ), // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG.
 				esc_attr( $id ),
 				esc_html( $item['title'] ),
 				esc_html( $detail ),
@@ -620,7 +603,7 @@ class Wbcom_Essential_Widget_Showcase {
 				/* translators: %d: number of widgets. */
 				$parts[] = sprintf( _n( '%d Elementor widget', '%d Elementor widgets', $widgets[ $id ], 'wbcom-essential' ), $widgets[ $id ] );
 			}
-			echo '<li class="wbe-int"><div class="wbe-int__top"><span class="wbe-chip-icon">' . self::integration_icon( $id ) . '</span><strong>' . esc_html( $int['label'] ) . '</strong>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG.
+			echo '<li class="wbe-int"><div class="wbe-int__top"><span class="wbe-chip-icon">' . self::icon( $int['icon'] ) . '</span><strong>' . esc_html( $int['label'] ) . '</strong>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG.
 			echo $int['active'] ? '<span class="wbe-badge is-on">' . esc_html__( 'Active', 'wbcom-essential' ) . '</span>' : '<span class="wbe-badge">' . esc_html__( 'Not active', 'wbcom-essential' ) . '</span>';
 			echo '</div><p>' . esc_html( $int['desc'] ) . '</p>';
 			if ( $parts ) {

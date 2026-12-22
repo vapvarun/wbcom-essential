@@ -66,12 +66,14 @@ class Wbcom_Essential_Settings {
 		$list = array(
 			'elementor'   => array(
 				'label'  => 'Elementor',
+				'icon'   => 'box',
 				'active' => (bool) did_action( 'elementor/loaded' ),
 				'desc'   => __( 'Adds the Essential widgets to the Elementor editor.', 'wbcom-essential' ),
 				'url'    => 'https://wordpress.org/plugins/elementor/',
 			),
 			'buddypress'  => array(
 				'label'            => 'BuddyPress',
+				'icon'             => 'users',
 				'active'           => function_exists( 'buddypress' ),
 				'desc'             => __( 'Members, groups and activity blocks and widgets.', 'wbcom-essential' ),
 				'url'              => 'https://wordpress.org/plugins/buddypress/',
@@ -80,6 +82,7 @@ class Wbcom_Essential_Settings {
 			),
 			'bbpress'     => array(
 				'label'   => 'bbPress',
+				'icon'    => 'chat',
 				'active'  => class_exists( 'bbPress' ),
 				'desc'    => __( 'Forum lists and recent forum activity.', 'wbcom-essential' ),
 				'url'     => 'https://wordpress.org/plugins/bbpress/',
@@ -87,6 +90,7 @@ class Wbcom_Essential_Settings {
 			),
 			'woocommerce' => array(
 				'label'            => 'WooCommerce',
+				'icon'             => 'cart',
 				'active'           => class_exists( 'WooCommerce' ),
 				'desc'             => __( 'Product grids, carousels and reviews.', 'wbcom-essential' ),
 				'url'              => 'https://wordpress.org/plugins/woocommerce/',
@@ -95,6 +99,7 @@ class Wbcom_Essential_Settings {
 			),
 			'edd'         => array(
 				'label'            => 'Easy Digital Downloads',
+				'icon'             => 'cart',
 				'active'           => class_exists( 'Easy_Digital_Downloads' ),
 				'desc'             => __( 'Product catalog, checkout extras and the customer account page.', 'wbcom-essential' ),
 				'url'              => 'https://wordpress.org/plugins/easy-digital-downloads/',
@@ -106,7 +111,7 @@ class Wbcom_Essential_Settings {
 		 * Filters the third-party plugins the Essential panel knows about.
 		 *
 		 * @since 4.8.0
-		 * @param array $list Integration id => args (label, active, desc, url, block_categories, widgets).
+		 * @param array $list Integration id => args (label, icon, active, desc, url, block_categories, widgets).
 		 */
 		$list = (array) apply_filters( 'wbcom_essential_integrations', $list );
 		foreach ( $list as $id => $args ) {
@@ -114,6 +119,7 @@ class Wbcom_Essential_Settings {
 				(array) $args,
 				array(
 					'label'            => $id,
+					'icon'             => 'plug',
 					'active'           => false,
 					'desc'             => '',
 					'url'              => '',
@@ -500,49 +506,30 @@ class Wbcom_Essential_Settings {
 	}
 
 	/**
-	 * How many posts use each block, counted in one pass over the posts table.
+	 * How many posts use each block, or Elementor pages each widget, in one pass.
 	 *
-	 * Ponytail: a LIKE scan when the Blocks screen opens, about 100 ms at 10k posts; cache it if a site
-	 * with far more ever finds the screen slow.
+	 * Ponytail: a LIKE scan when the Blocks or Widgets screen opens, about 100 ms at 10k posts; cache
+	 * it if a site with far more ever finds the screen slow.
 	 *
-	 * @return array<string,int> Block name => posts.
+	 * @param string $kind 'blocks' or 'widgets'.
+	 * @return array<string,int> Name => posts.
 	 */
-	public static function block_usage() {
+	public static function usage( $kind ) {
 		global $wpdb;
-		$names = array_keys( self::blocks() );
+		$blocks = 'blocks' === $kind;
+		$names  = array_keys( $blocks ? self::blocks() : self::widgets() );
 		if ( ! $names ) {
 			return array();
 		}
 		$cols = array();
 		foreach ( $names as $i => $name ) {
-			$cols[] = $wpdb->prepare( "SUM(post_content LIKE %s) AS b{$i}", '%' . $wpdb->esc_like( '<!-- wp:' . $name . ' ' ) . '%' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $i is an int.
+			$needle = $blocks ? '<!-- wp:' . $name . ' ' : '"widgetType":"' . $name . '"';
+			$cols[] = $wpdb->prepare( "SUM({$kind}.c LIKE %s) AS n{$i}", '%' . $wpdb->esc_like( $needle ) . '%' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $kind is fixed, $i an int.
 		}
-		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			'SELECT ' . implode( ', ', $cols ) . " FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','customize_changeset') AND post_status IN ('publish','draft','private','future','pending') AND post_content LIKE '%<!-- wp:wbcom-essential/%'", // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Columns prepared above.
-			ARRAY_N
-		);
-		return array_combine( $names, array_map( 'intval', (array) $row + array_fill( 0, count( $names ), 0 ) ) );
-	}
-
-	/**
-	 * How many Elementor pages use each widget, in one pass over the Elementor data.
-	 *
-	 * @return array<string,int> Widget name => pages.
-	 */
-	public static function widget_usage() {
-		global $wpdb;
-		$names = array_keys( self::widgets() );
-		if ( ! $names ) {
-			return array();
-		}
-		$cols = array();
-		foreach ( $names as $i => $name ) {
-			$cols[] = $wpdb->prepare( "SUM(meta_value LIKE %s) AS w{$i}", '%' . $wpdb->esc_like( '"widgetType":"' . $name . '"' ) . '%' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $i is an int.
-		}
-		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			'SELECT ' . implode( ', ', $cols ) . " FROM {$wpdb->postmeta} WHERE meta_key = '_elementor_data' AND meta_value LIKE '%\"widgetType\":\"wbcom-%'", // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Columns prepared above.
-			ARRAY_N
-		);
+		$from = $blocks
+			? "(SELECT post_content AS c FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','customize_changeset') AND post_status IN ('publish','draft','private','future','pending') AND post_content LIKE '%<!-- wp:wbcom-essential/%') blocks"
+			: "(SELECT meta_value AS c FROM {$wpdb->postmeta} WHERE meta_key = '_elementor_data' AND meta_value LIKE '%\"widgetType\":\"wbcom-%') widgets";
+		$row  = $wpdb->get_row( 'SELECT ' . implode( ', ', $cols ) . ' FROM ' . $from, ARRAY_N ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Columns prepared above, the rest is fixed.
 		return array_combine( $names, array_map( 'intval', (array) $row + array_fill( 0, count( $names ), 0 ) ) );
 	}
 
@@ -562,13 +549,7 @@ class Wbcom_Essential_Settings {
 	 * @return string[]
 	 */
 	public static function options_in( $groups ) {
-		$names = array();
-		foreach ( get_registered_settings() as $name => $args ) {
-			if ( in_array( $args['group'] ?? '', $groups, true ) ) {
-				$names[] = $name;
-			}
-		}
-		return $names;
+		return array_keys( array_filter( get_registered_settings(), static fn( $args ) => in_array( $args['group'] ?? '', $groups, true ) ) );
 	}
 
 	/**
