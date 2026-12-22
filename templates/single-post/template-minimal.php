@@ -41,8 +41,7 @@ $wbcom_partials = WBCOM_ESSENTIAL_PATH . 'templates/single-post/partials/';
 							</time>
 							<span class="wbcom-sp__meta-reading">
 								<?php
-								$wbcom_word_count = str_word_count( wp_strip_all_tags( get_the_content() ) );
-								$wbcom_read_time  = max( 1, (int) ceil( $wbcom_word_count / 250 ) );
+								$wbcom_read_time = Wbcom_Blog_Index_Templates::reading_minutes();
 								printf(
 									/* translators: %d: number of minutes */
 									esc_html( _n( '%d min read', '%d min read', $wbcom_read_time, 'wbcom-essential' ) ),

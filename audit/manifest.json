@@ -3363,6 +3363,12 @@
       "provided": [
         {
           "type": "filter",
+          "hookName": "wbcom_essential_blog_theme_sidebar",
+          "file": "includes/blog-index/class-wbcom-blog-index-templates.php",
+          "note": "Whether a classic theme's sidebar.php prints beside a Blog Index layout. False when the body has a known no-sidebar class. Since 4.8.0."
+        },
+        {
+          "type": "filter",
           "hookName": "wbcom_essential_wp_cron_disabled",
           "file": "includes/class-wbcom-essential-preset-activation.php",
           "line": 173

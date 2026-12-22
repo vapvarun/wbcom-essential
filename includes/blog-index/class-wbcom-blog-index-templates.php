@@ -101,7 +101,7 @@ class Wbcom_Blog_Index_Templates {
 		if ( function_exists( '\BuddyxPro\BuddyxPro\buddyxpro' ) || function_exists( '\BuddyX\Buddyx\buddyx' ) ) {
 			add_action( 'wbcom_essential_before_blog_layout', array( $this, 'open_buddyx_layout' ) );
 			add_action( 'wbcom_essential_after_blog_layout', array( $this, 'close_buddyx_layout' ) );
-		} elseif ( ! wp_is_block_theme() && ( file_exists( get_stylesheet_directory() . '/sidebar.php' ) || file_exists( get_template_directory() . '/sidebar.php' ) ) ) {
+		} elseif ( ! wp_is_block_theme() && ( file_exists( get_stylesheet_directory() . '/sidebar.php' ) || file_exists( get_template_directory() . '/sidebar.php' ) ) && self::theme_shows_sidebar() ) {
 			// The theme's own sidebar.php only: locate_template() also finds core's theme-compat fallback.
 			add_action( 'wbcom_essential_before_blog_layout', array( $this, 'open_fallback_layout' ) );
 			add_action( 'wbcom_essential_after_blog_layout', array( $this, 'close_fallback_layout' ) );
@@ -158,6 +158,45 @@ class Wbcom_Blog_Index_Templates {
 		}
 		/** This action is documented in the BuddyX theme's 404.php. */
 		do_action( 'buddyx_after_content' );
+	}
+
+	/**
+	 * Whether a classic theme wants its sidebar on this blog page.
+	 *
+	 * Themes such as GeneratePress and Astra decide "no sidebar" in their own index.php, which an Essential
+	 * layout replaces, but they still mark it on the body: no-sidebar (GeneratePress, Twenty Sixteen),
+	 * ast-no-sidebar (Astra), full-width-content (Genesis), content-full-width (OceanWP).
+	 *
+	 * @return bool
+	 */
+	private static function theme_shows_sidebar() {
+		$no_sidebar = array( 'no-sidebar', 'ast-no-sidebar', 'full-width-content', 'content-full-width' );
+		$show       = ! array_intersect( $no_sidebar, get_body_class() );
+
+		/**
+		 * Filters whether the theme's sidebar.php prints beside an Essential blog layout on a classic theme.
+		 *
+		 * @since 4.8.0
+		 *
+		 * @param bool $show False when the body has a known "no sidebar" class.
+		 */
+		return (bool) apply_filters( 'wbcom_essential_blog_theme_sidebar', $show );
+	}
+
+	/**
+	 * Reading time of a post in minutes, at 250 words a minute, never less than 1.
+	 *
+	 * Counts words in any script. Chinese and Japanese have no spaces, so two characters count as one word.
+	 *
+	 * @param int|WP_Post|null $post Post; the current post when omitted.
+	 * @return int
+	 */
+	public static function reading_minutes( $post = null ) {
+		$text  = wp_check_invalid_utf8( wp_strip_all_tags( (string) get_post_field( 'post_content', $post ) ), true );
+		$cjk   = '/[\p{Han}\p{Hiragana}\p{Katakana}]/u';
+		$chars = (int) preg_match_all( $cjk, $text );
+		$words = (int) preg_match_all( '/\S+/u', (string) preg_replace( $cjk, ' ', $text ) );
+		return max( 1, (int) ceil( ( $words + $chars / 2 ) / 250 ) );
 	}
 
 	/**
@@ -368,6 +407,9 @@ class Wbcom_Blog_Index_Templates {
 		}
 
 		update_post_thumbnail_cache( $query );
+		if ( function_exists( 'update_post_author_caches' ) ) {
+			update_post_author_caches( $query->posts );
+		}
 
 		$type    = sanitize_key( $args['type'] );
 		$groups  = self::type_groups( $type );
@@ -476,7 +518,7 @@ class Wbcom_Blog_Index_Templates {
 					$meta[] = '<span class="wbcom-post__comments">' . esc_html( sprintf( _n( '%s comment', '%s comments', (int) $post->comment_count, 'wbcom-essential' ), number_format_i18n( (int) $post->comment_count ) ) ) . '</span>';
 				}
 				if ( in_array( 'reading', $show, true ) ) {
-					$minutes = max( 1, (int) ceil( str_word_count( wp_strip_all_tags( $post->post_content ) ) / 200 ) );
+					$minutes = self::reading_minutes( $post );
 					/* translators: %s: reading time in minutes. */
 					$meta[] = '<span class="wbcom-post__reading">' . esc_html( sprintf( _n( '%s min read', '%s min read', $minutes, 'wbcom-essential' ), number_format_i18n( $minutes ) ) ) . '</span>';
 				}

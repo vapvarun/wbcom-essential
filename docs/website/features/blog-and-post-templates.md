@@ -65,14 +65,14 @@ On **Blog page**, set how your posts page and archives look. The page shows only
 | Blog layout | Theme default, Grid, List, Magazine or Newspaper. Applies to the main blog page and to category, tag, author and date archives. Magazine and Newspaper are built for the main blog page. On archives they show that archive's posts as a grid. |
 | Posts per page | Grid and List only. How many posts per page, 0 to 50. 0 uses the number in **Settings > Reading**. Also applies to archives. In Magazine and Newspaper each section sets its own count, and the last section carries the page numbers. |
 | Magazine page parts, Newspaper page parts | Extra parts above the sections, described below. |
-| Post details on cards | Every layout except Theme default. Which details each post card shows: Category, Author, Date, Comments and Reading time. Category, Author and Date are on by default. Every layout and card size shows the same details in the same order. Comments are left out on a post with comments closed and none posted. Reading time is worked out from the post's length. |
+| Post details on cards | Every layout except Theme default. Which details each post card shows: Category, Author, Date, Comments and Reading time. Category, Author and Date are on by default. Every layout and card size shows the same details in the same order. Comments are left out on a post with comments closed and none posted. Reading time is worked out from the post's length at 250 words a minute, the same as on single posts, in any language. |
 | Sections | The sections of a Magazine or Newspaper layout, described below. |
 
 Every layout keeps your theme's sidebar, the same as the theme's own blog page:
 
 - **Reign** (8.1.4 and later): Reign's sidebar setting for archives decides which side it is on, or whether there is one. To give Magazine or Newspaper the full page width, set that sidebar setting to full width.
 - **BuddyX and BuddyX Pro**: the theme's sidebar setting decides, and on BuddyX Pro its Blog archive sidebar setting comes first when set.
-- **Other classic themes with a sidebar**: the theme's sidebar shows beside the posts, and below them on screens narrower than 1024px. Themes without one, such as Twenty Twenty-One (its widgets sit in the footer), keep the posts full width.
+- **Other classic themes with a sidebar**: the theme's sidebar shows beside the posts, and below them on screens narrower than 1024px. When the theme's own setting turns the blog sidebar off, as GeneratePress and Astra allow, the posts use the full width. Themes without one, such as Twenty Twenty-One (its widgets sit in the footer), keep the posts full width.
 - **Block themes** (such as Twenty Twenty-Five) have no sidebar, so the posts use the full width.
 
 ### Page parts
