@@ -19,6 +19,7 @@ export default function save( { attributes } ) {
 		backDescription,
 		backButtonText,
 		backButtonUrl,
+		backButtonNewTab,
 		backBg,
 		backColor,
 		flipDirection,
@@ -106,6 +107,8 @@ export default function save( { attributes } ) {
 					{ backButtonText && (
 						<a
 							href={ backButtonUrl }
+							target={ backButtonNewTab ? '_blank' : undefined }
+							rel={ backButtonNewTab ? 'noopener noreferrer' : undefined }
 							className="wbe-flip-box__btn"
 						>
 							{ backButtonText }

@@ -211,6 +211,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",

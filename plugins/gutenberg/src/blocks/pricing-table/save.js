@@ -85,6 +85,8 @@ export default function save( { attributes } ) {
 							<a
 								className="wbe-pricing-cards__btn"
 								href={ plan.buttonUrl }
+								target={ plan.buttonNewTab ? '_blank' : undefined }
+								rel={ plan.buttonNewTab ? 'noopener noreferrer' : undefined }
 								role="button"
 								style={ {
 									// The fixed white was only written while the featured colour was fixed too; with the theme accent

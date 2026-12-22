@@ -47,6 +47,10 @@
       "type": "string",
       "default": "#"
     },
+    "buttonNewTab": {
+      "type": "boolean",
+      "default": false
+    },
     "backgroundImage": {
       "type": "object",
       "default": {}
@@ -188,6 +192,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",

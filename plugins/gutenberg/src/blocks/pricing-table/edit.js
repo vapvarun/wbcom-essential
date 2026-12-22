@@ -180,6 +180,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								placeholder="https://"
 							/>
 							<ToggleControl
+								label={ __( 'Open in new tab', 'wbcom-essential' ) }
+								checked={ !! plan.buttonNewTab }
+								onChange={ ( value ) => updatePlan( planIndex, 'buttonNewTab', value ) }
+							/>
+							<ToggleControl
 								label={ __( 'Featured Plan', 'wbcom-essential' ) }
 								checked={ plan.featured }
 								onChange={ ( value ) => updatePlan( planIndex, 'featured', value ) }

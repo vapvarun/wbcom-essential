@@ -45,8 +45,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		subheading,
 		buttonOneText,
 		buttonOneUrl,
+		buttonOneNewTab,
 		buttonTwoText,
 		buttonTwoUrl,
+		buttonTwoNewTab,
 		backgroundType,
 		backgroundColor,
 		gradientStart,
@@ -120,11 +122,21 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						onChange={ ( value ) => setAttributes( { buttonOneUrl: value } ) }
 						placeholder="https://"
 					/>
+					<ToggleControl
+						label={ __( 'Open in new tab', 'wbcom-essential' ) }
+						checked={ !! buttonOneNewTab }
+						onChange={ ( v ) => setAttributes( { buttonOneNewTab: v } ) }
+					/>
 					<TextControl
 						label={ __( 'Button 2 URL', 'wbcom-essential' ) }
 						value={ buttonTwoUrl }
 						onChange={ ( value ) => setAttributes( { buttonTwoUrl: value } ) }
 						placeholder="https://"
+					/>
+					<ToggleControl
+						label={ __( 'Open in new tab', 'wbcom-essential' ) }
+						checked={ !! buttonTwoNewTab }
+						onChange={ ( v ) => setAttributes( { buttonTwoNewTab: v } ) }
 					/>
 				</PanelBody>
 

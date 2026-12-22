@@ -10,6 +10,7 @@ import {
 	PanelBody,
 	SelectControl,
 	TextControl,
+	ToggleControl,
 	ColorPicker,
 	RangeControl,
 	__experimentalSpacer as Spacer,
@@ -39,6 +40,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		backDescription,
 		backButtonText,
 		backButtonUrl,
+		backButtonNewTab,
 		backBg,
 		backColor,
 		flipDirection,
@@ -159,6 +161,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						value={ backButtonUrl }
 						onChange={ ( val ) => setAttributes( { backButtonUrl: val } ) }
 						type="url"
+					/>
+					<ToggleControl
+						label={ __( 'Open in new tab', 'wbcom-essential' ) }
+						checked={ !! backButtonNewTab }
+						onChange={ ( v ) => setAttributes( { backButtonNewTab: v } ) }
 					/>
 					<p><strong>{ __( 'Background Color', 'wbcom-essential' ) }</strong></p>
 					<ColorPicker

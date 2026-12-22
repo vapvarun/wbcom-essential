@@ -14,8 +14,10 @@ export default function save( { attributes } ) {
 		subheading,
 		buttonOneText,
 		buttonOneUrl,
+		buttonOneNewTab,
 		buttonTwoText,
 		buttonTwoUrl,
+		buttonTwoNewTab,
 		backgroundType,
 		backgroundColor,
 		gradientStart,
@@ -99,6 +101,8 @@ export default function save( { attributes } ) {
 							<a
 								className="wbe-hero__btn wbe-hero__btn--primary"
 								href={ buttonOneUrl }
+								target={ buttonOneNewTab ? '_blank' : undefined }
+								rel={ buttonOneNewTab ? 'noopener noreferrer' : undefined }
 								style={ { backgroundColor: buttonOneBg, color: buttonOneColor } }
 							>
 								<RichText.Content value={ buttonOneText } />
@@ -108,6 +112,8 @@ export default function save( { attributes } ) {
 							<a
 								className="wbe-hero__btn wbe-hero__btn--secondary"
 								href={ buttonTwoUrl }
+								target={ buttonTwoNewTab ? '_blank' : undefined }
+								rel={ buttonTwoNewTab ? 'noopener noreferrer' : undefined }
 								style={ {
 									backgroundColor: buttonTwoBg,
 									color: buttonTwoColor,

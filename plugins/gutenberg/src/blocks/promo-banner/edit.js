@@ -19,6 +19,7 @@ import {
 	SelectControl,
 	RangeControl,
 	TextControl,
+	ToggleControl,
 	Button,
 	BaseControl,
 	ColorPalette,
@@ -45,6 +46,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		description,
 		buttonText,
 		buttonUrl,
+		buttonNewTab,
 		backgroundImage,
 		overlayColor,
 		headingColor,
@@ -134,6 +136,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						value={ buttonUrl }
 						onChange={ ( val ) => setAttributes( { buttonUrl: val } ) }
 						placeholder="https://"
+					/>
+					<ToggleControl
+						label={ __( 'Open in new tab', 'wbcom-essential' ) }
+						checked={ !! buttonNewTab }
+						onChange={ ( v ) => setAttributes( { buttonNewTab: v } ) }
 					/>
 				</PanelBody>
 

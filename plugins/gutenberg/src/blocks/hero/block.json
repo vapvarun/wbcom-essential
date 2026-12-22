@@ -45,6 +45,10 @@
 			"type": "string",
 			"default": "#"
 		},
+		"buttonOneNewTab": {
+			"type": "boolean",
+			"default": false
+		},
 		"buttonTwoText": {
 			"type": "string",
 			"default": "Learn More"
@@ -52,6 +56,10 @@
 		"buttonTwoUrl": {
 			"type": "string",
 			"default": "#"
+		},
+		"buttonTwoNewTab": {
+			"type": "boolean",
+			"default": false
 		},
 		"backgroundType": {
 			"type": "string",
@@ -219,6 +227,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",

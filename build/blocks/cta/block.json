@@ -44,6 +44,10 @@
       "type": "string",
       "default": "#"
     },
+    "buttonNewTab": {
+      "type": "boolean",
+      "default": false
+    },
     "layout": {
       "type": "string",
       "default": "stacked"
@@ -181,6 +185,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",

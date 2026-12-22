@@ -16,6 +16,7 @@ export default function save( { attributes } ) {
 		description,
 		buttonText,
 		buttonUrl,
+		buttonNewTab,
 		backgroundImage,
 		overlayColor,
 		headingColor,
@@ -108,6 +109,8 @@ export default function save( { attributes } ) {
 					<a
 						className="wbe-promo-banner__btn"
 						href={ buttonUrl }
+						target={ buttonNewTab ? '_blank' : undefined }
+						rel={ buttonNewTab ? 'noopener noreferrer' : undefined }
 						style={ { backgroundColor: buttonBg, color: buttonColor } }
 					>
 						<RichText.Content value={ buttonText } />
