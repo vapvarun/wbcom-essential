@@ -29,5 +29,5 @@
     "roles": "audit/ROLE_MATRIX.md",
     "qa": "docs/qa/"
   },
-  "note_4_8_0": "Refreshed at 4.8.0 head (16d4a033): forums and ai-draft routes, abilities, page_template_chrome helpers, blog-index hooks. Generator write-manifest.mjs is not installed on this machine; manifest edited by verified delta."
+  "note_4_8_0": "Refreshed at 4.8.0 head (aa107337): forums and ai-draft routes, abilities, page_template_chrome helpers, blog-index hooks. Generator write-manifest.mjs is not installed on this machine; manifest edited by verified delta."
 }

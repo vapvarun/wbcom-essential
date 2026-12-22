@@ -6250,12 +6250,13 @@
     "since": "4.8.0",
     "functions": [
       "wbcom_essential_get_header",
-      "wbcom_essential_get_footer"
+      "wbcom_essential_get_footer",
+      "wbcom_essential_comments"
     ],
-    "behaviour": "Classic theme: get_header()/get_footer(). Block theme: prints the document shell and the theme header/footer template parts (as template-canvas.php does).",
+    "behaviour": "Classic theme: get_header()/get_footer()/comments_template(). Block theme: header part rendered and the template buffered, then the page printed as template-canvas.php does (everything rendered before wp_head, so block-support styles land in the head); comments use core's Comments block.",
     "used_by": [
       "templates/blog-index/template-{grid,list,magazine,newspaper}.php",
-      "templates/single-post/template-{classic,magazine,minimal,modern}.php"
+      "templates/single-post/template-{classic,magazine,minimal,modern}.php (also wbcom_essential_comments)"
     ]
   },
   "blocks_note_4_8_0": "community-bar sign-in link returns to the current request URL (plugins/gutenberg/src/blocks/community-bar/render.php); WBE_Elements::color_vars() builds block colour custom properties."
