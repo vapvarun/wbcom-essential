@@ -1659,49 +1659,49 @@
     "settings": [
       {
         "optionName": "wbcom_essential_blog_index_layout",
-        "group": "wbcom_essential_settings",
+        "group": "wbcom_essential_blog",
         "sanitizeCallback": "absint",
         "file": "includes/blog-index/class-wbcom-blog-index-settings.php",
         "line": 158
       },
       {
         "optionName": "wbcom_essential_blog_posts_per_page",
-        "group": "wbcom_essential_settings",
+        "group": "wbcom_essential_blog",
         "sanitizeCallback": "absint",
         "file": "includes/blog-index/class-wbcom-blog-index-settings.php",
         "line": 168
       },
       {
         "optionName": "wbcom_essential_blog_show_ticker",
-        "group": "wbcom_essential_settings",
+        "group": "wbcom_essential_blog",
         "sanitizeCallback": "rest_sanitize_boolean",
         "file": "includes/blog-index/class-wbcom-blog-index-settings.php",
         "line": 178
       },
       {
         "optionName": "wbcom_essential_blog_show_category_nav",
-        "group": "wbcom_essential_settings",
+        "group": "wbcom_essential_blog",
         "sanitizeCallback": "rest_sanitize_boolean",
         "file": "includes/blog-index/class-wbcom-blog-index-settings.php",
         "line": 188
       },
       {
         "optionName": "wbcom_essential_blog_show_slider",
-        "group": "wbcom_essential_settings",
+        "group": "wbcom_essential_blog",
         "sanitizeCallback": "rest_sanitize_boolean",
         "file": "includes/blog-index/class-wbcom-blog-index-settings.php",
         "line": 198
       },
       {
         "optionName": "wbcom_essential_blog_sections",
-        "group": "wbcom_essential_settings",
+        "group": "wbcom_essential_blog",
         "sanitizeCallback": "",
         "file": "includes/blog-index/class-wbcom-blog-index-settings.php",
         "line": 208
       },
       {
         "optionName": "wbcom_essential_blog_post_meta",
-        "group": "wbcom_essential_settings",
+        "group": "wbcom_essential_blog",
         "sanitizeCallback": "sanitize_post_meta",
         "default": ["category", "author", "date"],
         "file": "includes/blog-index/class-wbcom-blog-index-settings.php",
@@ -1709,7 +1709,7 @@
       },
       {
         "optionName": "wbcom_essential_single_post_template",
-        "group": "wbcom_essential_settings",
+        "group": "wbcom_essential_single",
         "sanitizeCallback": "",
         "file": "includes/single-post/class-wbcom-single-post-settings.php",
         "line": 60

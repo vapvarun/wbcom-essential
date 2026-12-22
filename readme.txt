@@ -113,6 +113,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 
 * New      - Hero block: Heading Level (H1, H2 or H3) and Content Width settings. Existing heroes keep H1 and 860px.
 * New      - Blog Index setting Post details on cards: choose Category, Author, Date, Comments and Reading time; every layout and card size shows the same details in the same order.
+* Improve  - Wbcom Designs > Essential is organised into Overview, Single posts and Blog page, picked from a side menu; each layout shows only its own settings, with one Save changes button at the top.
 * Improve  - Blocks no longer show two panels called Advanced: the block's own panel is now Visibility, or Spacing, Border & Visibility, and Advanced is the WordPress panel (HTML anchor, CSS classes).
 * Fix      - Carousels and sliders (blocks and Elementor widgets) no longer stop after one move when the visitor's device asks for reduced motion; autoplay stays off and slides change instantly.
 * Fix      - Hero block: Left and Right content alignment now move the content to that side of the hero, not only its text.

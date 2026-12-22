@@ -56,7 +56,7 @@ These templates ship with the plugin and are loaded from its own folder. Your th
 - The single post templates (Classic, Magazine, Minimal, Modern) and their parts: share buttons, author bio, related posts, post navigation and the table of contents.
 - The blog index layouts (Grid, List, Magazine, Newspaper).
 
-You choose between them in **Wbcom Designs > Essential > Settings**. See [Blog Layouts and Post Templates](../features/blog-and-post-templates.md). To restyle them, add CSS from your theme. The body gets classes you can target for each layout. Single posts get `wbcom-sp-active` and `wbcom-sp--classic` (or `magazine`, `minimal`, `modern`). Blog pages get `wbcom-blog-active` and `wbcom-blog--grid` (or `list`, `magazine`, `newspaper`).
+You choose between them in **Wbcom Designs > Essential**, under **Single posts** and **Blog page**. See [Blog Layouts and Post Templates](../features/blog-and-post-templates.md). To restyle them, add CSS from your theme. The body gets classes you can target for each layout. Single posts get `wbcom-sp-active` and `wbcom-sp--classic` (or `magazine`, `minimal`, `modern`). Blog pages get `wbcom-blog-active` and `wbcom-blog--grid` (or `list`, `magazine`, `newspaper`).
 
 ## Related
 

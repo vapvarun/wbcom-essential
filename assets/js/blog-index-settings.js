@@ -1,71 +1,45 @@
-/* Blog index settings: section configurator (Wbcom Essential > Settings). */
+/* Blog page settings (Wbcom Designs > Essential > Blog page): per-layout cards and the section rows. */
 jQuery(function($) {
 	var layoutDefaults = ( window.wbcomBlogIndexSettings || {} ).layoutDefaults || {};
-	var $layout     = $('#wbcom_essential_blog_index_layout');
-	var $options    = $('#wbcom-layout-options');
-	var $sections   = $('#wbcom-sections-config');
-	var $list       = $('#wbcom-sections-list');
-	var sectionCount = $list.children('.wbcom-section-row').length;
+	var $radios = $('input[name="wbcom_essential_blog_index_layout"]');
+	var $list   = $('#wbcom-sections-list');
 
-	function toggleUI() {
-		var val = $layout.val();
-		var isComposite = (val === 'magazine' || val === 'newspaper');
-
-		$options.find('.wbcom-layout-option').hide();
-		if (val === 'magazine') {
-			$options.find('.wbcom-option-magazine').show();
-		} else if (val === 'newspaper') {
-			$options.find('.wbcom-option-newspaper').show();
-		} else if (val === 'grid' || val === 'list') {
-			$options.find('.wbcom-option-simple').show();
-		}
-
-		if (isComposite) {
-			$sections.show();
-			if ($list.children('.wbcom-section-row').length === 0 && layoutDefaults[val]) {
-				loadDefaults(val);
-			}
-		} else {
-			$sections.hide();
-		}
+	function layout() {
+		return $radios.filter(':checked').val() || '';
 	}
 
-	function loadDefaults(layout) {
-		$list.empty();
-		sectionCount = 0;
-		if (!layoutDefaults[layout]) return;
-		layoutDefaults[layout].forEach(function(sec) {
-			addSection(sec);
+	// Show only the cards that belong to the picked layout.
+	function toggleUI() {
+		var val = layout();
+		$('[data-wbe-layouts]').each(function() {
+			this.hidden = this.getAttribute('data-wbe-layouts').split(' ').indexOf(val) === -1;
 		});
+		if ((val === 'magazine' || val === 'newspaper') && !$list.children('.wbcom-section-row').length) {
+			(layoutDefaults[val] || []).forEach(addSection);
+		}
 	}
 
 	function addSection(data) {
 		data = data || {};
-		var tmpl = $('#tmpl-wbcom-section-row').html();
-		tmpl = tmpl.replace(/\{\{INDEX\}\}/g, sectionCount);
-		var $row = $(tmpl);
+		var $row = $($('#tmpl-wbcom-section-row').html().replace(/\{\{INDEX\}\}/g, $list.children().length));
 		if (data.title) $row.find('.wbcom-section-row__title').val(data.title);
 		if (data.category) $row.find('select[name*="[category]"]').val(data.category);
 		if (data.display_type) $row.find('select[name*="[display_type]"]').val(data.display_type);
 		if (data.posts_count) $row.find('input[name*="[posts_count]"]').val(data.posts_count);
-		$row.find('.wbcom-section-row__number').text(sectionCount + 1);
 		$list.append($row);
-		sectionCount++;
 		renumber();
 	}
 
 	function renumber() {
 		$list.children('.wbcom-section-row').each(function(i) {
-			$(this).find('.wbcom-section-row__number').text(i + 1);
-			$(this).attr('data-index', i);
+			$(this).attr('data-index', i).find('.wbcom-section-row__number').text(i + 1);
 			$(this).find('[name]').each(function() {
-				var name = $(this).attr('name');
-				$(this).attr('name', name.replace(/\[\d+\]/, '[' + i + ']'));
+				this.name = this.name.replace(/\[(\d+|\{\{INDEX\}\})\]/, '[' + i + ']');
 			});
 		});
 	}
 
-	$layout.on('change', toggleUI);
+	$radios.on('change', toggleUI);
 	toggleUI();
 
 	$('#wbcom-add-section').on('click', function() {

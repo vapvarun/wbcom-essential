@@ -9,25 +9,25 @@ Wbcom Essential can change how your blog page, archives and single posts look, w
 ## Steps
 
 1. In the admin menu, go to **Wbcom Designs > Essential**.
-2. Open the **Settings** tab.
+2. In the menu on the left of the page, open **Single posts** for the post layout, or **Blog page** for the blog layout.
 3. Choose your layouts, as described below.
-4. Click **Save Changes** at the bottom.
+4. Click **Save changes** at the top of the page.
 
-The **Overview** tab next to it shows how many blocks and widgets are available.
+**Overview**, the first item in that menu, shows how many blocks and blog layouts are available and what the plugin needs.
 
-![The Settings tab with the Post Templates and Blog Index sections](../images/blog-settings-post-templates-blog-index.webp)
+![The Single posts page with the Default post template choices](../images/blog-settings-post-templates-blog-index.webp)
 
 ## Post layout for every post
 
-Under **Post Templates**, **Default Single Post Template** sets the layout every blog post uses.
+On **Single posts**, **Default post template** sets the layout every blog post uses.
 
 | Choice | What visitors see |
 |--------|-------------------|
-| None (Use Theme Default) | Your theme's own single post layout. This is the default. |
-| Classic (Content + Sidebar) | The post with your theme's right sidebar (the sidebar that holds your widgets on Reign, BuddyX and BuddyX Pro), followed by author bio, related posts and previous/next links. With no widgets in that sidebar, the post uses the full width. |
-| Magazine (Full-Width Hero) | A full-width hero image with the title over it, share buttons, author bio, related posts and previous/next links. |
-| Minimal (Centered, Clean) | A centered, clean reading layout with author bio, related posts and previous/next links. |
-| Modern (Progress Bar + ToC) | A reading progress bar, a table of contents sidebar, a share bar, author bio, related posts and previous/next links. |
+| Theme default | Your theme's own single post layout. This is the default. |
+| Classic | The post with your theme's right sidebar (the sidebar that holds your widgets on Reign, BuddyX and BuddyX Pro), followed by author bio, related posts and previous/next links. With no widgets in that sidebar, the post uses the full width. |
+| Magazine | A full-width hero image with the title over it, share buttons, author bio, related posts and previous/next links. |
+| Minimal | A centered, clean reading layout with author bio, related posts and previous/next links. |
+| Modern | A reading progress bar, a table of contents sidebar, a share bar, author bio, related posts and previous/next links. |
 
 ![A single post in the Classic template](../images/single-post-template-classic.webp)
 
@@ -58,15 +58,15 @@ The table of contents lists the post's headings. When two headings have the same
 
 ## Blog page layout
 
-Under **Blog Index**, set how your posts page and archives look.
+On **Blog page**, set how your posts page and archives look. The page shows only the settings for the layout you pick.
 
 | Setting | What it does |
 |---------|--------------|
-| Blog Layout | None (Use Theme Default), Grid (Card Layout), List (Horizontal Cards), Magazine (Multi-Section) or Newspaper (Breaking News). Applies to the main blog page and to category, tag, author and date archives. Magazine and Newspaper are built for the main blog page. On archives they show that archive's posts as a grid. |
-| Posts Per Page | How many posts per page, 0 to 50. 0 uses the WordPress default. Applies to the Grid and List layouts, and to archives. In Magazine and Newspaper each section sets its own count, and the last section carries the page numbers. |
-| Layout Options | Extra switches for the chosen layout, described below. |
-| Post details on cards | Which details each post card shows: Category, Author, Date, Comments and Reading time. Category, Author and Date are on by default. Every layout and card size shows the same details in the same order. Comments are left out on a post with comments closed and none posted. Reading time is worked out from the post's length. |
-| Content Sections | The sections of a Magazine or Newspaper layout, described below. |
+| Blog layout | Theme default, Grid, List, Magazine or Newspaper. Applies to the main blog page and to category, tag, author and date archives. Magazine and Newspaper are built for the main blog page. On archives they show that archive's posts as a grid. |
+| Posts per page | Grid and List only. How many posts per page, 0 to 50. 0 uses the number in **Settings > Reading**. Also applies to archives. In Magazine and Newspaper each section sets its own count, and the last section carries the page numbers. |
+| Magazine page parts, Newspaper page parts | Extra parts above the sections, described below. |
+| Post details on cards | Every layout except Theme default. Which details each post card shows: Category, Author, Date, Comments and Reading time. Category, Author and Date are on by default. Every layout and card size shows the same details in the same order. Comments are left out on a post with comments closed and none posted. Reading time is worked out from the post's length. |
+| Sections | The sections of a Magazine or Newspaper layout, described below. |
 
 Every layout keeps your theme's sidebar, the same as the theme's own blog page:
 
@@ -75,14 +75,13 @@ Every layout keeps your theme's sidebar, the same as the theme's own blog page:
 - **Other classic themes with a sidebar**: the theme's sidebar shows beside the posts, and below them on screens narrower than 1024px. Themes without one, such as Twenty Twenty-One (its widgets sit in the footer), keep the posts full width.
 - **Block themes** (such as Twenty Twenty-Five) have no sidebar, so the posts use the full width.
 
-### Layout options
+### Page parts
 
 | Layout | Option | What it does |
 |--------|--------|--------------|
-| Magazine | Show category navigation bar | Shows a bar of category links above the sections. On by default. |
-| Newspaper | Show breaking news ticker | Shows a scrolling ticker of the latest headlines. On by default. |
-| Newspaper | Show hero slider | Shows a large slider of top stories. On by default. |
-| Grid, List | None | These layouts have no extra options. |
+| Magazine | Category bar | Shows a bar of category links above the sections. On by default. |
+| Newspaper | Breaking news ticker | Shows a scrolling ticker of the latest headlines. On by default. |
+| Newspaper | Hero slider | Shows a large slider of top stories. On by default. |
 
 ### What each layout looks like
 
@@ -96,15 +95,15 @@ Every layout keeps your theme's sidebar, the same as the theme's own blog page:
 
 Every layout follows the theme's colours, including dark mode. On phones, every layout stacks to one column.
 
-![Settings tab with the Magazine layout selected, showing Layout Options and the Content Sections rows](../images/blog-settings-magazine-layout.webp)
+![The Blog page settings with Magazine picked, showing Magazine page parts and the Sections rows](../images/blog-settings-magazine-layout.webp)
 
-![Settings tab with the Newspaper layout selected, showing the ticker and hero slider switches](../images/blog-settings-newspaper-layout.webp)
+![The Blog page settings with Newspaper picked, showing the ticker and hero slider switches](../images/blog-settings-newspaper-layout.webp)
 
-### Content sections (Magazine and Newspaper)
+### Sections (Magazine and Newspaper)
 
 Magazine and Newspaper build the page from sections. Each section is a row with:
 
-- **Section title**: the heading above the section. Leave it empty to use the category name.
+- **Title**: the heading above the section. Leave it empty to use the category name.
 - **Category**: **Auto (random with posts)**, **All Categories (Latest)** or one of your categories.
 - **Display Style**: Hero + Sidebar, Featured + List, Grid (Columns), Side by Side, Hero + Text Sidebar, Magazine (1+3+Rest) or Two Featured + List.
 - **Posts**: how many posts the section shows, 1 to 20.

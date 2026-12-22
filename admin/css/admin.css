@@ -1,628 +1,397 @@
 /**
- * WBcom Essential Admin Styles
+ * Wbcom Essential admin page (Wbcom Designs > Essential).
+ *
+ * One shell: header, sidebar, cards. Logical properties only, so RTL needs no second file.
  *
  * @package WBCOM_Essential
  */
 
-:root {
-	/* Essential admin colour tokens (widget showcase). */
-	--wbe-admin-white: #fff;
-	--wbe-admin-gray-50: #f9fafb;
-	--wbe-admin-gray-100: #f3f4f6;
-	--wbe-admin-gray-200: #e5e7eb;
-	--wbe-admin-gray-300: #d1d5db;
-	--wbe-admin-gray-400: #9ca3af;
-	--wbe-admin-gray-500: #6b7280;
-	--wbe-admin-gray-600: #4b5563;
-	--wbe-admin-gray-700: #374151;
-	--wbe-admin-gray-800: #1f2937;
-	--wbe-admin-brand: #2c5282;
-	--wbe-admin-brand-dark: #1e3a5f;
-	--wbe-admin-link: #2563eb;
-	--wbe-admin-accent-indigo: #6366f1;
-	--wbe-admin-accent-pink: #ec4899;
-	--wbe-admin-accent-green: #10b981;
-	--wbe-admin-success: #22c55e;
-	--wbe-admin-success-bg: #f0fdf4;
-	--wbe-admin-success-text: #166534;
-	--wbe-admin-warning: #f59e0b;
-	--wbe-admin-warning-bg: #fef3c7;
-	--wbe-admin-warning-text: #92400e;
-}
-
-/* Reset & Base */
-.wbcom-essential-wrap {
+.wbe-page {
+	--wbe-accent: var(--wp-admin-theme-color, #2271b1);
+	--wbe-accent-soft: #f0f6fc;
+	--wbe-text: #1d2327;
+	--wbe-text-muted: #50575e;
+	--wbe-bg: #fff;
+	--wbe-bg-soft: #f6f7f7;
+	--wbe-border: #dcdcde;
+	--wbe-space-xs: 4px;
+	--wbe-space-sm: 8px;
+	--wbe-space-md: 12px;
+	--wbe-space-lg: 16px;
+	--wbe-space-xl: 20px;
+	--wbe-space-2xl: 24px;
+	--wbe-radius-md: 8px;
+	--wbe-radius-lg: 12px;
+	--wbe-font-sm: 13px;
+	--wbe-font-md: 14px;
+	--wbe-font-lg: 16px;
+	--wbe-font-xl: 23px;
 	max-width: 1200px;
-	margin: 20px 20px 20px 0;
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	color: var(--wbe-text);
 }
 
 /* Header */
-.wbcom-header {
-	background: linear-gradient(135deg, var(--wbe-admin-brand-dark) 0%, var(--wbe-admin-brand) 100%);
-	padding: 32px 40px;
-	border-radius: 12px;
-	color: var(--wbe-admin-white);
-	margin-bottom: 0;
-}
-
-.wbcom-header-content {
+.wbe-header {
 	display: flex;
 	align-items: center;
-	gap: 12px;
-	margin-bottom: 8px;
+	justify-content: space-between;
+	gap: var(--wbe-space-lg);
+	padding-block: var(--wbe-space-sm) var(--wbe-space-xl);
 }
 
-.wbcom-header h1 {
-	margin: 0;
-	font-size: 28px;
-	font-weight: 600;
-	color: var(--wbe-admin-white);
-}
-
-.wbcom-version {
-	background: rgba(255, 255, 255, 0.2);
-	padding: 4px 12px;
-	border-radius: 20px;
-	font-size: 13px;
-	font-weight: 500;
-}
-
-.wbcom-tagline {
-	margin: 0 0 20px;
-	font-size: 15px;
-	opacity: 0.9;
-}
-
-.wbcom-tagline a,
-.wbcom-tagline a:visited {
-	color: var(--wbe-admin-white);
-	font-weight: 600;
-	margin-inline-start: 8px;
-}
-
-.wbcom-tagline a:hover,
-.wbcom-tagline a:focus {
-	color: var(--wbe-admin-white);
-	text-decoration: none;
-}
-
-/* Tabs */
-.wbcom-tabs {
-	display: flex;
-	gap: 8px;
+.wbe-page .wbe-header h1 {
 	margin: 0;
 	padding: 0;
+	font-size: var(--wbe-font-xl);
+	font-weight: 600;
+	line-height: 1.3;
 }
 
-.wbcom-tab {
+.wbe-version {
+	display: inline-block;
+	margin-inline-start: var(--wbe-space-xs);
+	padding: 2px var(--wbe-space-sm);
+	border: 1px solid var(--wbe-border);
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--wbe-text-muted);
+	vertical-align: middle;
+}
+
+.wbe-header__title p {
+	margin: var(--wbe-space-xs) 0 0;
+	color: var(--wbe-text-muted);
+}
+
+.wbe-header__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wbe-space-sm);
+}
+
+.wbe-header__actions .button {
+	min-height: 36px;
+	line-height: 34px;
+}
+
+/* Sidebar + main */
+.wbe-layout {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	gap: var(--wbe-space-2xl);
+	align-items: start;
+	margin-block-start: var(--wbe-space-sm);
+}
+
+.wbe-nav ul {
+	margin: 0;
+	padding: var(--wbe-space-sm);
+	list-style: none;
+	background: var(--wbe-bg);
+	border: 1px solid var(--wbe-border);
+	border-radius: var(--wbe-radius-lg);
+}
+
+.wbe-nav li {
+	margin: 0;
+}
+
+.wbe-nav a {
+	display: block;
+	padding: 10px var(--wbe-space-md);
+	border-radius: var(--wbe-radius-md);
+	color: var(--wbe-text);
+	font-size: var(--wbe-font-md);
+	text-decoration: none;
+}
+
+.wbe-nav a[aria-current="page"] {
+	background: var(--wbe-accent-soft);
+	color: var(--wbe-accent);
+	font-weight: 600;
+}
+
+.wbe-nav a:focus-visible,
+.wbe-page .button:focus-visible,
+.wbe-tile:has(input:focus-visible) {
+	outline: 2px solid var(--wbe-accent);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.wbe-main {
+	display: grid;
+	gap: var(--wbe-space-xl);
+	min-width: 0;
+}
+
+/* Card */
+.wbe-card {
+	background: var(--wbe-bg);
+	border: 1px solid var(--wbe-border);
+	border-radius: var(--wbe-radius-lg);
+}
+
+.wbe-card[hidden],
+.wbe-note[hidden] {
+	display: none;
+}
+
+.wbe-card__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--wbe-space-md);
+	padding: var(--wbe-space-lg) var(--wbe-space-xl);
+	border-block-end: 1px solid var(--wbe-border);
+}
+
+.wbe-page .wbe-card__title {
+	margin: 0;
+	padding: 0;
+	font-size: var(--wbe-font-lg);
+	font-weight: 600;
+}
+
+.wbe-card__desc,
+.wbe-help {
+	margin: var(--wbe-space-xs) 0 0;
+	color: var(--wbe-text-muted);
+	font-size: var(--wbe-font-sm);
+}
+
+.wbe-card__body {
+	padding: var(--wbe-space-xl);
+}
+
+.wbe-note {
+	margin: 0;
+	padding: var(--wbe-space-lg) var(--wbe-space-xl);
+	background: var(--wbe-bg-soft);
+	border: 1px dashed var(--wbe-border);
+	border-radius: var(--wbe-radius-lg);
+	color: var(--wbe-text-muted);
+}
+
+/* Picker tiles (radio cards) */
+.wbe-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: var(--wbe-space-md);
+}
+
+.wbe-tile {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: var(--wbe-space-sm);
+	row-gap: 2px;
+	align-items: start;
+	align-content: start;
+	padding: var(--wbe-space-md) var(--wbe-space-lg);
+	border: 1px solid var(--wbe-border);
+	border-radius: var(--wbe-radius-md);
+	cursor: pointer;
+}
+
+.wbe-page .wbe-tile input {
+	grid-row: span 2;
+	margin: 2px 0 0;
+}
+
+.wbe-tile:has(input:checked) {
+	border-color: var(--wbe-accent);
+	box-shadow: inset 0 0 0 1px var(--wbe-accent);
+	background: var(--wbe-accent-soft);
+}
+
+.wbe-tile__label {
+	font-weight: 600;
+}
+
+.wbe-tile__desc {
+	color: var(--wbe-text-muted);
+	font-size: var(--wbe-font-sm);
+}
+
+/* Checkbox lists */
+.wbe-checks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wbe-space-sm) var(--wbe-space-xl);
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.wbe-checks label {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	padding: 10px 20px;
-	background: rgba(255, 255, 255, 0.15);
-	color: rgba(255, 255, 255, 0.85);
-	text-decoration: none;
-	border-radius: 6px;
-	font-size: 14px;
-	font-weight: 500;
-	transition: all 0.2s ease;
+	gap: var(--wbe-space-xs);
+	min-height: 32px;
 }
 
-.wbcom-tab:hover {
-	background: rgba(255, 255, 255, 0.25);
-	color: var(--wbe-admin-white);
-}
-
-.wbcom-tab.active {
-	background: var(--wbe-admin-white);
-	color: var(--wbe-admin-brand-dark);
-}
-
-.wbcom-tab .dashicons {
-	font-size: 16px;
-	width: 16px;
-	height: 16px;
-}
-
-/* Stats Cards */
-.wbcom-stats {
+/* Overview */
+.wbe-stats {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 20px;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: var(--wbe-space-md);
+	margin: 0;
 }
 
-.wbcom-stat-card {
-	display: flex;
-	align-items: center;
-	gap: 16px;
-	background: var(--wbe-admin-white);
-	padding: 24px;
-	border-radius: 10px;
-	border: 1px solid var(--wbe-admin-gray-200);
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+.wbe-stats li {
+	margin: 0;
+	padding: var(--wbe-space-lg);
+	background: var(--wbe-bg-soft);
+	border-radius: var(--wbe-radius-md);
+	color: var(--wbe-text-muted);
 }
 
-.wbcom-stat-icon {
-	width: 48px;
-	height: 48px;
-	font-size: 48px;
-	line-height: 1;
-}
-
-.wbcom-stat-blocks .wbcom-stat-icon {
-	color: var(--wbe-admin-accent-indigo);
-}
-
-.wbcom-stat-widgets .wbcom-stat-icon {
-	color: var(--wbe-admin-accent-pink);
-}
-
-.wbcom-stat-price .wbcom-stat-icon {
-	color: var(--wbe-admin-accent-green);
-}
-
-.wbcom-stat-info {
-	display: flex;
-	flex-direction: column;
-}
-
-.wbcom-stat-number {
-	font-size: 32px;
-	font-weight: 700;
-	color: var(--wbe-admin-gray-800);
+.wbe-stats__number {
+	display: block;
+	color: var(--wbe-text);
+	font-size: 28px;
+	font-weight: 600;
 	line-height: 1.2;
 }
 
-.wbcom-stat-label {
-	font-size: 14px;
-	color: var(--wbe-admin-gray-500);
-}
-
-/* Main Content */
-.wbcom-content {
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
-}
-
-.wbcom-section {
-	background: var(--wbe-admin-white);
-	padding: 28px;
-	border-radius: 10px;
-	border: 1px solid var(--wbe-admin-gray-200);
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-.wbcom-section h2 {
-	margin: 0 0 20px;
-	font-size: 18px;
-	font-weight: 600;
-	color: var(--wbe-admin-gray-800);
-	padding-bottom: 12px;
-	border-bottom: 1px solid var(--wbe-admin-gray-200);
-}
-
-/* Features Grid */
-.wbcom-features {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 24px;
-}
-
-.wbcom-feature {
-	padding: 20px;
-	background: var(--wbe-admin-gray-50);
-	border-radius: 8px;
-	border: 1px solid var(--wbe-admin-gray-200);
-}
-
-.wbcom-feature .dashicons {
-	font-size: 32px;
-	width: 32px;
-	height: 32px;
-	margin-bottom: 12px;
-}
-
-.wbcom-feature:first-child .dashicons {
-	color: var(--wbe-admin-accent-indigo);
-}
-
-.wbcom-feature:last-child .dashicons {
-	color: var(--wbe-admin-accent-pink);
-}
-
-.wbcom-feature h3 {
-	margin: 0 0 8px;
-	font-size: 16px;
-	font-weight: 600;
-	color: var(--wbe-admin-gray-800);
-}
-
-.wbcom-feature > p {
-	margin: 0 0 16px;
-	font-size: 14px;
-	color: var(--wbe-admin-gray-500);
-	line-height: 1.5;
-}
-
-.wbcom-feature ul {
+.wbe-list {
 	margin: 0;
-	padding: 0 0 0 20px;
+	padding-inline-start: var(--wbe-space-xl);
 	list-style: disc;
 }
 
-.wbcom-feature li {
-	font-size: 13px;
-	color: var(--wbe-admin-gray-600);
-	margin-bottom: 6px;
-	line-height: 1.4;
+/* Section rows (Magazine and Newspaper) */
+.wbcom-sections-list {
+	display: grid;
+	gap: var(--wbe-space-md);
+	margin-block-end: var(--wbe-space-md);
 }
 
-/* How to Use */
-.wbcom-howto {
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
+.wbcom-section-row {
+	background: var(--wbe-bg-soft);
+	border: 1px solid var(--wbe-border);
+	border-radius: var(--wbe-radius-md);
 }
 
-.wbcom-howto-item {
+.wbcom-section-row__header {
 	display: flex;
-	align-items: flex-start;
-	gap: 16px;
-	padding: 16px;
-	background: var(--wbe-admin-gray-50);
-	border-radius: 8px;
+	align-items: center;
+	gap: var(--wbe-space-sm);
+	padding: var(--wbe-space-sm) var(--wbe-space-md);
+	background: var(--wbe-bg);
+	border-block-end: 1px solid var(--wbe-border);
+	border-radius: var(--wbe-radius-md) var(--wbe-radius-md) 0 0;
 }
 
-.wbcom-howto-step {
-	width: 32px;
-	height: 32px;
-	background: var(--wbe-admin-brand);
-	color: var(--wbe-admin-white);
-	border-radius: 50%;
-	display: flex;
+.wbcom-section-row__handle {
+	color: var(--wbe-text-muted);
+	cursor: grab;
+}
+
+.wbcom-section-row__number {
+	display: inline-flex;
+	flex-shrink: 0;
 	align-items: center;
 	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--wbe-accent);
+	color: #fff;
+	font-size: 12px;
 	font-weight: 600;
-	font-size: 14px;
-	flex-shrink: 0;
 }
 
-.wbcom-howto-item h4 {
-	margin: 0 0 4px;
-	font-size: 15px;
-	font-weight: 600;
-	color: var(--wbe-admin-gray-800);
+.wbe-page .wbcom-section-row__title {
+	flex: 1;
+	min-width: 0;
 }
 
-.wbcom-howto-item p {
-	margin: 0;
-	font-size: 13px;
-	color: var(--wbe-admin-gray-500);
-}
-
-/* Requirements */
-.wbcom-req-grid {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 12px;
-}
-
-.wbcom-req-item {
-	display: flex;
+.wbcom-section-row__remove {
+	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	padding: 12px 16px;
-	background: var(--wbe-admin-success-bg);
-	border-radius: 6px;
-	font-size: 14px;
-	color: var(--wbe-admin-success-text);
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: var(--wbe-radius-md);
+	color: #b32d2e;
+	cursor: pointer;
 }
 
-.wbcom-req-item .dashicons {
-	font-size: 18px;
-	width: 18px;
-	height: 18px;
-	color: var(--wbe-admin-success);
+.wbcom-section-row__remove:hover {
+	background: #fcf0f1;
 }
 
-.wbcom-req-item.wbcom-req-optional {
-	background: var(--wbe-admin-warning-bg);
-	color: var(--wbe-admin-warning-text);
+.wbcom-section-row__remove:focus-visible {
+	outline: 2px solid var(--wbe-accent);
 }
 
-.wbcom-req-item.wbcom-req-optional .dashicons {
-	color: var(--wbe-admin-warning);
+.wbcom-section-row__fields {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 90px;
+	gap: var(--wbe-space-md);
+	padding: var(--wbe-space-md);
 }
 
-/* Sidebar */
-.wbcom-sidebar {
+.wbcom-section-row__fields label {
 	display: flex;
 	flex-direction: column;
-	gap: 20px;
+	gap: var(--wbe-space-xs);
+	min-width: 0;
+	color: var(--wbe-text-muted);
+	font-size: var(--wbe-font-sm);
 }
 
-.wbcom-sidebar-card {
-	background: var(--wbe-admin-white);
-	padding: 24px;
-	border-radius: 10px;
-	border: 1px solid var(--wbe-admin-gray-200);
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-.wbcom-sidebar-card h3 {
-	margin: 0 0 16px;
-	font-size: 16px;
-	font-weight: 600;
-	color: var(--wbe-admin-gray-800);
-}
-
-.wbcom-sidebar-card ul {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.wbcom-sidebar-card li {
-	margin-bottom: 12px;
-}
-
-.wbcom-sidebar-card li:last-child {
-	margin-bottom: 0;
-}
-
-.wbcom-sidebar-card a {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	color: var(--wbe-admin-link);
-	text-decoration: none;
-	font-size: 14px;
-	padding: 8px 12px;
-	border-radius: 6px;
-	transition: background 0.2s;
-}
-
-.wbcom-sidebar-card a:hover {
-	background: var(--wbe-admin-gray-100);
-}
-
-.wbcom-sidebar-card .dashicons {
-	font-size: 18px;
-	width: 18px;
-	height: 18px;
-	color: var(--wbe-admin-gray-500);
-}
-
-/* Themes Card */
-.wbcom-themes p {
-	margin: 0 0 12px;
-	font-size: 13px;
-	color: var(--wbe-admin-gray-500);
-}
-
-.wbcom-themes ul {
-	margin-bottom: 16px !important;
-}
-
-.wbcom-themes li {
-	font-size: 13px;
-	color: var(--wbe-admin-gray-600);
-	padding: 6px 0;
-	border-bottom: 1px solid var(--wbe-admin-gray-200);
-}
-
-.wbcom-themes li:last-child {
-	border-bottom: none;
-}
-
-.wbcom-themes strong {
-	color: var(--wbe-admin-gray-800);
-}
-
-.wbcom-btn {
-	display: inline-block;
-	background: var(--wbe-admin-brand);
-	color: var(--wbe-admin-white) !important;
-	padding: 10px 20px;
-	border-radius: 6px;
-	font-size: 14px;
-	font-weight: 500;
-	text-decoration: none;
-	text-align: center;
-	transition: background 0.2s;
-}
-
-.wbcom-btn:hover {
-	background: var(--wbe-admin-brand-dark);
-}
-
-/* License Page */
-.wbcom-license-page {
-	grid-column: 1 / -1;
-}
-
-.wbcom-license-content {
-	background: var(--wbe-admin-white);
-	padding: 32px;
-	border-radius: 10px;
-	border: 1px solid var(--wbe-admin-gray-200);
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-	max-width: 800px;
-}
-
-.wbcom-license-content h2 {
-	margin: 0 0 8px;
-	font-size: 20px;
-	font-weight: 600;
-	color: var(--wbe-admin-gray-800);
-}
-
-.wbcom-license-content > p:first-of-type {
-	margin: 0 0 24px;
-	color: var(--wbe-admin-gray-500);
-	font-size: 14px;
-}
-
-.wbcom-license-content table {
+.wbe-page .wbcom-section-row__fields select,
+.wbe-page .wbcom-section-row__fields input {
 	width: 100%;
-	border-collapse: collapse;
-	margin-bottom: 24px;
+	max-width: 100%;
 }
 
-.wbcom-license-content table th {
-	text-align: left;
-	padding: 12px 16px;
-	font-weight: 600;
-	color: var(--wbe-admin-gray-700);
-	width: 150px;
-	vertical-align: top;
+.wbcom-section-row--placeholder {
+	height: 96px;
+	border: 2px dashed var(--wbe-accent);
+	border-radius: var(--wbe-radius-md);
 }
 
-.wbcom-license-content table td {
-	padding: 12px 16px;
-}
-
-.wbcom-license-content input[type="text"] {
-	width: 100%;
-	max-width: 320px;
-	padding: 10px 14px;
-	border: 1px solid var(--wbe-admin-gray-300);
-	border-radius: 6px;
-	font-size: 14px;
-}
-
-/* Single focus ring via box-shadow — visible to keyboard + mouse, clears WCAG 2.4.7. */
-.wbcom-license-content input[type="text"]:focus {
-	outline: none;
-	border-color: var(--wbe-admin-brand);
-	box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.25);
-}
-
-.wbcom-license-content .description {
-	display: block;
-	margin-top: 6px;
-	font-size: 13px;
-	color: var(--wbe-admin-gray-500);
-}
-
-.wbcom-license-content .button {
-	padding: 8px 16px;
-	border-radius: 6px;
-	font-size: 14px;
-	font-weight: 500;
-	cursor: pointer;
-	transition: all 0.2s;
-}
-
-.wbcom-license-content .button-primary {
-	background: var(--wbe-admin-brand);
-	border-color: var(--wbe-admin-brand);
-	color: var(--wbe-admin-white);
-}
-
-.wbcom-license-content .button-primary:hover {
-	background: var(--wbe-admin-brand-dark);
-	border-color: var(--wbe-admin-brand-dark);
-}
-
-.wbcom-license-content .button-secondary {
-	background: var(--wbe-admin-white);
-	border: 1px solid var(--wbe-admin-gray-300);
-	color: var(--wbe-admin-gray-700);
-}
-
-.wbcom-license-content .button-secondary:hover {
-	background: var(--wbe-admin-gray-50);
-	border-color: var(--wbe-admin-gray-400);
-}
-
-.wbcom-license-content h3 {
-	margin: 32px 0 16px;
-	font-size: 16px;
-	font-weight: 600;
-	color: var(--wbe-admin-gray-800);
-}
-
-.wbcom-license-content ul {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.wbcom-license-content ul li {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	padding: 10px 0;
-	font-size: 14px;
-	color: var(--wbe-admin-gray-600);
-	border-bottom: 1px solid var(--wbe-admin-gray-100);
-}
-
-.wbcom-license-content ul li:last-child {
-	border-bottom: none;
-}
-
-.wbcom-license-content ul li .dashicons {
-	color: var(--wbe-admin-accent-green);
-	font-size: 18px;
-	width: 18px;
-	height: 18px;
-}
-
-.wbcom-license-content .wbcom-btn {
-	margin-top: 16px;
-}
-
-/* Settings Tab */
-.wbcom-tab-content select {
-	min-width: 280px;
-	padding: 8px 12px;
-	border: 1px solid var(--wbe-admin-gray-300);
-	border-radius: 6px;
-	font-size: 14px;
-}
-
-/* Single focus ring via box-shadow — visible to keyboard + mouse, clears WCAG 2.4.7. */
-.wbcom-tab-content select:focus {
-	outline: none;
-	border-color: var(--wbe-admin-brand);
-	box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.25);
-}
-
-.wbcom-tab-content .description {
-	display: block;
-	margin-top: 6px;
-	font-size: 13px;
-	color: var(--wbe-admin-gray-500);
-}
-
-/* Responsive */
-
-@media (max-width: 782px) {
-	.wbcom-essential-wrap {
-		margin: 10px;
+@media (max-width: 1024px) {
+	.wbe-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--wbe-space-lg);
 	}
 
-	.wbcom-stats {
-		grid-template-columns: 1fr;
+	.wbe-nav ul {
+		display: flex;
+		overflow-x: auto;
+		gap: var(--wbe-space-xs);
 	}
 
-	.wbcom-features {
-		grid-template-columns: 1fr;
+	.wbe-nav a {
+		white-space: nowrap;
+	}
+}
+
+@media (max-width: 640px) {
+	.wbe-header {
+		flex-direction: column;
+		align-items: stretch;
 	}
 
-	.wbcom-req-grid {
-		grid-template-columns: 1fr;
+	.wbe-card__head,
+	.wbe-card__body {
+		padding-inline: var(--wbe-space-lg);
 	}
 
-	.wbcom-header {
-		padding: 24px;
+	.wbe-tiles,
+	.wbcom-section-row__fields {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.wbcom-header h1 {
-		font-size: 22px;
+	.wbe-tile {
+		align-items: center;
 	}
 }

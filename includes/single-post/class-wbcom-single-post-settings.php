@@ -19,13 +19,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Wbcom_Single_Post_Settings {
 
 	/**
-	 * Template choices for dropdowns.
-	 *
-	 * @var array
-	 */
-	private $template_choices = array();
-
-	/**
 	 * Initialize hooks.
 	 */
 	public function __construct() {
@@ -36,21 +29,29 @@ class Wbcom_Single_Post_Settings {
 	}
 
 	/**
-	 * Get template choices (lazy-loaded to avoid early textdomain calls).
+	 * The post templates, in display order.
 	 *
-	 * @return array
+	 * @return array<string,array{label:string,desc:string}> Slug => label and short description.
 	 */
-	public function get_template_choices() {
-		if ( empty( $this->template_choices ) ) {
-			$this->template_choices = array(
-				''         => __( 'None (Use Theme Default)', 'wbcom-essential' ),
-				'classic'  => __( 'Classic (Content + Sidebar)', 'wbcom-essential' ),
-				'magazine' => __( 'Magazine (Full-Width Hero)', 'wbcom-essential' ),
-				'minimal'  => __( 'Minimal (Centered, Clean)', 'wbcom-essential' ),
-				'modern'   => __( 'Modern (Progress Bar + ToC)', 'wbcom-essential' ),
-			);
-		}
-		return $this->template_choices;
+	public static function templates() {
+		return array(
+			'classic'  => array(
+				'label' => __( 'Classic', 'wbcom-essential' ),
+				'desc'  => __( 'Content with right sidebar', 'wbcom-essential' ),
+			),
+			'magazine' => array(
+				'label' => __( 'Magazine', 'wbcom-essential' ),
+				'desc'  => __( 'Full-width hero with overlay', 'wbcom-essential' ),
+			),
+			'minimal'  => array(
+				'label' => __( 'Minimal', 'wbcom-essential' ),
+				'desc'  => __( 'Centered, clean typography', 'wbcom-essential' ),
+			),
+			'modern'   => array(
+				'label' => __( 'Modern', 'wbcom-essential' ),
+				'desc'  => __( 'Progress bar, ToC sidebar, share bar', 'wbcom-essential' ),
+			),
+		);
 	}
 
 	/**
@@ -58,7 +59,7 @@ class Wbcom_Single_Post_Settings {
 	 */
 	public function register_settings() {
 		register_setting(
-			'wbcom_essential_settings',
+			'wbcom_essential_single',
 			'wbcom_essential_single_post_template',
 			array(
 				'type'              => 'string',
@@ -66,41 +67,41 @@ class Wbcom_Single_Post_Settings {
 				'default'           => '',
 			)
 		);
-
-		add_settings_section(
-			'wbcom_essential_single_post_section',
-			__( 'Post Templates', 'wbcom-essential' ),
-			array( $this, 'render_section_description' ),
-			'wbcom-essential'
-		);
-
-		add_settings_field(
-			'wbcom_essential_single_post_template',
-			__( 'Default Single Post Template', 'wbcom-essential' ),
-			array( $this, 'render_template_field' ),
-			'wbcom-essential',
-			'wbcom_essential_single_post_section'
-		);
 	}
 
 	/**
-	 * Render section description.
+	 * Render the default post template card on Wbcom Designs > Essential > Single posts.
 	 */
-	public function render_section_description() {
-		echo '<p>' . esc_html__( 'Choose a default template for single blog posts. Individual posts can override this in their edit screen.', 'wbcom-essential' ) . '</p>';
-	}
-
-	/**
-	 * Render the template dropdown field.
-	 */
-	public function render_template_field() {
+	public static function render_card() {
 		$current = get_option( 'wbcom_essential_single_post_template', '' );
-		echo '<select name="wbcom_essential_single_post_template" id="wbcom_essential_single_post_template">';
-		foreach ( $this->get_template_choices() as $value => $label ) {
-			echo '<option value="' . esc_attr( $value ) . '"' . selected( $current, $value, false ) . '>' . esc_html( $label ) . '</option>';
-		}
-		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'This applies to all single posts unless overridden per-post.', 'wbcom-essential' ) . '</p>';
+		$choices = array(
+			'' => array(
+				'label' => __( 'Theme default', 'wbcom-essential' ),
+				'desc'  => __( 'Your theme decides', 'wbcom-essential' ),
+			),
+		) + self::templates();
+		?>
+		<section class="wbe-card">
+			<div class="wbe-card__head">
+				<div>
+					<h2 class="wbe-card__title" id="wbe-template-title"><?php esc_html_e( 'Default post template', 'wbcom-essential' ); ?></h2>
+					<p class="wbe-card__desc"><?php esc_html_e( 'Used for every post. A post can pick another in its edit screen.', 'wbcom-essential' ); ?></p>
+				</div>
+				<a class="button wbe-docs" href="https://docs.wbcomdesigns.com/wordpress-family/wbcom-essential/features/blog-and-post-templates/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'wbcom-essential' ); ?></a>
+			</div>
+			<div class="wbe-card__body">
+				<div class="wbe-tiles" role="radiogroup" aria-labelledby="wbe-template-title">
+					<?php foreach ( $choices as $value => $choice ) : ?>
+						<label class="wbe-tile">
+							<input type="radio" name="wbcom_essential_single_post_template" value="<?php echo esc_attr( $value ); ?>" <?php checked( $current, $value ); ?> />
+							<span class="wbe-tile__label"><?php echo esc_html( $choice['label'] ); ?></span>
+							<span class="wbe-tile__desc"><?php echo esc_html( $choice['desc'] ); ?></span>
+						</label>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		</section>
+		<?php
 	}
 
 	/**
@@ -164,27 +165,12 @@ class Wbcom_Single_Post_Settings {
 		$current = get_post_meta( $post->ID, '_wbcom_single_post_template', true );
 
 		$per_post_choices = array(
-			''         => array(
+			'' => array(
 				'label' => __( 'Global Default', 'wbcom-essential' ),
 				'desc'  => __( 'Inherits the site-wide setting', 'wbcom-essential' ),
 			),
-			'classic'  => array(
-				'label' => __( 'Classic', 'wbcom-essential' ),
-				'desc'  => __( 'Content with right sidebar', 'wbcom-essential' ),
-			),
-			'magazine' => array(
-				'label' => __( 'Magazine', 'wbcom-essential' ),
-				'desc'  => __( 'Full-width hero with overlay', 'wbcom-essential' ),
-			),
-			'minimal'  => array(
-				'label' => __( 'Minimal', 'wbcom-essential' ),
-				'desc'  => __( 'Centered, clean typography', 'wbcom-essential' ),
-			),
-			'modern'   => array(
-				'label' => __( 'Modern', 'wbcom-essential' ),
-				'desc'  => __( 'Progress bar, ToC sidebar, share bar', 'wbcom-essential' ),
-			),
-			'none'     => array(
+		) + self::templates() + array(
+			'none' => array(
 				'label' => __( 'None', 'wbcom-essential' ),
 				'desc'  => __( 'Use theme default template', 'wbcom-essential' ),
 			),
@@ -212,14 +198,14 @@ class Wbcom_Single_Post_Settings {
 		}
 		echo '</div>';
 
-		$global = get_option( 'wbcom_essential_single_post_template', '' );
-		$choices = $this->get_template_choices();
+		$global  = get_option( 'wbcom_essential_single_post_template', '' );
+		$choices = self::templates();
 		if ( $global && isset( $choices[ $global ] ) ) {
 			echo '<p class="wbcom-spt-global-note">';
 			printf(
 				/* translators: %s: template name */
 				esc_html__( 'Site default: %s', 'wbcom-essential' ),
-				'<strong>' . esc_html( $choices[ $global ] ) . '</strong>'
+				'<strong>' . esc_html( $choices[ $global ]['label'] ) . '</strong>'
 			);
 			echo '</p>';
 		}
@@ -247,7 +233,7 @@ class Wbcom_Single_Post_Settings {
 			return;
 		}
 
-		$valid_values = array( '', 'classic', 'magazine', 'minimal', 'modern', 'none' );
+		$valid_values = array_merge( array( '', 'none' ), array_keys( self::templates() ) );
 
 		if ( isset( $_POST['wbcom_sp_template'] ) ) {
 			$value = sanitize_text_field( wp_unslash( $_POST['wbcom_sp_template'] ) );
@@ -269,7 +255,6 @@ class Wbcom_Single_Post_Settings {
 	 * @return string Sanitized value.
 	 */
 	public function sanitize_template_choice( $value ) {
-		$valid = array( '', 'classic', 'magazine', 'minimal', 'modern' );
-		return in_array( $value, $valid, true ) ? $value : '';
+		return is_string( $value ) && isset( self::templates()[ $value ] ) ? $value : '';
 	}
 }

@@ -98,21 +98,10 @@ class Wbcom_Essential_Widget_Showcase {
 	 */
 	public function enqueue_admin_styles( $hook ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$current_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
+		$current_page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 
-		if ( 'wbcom-essential' !== $current_page && 'wbcom-designs' !== $current_page ) {
+		if ( 'wbcom-essential' !== $current_page ) {
 			return;
-		}
-
-		// Shared tab styles.
-		$shared_tabs_css = WBCOM_ESSENTIAL_PATH . 'includes/shared-admin/wbcom-shared-tabs.css';
-		if ( file_exists( $shared_tabs_css ) ) {
-			wp_enqueue_style(
-				'wbcom-shared-tabs',
-				WBCOM_ESSENTIAL_URL . 'includes/shared-admin/wbcom-shared-tabs.css',
-				array(),
-				WBCOM_ESSENTIAL_VERSION
-			);
 		}
 
 		wp_enqueue_style(
@@ -124,176 +113,208 @@ class Wbcom_Essential_Widget_Showcase {
 	}
 
 	/**
-	 * Get the current admin tab.
+	 * The page's sidebar sections: slug => label.
+	 *
+	 * @return array<string,string>
+	 */
+	private function get_tabs() {
+		return array(
+			'overview' => __( 'Overview', 'wbcom-essential' ),
+			'single'   => __( 'Single posts', 'wbcom-essential' ),
+			'blog'     => __( 'Blog page', 'wbcom-essential' ),
+		);
+	}
+
+	/**
+	 * Get the current section. The old combined "settings" tab opens the Blog page.
 	 *
 	 * @return string
 	 */
 	private function get_current_tab() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		return isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'overview';
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'overview';
+		if ( 'settings' === $tab ) {
+			return 'blog';
+		}
+		return isset( $this->get_tabs()[ $tab ] ) ? $tab : 'overview';
 	}
 
 	/**
-	 * Render the admin page
+	 * Render the admin page.
 	 */
 	public function render_page() {
-		$stats       = $this->get_stats();
 		$current_tab = $this->get_current_tab();
 		$base_url    = admin_url( 'admin.php?page=wbcom-essential' );
+		$has_form    = 'overview' !== $current_tab;
 		?>
-		<div class="wbcom-essential-wrap">
-			<!-- Header -->
-			<header class="wbcom-header">
-				<div class="wbcom-header-content">
-					<h1><?php esc_html_e( 'Wbcom Essential', 'wbcom-essential' ); ?></h1>
-					<span class="wbcom-version">v<?php echo esc_html( WBCOM_ESSENTIAL_VERSION ); ?></span>
+		<div class="wrap wbe-page">
+			<?php if ( $has_form ) : ?>
+			<form method="post" action="options.php">
+				<?php settings_fields( 'single' === $current_tab ? 'wbcom_essential_single' : 'wbcom_essential_blog' ); ?>
+			<?php endif; ?>
+			<header class="wbe-header">
+				<div class="wbe-header__title">
+					<h1><?php esc_html_e( 'Wbcom Essential', 'wbcom-essential' ); ?> <span class="wbe-version"><?php echo esc_html( WBCOM_ESSENTIAL_VERSION ); ?></span></h1>
+					<p><?php esc_html_e( 'Blocks, widgets and blog layouts for any theme', 'wbcom-essential' ); ?></p>
 				</div>
-				<p class="wbcom-tagline"><?php esc_html_e( 'Free companion plugin for BuddyX, BuddyX Pro, and Reign themes', 'wbcom-essential' ); ?> <a href="<?php echo esc_url( 'https://docs.wbcomdesigns.com/wordpress-family/wbcom-essential/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Read the documentation', 'wbcom-essential' ); ?></a></p>
+				<div class="wbe-header__actions">
+					<a class="button" href="https://docs.wbcomdesigns.com/wordpress-family/wbcom-essential/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'wbcom-essential' ); ?></a>
+					<?php
+					if ( $has_form ) {
+						submit_button( __( 'Save changes', 'wbcom-essential' ), 'primary', 'submit', false );
+					}
+					?>
+				</div>
 			</header>
-
-			<!-- Tabs -->
-			<div class="wbcom-tab-wrapper" style="grid-column: 1 / -1;">
-				<div class="wbcom-nav-tab-wrapper">
-					<a href="<?php echo esc_url( $base_url ); ?>" class="wbcom-nav-tab <?php echo 'overview' === $current_tab ? 'nav-tab-active' : ''; ?>">
-						<span class="dashicons dashicons-screenoptions"></span>
-						<?php esc_html_e( 'Overview', 'wbcom-essential' ); ?>
-					</a>
-					<a href="<?php echo esc_url( add_query_arg( 'tab', 'settings', $base_url ) ); ?>" class="wbcom-nav-tab <?php echo 'settings' === $current_tab ? 'nav-tab-active' : ''; ?>">
-						<span class="dashicons dashicons-admin-generic"></span>
-						<?php esc_html_e( 'Settings', 'wbcom-essential' ); ?>
-					</a>
-				</div>
-
-				<div class="wbcom-tab-content">
-					<?php if ( 'overview' === $current_tab ) : ?>
-						<?php $this->render_overview_tab( $stats ); ?>
-					<?php elseif ( 'settings' === $current_tab ) : ?>
-						<?php $this->render_settings_tab(); ?>
-					<?php endif; ?>
+			<hr class="wp-header-end" />
+			<?php settings_errors(); ?>
+			<div class="wbe-layout">
+				<nav class="wbe-nav" aria-label="<?php esc_attr_e( 'Essential settings', 'wbcom-essential' ); ?>">
+					<ul>
+						<?php foreach ( $this->get_tabs() as $slug => $label ) : ?>
+							<li><a href="<?php echo esc_url( 'overview' === $slug ? $base_url : add_query_arg( 'tab', $slug, $base_url ) ); ?>"<?php echo $slug === $current_tab ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
+				<div class="wbe-main">
+					<?php
+					if ( 'single' === $current_tab ) {
+						\Wbcom_Single_Post_Settings::render_card();
+					} elseif ( 'blog' === $current_tab ) {
+						\Wbcom_Blog_Index_Settings::render_cards();
+					} else {
+						$this->render_overview_tab();
+					}
+					?>
 				</div>
 			</div>
+			<?php if ( $has_form ) : ?>
+			</form>
+			<?php endif; ?>
 		</div>
 		<?php
 	}
 
 	/**
-	 * Render the Overview tab content.
-	 *
-	 * @param array $stats Plugin stats.
+	 * Render the Overview section.
 	 */
-	private function render_overview_tab( $stats ) {
+	private function render_overview_tab() {
+		$counts = array(
+			array( $this->count_blocks(), __( 'Blocks', 'wbcom-essential' ) ),
+		);
+		if ( did_action( 'elementor/loaded' ) ) {
+			$counts[] = array( $this->count_widgets(), __( 'Elementor widgets', 'wbcom-essential' ) );
+		}
+		$counts[] = array( count( \Wbcom_Blog_Index_Settings::layout_choices() ) - 1, __( 'Blog layouts', 'wbcom-essential' ) );
+
+		$requires = get_file_data(
+			WBCOM_ESSENTIAL_PATH . 'readme.txt',
+			array(
+				'wp'  => 'Requires at least',
+				'php' => 'Requires PHP',
+			)
+		);
+		$optional = array(
+			array( did_action( 'elementor/loaded' ), __( 'Elementor', 'wbcom-essential' ), __( 'for the widgets', 'wbcom-essential' ) ),
+			array( function_exists( 'buddypress' ), __( 'BuddyPress', 'wbcom-essential' ), __( 'for the community blocks', 'wbcom-essential' ) ),
+		);
 		?>
-		<!-- Stats Cards -->
-		<div class="wbcom-stats">
-			<div class="wbcom-stat-card wbcom-stat-blocks">
-				<span class="wbcom-stat-icon dashicons dashicons-block-default"></span>
-				<div class="wbcom-stat-info">
-					<span class="wbcom-stat-number"><?php echo esc_html( $stats['blocks'] ); ?></span>
-					<span class="wbcom-stat-label"><?php esc_html_e( 'Gutenberg Blocks', 'wbcom-essential' ); ?></span>
+		<section class="wbe-card" aria-labelledby="wbe-card-included">
+			<div class="wbe-card__head">
+				<div>
+					<h2 class="wbe-card__title" id="wbe-card-included"><?php esc_html_e( "What's included", 'wbcom-essential' ); ?></h2>
+					<p class="wbe-card__desc"><?php esc_html_e( 'Counted from what is active on this site.', 'wbcom-essential' ); ?></p>
 				</div>
 			</div>
-			<div class="wbcom-stat-card wbcom-stat-widgets">
-				<span class="wbcom-stat-icon dashicons dashicons-admin-customizer"></span>
-				<div class="wbcom-stat-info">
-					<span class="wbcom-stat-number"><?php echo esc_html( $stats['widgets'] ); ?></span>
-					<span class="wbcom-stat-label"><?php esc_html_e( 'Elementor Widgets', 'wbcom-essential' ); ?></span>
-				</div>
-			</div>
-			<div class="wbcom-stat-card wbcom-stat-price">
-				<span class="wbcom-stat-icon dashicons dashicons-heart"></span>
-				<div class="wbcom-stat-info">
-					<span class="wbcom-stat-number">$0</span>
-					<span class="wbcom-stat-label"><?php esc_html_e( 'Free Forever', 'wbcom-essential' ); ?></span>
-				</div>
-			</div>
-		</div>
-
-		<!-- What's Included -->
-		<div class="wbcom-features" style="margin-top: 24px;">
-			<div class="wbcom-feature">
-				<span class="dashicons dashicons-block-default"></span>
-				<h3><?php esc_html_e( 'Gutenberg Blocks', 'wbcom-essential' ); ?></h3>
-				<p><?php esc_html_e( 'Works natively with the WordPress Block Editor. No page builder required.', 'wbcom-essential' ); ?></p>
-				<ul>
-					<li><?php esc_html_e( '16 Marketing, Content & Design blocks', 'wbcom-essential' ); ?></li>
-					<li><?php esc_html_e( '5 BuddyPress blocks (Members, Groups, Activity)', 'wbcom-essential' ); ?></li>
-					<li><?php esc_html_e( '6 Blog & WooCommerce blocks', 'wbcom-essential' ); ?></li>
-					<li><?php esc_html_e( '8 EDD blocks (Account, Checkout, Order Success, Catalog)', 'wbcom-essential' ); ?></li>
+			<div class="wbe-card__body">
+				<ul class="wbe-stats">
+					<?php foreach ( $counts as $count ) : ?>
+						<li><span class="wbe-stats__number"><?php echo esc_html( number_format_i18n( $count[0] ) ); ?></span> <?php echo esc_html( $count[1] ); ?></li>
+					<?php endforeach; ?>
 				</ul>
 			</div>
-			<div class="wbcom-feature">
-				<span class="dashicons dashicons-admin-customizer"></span>
-				<h3><?php esc_html_e( 'Elementor Widgets', 'wbcom-essential' ); ?></h3>
-				<p><?php esc_html_e( 'Premium widgets for Elementor with advanced styling options.', 'wbcom-essential' ); ?></p>
-				<ul>
-					<li><?php esc_html_e( '27 General widgets', 'wbcom-essential' ); ?></li>
-					<li><?php esc_html_e( '11 BuddyPress widgets', 'wbcom-essential' ); ?></li>
-					<li><?php esc_html_e( '5 WooCommerce widgets', 'wbcom-essential' ); ?></li>
+		</section>
+
+		<section class="wbe-card" aria-labelledby="wbe-card-requirements">
+			<div class="wbe-card__head">
+				<div><h2 class="wbe-card__title" id="wbe-card-requirements"><?php esc_html_e( 'Requirements', 'wbcom-essential' ); ?></h2></div>
+			</div>
+			<div class="wbe-card__body">
+				<ul class="wbe-list">
+					<li>
+						<?php
+						/* translators: 1: WordPress version, 2: PHP version. */
+						echo esc_html( sprintf( __( 'WordPress %1$s or newer and PHP %2$s or newer', 'wbcom-essential' ), $requires['wp'], $requires['php'] ) );
+						?>
+					</li>
+					<?php foreach ( $optional as $plugin ) : ?>
+						<li>
+							<?php
+							echo esc_html(
+								sprintf(
+									/* translators: 1: plugin name, 2: what it is needed for, 3: active or not active. */
+									__( '%1$s (optional, %2$s): %3$s', 'wbcom-essential' ),
+									$plugin[1],
+									$plugin[2],
+									$plugin[0] ? __( 'active', 'wbcom-essential' ) : __( 'not active', 'wbcom-essential' )
+								)
+							);
+							?>
+						</li>
+					<?php endforeach; ?>
 				</ul>
 			</div>
-		</div>
+		</section>
 
-		<!-- Requirements -->
-		<div class="wbcom-req-grid" style="margin-top: 24px;">
-			<div class="wbcom-req-item">
-				<span class="dashicons dashicons-yes-alt"></span>
-				<span><?php esc_html_e( 'WordPress 6.0+', 'wbcom-essential' ); ?></span>
-			</div>
-			<div class="wbcom-req-item">
-				<span class="dashicons dashicons-yes-alt"></span>
-				<span><?php esc_html_e( 'PHP 8.0+', 'wbcom-essential' ); ?></span>
-			</div>
-			<div class="wbcom-req-item wbcom-req-optional">
-				<span class="dashicons dashicons-info"></span>
-				<span><?php esc_html_e( 'Elementor (optional, for widgets)', 'wbcom-essential' ); ?></span>
-			</div>
-			<div class="wbcom-req-item wbcom-req-optional">
-				<span class="dashicons dashicons-info"></span>
-				<span><?php esc_html_e( 'BuddyPress (for community blocks)', 'wbcom-essential' ); ?></span>
-			</div>
-		</div>
 		<?php if ( function_exists( 'wp_register_ability' ) ) : ?>
-			<p class="wbcom-ai-abilities" style="margin-top: 24px;">
-				<?php esc_html_e( 'AI agents can list these components and compose draft pages with them:', 'wbcom-essential' ); ?>
-				<a href="<?php echo esc_url( WBCOM_ESSENTIAL_URL . 'includes/ai/component-index.json' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'component catalog', 'wbcom-essential' ); ?></a>,
-				<a href="<?php echo esc_url( add_query_arg( array( 'category' => 'wbcom-essential', '_wpnonce' => wp_create_nonce( 'wp_rest' ) ), rest_url( 'wp-abilities/v1/abilities' ) ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'abilities endpoint', 'wbcom-essential' ); ?></a>.
-			</p>
+		<section class="wbe-card" aria-labelledby="wbe-card-ai">
+			<div class="wbe-card__head">
+				<div>
+					<h2 class="wbe-card__title" id="wbe-card-ai"><?php esc_html_e( 'Developers and AI', 'wbcom-essential' ); ?></h2>
+					<p class="wbe-card__desc"><?php esc_html_e( 'For AI agents and tools that build pages with these blocks.', 'wbcom-essential' ); ?></p>
+				</div>
+				<a class="button wbe-docs" href="https://docs.wbcomdesigns.com/wordpress-family/wbcom-essential/developer-guide/ai-abilities/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'wbcom-essential' ); ?></a>
+			</div>
+			<div class="wbe-card__body">
+				<ul class="wbe-list">
+					<li><a href="<?php echo esc_url( WBCOM_ESSENTIAL_URL . 'includes/ai/component-index.json' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Component catalog (JSON)', 'wbcom-essential' ); ?></a></li>
+					<?php
+					$abilities_url = add_query_arg(
+						array(
+							'category' => 'wbcom-essential',
+							'_wpnonce' => wp_create_nonce( 'wp_rest' ),
+						),
+						rest_url( 'wp-abilities/v1/abilities' )
+					);
+					?>
+					<li><a href="<?php echo esc_url( $abilities_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Abilities endpoint', 'wbcom-essential' ); ?></a></li>
+				</ul>
+			</div>
+		</section>
 		<?php endif; ?>
 		<?php
 	}
 
 	/**
-	 * Render the Settings tab content.
+	 * Count the Essential blocks registered on this site.
+	 *
+	 * @return int
 	 */
-	private function render_settings_tab() {
-		?>
-		<form method="post" action="options.php">
-			<?php
-			settings_fields( 'wbcom_essential_settings' );
-			do_settings_sections( 'wbcom-essential' );
-			submit_button();
-			?>
-		</form>
-		<?php
+	private function count_blocks() {
+		$names = array_keys( \WP_Block_Type_Registry::get_instance()->get_all_registered() );
+		return count( preg_grep( '#^wbcom-essential/#', $names ) );
 	}
 
 	/**
-	 * Get plugin stats.
+	 * Count the shipped Elementor widgets.
 	 *
-	 * Counted from the shipped files so the numbers never drift from the
-	 * blocks and widgets the release actually contains.
-	 *
-	 * @return array{blocks:int, widgets:int}
+	 * @return int
 	 */
-	private function get_stats() {
+	private function count_widgets() {
 		$widgets = 0;
 		foreach ( array( 'General', 'Buddypress', 'WooCommerce' ) as $group ) {
 			$widgets += count( (array) glob( WBCOM_ESSENTIAL_PATH . 'plugins/elementor/widgets/' . $group . '/*.php' ) );
 		}
-
-		return array(
-			'blocks'  => count( (array) glob( WBCOM_ESSENTIAL_PATH . 'build/blocks/*/block.json' ) ),
-			'widgets' => $widgets,
-		);
+		return $widgets;
 	}
 }
