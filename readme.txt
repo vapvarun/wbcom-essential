@@ -135,7 +135,9 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Blog Index layouts and single post templates keep the theme's header, menu, footer and comments styling on block themes such as Twenty Twenty-Five.
 * Fix      - Community Header Bar: Sign in brings the visitor back to the page they were on (profiles, groups, forums, archives, search), not the home page.
 * Fix      - The list-pages ability now returns the last-modified time of new drafts.
-* Fix      - The AI abilities no longer offer or place BuddyPress, bbPress, WooCommerce or EDD blocks on a site where that plugin, or the BuddyPress component the block reads, is not active.
+* Fix      - The AI abilities no longer offer or place BuddyPress, bbPress, WooCommerce or EDD blocks on a site where that plugin, the BuddyPress component the block reads, or the EDD Recommended Products add-on is not active.
+* Fix      - The category label on the Modern and Magazine single post templates takes the theme's button colours, so it stays readable in dark mode.
+* Fix      - Category Grid tiles without an image use deeper colours, so the white name and post count are readable on every tile.
 * Fix      - Carousels and sliders (blocks and Elementor widgets) no longer stop after one move when the visitor's device asks for reduced motion; autoplay stays off and slides change instantly.
 * Fix      - Hero block: Left and Right content alignment now move the content to that side of the hero, not only its text.
 * Fix      - Blog Index layouts keep the theme's sidebar on BuddyX, BuddyX Pro and other classic themes that have one, not only on Reign, and never print it twice.

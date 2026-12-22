@@ -1939,7 +1939,8 @@
             "description": "Customers Also Purchased suggestions based on the cart. Designed for the EDD Checkout block; renders nothing when the cart is empty.",
             "category": "essential-edd",
             "requires": [
-                "edd"
+                "edd",
+                "edd-recommended-products"
             ],
             "render": "dynamic",
             "purpose": "Suggests other downloads that customers bought together with what is in the cart, on an Easy Digital Downloads checkout.",
@@ -19785,7 +19786,6 @@
                         "e-floating-buttons": "Floating Elements",
                         "elementor_component": "Components",
                         "elementor_library": "My Templates",
-                        "scheduled-action": "Scheduled Actions",
                         "product": "Products",
                         "product_variation": "Variations",
                         "shop_order": "Orders",
@@ -20177,7 +20177,6 @@
                         "e-floating-buttons": "Floating Elements",
                         "elementor_component": "Components",
                         "elementor_library": "My Templates",
-                        "scheduled-action": "Scheduled Actions",
                         "product": "Products",
                         "product_variation": "Variations",
                         "shop_order": "Orders",
@@ -20538,7 +20537,6 @@
                         "e-floating-buttons": "Floating Elements",
                         "elementor_component": "Components",
                         "elementor_library": "My Templates",
-                        "scheduled-action": "Scheduled Actions",
                         "product": "Products",
                         "product_variation": "Variations",
                         "shop_order": "Orders",

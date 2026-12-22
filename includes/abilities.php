@@ -440,10 +440,11 @@ function wbcom_essential_ai_dependencies( $entry ) {
 function wbcom_essential_ai_available( $type, $slug, $entry ) {
 	if ( 'block' === $type ) {
 		$active = array(
-			'buddypress'  => function_exists( 'buddypress' ),
-			'bbpress'     => function_exists( 'bbpress' ),
-			'woocommerce' => class_exists( 'WooCommerce' ),
-			'edd'         => function_exists( 'EDD' ),
+			'buddypress'               => function_exists( 'buddypress' ),
+			'bbpress'                  => function_exists( 'bbpress' ),
+			'woocommerce'              => class_exists( 'WooCommerce' ),
+			'edd'                      => function_exists( 'EDD' ),
+			'edd-recommended-products' => function_exists( 'edd_rp_get_multi_suggestions' ),
 		);
 		foreach ( (array) ( $entry['requires'] ?? array() ) as $need ) {
 			if ( 0 === strpos( $need, 'buddypress-' ) ) {

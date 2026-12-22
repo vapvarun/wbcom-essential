@@ -88,8 +88,8 @@
 .wbcom-sp--modern .wbcom-sp__hero-cats a {
 	display: inline-block;
 	padding: 4px 12px;
-	background: var(--sp-primary);
-	color: var(--sp-white);
+	background: var(--sp-button-bg);
+	color: var(--sp-button-text);
 	font-size: 0.75rem;
 	font-weight: 600;
 	text-transform: uppercase;
