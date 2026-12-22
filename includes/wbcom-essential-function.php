@@ -1243,8 +1243,8 @@ function wbcom_essential_profile_progress( $user_id, $args = array() ) {
 
 if ( ! function_exists( 'wbcom_essential_get_header' ) ) {
 	/**
-	 * Opens an Essential page template. A classic theme gets get_header(); a block theme has no header.php,
-	 * so this prints the document and the theme's header template part, as core's template-canvas.php does.
+	 * Opens an Essential page template. A classic theme gets get_header(). A block theme has no header.php, so this
+	 * renders the theme's header template part and buffers the template; wbcom_essential_get_footer() prints the page.
 	 *
 	 * @since 4.8.0
 	 */
@@ -1253,8 +1253,27 @@ if ( ! function_exists( 'wbcom_essential_get_header' ) ) {
 			get_header();
 			return;
 		}
-		// Rendered before wp_head() so the part's block styles print in the head.
-		$header = do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' );
+		$GLOBALS['wbcom_essential_block_header'] = do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' );
+		ob_start();
+	}
+}
+
+if ( ! function_exists( 'wbcom_essential_get_footer' ) ) {
+	/**
+	 * Closes an Essential page template: get_footer() on a classic theme. On a block theme it prints the whole page
+	 * as core's template-canvas.php does: everything is rendered before wp_head(), because a block theme prints
+	 * block-support styles (layout, spacing) in the head only.
+	 *
+	 * @since 4.8.0
+	 */
+	function wbcom_essential_get_footer() {
+		if ( ! wp_is_block_theme() ) {
+			get_footer();
+			return;
+		}
+		$content = (string) ob_get_clean();
+		$footer  = do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' );
+		$header  = (string) ( $GLOBALS['wbcom_essential_block_header'] ?? '' );
 		if ( ! has_action( 'wp_head', '_block_template_viewport_meta_tag' ) ) {
 			add_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
 		}
@@ -1269,27 +1288,52 @@ if ( ! function_exists( 'wbcom_essential_get_header' ) ) {
 		<?php wp_body_open(); ?>
 <div class="wp-site-blocks">
 		<?php
-		echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup.
-	}
-}
-
-if ( ! function_exists( 'wbcom_essential_get_footer' ) ) {
-	/**
-	 * Closes an Essential page template: get_footer() on a classic theme, the footer template part on a block theme.
-	 *
-	 * @since 4.8.0
-	 */
-	function wbcom_essential_get_footer() {
-		if ( ! wp_is_block_theme() ) {
-			get_footer();
-			return;
-		}
-		echo do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup.
+		echo $header . $content . $footer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup and the template's own escaped output.
 		?>
 </div>
 		<?php wp_footer(); ?>
 </body>
 </html>
 		<?php
+	}
+}
+
+if ( ! function_exists( 'wbcom_essential_comments' ) ) {
+	/**
+	 * Prints the comments of the current post: comments_template() on a classic theme, core's Comments block on a
+	 * block theme (it has no comments.php, so comments_template() would print core's unstyled fallback).
+	 *
+	 * @since 4.8.0
+	 */
+	function wbcom_essential_comments() {
+		if ( ! wp_is_block_theme() ) {
+			comments_template();
+			return;
+		}
+		// Core's default Comments block layout, as the block editor inserts it.
+		$markup = '<!-- wp:comments --><div class="wp-block-comments">'
+			. '<!-- wp:comments-title /-->'
+			. '<!-- wp:comment-template -->'
+			. '<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} --><div class="wp-block-group">'
+			. '<!-- wp:avatar {"size":40,"style":{"border":{"radius":"20px"}}} /-->'
+			. '<!-- wp:group {"layout":{"type":"default"}} --><div class="wp-block-group">'
+			. '<!-- wp:comment-author-name {"fontSize":"small"} /-->'
+			. '<!-- wp:group {"layout":{"type":"flex"},"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} --><div class="wp-block-group" style="margin-top:0px;margin-bottom:0px">'
+			. '<!-- wp:comment-date {"fontSize":"small"} /--><!-- wp:comment-edit-link {"fontSize":"small"} /-->'
+			. '</div><!-- /wp:group -->'
+			. '<!-- wp:comment-content /--><!-- wp:comment-reply-link {"fontSize":"small"} /-->'
+			. '</div><!-- /wp:group -->'
+			. '</div><!-- /wp:group -->'
+			. '<!-- /wp:comment-template -->'
+			. '<!-- wp:comments-pagination --><!-- wp:comments-pagination-previous /--><!-- wp:comments-pagination-numbers /--><!-- wp:comments-pagination-next /--><!-- /wp:comments-pagination -->'
+			. '<!-- wp:post-comments-form /-->'
+			. '</div><!-- /wp:comments -->';
+		$context = array(
+			'postId'   => get_the_ID(),
+			'postType' => get_post_type(),
+		);
+		foreach ( parse_blocks( $markup ) as $block ) {
+			echo ( new WP_Block( $block, $context ) )->render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup.
+		}
 	}
 }

@@ -139,7 +139,7 @@ function wbcom_essential_activity_feed_card( array $item, array $query ) {
 	);
 	$type        = (string) ( $item['type'] ?? '' );
 	$id          = absint( $item['id'] ?? 0 );
-	$avatar      = html_entity_decode( (string) ( $item['user_avatar']['full'] ?? ( $item['user_avatar']['thumb'] ?? '' ) ) );
+	$avatar      = html_entity_decode( (string) ( $item['user_avatar']['full'] ?? ( $item['user_avatar']['thumb'] ?? '' ) ) ); // decode-ok: BuddyPress REST returns &amp; in the URL; printed only through esc_url().
 	$title       = trim( (string) ( $item['title'] ?? '' ) );
 	$content     = (string) ( $item['content']['rendered'] ?? '' );
 	$comments    = is_array( $item['comments'] ?? null ) ? $item['comments'] : array();

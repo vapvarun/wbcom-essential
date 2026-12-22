@@ -48,7 +48,10 @@
 }
 
 @media (prefers-color-scheme: dark) {
-	.wbe-page {
+	/* The admin canvas around the panel takes the same tokens. */
+	.wbe-page,
+	body:has(.wbe-page) #wpcontent,
+	body:has(.wbe-page) #wpfooter {
 		--wbe-accent: #6ba7dd;
 		--wbe-accent-hover: #8dbde8;
 		--wbe-on-accent: #16191c;
@@ -70,8 +73,8 @@
 
 	body:has(.wbe-page) #wpcontent,
 	body:has(.wbe-page) #wpfooter {
-		background: #16191c;
-		color: #9ba3ab;
+		background: var(--wbe-canvas);
+		color: var(--wbe-text-muted);
 	}
 }
 

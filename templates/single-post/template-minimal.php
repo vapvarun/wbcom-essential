@@ -94,7 +94,7 @@ $wbcom_partials = WBCOM_ESSENTIAL_PATH . 'templates/single-post/partials/';
 
 				<?php
 				if ( comments_open() || get_comments_number() ) {
-					comments_template();
+					wbcom_essential_comments();
 				}
 				?>
 			</main>

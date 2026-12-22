@@ -189,7 +189,7 @@ $wbcom_has_toc = ! empty( $wbcom_heading_check[0] );
 
 					<?php
 					if ( comments_open() || get_comments_number() ) {
-						comments_template();
+						wbcom_essential_comments();
 					}
 					?>
 				</main>

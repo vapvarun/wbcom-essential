@@ -9,7 +9,7 @@ Requires PHP: 8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Part of Reign, BuddyX and BuddyX Pro: 43 Elementor widgets and 35 Gutenberg blocks for pages, BuddyPress, WooCommerce and EDD.
+Part of Reign, BuddyX and BuddyX Pro: 43 Elementor widgets and 38 Gutenberg blocks for pages, BuddyPress, WooCommerce and EDD.
 
 == Description ==
 
@@ -23,7 +23,7 @@ WBcom Essential extends both Elementor and Gutenberg with widgets and blocks des
 * 11 BuddyPress widgets (member grids, group carousels, activity feeds)
 * 5 WooCommerce widgets (product displays, reviews, banners)
 
-**35 Gutenberg Blocks**
+**38 Gutenberg Blocks**
 
 * 7 Marketing blocks (Hero Section, CTA Section, Pricing Table, Testimonial Carousel, Feature Grid, Promo Banner, Countdown Timer)
 * 5 Content blocks (FAQ Accordion, Tabs, Login Form, Portfolio Grid, Timeline)
@@ -35,7 +35,7 @@ WBcom Essential extends both Elementor and Gutenberg with widgets and blocks des
 
 = Key Features =
 
-* **Shared Infrastructure** - All 35 blocks inherit from the same components for consistent UX
+* **Shared Infrastructure** - All 38 blocks inherit from the same components for consistent UX
 * **Responsive 3-Breakpoint** - Desktop/Tablet/Mobile controls on every block
 * **Theme Colors** - Blocks read your theme's `--wbcom-*` CSS custom properties, with built-in fallbacks
 * **Accessibility** - ARIA attributes, keyboard navigation, prefers-reduced-motion
@@ -45,13 +45,14 @@ WBcom Essential extends both Elementor and Gutenberg with widgets and blocks des
 
 = Block Categories =
 
-All 35 blocks are organized into 7 categories:
+All 38 blocks are organized into 8 categories:
 
 * Essential - Marketing (7 blocks)
 * Essential - Content (5 blocks)
 * Essential - Blog (3 blocks)
 * Essential - Design (4 blocks)
-* Essential - BuddyPress (5 blocks, need BuddyPress or BuddyBoss Platform)
+* Essential - BuddyPress (7 blocks, need BuddyPress or BuddyBoss Platform)
+* Essential - Forums (1 block, needs bbPress)
 * Essential - WooCommerce (3 blocks, need WooCommerce)
 * Essential - EDD (8 blocks, need Easy Digital Downloads)
 
@@ -131,7 +132,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Improve  - Blog Index cards load every author in one query instead of one per card.
 * Improve  - Blocks no longer show two panels called Advanced: the block's own panel is now Visibility, or Spacing, Border & Visibility, and Advanced is the WordPress panel (HTML anchor, CSS classes).
 * Improve  - Elementor Profile Completion widget lists one row per profile field group, and shares its progress count with the new block.
-* Fix      - Blog Index layouts and single post templates keep the theme's header, menu and footer on block themes such as Twenty Twenty-Five.
+* Fix      - Blog Index layouts and single post templates keep the theme's header, menu, footer and comments styling on block themes such as Twenty Twenty-Five.
 * Fix      - Community Header Bar: Sign in brings the visitor back to the page they were on (profiles, groups, forums, archives, search), not the home page.
 * Fix      - The list-pages ability now returns the last-modified time of new drafts.
 * Fix      - Carousels and sliders (blocks and Elementor widgets) no longer stop after one move when the visitor's device asks for reduced motion; autoplay stays off and slides change instantly.

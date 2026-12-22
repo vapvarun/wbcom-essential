@@ -354,7 +354,7 @@ function wbcom_essential_edd_capture_cancel_reason( $sub_id ) {
 
 	// Email the site admin.
 	$to   = get_option( 'admin_email' );
-	$site = wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES );
+	$site = wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES ); // decode-ok: plain-text email subject, as core's own notification emails do.
 	/* translators: %s: Site name. */
 	$subject = sprintf( __( '[%s] Subscription cancellation feedback', 'wbcom-essential' ), $site );
 

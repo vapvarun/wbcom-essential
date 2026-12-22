@@ -112,7 +112,7 @@ $wbcom_has_sidebar = '' !== $wbcom_sidebar;
 
 					<?php
 					if ( comments_open() || get_comments_number() ) {
-						comments_template();
+						wbcom_essential_comments();
 					}
 					?>
 				</main>

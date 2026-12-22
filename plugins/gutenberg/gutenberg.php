@@ -332,7 +332,7 @@ function wbe_get_forums() {
 		array_map(
 			static fn( $id ) => array(
 				'id'    => $id,
-				'title' => html_entity_decode( get_the_title( $id ), ENT_QUOTES ),
+				'title' => html_entity_decode( get_the_title( $id ), ENT_QUOTES ), // decode-ok: REST JSON for the editor's page picker; React escapes it on display.
 			),
 			$ids
 		)
