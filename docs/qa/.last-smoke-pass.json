@@ -1,61 +1,45 @@
 {
-  "release_version": "4.7.5",
-  "walked_commit": "9d1e0e6d",
-  "walked_at": "2026-12-15",
-  "walker": "Reign QA session (independent of the developer): every 4.7.5 card walked on the bench (Elementor on and off, light and dark, 390px and 1440px) and on a fresh WordPress 7.2 / PHP 8.5 lab with WP_DEBUG; all 4.7.5 cards Done (2026-12-15)",
+  "release_version": "4.8.0",
+  "walked_commit": "f86dc9e4",
+  "walked_at": "2026-12-22",
+  "walker": "Reign QA session (eleanor, independent of the developer): every runbook journey plus the 4.8.0 surfaces, walked on the reign-next-qa Docker lanes (WordPress 7.2, PHP 8.5, WP_DEBUG on) as guest, named members and admin, light and dark, 1440 and 390; full walk at fc7737b2, then C.blocks-insert, C.theme-fit and the single templates re-walked at f86dc9e4 (402053e1 and f86dc9e4 change only Category Grid tile CSS, the single-post pill CSS and AI availability data)",
   "runbook": "docs/qa/AGENT_SMOKE_RUNBOOK.md",
-  "records": "docs/qa/walks/",
+  "records": [],
   "journeys": {
-    "C.blocks-insert": {
-      "pass": 5,
-      "fail": 0,
-      "untested": 0
-    },
-    "C.bp-directories": {
-      "pass": 5,
-      "fail": 0,
-      "untested": 0
-    },
-    "C.edd-account": {
-      "pass": 5,
-      "fail": 0,
-      "untested": 0
-    },
-    "C.login": {
-      "pass": 3,
-      "fail": 0,
-      "untested": 0
-    },
-    "C.theme-fit": {
-      "pass": 4,
-      "fail": 0,
-      "untested": 0
-    },
-    "C.ticker": {
-      "pass": 5,
-      "fail": 0,
-      "untested": 0
-    },
-    "E.defaults": {
-      "pass": 5,
-      "fail": 0,
-      "untested": 0
-    },
-    "R.release": {
-      "pass": 3,
-      "fail": 0,
-      "untested": 0
-    }
+    "C.blocks-insert": {"pass": 5, "fail": 0, "untested": 0},
+    "C.theme-fit": {"pass": 4, "fail": 0, "untested": 0},
+    "C.ticker": {"pass": 5, "fail": 0, "untested": 0},
+    "E.defaults": {"pass": 5, "fail": 0, "untested": 0},
+    "C.bp-directories": {"pass": 5, "fail": 0, "untested": 0},
+    "C.edd-account": {"pass": 5, "fail": 0, "untested": 0},
+    "C.login": {"pass": 3, "fail": 0, "untested": 0},
+    "R.release": {"pass": 2, "fail": 0, "untested": 1},
+    "X.4-8-0-surfaces": {"pass": 6, "fail": 0, "untested": 0}
   },
-  "totals": {
-    "pass": 35,
-    "fail": 0,
-    "untested": 0
-  },
+  "totals": {"pass": 40, "fail": 0, "untested": 1},
   "failures": [],
-  "fixed_before_tag": [],
+  "fixed_before_tag": [
+    "10629992759 Category Grid placeholder tiles: name and count full white on hsl(hue,55%,30%), lowest 4.75:1 on every hue (402053e1, f86dc9e4)",
+    "10629992843 Single Modern and Magazine category pill uses the theme's button pair: Reign 4.51 light / 9.38 dark, BuddyX and BuddyX Pro 5.46, TT5 5.21 (402053e1)",
+    "10629924323 AI abilities gating (fc7737b2)",
+    "10629803251 TT5 templates core Comments block (aa107337)",
+    "10629822691 Sign-in redirect",
+    "10629833082 list-pages modified date"
+  ],
   "notes": [
-    "Card-level walk of the 4.7.5 changes (carousel focus and arrows, ticker clones, FAQ chevron, Category Grid text tiles and long names, blog index sidebar hooks and Magazine gap, dark-mode carousel dots, Elementor widget fixes, i18n). The journey counts above are carried over from the last full journey walk and were not re-run for 4.7.5.",
-    "fr_FR and nl_NL ship with 49 untranslated strings: owner accepted this for 4.7.5 (\"ship now, translations in a later update\"); Cursor translates in the next update."
+    "Lanes used: bp :8960 (Reign 8.2.0, BuddyPress 14.5.2, bbPress, Elementor on for the smoke), dk :8962 (WooCommerce, Dokan, Elementor), bl :8963 (EDD 3 for C.edd-account; Astra, GeneratePress, BuddyX, TT5 installed). Essential mounted from the 4.8.0 working copy at fc7737b2 (copied into dk). All QA data and plugins added for the smoke were removed afterwards.",
+    "Re-walk at f86dc9e4: C.blocks-insert on bp and bl (36 blocks inserted, saved, reloaded, 0 invalid, 0 editor errors; front bp 24 and bl 18 blocks, no overflow at 1440 and 390; bl shows 5 fewer because EDD was removed after the first walk). C.theme-fit dark scan: 0 AA failures, no white panels on bp and bl at 1440 and 390. The light-mode scanner flags white Category Grid text on rgb(248,249,250) because the tile colour sits on a sibling layer; the tiles measured directly give 5.43-11.33 for both name and count. dk (WooCommerce blocks) carried over from fc7737b2: no WooCommerce block file changed since.",
+    "Category Grid at f86dc9e4 on Reign, BuddyX, BuddyX Pro and TT5, light and dark, 1440 and 390: name and count 5.43-11.33:1; lowest over all 360 hues 4.75; an owner-set countColor (#fde68a) still wins.",
+    "edd-checkout-recommendations needs the Recommended Products add-on for AI since 402053e1: with EDD() present and the add-on missing it reports available=false while the other 7 EDD blocks report true.",
+    "C.blocks-insert: 36 blocks in the inserter on 3 lanes (community-bar and edd-checkout-enhanced hidden by design); save and reload 0 invalid, 0 editor errors; front renders where data exists (bp 24, dk 21, bl 23), no overflow at 390; duplicate and no-id Hero keep their own colours; xprofile-groups REST 403 subscriber, 401 guest.",
+    "C.theme-fit: Reign dark 0 AA failures and no white panels at 1440 and 390 on 3 lanes; TT5 matches Reign for 24 blocks; owner CTA colours exact in light and dark; product placeholder dark opacity .15 on surface-alt.",
+    "C.ticker: 390 image rows show image only, no-image row shows category and title; page spacing identical with and without the ticker; 40px padding keeps the bar inside; Woo testimonial widgets 1/2/3 per row at 390/820/1024+.",
+    "E.defaults: visitor page prints no placeholder images, no 'Menu Item #', no lorem; Smart Menu prints nothing without a menu that has items; every empty widget shows guidance in the Elementor editor; subscriber gets 403 on the editor.",
+    "C.bp-directories (page with members-grid, members-carousel, groups-grid): guest 7 members, rows 4+3 at 1440 and 2+2+2+1 at 390, equal card heights, avatars and last active; hidden group Studio Board never listed; noah.kim sees Join Group on public groups, Request Membership on private Kiln Crew, Joined on his group; emma.larsen clicks Request Membership, gets Request Sent, still after reload and groups_check_for_membership_request true. Header bar widget as noah.kim: avatar, inbox and notification links go to /members/noah-kim/..., no bp_core_get_user_domain deprecation in debug.log (Messages turned on for the check and off again).",
+    "C.edd-account (customers Clara Webb and Tom Reyes, one completed order each): Clara's Order History shows only her order, light and dark, 1440 and 390, View Receipt 5.37-5.52:1, 0 JS errors; Tom's /wbcom/v1/edd-account/purchases returns only his order, also with user_id/customer/user parameters pointing at Clara; guest 401; Order Success with Clara's payment_key shows nothing to Tom or a guest, and order/id guessing shows nothing; Clara on her own key sees her order.",
+    "C.login: block form signs lena.ortiz in and lands on the block redirect (/groups/); wrong password shows WordPress's message on wp-login.php; Elementor AJAX form gives the same message for an unknown user and a wrong password; attempt 5 locks out with 'Too many login attempts. Try again in 15 minutes.', and the right password is refused while locked. Lockout transient cleared afterwards.",
+    "R.release: fresh make-pot 2707 strings, shipped POT 2707, 0 missing; all 10 locales 2707/2707 in .po and .mo; 470 JSON files. Zip untested: built by bin/build-release.sh, whose gate [50] checks the zip contents and PHP lint.",
+    "X.4-8-0-surfaces: blog index (grid, list, newspaper, magazine) and single (classic, minimal, modern, magazine) on BuddyX, one header and footer, one body, Essential classes present; Magazine blog and Modern single on BuddyX and Reign, light and dark, 1440 and 390: no overflow, 0 JS errors, AA clean, the hero pill included after 402053e1. TT5 templates, Essential panel, and Forums, Community Bar and Profile Completion blocks walked today at aa107337 (cards 10629803251, 10629694169) and in front-all above; fc7737b2 changed only abilities. AI abilities card 10629924323 passed at fc7737b2.",
+    "Lane data artifact, not a defect: dk product 'Stoneware breakfast bowl' uses the WooCommerce placeholder attachment as its real featured image, so the block treats it as a real image."
   ]
 }
