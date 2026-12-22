@@ -181,6 +181,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",
@@ -202,5 +203,9 @@
 	"wbeLegacyColors": {
 		"textColor": ["--wbe-tr-text-color", "#1e1e2e"],
 		"rotatingColor": ["--wbe-tr-rotating-color", "#667eea", "keep"]
+	},
+	"wbeElements": {
+		"text": { "selector": ".wbe-text-rotator__sentence" },
+		"heading": { "selector": ".wbe-text-rotator__rotating" }
 	}
 }

@@ -48,7 +48,7 @@ Post Carousel and Product Grid add native lazy loading to their images, so image
 
 ## Reduced motion
 
-The shared base stylesheet includes a `prefers-reduced-motion` rule for all Wbcom Essential blocks. Visitors who ask their device to reduce motion see animations and transitions cut to almost nothing.
+The shared base stylesheet includes a `prefers-reduced-motion` rule for all Wbcom Essential blocks. Visitors who ask their device to reduce motion see animations and transitions cut to almost nothing. Carousels and sliders, in blocks and Elementor widgets alike, also stop playing on their own and change slides at once when a visitor uses the arrows or dots.
 
 ## Caching
 

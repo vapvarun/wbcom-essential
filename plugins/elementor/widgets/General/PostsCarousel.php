@@ -787,7 +787,7 @@ class PostsCarousel extends Widget_Base {
 									items : ' . $wbcom_carousel_item . ',
 									navigation: ' . $wbcom_carousel_navigation . ',
 									pagination: ' . $wbcom_carousel_pagination . ',
-									autoPlay:	' . $wbcom_carousel_autoplay . ',
+									autoPlay: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : ' . $wbcom_carousel_autoplay . ',
 									navigationText : ["<i class=\'fa fa-arrow-left\'></i>","<i class=\'fa fa-arrow-right\'></i>"],
 								});
 							});
@@ -801,7 +801,7 @@ class PostsCarousel extends Widget_Base {
 									items : ' . $wbcom_carousel_item . ',
 									navigation: ' . $wbcom_carousel_navigation . ',
 									pagination: ' . $wbcom_carousel_pagination . ',
-									autoPlay:	' . $wbcom_carousel_autoplay . '
+									autoPlay: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : ' . $wbcom_carousel_autoplay . '
 								});
 							});
 						</script>';

@@ -14,11 +14,9 @@ Use this checklist to confirm Wbcom Essential works on your site. Each step ends
 2. Find **Wbcom Essential**.
 3. Click **Activate** if it is not active.
 
-The plugin adds a **Wbcom Designs > Essential** page to the admin menu. The **Overview** tab shows how many blocks and widgets are available. The **Settings** tab holds your blog layout and post layout choices. See [Blog page and post layouts](../features/blog-and-post-templates.md). The **Wbcom Designs** menu also has a **Dashboard** page. It lists the Wbcom plugins on your site, each with a link to its settings.
+The plugin adds a **Wbcom Designs > Essential** page to the admin menu. Its **Home** screen lists what Essential is doing on your site: your theme, the blog page and post layouts, how many blocks are on, and which supported plugins are active. A menu on the left opens the other screens. See [Manage blocks, widgets and settings](../features/essential-panel.md).
 
-![The Overview tab of Wbcom Designs > Essential, showing the block and widget counts and the requirements](../images/essential-overview-tab.webp)
-
-![The Wbcom Designs Dashboard page, which lists the Wbcom plugins installed on the site](../images/wbcom-designs-dashboard.webp)
+![The Home screen of Wbcom Designs > Essential](../images/essential-panel-home.webp)
 
 ### Find the blocks
 

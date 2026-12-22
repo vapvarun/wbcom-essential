@@ -2,7 +2,7 @@
 
 The plugin registers **no custom capabilities**. Every gate uses a WordPress or WooCommerce
 capability, or "logged in". Derived from `current_user_can` and REST `permission_callback`
-calls (stub packs, vendor and build excluded), 2026-11-19 at 4.7.3.
+calls (stub packs, vendor and build excluded), refreshed 2026-12-22 at 4.8.0.
 
 Legend: **R** = read, **U** = update, **-** = no access, **(own)** = own data only.
 
@@ -12,15 +12,20 @@ Legend: **R** = read, **U** = update, **-** = no access, **(own)** = own data on
 |---|---|---|---|---|---|
 | Wbcom Designs > Essential (widget showcase, settings) | R/U | - | - | - | - |
 | Shared Wbcom dashboard, licence and plugin cards | R/U (install/activate/update plugins caps for those actions) | - | - | - | - |
+| Essential panel (Wbcom Designs > Essential): block and widget switches, Blog page, Single posts, Integrations, Tools | R/U | - | - | - | - |
+| Tools: export, import and reset settings (`admin-post.php?action=wbcom_essential_export` / `_import` / `_reset`) | U (`manage_options`, nonce) | - | - | - | - |
 | Elementor out-of-date notice dismiss (AJAX `wbcom_essential_dismiss_elementor_notice`) | U | - | - | - | - |
-| Block editor: all 35 blocks | R/U | R/U | R/U (own posts; `edit_posts`) | - | - |
+| Block editor: all 38 blocks | R/U | R/U | R/U (own posts; `edit_posts`) | - | - |
 | Elementor: all 43 widgets | per Elementor's own role manager | | | | |
 
 ## REST
 
 | Route | Admin | Editor / Author | Subscriber / Customer | Visitor | Notes |
 |---|---|---|---|---|---|
-| `GET /wbcom-essential/v1/xprofile-groups` | R | R | - | - | `edit_posts`; feeds block editor controls |
+| `GET /wbcom-essential/v1/xprofile-groups` | R | R | - | - | `edit_posts`; feeds the Profile completion block picker |
+| `GET /wbcom-essential/v1/forums` | R | R | - | - | `edit_posts`; feeds the Forums block forum picker |
+| `POST /wbcom-essential/v1/ai-draft` | U | U | - | - | `edit_posts`; Write with AI on Hero, CTA, FAQ accordion, Pricing table; 503 `ai_unavailable` unless WordPress 7.0 AI client has a text provider |
+| `GET /wbcom-essential/v1/activity-feed` | R | R | R | R | Public; BuddyPress checks visibility per item |
 | `GET /wbcom/v1/products`, `/wbcom/v1/product-categories` | R | R | R | R | Public catalog of published EDD downloads; filter `wbcom_essential_product_catalog_public_permission` can close it |
 | `/wbcom/v1/edd-account/(?P<tab>)` | R (own) | R (own) | R (own) | - | Logged in; returns the current user's EDD account tab |
 | `/wbcom/v1/edd-account/states/(?P<country>)` | R | R | R | - | Logged in; state list for the address form |
@@ -34,3 +39,14 @@ Legend: **R** = read, **U** = update, **-** = no access, **(own)** = own data on
 | BuddyPress blocks and widgets (members, groups, activity, forums) | what BuddyPress shows a visitor | what BuddyPress shows that member | Read through BuddyPress's own APIs; hidden groups never listed |
 | EDD blocks (account, checkout, order success) | checkout only | own orders, licences, subscriptions | Order Success shows details only for an order the visitor may see |
 | "Show in account" flag on an EDD discount (Downloads > Discounts edit screen) | - | `manage_shop_discounts` | EDD shop managers only; saved with a nonce |
+
+## WordPress abilities (WordPress 6.9+, `includes/abilities.php`)
+
+| Ability | Needs | Writes | Notes |
+|---|---|---|---|
+| `wbcom-essential/list-components`, `get-component` | `edit_posts` | no | Reads `includes/ai/component-index.json` |
+| `wbcom-essential/site-counts` | `edit_posts` | no | Counts of site content |
+| `wbcom-essential/list-pages` | `edit_pages` | no | Only pages the user can edit (`perm=editable`) |
+| `wbcom-essential/get-page-blocks` | `edit_post` on that post | no | Blocks of one post |
+| `wbcom-essential/compose-page` | `edit_pages` | new draft page only | Sections may copy a registered block pattern |
+| `wbcom-essential/update-block` | `edit_post` on that post | one dynamic block's attributes | Revision saved first; 409 `post_locked` while another user edits |

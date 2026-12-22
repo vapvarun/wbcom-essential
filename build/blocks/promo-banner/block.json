@@ -47,6 +47,10 @@
       "type": "string",
       "default": "#"
     },
+    "buttonNewTab": {
+      "type": "boolean",
+      "default": false
+    },
     "backgroundImage": {
       "type": "object",
       "default": {}
@@ -188,6 +192,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",
@@ -198,5 +203,17 @@
   },
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
-  "style": "file:./style-index.css"
+  "style": "file:./style-index.css",
+  "wbeElements": {
+    "heading": {
+      "selector": ".wbe-promo-banner__heading"
+    },
+    "text": {
+      "selector": ".wbe-promo-banner__description"
+    },
+    "button": {
+      "selector": ".wbe-promo-banner__btn",
+      "hover": true
+    }
+  }
 }

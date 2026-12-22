@@ -20,18 +20,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Wbcom_Blog_Index_Settings {
 
 	/**
-	 * Layout choices.
+	 * Post details shown on cards until the owner saves the setting.
 	 *
-	 * @var array
+	 * @var string[]
 	 */
-	private $layout_choices = array();
-
-	/**
-	 * Display type labels for the section configurator.
-	 *
-	 * @var array
-	 */
-	private $display_types = array();
+	const POST_META_DEFAULT = array( 'category', 'author', 'date' );
 
 	/**
 	 * Default sections per layout.
@@ -49,41 +42,50 @@ class Wbcom_Blog_Index_Settings {
 	}
 
 	/**
-	 * Lazy-load layout choices to avoid early textdomain calls.
+	 * Blog layouts, in display order. The empty key keeps the theme's own blog.
 	 *
-	 * @return array
+	 * @return array<string,array{label:string,desc:string}> Slug => label and short description.
 	 */
-	public function get_layout_choices() {
-		if ( empty( $this->layout_choices ) ) {
-			$this->layout_choices = array(
-				''          => __( 'None (Use Theme Default)', 'wbcom-essential' ),
-				'grid'      => __( 'Grid (Card Layout)', 'wbcom-essential' ),
-				'list'      => __( 'List (Horizontal Cards)', 'wbcom-essential' ),
-				'magazine'  => __( 'Magazine (Multi-Section)', 'wbcom-essential' ),
-				'newspaper' => __( 'Newspaper (Breaking News)', 'wbcom-essential' ),
-			);
-		}
-		return $this->layout_choices;
+	public static function layout_choices() {
+		return array(
+			''          => array(
+				'label' => __( 'Theme default', 'wbcom-essential' ),
+				'desc'  => __( 'Your theme decides', 'wbcom-essential' ),
+			),
+			'grid'      => array(
+				'label' => __( 'Grid', 'wbcom-essential' ),
+				'desc'  => __( 'Cards in columns', 'wbcom-essential' ),
+			),
+			'list'      => array(
+				'label' => __( 'List', 'wbcom-essential' ),
+				'desc'  => __( 'Horizontal cards', 'wbcom-essential' ),
+			),
+			'magazine'  => array(
+				'label' => __( 'Magazine', 'wbcom-essential' ),
+				'desc'  => __( 'Category sections', 'wbcom-essential' ),
+			),
+			'newspaper' => array(
+				'label' => __( 'Newspaper', 'wbcom-essential' ),
+				'desc'  => __( 'Ticker, slider and sections', 'wbcom-essential' ),
+			),
+		);
 	}
 
 	/**
-	 * Lazy-load display types.
+	 * Section display styles.
 	 *
 	 * @return array
 	 */
-	public function get_display_types() {
-		if ( empty( $this->display_types ) ) {
-			$this->display_types = array(
-				'posts_type1' => __( 'Hero + Sidebar', 'wbcom-essential' ),
-				'posts_type2' => __( 'Featured + List', 'wbcom-essential' ),
-				'posts_type3' => __( 'Grid (Columns)', 'wbcom-essential' ),
-				'posts_type4' => __( 'Side by Side', 'wbcom-essential' ),
-				'posts_type5' => __( 'Hero + Text Sidebar', 'wbcom-essential' ),
-				'posts_type6' => __( 'Magazine (1+3+Rest)', 'wbcom-essential' ),
-				'posts_type7' => __( 'Two Featured + List', 'wbcom-essential' ),
-			);
-		}
-		return $this->display_types;
+	public static function get_display_types() {
+		return array(
+			'posts_type1' => __( 'Hero + Sidebar', 'wbcom-essential' ),
+			'posts_type2' => __( 'Featured + List', 'wbcom-essential' ),
+			'posts_type3' => __( 'Grid (Columns)', 'wbcom-essential' ),
+			'posts_type4' => __( 'Side by Side', 'wbcom-essential' ),
+			'posts_type5' => __( 'Hero + Text Sidebar', 'wbcom-essential' ),
+			'posts_type6' => __( 'Magazine (1+3+Rest)', 'wbcom-essential' ),
+			'posts_type7' => __( 'Two Featured + List', 'wbcom-essential' ),
+		);
 	}
 
 	/**
@@ -156,7 +158,7 @@ class Wbcom_Blog_Index_Settings {
 	 */
 	public function register_settings() {
 		register_setting(
-			'wbcom_essential_settings',
+			'wbcom_essential_blog',
 			'wbcom_essential_blog_index_layout',
 			array(
 				'type'              => 'string',
@@ -166,7 +168,7 @@ class Wbcom_Blog_Index_Settings {
 		);
 
 		register_setting(
-			'wbcom_essential_settings',
+			'wbcom_essential_blog',
 			'wbcom_essential_blog_posts_per_page',
 			array(
 				'type'              => 'integer',
@@ -176,7 +178,7 @@ class Wbcom_Blog_Index_Settings {
 		);
 
 		register_setting(
-			'wbcom_essential_settings',
+			'wbcom_essential_blog',
 			'wbcom_essential_blog_show_ticker',
 			array(
 				'type'              => 'boolean',
@@ -186,7 +188,7 @@ class Wbcom_Blog_Index_Settings {
 		);
 
 		register_setting(
-			'wbcom_essential_settings',
+			'wbcom_essential_blog',
 			'wbcom_essential_blog_show_category_nav',
 			array(
 				'type'              => 'boolean',
@@ -196,7 +198,7 @@ class Wbcom_Blog_Index_Settings {
 		);
 
 		register_setting(
-			'wbcom_essential_settings',
+			'wbcom_essential_blog',
 			'wbcom_essential_blog_show_slider',
 			array(
 				'type'              => 'boolean',
@@ -206,7 +208,7 @@ class Wbcom_Blog_Index_Settings {
 		);
 
 		register_setting(
-			'wbcom_essential_settings',
+			'wbcom_essential_blog',
 			'wbcom_essential_blog_sections',
 			array(
 				'type'              => 'array',
@@ -215,113 +217,157 @@ class Wbcom_Blog_Index_Settings {
 			)
 		);
 
-		add_settings_section(
-			'wbcom_essential_blog_index_section',
-			__( 'Blog Index', 'wbcom-essential' ),
-			array( $this, 'render_section_description' ),
-			'wbcom-essential'
-		);
-
-		add_settings_field(
-			'wbcom_essential_blog_index_layout',
-			__( 'Blog Layout', 'wbcom-essential' ),
-			array( $this, 'render_layout_field' ),
-			'wbcom-essential',
-			'wbcom_essential_blog_index_section'
-		);
-
-		add_settings_field(
-			'wbcom_essential_blog_posts_per_page',
-			__( 'Posts Per Page', 'wbcom-essential' ),
-			array( $this, 'render_posts_per_page_field' ),
-			'wbcom-essential',
-			'wbcom_essential_blog_index_section'
-		);
-
-		add_settings_field(
-			'wbcom_essential_blog_layout_options',
-			__( 'Layout Options', 'wbcom-essential' ),
-			array( $this, 'render_layout_options_field' ),
-			'wbcom-essential',
-			'wbcom_essential_blog_index_section'
-		);
-
-		add_settings_field(
-			'wbcom_essential_blog_sections',
-			__( 'Content Sections', 'wbcom-essential' ),
-			array( $this, 'render_sections_field' ),
-			'wbcom-essential',
-			'wbcom_essential_blog_index_section'
+		register_setting(
+			'wbcom_essential_blog',
+			'wbcom_essential_blog_post_meta',
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( $this, 'sanitize_post_meta' ),
+				'default'           => self::POST_META_DEFAULT,
+			)
 		);
 	}
 
 	/**
-	 * Render section description.
+	 * Post details a card can show, in display order.
+	 *
+	 * @return array<string,string> Key => label.
 	 */
-	public function render_section_description() {
-		echo '<p>' . esc_html__( 'Choose a layout for your blog index and archive pages. Magazine and Newspaper layouts combine multiple blocks into configurable sections.', 'wbcom-essential' ) . '</p>';
+	public static function post_meta_choices() {
+		return array(
+			'category' => __( 'Category', 'wbcom-essential' ),
+			'author'   => __( 'Author', 'wbcom-essential' ),
+			'date'     => __( 'Date', 'wbcom-essential' ),
+			'comments' => __( 'Comments', 'wbcom-essential' ),
+			'reading'  => __( 'Reading time', 'wbcom-essential' ),
+		);
 	}
 
 	/**
-	 * Render the layout dropdown field.
+	 * Keeps only known post detail keys, in display order. An empty list (all unchecked) is kept.
+	 *
+	 * @param mixed $value Submitted value.
+	 * @return string[]
 	 */
-	public function render_layout_field() {
+	public function sanitize_post_meta( $value ) {
+		$value = is_array( $value ) ? array_map( 'sanitize_key', $value ) : array();
+		return array_values( array_intersect( array_keys( self::post_meta_choices() ), $value ) );
+	}
+
+	/**
+	 * Open a settings card. Cards tagged with layouts show only while one of those layouts is picked.
+	 *
+	 * @param string   $id      Card slug, used for the heading id.
+	 * @param string   $title   Card title.
+	 * @param string   $desc    Short description, or empty.
+	 * @param string[] $layouts Layouts the card belongs to; empty for every layout.
+	 * @param string   $docs    Docs URL, or empty.
+	 */
+	private static function card_open( $id, $title, $desc = '', $layouts = array(), $docs = '' ) {
 		$current = get_option( 'wbcom_essential_blog_index_layout', '' );
-		echo '<select name="wbcom_essential_blog_index_layout" id="wbcom_essential_blog_index_layout">';
-		foreach ( $this->get_layout_choices() as $value => $label ) {
-			echo '<option value="' . esc_attr( $value ) . '"' . selected( $current, $value, false ) . '>' . esc_html( $label ) . '</option>';
+		$hidden  = $layouts && ! in_array( $current, $layouts, true );
+		$id      = 'wbe-card-' . $id;
+		printf(
+			'<section class="wbe-card" aria-labelledby="%s"%s%s>',
+			esc_attr( $id ),
+			$layouts ? ' data-wbe-layouts="' . esc_attr( implode( ' ', $layouts ) ) . '"' : '',
+			$hidden ? ' hidden' : ''
+		);
+		echo '<div class="wbe-card__head"><div><h2 class="wbe-card__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h2>';
+		if ( $desc ) {
+			echo '<p class="wbe-card__desc">' . esc_html( $desc ) . '</p>';
 		}
-		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'Applies to the main blog page and category/tag archives.', 'wbcom-essential' ) . '</p>';
+		echo '</div>';
+		if ( $docs ) {
+			echo '<a class="wbe-btn wbe-btn--outline wbe-btn--sm" href="' . esc_url( $docs ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Docs', 'wbcom-essential' ) . '</a>';
+		}
+		echo '</div><div class="wbe-card__body">';
 	}
 
 	/**
-	 * Render the posts per page field.
+	 * Render the Blog page cards on Wbcom Designs > Essential > Blog page.
 	 */
-	public function render_posts_per_page_field() {
-		$current = get_option( 'wbcom_essential_blog_posts_per_page', 0 );
-		echo '<input type="number" name="wbcom_essential_blog_posts_per_page" id="wbcom_essential_blog_posts_per_page" value="' . esc_attr( $current ) . '" min="0" max="50" step="1" class="small-text" />';
-		echo '<p class="description">' . esc_html__( 'Set to 0 to use the WordPress default. Only applies to Grid and List layouts.', 'wbcom-essential' ) . '</p>';
+	public static function render_cards() {
+		$layout = get_option( 'wbcom_essential_blog_index_layout', '' );
+		$all    = array( 'grid', 'list', 'magazine', 'newspaper' );
+
+		self::card_open(
+			'layout',
+			__( 'Blog layout', 'wbcom-essential' ),
+			__( "The blog page and category, tag, author and date archives. Your theme's sidebar stays.", 'wbcom-essential' ),
+			array(),
+			'https://docs.wbcomdesigns.com/wordpress-family/wbcom-essential/features/blog-and-post-templates/'
+		);
+		\WBCOM_ESSENTIAL\Wbcom_Essential_Widget_Showcase::layout_tiles( 'wbcom_essential_blog_index_layout', self::layout_choices(), $layout, 'wbe-card-layout', 'blog' );
+		echo '<p class="wbe-note" data-wbe-layouts=""' . ( '' === $layout ? '' : ' hidden' ) . '>' . esc_html__( 'Your theme shows the blog now. Pick a layout to style it with Essential.', 'wbcom-essential' ) . '</p>';
+		echo '</div></section>';
+
+		self::card_open( 'details', __( 'Post details on cards', 'wbcom-essential' ), __( 'Same details, same order, on every card. Comments show only on posts that have comments or are open for them.', 'wbcom-essential' ), $all );
+		$current = Wbcom_Blog_Index_Templates::post_meta_items();
+		echo '<fieldset class="wbe-checks"><legend class="screen-reader-text">' . esc_html__( 'Post details on cards', 'wbcom-essential' ) . '</legend>';
+		// Hidden empty value so unchecking every box saves an empty list instead of keeping the old one.
+		echo '<input type="hidden" name="wbcom_essential_blog_post_meta[]" value="" />';
+		foreach ( self::post_meta_choices() as $key => $label ) {
+			echo '<label><input type="checkbox" name="wbcom_essential_blog_post_meta[]" value="' . esc_attr( $key ) . '" ' . checked( in_array( $key, $current, true ), true, false ) . ' /> ' . esc_html( $label ) . '</label>';
+		}
+		echo '</fieldset></div></section>';
+
+		self::card_open( 'per-page', __( 'Posts per page', 'wbcom-essential' ), '', array( 'grid', 'list' ) );
+		printf(
+			'<label class="wbe-field"><span class="screen-reader-text">%s</span><input type="number" name="wbcom_essential_blog_posts_per_page" id="wbcom_essential_blog_posts_per_page" value="%s" min="0" max="50" step="1" class="small-text" /></label><p class="wbe-help">%s</p>',
+			esc_html__( 'Posts per page', 'wbcom-essential' ),
+			esc_attr( get_option( 'wbcom_essential_blog_posts_per_page', 0 ) ),
+			esc_html(
+				sprintf(
+					/* translators: %d: posts per page from Settings > Reading. */
+					__( '0 uses Settings > Reading (%d).', 'wbcom-essential' ),
+					(int) get_option( 'posts_per_page', 10 )
+				)
+			)
+		);
+		echo '</div></section>';
+
+		self::card_open( 'magazine', __( 'Magazine page parts', 'wbcom-essential' ), __( 'Shown above the sections.', 'wbcom-essential' ), array( 'magazine' ) );
+		echo '<div class="wbe-checks">';
+		self::checkbox( 'wbcom_essential_blog_show_category_nav', __( 'Category bar', 'wbcom-essential' ) );
+		echo '</div></div></section>';
+
+		self::card_open( 'newspaper', __( 'Newspaper page parts', 'wbcom-essential' ), __( 'Shown above the sections.', 'wbcom-essential' ), array( 'newspaper' ) );
+		echo '<div class="wbe-checks">';
+		self::checkbox( 'wbcom_essential_blog_show_ticker', __( 'Breaking news ticker', 'wbcom-essential' ) );
+		self::checkbox( 'wbcom_essential_blog_show_slider', __( 'Hero slider', 'wbcom-essential' ) );
+		echo '</div></div></section>';
+
+		self::card_open( 'sections', __( 'Sections', 'wbcom-essential' ), __( 'Drag to reorder. The last section carries the page numbers. Leave Category on Auto to fill it with a category that has posts.', 'wbcom-essential' ), array( 'magazine', 'newspaper' ) );
+		self::render_sections_field();
+		echo '</div></section>';
 	}
 
 	/**
-	 * Render layout-specific toggle options.
+	 * Render one on/off option saved as a boolean.
+	 *
+	 * @param string $option Option name.
+	 * @param string $label  Label.
 	 */
-	public function render_layout_options_field() {
-		$show_ticker       = get_option( 'wbcom_essential_blog_show_ticker', true );
-		$show_category_nav = get_option( 'wbcom_essential_blog_show_category_nav', true );
-		$show_slider       = get_option( 'wbcom_essential_blog_show_slider', true );
-		?>
-		<div class="wbcom-layout-options" id="wbcom-layout-options">
-			<label class="wbcom-layout-option wbcom-option-magazine" style="display:none;">
-				<input type="checkbox" name="wbcom_essential_blog_show_category_nav" value="1" <?php checked( $show_category_nav ); ?> />
-				<?php esc_html_e( 'Show category navigation bar', 'wbcom-essential' ); ?>
-			</label>
-			<label class="wbcom-layout-option wbcom-option-newspaper" style="display:none;">
-				<input type="checkbox" name="wbcom_essential_blog_show_ticker" value="1" <?php checked( $show_ticker ); ?> />
-				<?php esc_html_e( 'Show breaking news ticker', 'wbcom-essential' ); ?>
-			</label>
-			<label class="wbcom-layout-option wbcom-option-newspaper" style="display:none;">
-				<input type="checkbox" name="wbcom_essential_blog_show_slider" value="1" <?php checked( $show_slider ); ?> />
-				<?php esc_html_e( 'Show hero slider', 'wbcom-essential' ); ?>
-			</label>
-			<p class="wbcom-layout-option wbcom-option-simple description" style="display:none;">
-				<?php esc_html_e( 'No additional options for this layout.', 'wbcom-essential' ); ?>
-			</p>
-		</div>
-		<?php
+	private static function checkbox( $option, $label ) {
+		printf(
+			'<label><input type="checkbox" name="%1$s" value="1" %2$s /> %3$s</label>',
+			esc_attr( $option ),
+			checked( (bool) get_option( $option, true ), true, false ),
+			esc_html( $label )
+		);
 	}
 
 	/**
 	 * Render the sections configurator.
 	 */
-	public function render_sections_field() {
+	private static function render_sections_field() {
 		$layout   = get_option( 'wbcom_essential_blog_index_layout', '' );
 		$sections = get_option( 'wbcom_essential_blog_sections', array() );
 
 		// If no sections saved yet, use defaults for the current layout.
-		if ( empty( $sections ) && isset( self::get_layout_defaults()[ $layout ] ) ) {
-			$sections = self::$layout_defaults[ $layout ];
+		if ( empty( $sections ) ) {
+			$sections = self::get_defaults( $layout );
 		}
 
 		// Get categories with posts.
@@ -333,28 +379,17 @@ class Wbcom_Blog_Index_Settings {
 			)
 		);
 		?>
-		<div class="wbcom-sections-config" id="wbcom-sections-config" style="display:none;">
-			<div class="wbcom-sections-list" id="wbcom-sections-list">
-				<?php
-				if ( ! empty( $sections ) ) {
-					foreach ( $sections as $index => $section ) {
-						$this->render_section_row( $index, $section, $categories );
-					}
-				}
-				?>
-			</div>
-			<button type="button" class="button" id="wbcom-add-section">
-				<span class="dashicons dashicons-plus-alt2" style="vertical-align:middle;margin-right:4px;"></span>
-				<?php esc_html_e( 'Add Section', 'wbcom-essential' ); ?>
-			</button>
-			<p class="description" style="margin-top:12px;">
-				<?php esc_html_e( 'Leave category as "Auto" to automatically assign categories that have posts. Drag sections to reorder.', 'wbcom-essential' ); ?>
-			</p>
+		<div class="wbcom-sections-list" id="wbcom-sections-list">
+			<?php
+			foreach ( $sections as $index => $section ) {
+				self::render_section_row( $index, $section, $categories );
+			}
+			?>
 		</div>
+		<button type="button" class="button" id="wbcom-add-section"><?php esc_html_e( 'Add section', 'wbcom-essential' ); ?></button>
 
-		<!-- Hidden template for adding new sections via JS -->
 		<template id="tmpl-wbcom-section-row">
-			<?php $this->render_section_row( '{{INDEX}}', array(), $categories ); ?>
+			<?php self::render_section_row( '{{INDEX}}', array(), $categories ); ?>
 		</template>
 		<?php
 	}
@@ -366,7 +401,7 @@ class Wbcom_Blog_Index_Settings {
 	 * @param array      $section    Section data.
 	 * @param array      $categories Categories list.
 	 */
-	private function render_section_row( $index, $section, $categories ) {
+	private static function render_section_row( $index, $section, $categories ) {
 		$section = wp_parse_args(
 			$section,
 			array(
@@ -381,16 +416,16 @@ class Wbcom_Blog_Index_Settings {
 		?>
 		<div class="wbcom-section-row" data-index="<?php echo esc_attr( $index ); ?>">
 			<div class="wbcom-section-row__header">
-				<span class="wbcom-section-row__handle dashicons dashicons-menu"></span>
+				<span class="wbcom-section-row__handle dashicons dashicons-menu" aria-hidden="true"></span>
 				<span class="wbcom-section-row__number"><?php echo esc_html( is_numeric( $index ) ? $index + 1 : '#' ); ?></span>
 				<input type="text"
 					name="<?php echo esc_attr( $name_prefix ); ?>[title]"
 					value="<?php echo esc_attr( $section['title'] ); ?>"
-					placeholder="<?php esc_attr_e( 'Section title (auto from category)', 'wbcom-essential' ); ?>"
+					placeholder="<?php esc_attr_e( 'Title from category', 'wbcom-essential' ); ?>"
 					aria-label="<?php esc_attr_e( 'Section title', 'wbcom-essential' ); ?>"
 					class="wbcom-section-row__title" />
-				<button type="button" class="wbcom-section-row__remove" title="<?php esc_attr_e( 'Remove', 'wbcom-essential' ); ?>">
-					<span class="dashicons dashicons-trash"></span>
+				<button type="button" class="wbcom-section-row__remove" aria-label="<?php esc_attr_e( 'Remove section', 'wbcom-essential' ); ?>">
+					<span class="dashicons dashicons-trash" aria-hidden="true"></span>
 				</button>
 			</div>
 			<div class="wbcom-section-row__fields">
@@ -409,7 +444,7 @@ class Wbcom_Blog_Index_Settings {
 				<label>
 					<span><?php esc_html_e( 'Display Style', 'wbcom-essential' ); ?></span>
 					<select name="<?php echo esc_attr( $name_prefix ); ?>[display_type]">
-						<?php foreach ( $this->get_display_types() as $value => $label ) : ?>
+						<?php foreach ( self::get_display_types() as $value => $label ) : ?>
 							<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $section['display_type'], $value ); ?>>
 								<?php echo esc_html( $label ); ?>
 							</option>
@@ -435,11 +470,11 @@ class Wbcom_Blog_Index_Settings {
 	 */
 	public function enqueue_settings_js( $hook_suffix ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 
-		if ( 'wbcom-essential' !== $page || 'settings' !== $tab ) {
+		if ( 'wbcom-essential' !== $page || ! in_array( $tab, array( 'blog', 'settings' ), true ) ) {
 			return;
 		}
 
@@ -455,32 +490,6 @@ class Wbcom_Blog_Index_Settings {
 			'wbcomBlogIndexSettings',
 			array( 'layoutDefaults' => self::get_layout_defaults() )
 		);
-		wp_add_inline_style( 'wbcom-essential-admin', $this->get_sections_css() );
-	}
-
-	/**
-	 * Inline CSS for the section configurator.
-	 *
-	 * @return string
-	 */
-	private function get_sections_css() {
-		return '
-			.wbcom-sections-config { max-width: 700px; }
-			.wbcom-section-row { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
-			.wbcom-section-row__header { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #e5e7eb; }
-			.wbcom-section-row__handle { cursor: grab; color: #9ca3af; }
-			.wbcom-section-row__handle:active { cursor: grabbing; }
-			.wbcom-section-row__number { background: #2c5282; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
-			.wbcom-section-row__title { flex: 1; border: 1px solid #d1d5db !important; border-radius: 4px !important; padding: 6px 10px !important; font-size: 14px !important; }
-			.wbcom-section-row__remove { background: none; border: none; cursor: pointer; color: #ef4444; padding: 4px; opacity: 0.6; transition: opacity 0.15s; }
-			.wbcom-section-row__remove:hover { opacity: 1; }
-			.wbcom-section-row__fields { display: flex; gap: 12px; padding: 14px; flex-wrap: wrap; }
-			.wbcom-section-row__fields label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #6b7280; flex: 1; min-width: 140px; }
-			.wbcom-section-row__fields select, .wbcom-section-row__fields input { font-size: 13px; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 4px; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
-			.wbcom-section-row--placeholder { height: 80px; background: #e0e7ff; border: 2px dashed #6366f1; border-radius: 8px; margin-bottom: 12px; }
-			.wbcom-layout-options label { display: block; margin-bottom: 8px; font-size: 14px; }
-			.wbcom-layout-options label input { margin-inline-end: 6px; }
-		';
 	}
 
 	/**
@@ -495,7 +504,7 @@ class Wbcom_Blog_Index_Settings {
 		}
 
 		$sanitized = array();
-		$valid_types = array_keys( $this->get_display_types() );
+		$valid_types = array_keys( self::get_display_types() );
 
 		foreach ( $value as $section ) {
 			if ( ! is_array( $section ) ) {
@@ -531,8 +540,7 @@ class Wbcom_Blog_Index_Settings {
 	 * @return string Sanitized value.
 	 */
 	public function sanitize_layout_choice( $value ) {
-		$valid = array_keys( $this->get_layout_choices() );
-		return in_array( $value, $valid, true ) ? $value : '';
+		return is_string( $value ) && isset( self::layout_choices()[ $value ] ) ? $value : '';
 	}
 
 	/**

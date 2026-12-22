@@ -21,6 +21,8 @@ import {
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
+import ElementStyles from '../../shared/components/ElementStyles';
+import metadata from './block.json';
 
 /**
  * Editor placeholder icon: animated checkmark circle (static in editor).
@@ -123,7 +125,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Advanced', 'wbcom-essential' ) }
+					title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) }
 					initialOpen={ false }
 				>
 					<SpacingControl
@@ -171,6 +173,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			<div { ...blockProps }>
 				{ blockCSS && <style>{ blockCSS }</style> }

@@ -60,6 +60,11 @@
                 };
             }
 
+            // Reduced motion: no autoplay, and each move is instant (speed 0 does not wait for transitionend).
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                swiperOptions.speed = 0;
+                swiperOptions.autoplay = false;
+            }
             new Swiper(swiper_elem.get(0), swiperOptions);
         };
     };
@@ -92,6 +97,7 @@
             var $this = $(this);
             new Swiper($this.get(0), {
                 slidesPerView: 1,
+                speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300,
                 pagination: {
                     el: $this.find('.swiper-pagination').get(0),
                     type: 'bullets',

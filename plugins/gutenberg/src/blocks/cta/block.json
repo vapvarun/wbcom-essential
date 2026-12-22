@@ -44,6 +44,10 @@
 			"type": "string",
 			"default": "#"
 		},
+		"buttonNewTab": {
+			"type": "boolean",
+			"default": false
+		},
 		"layout": {
 			"type": "string",
 			"default": "stacked"
@@ -169,6 +173,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",
@@ -187,5 +192,10 @@
 		"buttonBg": ["", "#667eea", "keep"],
 		"buttonColor": ["", "#ffffff", "keep"],
 		"buttonBgHover": ["--wbe-cta-btn-hover-bg", "#5a6fd6", "keep"]
+	},
+	"wbeElements": {
+		"heading": { "selector": ".wbe-cta__heading" },
+		"text": { "selector": ".wbe-cta__description" },
+		"button": { "selector": ".wbe-cta__btn" }
 	}
 }

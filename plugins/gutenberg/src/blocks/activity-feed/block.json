@@ -193,6 +193,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",
@@ -205,5 +206,10 @@
 	"viewScript": "file:./view.js",
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
-	"style": "file:./style-index.css"
+	"style": "file:./style-index.css",
+	"wbeElements": {
+		"name": { "selector": ".wbe-activity-feed__action" },
+		"text": { "selector": ".wbe-activity-feed__content" },
+		"meta": { "selector": ".wbe-activity-feed__time" }
+	}
 }

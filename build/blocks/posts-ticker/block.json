@@ -195,6 +195,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",
@@ -213,5 +214,17 @@
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
   "viewScript": "file:./view.js",
-  "render": "file:./render.php"
+  "render": "file:./render.php",
+  "wbeElements": {
+    "label": {
+      "selector": ".wbe-posts-ticker__label"
+    },
+    "link": {
+      "selector": ".wbe-posts-ticker__link",
+      "hover": true
+    },
+    "date": {
+      "selector": ".wbe-posts-ticker__date"
+    }
+  }
 }

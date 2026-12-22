@@ -4,7 +4,7 @@
 
 This page covers five blocks that organise information. They are **FAQ Accordion** (questions and answers), **Login Form** (a log in box), **Portfolio Grid** (a filterable project grid), **Tabs** and **Timeline**. They appear in the block inserter under **Essential - Content** and need no other plugin.
 
-Every block here also has the Spacing and Advanced settings described in [Blocks Overview](blocks-overview.md).
+Every block here also has the Spacing and Visibility settings described in [Blocks Overview](blocks-overview.md).
 
 ## FAQ Accordion
 
@@ -25,6 +25,7 @@ Collapsible questions and answers. It can also output FAQPage structured data so
 | FAQ Items | Item list | Select an item to edit it, or remove it. | Sample items |
 | Edit Selected FAQ | Question | The question text. | Per item |
 | Edit Selected FAQ | Answer | The answer text. | Per item |
+| Write with AI | What is this section about? | Writes a new list of 3 to 8 questions and answers from a short brief. It replaces the current list. Press Undo once to get the old list back. Needs WordPress 7.0 and an AI provider in **Settings > Connectors**. See [Write with AI](marketing-blocks.md#write-with-ai). | - |
 | Layout | Icon Style | Chevron, Plus or Arrow icon on each question. | Chevron |
 | Layout | Allow Multiple Open | Lets more than one item stay open at once. | Off |
 | Layout | Open First Item | Opens the first FAQ when the page loads. | On |

@@ -156,6 +156,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"align": [
 			"wide",
 			"full"
@@ -170,5 +171,9 @@
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",
 	"render": "file:./render.php",
-	"viewScript": "file:./view.js"
+	"viewScript": "file:./view.js",
+	"wbeElements": {
+		"title": { "selector": ".wbcom-edd-account__login-title", "color": true },
+		"link": { "selector": ".wbcom-edd-account__nav-link", "color": true, "hover": true }
+	}
 }

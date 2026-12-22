@@ -24,6 +24,8 @@ import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 
 import './editor.scss';
+import ElementStyles from '../../shared/components/ElementStyles';
+import metadata from './block.json';
 
 /**
  * Editor component for the EDD Account Dashboard block.
@@ -217,7 +219,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Advanced', 'wbcom-essential' ) }
+					title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) }
 					initialOpen={ false }
 				>
 					<SpacingControl
@@ -265,6 +267,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			{ /* ---- Editor Preview ---- */ }
 			<div className="wbcom-edd-account-editor">

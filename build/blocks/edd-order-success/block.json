@@ -152,6 +152,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",
@@ -165,5 +166,24 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
-  "render": "file:./render.php"
+  "render": "file:./render.php",
+  "wbeElements": {
+    "heading": {
+      "selector": ".wbcom-edd-success__title",
+      "color": true
+    },
+    "subheading": {
+      "selector": ".wbcom-edd-success__subtitle",
+      "color": true
+    },
+    "title": {
+      "selector": ".wbcom-edd-success__card-title",
+      "color": true
+    },
+    "link": {
+      "selector": ".wbcom-edd-success__card-link, .wbcom-edd-success__back-link",
+      "color": true,
+      "hover": true
+    }
+  }
 }

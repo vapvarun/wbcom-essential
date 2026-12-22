@@ -39,7 +39,7 @@ $card_radius = absint( $attributes['cardBorderRadius'] ?? 12 );
 
 $wrapper = get_block_wrapper_attributes(
 	array(
-		'class' => trim( 'wbe-block-' . esc_attr( $unique_id ) . ' wbe-groups-grid ' . $vis_classes ),
+		'class' => trim( 'wbe-block-' . esc_attr( $unique_id ) . ' wbe-groups-grid ' . ( 'list' === ( $attributes['cardLayout'] ?? 'grid' ) ? 'wbe-groups-grid--list ' : '' ) . $vis_classes ),
 		'style' => sprintf(
 			'--wbe-gg-cols: %d; --wbe-gg-cols-tab: %d; --wbe-gg-cols-mob: %d; --wbe-gg-gap: %dpx; --wbe-gg-card-radius: %dpx; --wbe-gg-avatar-size: %dpx;',
 			$cols,

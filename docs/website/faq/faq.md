@@ -12,7 +12,7 @@ Download it from [wbcomdesigns.com/downloads/wbcom-essential](https://wbcomdesig
 
 ## Do I need Elementor?
 
-No. The 35 Gutenberg blocks work without Elementor. Install Elementor only if you want the 43 widgets, which appear in the **Wbcom Essential** category of the Elementor panel. Without Elementor, the plugin shows a dismissible notice that you can ignore.
+No. The 38 Gutenberg blocks work without Elementor. Install Elementor only if you want the 43 widgets, which appear in the **Wbcom Essential** category of the Elementor panel. Without Elementor, the plugin shows a dismissible notice that you can ignore.
 
 ## Does it work with any theme?
 

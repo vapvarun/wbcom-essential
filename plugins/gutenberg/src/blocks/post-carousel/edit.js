@@ -28,6 +28,8 @@ import {
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
+import ElementStyles from '../../shared/components/ElementStyles';
+import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
@@ -199,6 +201,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					{ ( displayMode === 'carousel' || displayMode === 'slider' ) && (
 						<>
 							{ displayMode === 'carousel' && (
+								<>
 								<RangeControl
 									label={ __( 'Slides Per View (desktop)', 'wbcom-essential' ) }
 									value={ slidesPerView }
@@ -207,6 +210,27 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									max={ 4 }
 									step={ 1 }
 								/>
+								<RangeControl
+									label={ __( 'Slides on tablet', 'wbcom-essential' ) }
+									value={ attributes.slidesPerViewTablet }
+									onChange={ ( val ) => setAttributes( { slidesPerViewTablet: val } ) }
+									min={ 1 }
+									max={ 4 }
+									step={ 1 }
+									allowReset
+									help={ __( 'Empty: up to 2.', 'wbcom-essential' ) }
+								/>
+								<RangeControl
+									label={ __( 'Slides on mobile', 'wbcom-essential' ) }
+									value={ attributes.slidesPerViewMobile }
+									onChange={ ( val ) => setAttributes( { slidesPerViewMobile: val } ) }
+									min={ 1 }
+									max={ 2 }
+									step={ 1 }
+									allowReset
+									help={ __( 'Empty: 1.', 'wbcom-essential' ) }
+								/>
+								</>
 							) }
 							<ToggleControl
 								label={ __( 'Autoplay', 'wbcom-essential' ) }
@@ -367,7 +391,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 				{ /* Advanced */ }
 				<PanelBody
-					title={ __( 'Advanced', 'wbcom-essential' ) }
+					title={ __( 'Visibility', 'wbcom-essential' ) }
 					initialOpen={ false }
 				>
 					<DeviceVisibility
@@ -378,6 +402,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			{ blockCSS && <style>{ blockCSS }</style> }
 

@@ -321,12 +321,12 @@ function wbcom_essential_product_catalog_format_product( $post ) {
 		if ( ! empty( $amounts ) ) {
 			$min   = min( $amounts );
 			$max   = max( $amounts );
-			$price = html_entity_decode( edd_currency_filter( edd_format_amount( $min ) ) . ' – ' . edd_currency_filter( edd_format_amount( $max ) ) );
+			$price = html_entity_decode( edd_currency_filter( edd_format_amount( $min ) ) . ' – ' . edd_currency_filter( edd_format_amount( $max ) ) ); // decode-ok: REST JSON; view.js sets it with textContent.
 		} else {
 			// Variable pricing enabled but no tiers — fall back to base price.
 			$amount = function_exists( 'edd_get_download_price' ) ? edd_get_download_price( $post->ID ) : 0;
 			if ( (float) $amount > 0 ) {
-				$price = html_entity_decode( edd_currency_filter( edd_format_amount( $amount ) ) );
+				$price = html_entity_decode( edd_currency_filter( edd_format_amount( $amount ) ) ); // decode-ok: REST JSON; view.js sets it with textContent.
 			} else {
 				$price   = 'Free';
 				$is_free = true;
@@ -335,7 +335,7 @@ function wbcom_essential_product_catalog_format_product( $post ) {
 	} elseif ( function_exists( 'edd_get_download_price' ) ) {
 		$amount = edd_get_download_price( $post->ID );
 		if ( (float) $amount > 0 ) {
-			$price = html_entity_decode( edd_currency_filter( edd_format_amount( $amount ) ) );
+			$price = html_entity_decode( edd_currency_filter( edd_format_amount( $amount ) ) ); // decode-ok: REST JSON; view.js sets it with textContent.
 		} else {
 			$price   = 'Free';
 			$is_free = true;

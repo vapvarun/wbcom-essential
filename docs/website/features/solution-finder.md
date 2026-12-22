@@ -48,9 +48,9 @@ These need BuddyPress or BuddyBoss Platform.
 | Groups in a grid or carousel | Groups Grid, Group Carousel | Groups Grid, Group Carousel, Groups Lists |
 | Activity stream | Activity Feed | - |
 | Member dashboard greeting | - | Dashboard Intro |
-| Profile completion progress | - | Profile Completion |
-| Header with profile and notifications | - | Header Bar |
-| Forum lists | - | Forums, Forums Activity (need bbPress) |
+| Profile completion progress | Profile Completion | Profile Completion |
+| Header with profile and notifications | Community Header Bar | Header Bar |
+| Forum lists | Forums (needs bbPress) | Forums, Forums Activity (need bbPress) |
 
 ## Shops
 

@@ -60,7 +60,7 @@ import guardLoop from '../../shared/utils/swiper-loop';
 					: false,
 				breakpoints: {
 					0: {
-						slidesPerView: 1,
+						slidesPerView: parseInt( opts.slidesMobile, 10 ) || 1,
 						spaceBetween: 16,
 					},
 					640: {

@@ -31,6 +31,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"spacing": {
 			"margin": true,
@@ -183,5 +184,10 @@
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"wbeElements": {
+		"title": { "selector": ".wbcom-edd-checkout__trust-badge-title", "color": true },
+		"text": { "selector": ".wbcom-edd-checkout__trust-badge-desc", "color": true },
+		"label": { "selector": ".wbcom-edd-checkout__payment-label", "color": true }
+	}
 }

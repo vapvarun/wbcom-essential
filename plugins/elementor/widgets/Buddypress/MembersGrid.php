@@ -20,6 +20,8 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 
+require_once __DIR__ . '/trait-card-style-controls.php';
+
 /**
  * Elementor member grid widget.
  *
@@ -29,6 +31,8 @@ use Elementor\Group_Control_Box_Shadow;
  * @subpackage Wbcom_Essential/plugins/elementor/widget/buddypress
  */
 class MembersGrid extends \Elementor\Widget_Base {
+
+	use Card_Style_Controls;
 
 	/**
 	 * Construct.
@@ -161,6 +165,14 @@ class MembersGrid extends \Elementor\Widget_Base {
 		}
 
 		$this->end_controls_section();
+
+		$this->add_card_style_controls(
+			array(
+				'name'   => '.list-title, .list-title a',
+				'meta'   => '.item-meta, .last-activity',
+				'button' => '.generic-button a, .generic-button button',
+			)
+		);
 
 		do_action( 'reign_wp_menu_elementor_controls', $this );
 

@@ -84,6 +84,8 @@ export default function save( { attributes } ) {
 				data-delay={ String( autoplayDelay ) }
 				data-loop={ String( loop ) }
 				data-slides={ String( slidesPerView ) }
+				data-slides-tablet={ attributes.slidesPerViewTablet }
+				data-slides-mobile={ attributes.slidesPerViewMobile }
 				data-show-dots={ String( showDots ) }
 				data-show-arrows={ String( showArrows ) }
 			>

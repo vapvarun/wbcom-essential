@@ -190,6 +190,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",
@@ -214,5 +215,10 @@
 		"dateColor": ["--wbe-tl-date-color", "#667eea", "keep"],
 		"titleColor": ["--wbe-tl-title-color", "#1e1e2e"],
 		"descriptionColor": ["--wbe-tl-desc-color", "#6c757d"]
+	},
+	"wbeElements": {
+		"date": { "selector": ".wbe-timeline__date" },
+		"title": { "selector": ".wbe-timeline__title" },
+		"text": { "selector": ".wbe-timeline__description" }
 	}
 }

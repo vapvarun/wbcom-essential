@@ -21,6 +21,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "spacing": {
       "margin": true,
@@ -143,5 +144,24 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
-  "render": "file:./render.php"
+  "render": "file:./render.php",
+  "wbeElements": {
+    "heading": {
+      "selector": ".wbcom-edd-checkout__recommendations-title",
+      "color": true
+    },
+    "name": {
+      "selector": ".wbcom-edd-checkout__rec-name",
+      "color": true
+    },
+    "price": {
+      "selector": ".wbcom-edd-checkout__rec-price",
+      "color": true
+    },
+    "button": {
+      "selector": ".wbcom-edd-checkout__rec-btn",
+      "color": true,
+      "hover": true
+    }
+  }
 }

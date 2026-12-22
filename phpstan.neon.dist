@@ -39,6 +39,8 @@ parameters:
 	# EDD 3 classes used by the EDD blocks; EDD is optional and not installed for analysis.
 	scanFiles:
 		- phpstan-edd-stubs.php
+		- phpstan-buddyx-stubs.php
+		- phpstan-wp70-stubs.php
 
 	bootstrapFiles:
 		- phpstan-constants.php

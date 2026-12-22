@@ -6,7 +6,7 @@ This page covers three blocks that show your shop: **Customer Reviews** (a revie
 
 If WooCommerce is not active, these blocks show a notice that says "WooCommerce plugin is required for this block".
 
-Every block here also has the Spacing and Advanced settings described in [Blocks Overview](blocks-overview.md).
+Every block here also has the Spacing and Visibility settings described in [Blocks Overview](blocks-overview.md).
 
 ## Customer Reviews
 

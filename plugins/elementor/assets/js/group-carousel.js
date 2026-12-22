@@ -60,10 +60,15 @@
             }
 
             // Initialize Swiper (Fix)
+            // Reduced motion: no autoplay, and each move is instant (speed 0 does not wait for transitionend).
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                swiperOptions.speed = 0;
+                swiperOptions.autoplay = false;
+            }
             var swiperInstance = new Swiper($(this).get(0), swiperOptions);
 
             // Pause on Hover (Fix)
-            if (elementSettings.pause_on_hover === 'yes' && swiperInstance.autoplay) {
+            if (elementSettings.pause_on_hover === 'yes' && swiperOptions.autoplay) {
                 $(this).on('mouseenter', function() {
                     swiperInstance.autoplay.stop();
                 }).on('mouseleave', function() {

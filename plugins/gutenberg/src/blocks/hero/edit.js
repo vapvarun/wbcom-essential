@@ -33,6 +33,9 @@ import {
 } from '../../../src/shared/components';
 import { useUniqueId } from '../../../src/shared/hooks';
 import { generateBlockCSS } from '../../../src/shared/utils/css';
+import ElementStyles from '../../../src/shared/components/ElementStyles';
+import AiDraftPanel from '../../shared/components/AiDraftPanel';
+import metadata from './block.json';
 import '../../../assets/shared/design-tokens.css';
 import '../../../assets/shared/base.css';
 
@@ -43,8 +46,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		subheading,
 		buttonOneText,
 		buttonOneUrl,
+		buttonOneNewTab,
 		buttonTwoText,
 		buttonTwoUrl,
+		buttonTwoNewTab,
 		backgroundType,
 		backgroundColor,
 		gradientStart,
@@ -59,6 +64,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		buttonTwoBg,
 		buttonTwoColor,
 		contentAlign,
+		headingLevel,
+		contentWidth,
 		minHeight,
 		minHeightUnit,
 		padding,
@@ -116,15 +123,26 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						onChange={ ( value ) => setAttributes( { buttonOneUrl: value } ) }
 						placeholder="https://"
 					/>
+					<ToggleControl
+						label={ __( 'Open in new tab', 'wbcom-essential' ) }
+						checked={ !! buttonOneNewTab }
+						onChange={ ( v ) => setAttributes( { buttonOneNewTab: v } ) }
+					/>
 					<TextControl
 						label={ __( 'Button 2 URL', 'wbcom-essential' ) }
 						value={ buttonTwoUrl }
 						onChange={ ( value ) => setAttributes( { buttonTwoUrl: value } ) }
 						placeholder="https://"
 					/>
+					<ToggleControl
+						label={ __( 'Open in new tab', 'wbcom-essential' ) }
+						checked={ !! buttonTwoNewTab }
+						onChange={ ( v ) => setAttributes( { buttonTwoNewTab: v } ) }
+					/>
 				</PanelBody>
 
 				{ /* Layout Panel */ }
+				<AiDraftPanel block="hero" current={ { heading, subheading, buttonOneText, buttonTwoText } } setAttributes={ setAttributes } />
 				<PanelBody title={ __( 'Layout', 'wbcom-essential' ) } initialOpen={ false }>
 					<SelectControl
 						label={ __( 'Content Alignment', 'wbcom-essential' ) }
@@ -135,6 +153,27 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							{ value: 'right', label: __( 'Right', 'wbcom-essential' ) },
 						] }
 						onChange={ ( value ) => setAttributes( { contentAlign: value } ) }
+					/>
+					<RangeControl
+						label={ __( 'Content Width (px)', 'wbcom-essential' ) }
+						value={ contentWidth }
+						onChange={ ( value ) => setAttributes( { contentWidth: value || 860 } ) }
+						min={ 480 }
+						max={ 1400 }
+						step={ 10 }
+						allowReset
+						resetFallbackValue={ 860 }
+					/>
+					<SelectControl
+						label={ __( 'Heading Level', 'wbcom-essential' ) }
+						help={ __( 'Use H2 when the page already shows its title as the H1.', 'wbcom-essential' ) }
+						value={ headingLevel }
+						options={ [
+							{ value: 'h1', label: 'H1' },
+							{ value: 'h2', label: 'H2' },
+							{ value: 'h3', label: 'H3' },
+						] }
+						onChange={ ( value ) => setAttributes( { headingLevel: value } ) }
 					/>
 					<RangeControl
 						label={ __( 'Min Height', 'wbcom-essential' ) }
@@ -309,8 +348,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					</BaseControl>
 				</PanelBody>
 
-				{ /* Advanced Panel */ }
-				<PanelBody title={ __( 'Advanced', 'wbcom-essential' ) } initialOpen={ false }>
+				{ /* Spacing, Border & Visibility panel */ }
+				<PanelBody title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) } initialOpen={ false }>
 					<SpacingControl
 						label={ __( 'Padding', 'wbcom-essential' ) }
 						values={ padding }
@@ -356,6 +395,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			{ blockCSS && <style>{ blockCSS }</style> }
 
@@ -366,9 +406,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						style={ { backgroundColor: overlayColor, opacity: overlayOpacity / 100 } }
 					/>
 				) }
-				<div className={ `wbe-hero__content wbe-hero__content--${ contentAlign }` }>
+				<div
+					className={ `wbe-hero__content wbe-hero__content--${ contentAlign }` }
+					style={ contentWidth && contentWidth !== 860 ? { maxWidth: `${ contentWidth }px` } : undefined }
+				>
 					<RichText
-						tagName="h1"
+						tagName={ headingLevel || 'h1' }
 						className="wbe-hero__heading"
 						value={ heading }
 						onChange={ ( value ) => setAttributes( { heading: value } ) }

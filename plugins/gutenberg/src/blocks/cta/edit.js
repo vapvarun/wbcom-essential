@@ -14,6 +14,7 @@ import {
 	PanelBody,
 	SelectControl,
 	TextControl,
+	ToggleControl,
 	ColorPalette,
 	BaseControl,
 	__experimentalDivider as Divider,
@@ -29,6 +30,9 @@ import { useUniqueId } from '../../../src/shared/hooks';
 import { generateBlockCSS } from '../../../src/shared/utils/css';
 import '../../../assets/shared/design-tokens.css';
 import '../../../assets/shared/base.css';
+import ElementStyles from '../../shared/components/ElementStyles';
+import AiDraftPanel from '../../shared/components/AiDraftPanel';
+import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
@@ -37,6 +41,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		description,
 		buttonText,
 		buttonUrl,
+		buttonNewTab,
 		layout,
 		backgroundColor,
 		headingColor,
@@ -86,9 +91,15 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						onChange={ ( value ) => setAttributes( { buttonUrl: value } ) }
 						placeholder="https://"
 					/>
+					<ToggleControl
+						label={ __( 'Open in new tab', 'wbcom-essential' ) }
+						checked={ !! buttonNewTab }
+						onChange={ ( v ) => setAttributes( { buttonNewTab: v } ) }
+					/>
 				</PanelBody>
 
 				{ /* Layout Panel */ }
+				<AiDraftPanel block="cta" current={ { heading, description, buttonText } } setAttributes={ setAttributes } />
 				<PanelBody title={ __( 'Layout', 'wbcom-essential' ) } initialOpen={ false }>
 					<SelectControl
 						label={ __( 'Layout Style', 'wbcom-essential' ) }
@@ -159,8 +170,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					</BaseControl>
 				</PanelBody>
 
-				{ /* Advanced Panel */ }
-				<PanelBody title={ __( 'Advanced', 'wbcom-essential' ) } initialOpen={ false }>
+				{ /* Spacing, Border & Visibility panel */ }
+				<PanelBody title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) } initialOpen={ false }>
 					<SpacingControl
 						label={ __( 'Padding', 'wbcom-essential' ) }
 						values={ padding }
@@ -206,6 +217,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			{ blockCSS && <style>{ blockCSS }</style> }
 

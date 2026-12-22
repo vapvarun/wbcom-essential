@@ -45,6 +45,10 @@
 			"type": "string",
 			"default": "#"
 		},
+		"buttonOneNewTab": {
+			"type": "boolean",
+			"default": false
+		},
 		"buttonTwoText": {
 			"type": "string",
 			"default": "Learn More"
@@ -52,6 +56,10 @@
 		"buttonTwoUrl": {
 			"type": "string",
 			"default": "#"
+		},
+		"buttonTwoNewTab": {
+			"type": "boolean",
+			"default": false
 		},
 		"backgroundType": {
 			"type": "string",
@@ -108,6 +116,15 @@
 		"contentAlign": {
 			"type": "string",
 			"default": "center"
+		},
+		"headingLevel": {
+			"type": "string",
+			"enum": [ "h1", "h2", "h3" ],
+			"default": "h1"
+		},
+		"contentWidth": {
+			"type": "number",
+			"default": 860
 		},
 		"minHeight": {
 			"type": "number",
@@ -210,6 +227,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",
@@ -220,5 +238,11 @@
 	},
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
-	"style": "file:./style-index.css"
+	"style": "file:./style-index.css",
+	"wbeElements": {
+		"heading": { "selector": ".wbe-hero__heading" },
+		"subheading": { "selector": ".wbe-hero__subheading" },
+		"button": { "selector": ".wbe-hero__btn--primary", "hover": true },
+		"buttonTwo": { "selector": ".wbe-hero__btn--secondary", "hover": true }
+	}
 }

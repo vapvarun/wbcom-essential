@@ -204,6 +204,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",
@@ -217,5 +218,13 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
-  "render": "file:./render.php"
+  "render": "file:./render.php",
+  "wbeElements": {
+    "title": {
+      "selector": ".wbcom-essential-category-grid__name"
+    },
+    "meta": {
+      "selector": ".wbcom-essential-category-grid__count"
+    }
+  }
 }

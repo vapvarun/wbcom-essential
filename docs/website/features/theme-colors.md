@@ -58,7 +58,7 @@ Yes. On Reign, BuddyX and BuddyX Pro, a widget colour you have not changed follo
 
 ### How much space is there between blocks?
 
-Blocks use your theme's spacing between blocks, not a fixed margin of their own. You can still set a margin in the block's Spacing or Advanced settings.
+Blocks use your theme's spacing between blocks, not a fixed margin of their own. You can still set a margin in the block's Spacing or Spacing, Border & Visibility settings.
 
 ### What is the Use Theme Colors switch?
 

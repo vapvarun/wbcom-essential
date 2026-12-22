@@ -1,0 +1,130 @@
+/**
+ * Forums Block - Frontend + Editor Styles
+ *
+ * @package wbcom-essential
+ */
+
+.wbe-forums {
+	--wbe-forums-item-bg: transparent;
+	--wbe-forums-divider: var( --wbe-border, #e2e8f0 );
+}
+
+.wbe-forums__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wbe-forums__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 0;
+	background: var( --wbe-forums-item-bg );
+	border-block-end: 1px solid var( --wbe-forums-divider );
+}
+
+.wbe-forums__item:last-child {
+	border-block-end: 0;
+}
+
+.wbe-forums__avatar {
+	flex: none;
+	line-height: 0;
+}
+
+.wbe-forums__avatar img {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.wbe-forums__body {
+	flex: 1;
+	min-width: 0;
+}
+
+.wbe-forums__title {
+	display: inline-block;
+	font-size: var( --wbe-font-md, 16px );
+	font-weight: var( --wbe-weight-semibold, 600 );
+	line-height: var( --wbe-leading-tight, 1.3 );
+	color: var( --wbe-text, #1e1e2e );
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.wbe-forums__title:hover,
+.wbe-forums__title:focus-visible {
+	text-decoration: underline;
+}
+
+.wbe-forums__excerpt {
+	margin: 4px 0 0;
+	font-size: var( --wbe-font-sm, 14px );
+	line-height: var( --wbe-leading-normal, 1.5 );
+	color: var( --wbe-text, #1e1e2e );
+}
+
+.wbe-forums__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 12px;
+	margin: 4px 0 0;
+	font-size: var( --wbe-font-xs, 12px );
+	color: var( --wbe-text-muted, #6c757d );
+}
+
+.wbe-forums__meta a {
+	color: inherit;
+}
+
+.wbe-forums__empty {
+	margin: 0;
+	padding: 16px 0;
+	color: var( --wbe-text-muted, #6c757d );
+}
+
+.wbe-forums__pager {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px;
+	margin-block-start: 16px;
+}
+
+.wbe-forums__pager .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 40px;
+	min-height: 40px;
+	padding: 0 10px;
+	border: 1px solid var( --wbe-border, #e2e8f0 );
+	border-radius: var( --wbe-radius-md, 8px );
+	color: var( --wbe-text, #1e1e2e );
+	text-decoration: none;
+}
+
+.wbe-forums__pager .page-numbers.current {
+	background: var( --wbe-color-accent, #2563eb );
+	border-color: var( --wbe-color-accent, #2563eb );
+	color: var( --wbe-surface, #ffffff );
+}
+
+.wbe-forums__pager .page-numbers.dots {
+	border-color: transparent;
+}
+
+.wbe-forums__pager a.page-numbers:focus-visible {
+	outline: 2px solid var( --wbe-color-accent, #2563eb );
+	outline-offset: 2px;
+}
+
+@media screen and (max-width: 640px) {
+	/* Phones: number links take too much room; keep previous, current and next. */
+	.wbe-forums__pager .page-numbers:not(.prev):not(.next):not(.current) {
+		display: none;
+	}
+}

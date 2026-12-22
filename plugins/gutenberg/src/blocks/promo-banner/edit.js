@@ -19,6 +19,7 @@ import {
 	SelectControl,
 	RangeControl,
 	TextControl,
+	ToggleControl,
 	Button,
 	BaseControl,
 	ColorPalette,
@@ -35,6 +36,8 @@ import {
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
+import ElementStyles from '../../shared/components/ElementStyles';
+import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
@@ -43,6 +46,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		description,
 		buttonText,
 		buttonUrl,
+		buttonNewTab,
 		backgroundImage,
 		overlayColor,
 		headingColor,
@@ -132,6 +136,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						value={ buttonUrl }
 						onChange={ ( val ) => setAttributes( { buttonUrl: val } ) }
 						placeholder="https://"
+					/>
+					<ToggleControl
+						label={ __( 'Open in new tab', 'wbcom-essential' ) }
+						checked={ !! buttonNewTab }
+						onChange={ ( v ) => setAttributes( { buttonNewTab: v } ) }
 					/>
 				</PanelBody>
 
@@ -236,7 +245,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				{ /* Advanced */ }
-				<PanelBody title={ __( 'Advanced', 'wbcom-essential' ) } initialOpen={ false }>
+				<PanelBody title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) } initialOpen={ false }>
 					<SpacingControl
 						label={ __( 'Padding', 'wbcom-essential' ) }
 						values={ padding }
@@ -278,6 +287,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			{ blockCSS && <style>{ blockCSS }</style> }
 

@@ -67,6 +67,10 @@
       "type": "string",
       "default": "#"
     },
+    "backButtonNewTab": {
+      "type": "boolean",
+      "default": false
+    },
     "backBg": {
       "type": "string",
       "default": ""
@@ -192,6 +196,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",
@@ -231,5 +236,17 @@
       "#ffffff",
       "keep"
     ]
+  },
+  "wbeElements": {
+    "title": {
+      "selector": ".wbe-flip-box__title"
+    },
+    "text": {
+      "selector": ".wbe-flip-box__description"
+    },
+    "button": {
+      "selector": ".wbe-flip-box__btn",
+      "hover": true
+    }
   }
 }

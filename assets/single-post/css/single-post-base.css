@@ -20,6 +20,9 @@
 	--sp-heading: var(--wbcom-heading-color, inherit);
 	--sp-link: var(--wbcom-link-color, var(--sp-primary));
 	--sp-white: #ffffff;
+	/* Filled labels (category pills) use the theme's button pair, so the text and its fill always match in light and dark. */
+	--sp-button-bg: var(--wbcom-button-bg, var(--sp-primary));
+	--sp-button-text: var(--wbcom-button-color, var(--sp-white));
 	--sp-black: #000000;
 }
 

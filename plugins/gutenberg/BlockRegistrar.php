@@ -342,6 +342,8 @@ final class BlockRegistrar {
 			return;
 		}
 
+		$disabled = (array) get_option( 'wbcom_essential_disabled_blocks', array() );
+
 		foreach ( $block_dirs as $block_json ) {
 			$block_dir = dirname( $block_json );
 
@@ -349,8 +351,8 @@ final class BlockRegistrar {
 			$block_data = json_decode( file_get_contents( $block_json ), true );
 			$block_name = $block_data['name'] ?? '';
 
-			// Skip if already registered.
-			if ( empty( $block_name ) || in_array( $block_name, self::$registered_blocks, true ) ) {
+			// Skip if already registered, or switched off in Wbcom Designs > Essential > Blocks.
+			if ( empty( $block_name ) || in_array( $block_name, self::$registered_blocks, true ) || in_array( $block_name, $disabled, true ) ) {
 				continue;
 			}
 

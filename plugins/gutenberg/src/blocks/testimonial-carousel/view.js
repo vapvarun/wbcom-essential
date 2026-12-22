@@ -56,8 +56,8 @@ import guardLoop from '../../shared/utils/swiper-loop';
 					}
 					: false,
 				breakpoints: {
-					0: { slidesPerView: 1, spaceBetween: 16 },
-					768: { slidesPerView: Math.min( slides, 2 ), spaceBetween: 24 },
+					0: { slidesPerView: parseInt( el.dataset.slidesMobile, 10 ) || 1, spaceBetween: 16 },
+					768: { slidesPerView: parseInt( el.dataset.slidesTablet, 10 ) || Math.min( slides, 2 ), spaceBetween: 24 },
 					1024: { slidesPerView: slides, spaceBetween: 32 },
 				},
 				a11y: swiperA11y(
@@ -66,12 +66,6 @@ import guardLoop from '../../shared/utils/swiper-loop';
 				),
 				grabCursor: true,
 			};
-
-			// Respect prefers-reduced-motion.
-			if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
-				swiperConfig.autoplay = false;
-				swiperConfig.speed = 0;
-			}
 
 			const instance = new Swiper( el, guardLoop( el, swiperConfig ) );
 			el._swiperInstance = instance;

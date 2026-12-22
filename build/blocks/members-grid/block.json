@@ -19,6 +19,14 @@
   "textdomain": "wbcom-essential",
   "example": {},
   "attributes": {
+    "cardLayout": {
+      "type": "string",
+      "enum": [
+        "grid",
+        "list"
+      ],
+      "default": "grid"
+    },
     "uniqueId": {
       "type": "string",
       "default": ""
@@ -180,6 +188,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",
@@ -192,5 +201,17 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
-  "viewScript": "file:./view.js"
+  "viewScript": "file:./view.js",
+  "wbeElements": {
+    "name": {
+      "selector": ".wbe-members-grid__name"
+    },
+    "meta": {
+      "selector": ".wbe-members-grid__meta"
+    },
+    "button": {
+      "selector": ".wbe-members-grid__action",
+      "hover": true
+    }
+  }
 }

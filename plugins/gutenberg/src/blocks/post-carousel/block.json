@@ -59,6 +59,12 @@
 			"type": "number",
 			"default": 3
 		},
+		"slidesPerViewTablet": {
+			"type": "number"
+		},
+		"slidesPerViewMobile": {
+			"type": "number"
+		},
 		"gridColumns": {
 			"type": "number",
 			"default": 3
@@ -212,6 +218,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",
@@ -233,5 +240,11 @@
 		"file:./view.js",
 		"swiper"
 	],
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"wbeElements": {
+		"title": { "selector": ".wbe-post-carousel__title, .wbe-post-carousel__title a", "hover": true },
+		"excerpt": { "selector": ".wbe-post-carousel__excerpt" },
+		"meta": { "selector": ".wbe-post-carousel__meta" },
+		"badge": { "selector": ".wbe-post-carousel__cat-badge" }
+	}
 }

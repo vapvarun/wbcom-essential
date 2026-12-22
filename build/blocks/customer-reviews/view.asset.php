@@ -2,5 +2,5 @@
 	'dependencies' => array(
 		'wp-i18n'
 	),
-	'version' => 'dcef78ac24a4b27eee20'
+	'version' => '83c941374e83ecc4154c'
 );

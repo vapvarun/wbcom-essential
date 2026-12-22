@@ -32,6 +32,8 @@ import { generateBlockCSS } from '../../shared/utils/css';
 
 import './style.scss';
 import './editor.scss';
+import ElementStyles from '../../shared/components/ElementStyles';
+import metadata from './block.json';
 
 registerBlockType( 'wbcom-essential/product-catalog', {
 	edit( { attributes, setAttributes, clientId } ) {
@@ -180,7 +182,7 @@ registerBlockType( 'wbcom-essential/product-catalog', {
 					</PanelBody>
 
 					<PanelBody
-						title={ __( 'Advanced', 'wbcom-essential' ) }
+						title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) }
 						initialOpen={ false }
 					>
 						<SpacingControl
@@ -228,6 +230,7 @@ registerBlockType( 'wbcom-essential/product-catalog', {
 						/>
 					</PanelBody>
 				</InspectorControls>
+				<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 				<div { ...blockProps }>
 					{ blockCSS && <style>{ blockCSS }</style> }

@@ -1,4 +1,5 @@
 {
+	"requires": [ "buddypress", "buddypress-groups" ],
 	"purpose": "Shows real BuddyPress groups in a sliding carousel with avatar, name, member count and a join button.",
 	"use_when": [
 		"A community landing page should invite visitors into active groups without using much height",

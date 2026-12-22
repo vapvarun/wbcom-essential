@@ -3,13 +3,13 @@ Contributors: wbcomdesigns
 Donate link: https://wbcomdesigns.com/contact/
 Tags: elementor, gutenberg, buddypress, woocommerce, blocks
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 4.7.5
-Requires PHP: 8.0
+Tested up to: 7.2
+Stable tag: 4.8.0
+Requires PHP: 8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Part of Reign, BuddyX and BuddyX Pro: 43 Elementor widgets and 35 Gutenberg blocks for pages, BuddyPress, WooCommerce and EDD.
+Part of Reign, BuddyX and BuddyX Pro: 43 Elementor widgets and 38 Gutenberg blocks for pages, BuddyPress, WooCommerce and EDD.
 
 == Description ==
 
@@ -23,7 +23,7 @@ WBcom Essential extends both Elementor and Gutenberg with widgets and blocks des
 * 11 BuddyPress widgets (member grids, group carousels, activity feeds)
 * 5 WooCommerce widgets (product displays, reviews, banners)
 
-**35 Gutenberg Blocks**
+**38 Gutenberg Blocks**
 
 * 7 Marketing blocks (Hero Section, CTA Section, Pricing Table, Testimonial Carousel, Feature Grid, Promo Banner, Countdown Timer)
 * 5 Content blocks (FAQ Accordion, Tabs, Login Form, Portfolio Grid, Timeline)
@@ -35,7 +35,7 @@ WBcom Essential extends both Elementor and Gutenberg with widgets and blocks des
 
 = Key Features =
 
-* **Shared Infrastructure** - All 35 blocks inherit from the same components for consistent UX
+* **Shared Infrastructure** - All 38 blocks inherit from the same components for consistent UX
 * **Responsive 3-Breakpoint** - Desktop/Tablet/Mobile controls on every block
 * **Theme Colors** - Blocks read your theme's `--wbcom-*` CSS custom properties, with built-in fallbacks
 * **Accessibility** - ARIA attributes, keyboard navigation, prefers-reduced-motion
@@ -45,13 +45,14 @@ WBcom Essential extends both Elementor and Gutenberg with widgets and blocks des
 
 = Block Categories =
 
-All 35 blocks are organized into 7 categories:
+All 38 blocks are organized into 8 categories:
 
 * Essential - Marketing (7 blocks)
 * Essential - Content (5 blocks)
 * Essential - Blog (3 blocks)
 * Essential - Design (4 blocks)
-* Essential - BuddyPress (5 blocks, need BuddyPress or BuddyBoss Platform)
+* Essential - BuddyPress (7 blocks, need BuddyPress or BuddyBoss Platform)
+* Essential - Forums (1 block, needs bbPress)
 * Essential - WooCommerce (3 blocks, need WooCommerce)
 * Essential - EDD (8 blocks, need Easy Digital Downloads)
 
@@ -108,6 +109,49 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Privacy policy: https://wbcomdesigns.com/privacy-policy/
 
 == Changelog ==
+
+= 4.8.0 - December 2026 =
+
+* New      - Wbcom Designs > Essential is one settings panel with a side menu (Home, Blocks, Elementor widgets, Integrations, Blog page, Single posts, Tools, Help) and a search box that finds any setting, block or widget.
+* New      - Switch off blocks and Elementor widgets the site does not use; each one shows how many pages use it and warns before you turn off one that is in use.
+* New      - Integrations screen lists the supported plugins, whether each is active and the blocks and widgets it adds.
+* New      - Tools: export settings to a file, import them on another site, reset one section, and copy system info for a support ticket.
+* New      - Hero block: Heading Level (H1, H2 or H3) and Content Width settings. Existing heroes keep H1 and 860px.
+* New      - Translations in Arabic, Dutch, French, German (informal and formal), Italian, Portuguese (Brazil), Russian, Spanish and Turkish, for every admin screen, block and widget.
+* New      - Blog Index setting Post details on cards: choose Category, Author, Date, Comments and Reading time; every layout and card size shows the same details in the same order.
+* New      - Forums block: a list of bbPress forums with their topic and reply counts and latest activity.
+* New      - Profile completion block: shows members how complete their profile is as a bar or a ring, with a link to each missing step; you choose which steps count.
+* New      - Community header bar block: search, messages, friend requests, notifications, cart and the member menu in one bar, with sign in and register links for visitors.
+* New      - Write with AI on the Hero, Call to action, FAQ accordion and Pricing table blocks: describe the section and the block's text is written for you, using the AI provider connected in WordPress (WordPress 7.0, Settings > Connectors).
+* New      - Members grid and Groups grid blocks: choose a Grid or List layout.
+* New      - Blocks: per-part text and hover controls (colour, size, weight) for headings, buttons, names and other parts of each block.
+* New      - Buttons in blocks can open their link in a new tab, and blocks take an HTML anchor so menus can link to them.
+* New      - AI abilities: agents can list your pages, read a page's blocks, change the settings of a Wbcom Essential block on an existing page (a revision is saved first) and count site content; draft pages can use your block patterns.
+* Improve  - Blog page and post layout choices show a small drawing of each layout.
+* Improve  - The Wbcom Designs menu opens the Essential panel; the old Dashboard page with its sales tabs is gone.
+* Improve  - Blog Index cards load every author in one query instead of one per card.
+* Improve  - Blocks no longer show two panels called Advanced: the block's own panel is now Visibility, or Spacing, Border & Visibility, and Advanced is the WordPress panel (HTML anchor, CSS classes).
+* Improve  - Elementor Profile Completion widget lists one row per profile field group, and shares its progress count with the new block.
+* Fix      - Blog Index layouts and single post templates keep the theme's header, menu, footer and comments styling on block themes such as Twenty Twenty-Five.
+* Fix      - Community Header Bar: Sign in brings the visitor back to the page they were on (profiles, groups, forums, archives, search), not the home page.
+* Fix      - The list-pages ability now returns the last-modified time of new drafts.
+* Fix      - The AI abilities no longer offer or place BuddyPress, bbPress, WooCommerce or EDD blocks on a site where that plugin, the BuddyPress component the block reads, or the EDD Recommended Products add-on is not active.
+* Fix      - The category label on the Modern and Magazine single post templates takes the theme's button colours, so it stays readable in dark mode.
+* Fix      - Category Grid tiles without an image use deeper colours and the post count is full white, so the name and count are readable on every tile.
+* Fix      - Carousels and sliders (blocks and Elementor widgets) no longer stop after one move when the visitor's device asks for reduced motion; autoplay stays off and slides change instantly.
+* Fix      - Hero block: Left and Right content alignment now move the content to that side of the hero, not only its text.
+* Fix      - Blog Index layouts keep the theme's sidebar on BuddyX, BuddyX Pro and other classic themes that have one, not only on Reign, and never print it twice.
+* Fix      - Blog Index layouts follow the theme's own blog sidebar choice on GeneratePress, Astra and similar themes: no sidebar, left sidebar, and GeneratePress's two-sidebar layouts.
+* Fix      - Blog Index card excerpts in Chinese and Japanese are shortened like other languages instead of showing the whole post.
+* Fix      - Blog Index Newspaper layout no longer scrolls sideways on phones with themes such as GeneratePress.
+* Fix      - Single post templates follow the theme's dark mode on Reign, BuddyX and BuddyX Pro, so post text is no longer near-black on a dark page.
+* Fix      - Reading time counts words in every language, so Russian, Greek and other posts no longer show 1 min read, and Chinese and Japanese are counted by characters; cards and single posts use the same 250 words a minute.
+* Fix      - Deleting the plugin also removes the Post details on cards setting.
+* Fix      - Blog Index card pictures fill their box on themes that size post thumbnails inline, such as Twenty Twenty-One.
+* Dev      - Filters wbcom_essential_integrations and wbcom_essential_settings_sections add a supported plugin or a settings screen to the panel without editing Essential.
+* Dev      - Filter wbcom_essential_profile_progress replaces wbcom_essential_user_progress_formatted; it receives the full progress (percent, steps, edit link) and the user ID.
+* Dev      - REST route POST /wbcom-essential/v1/ai-draft writes block text through the WordPress AI client; there are no plugin API keys.
+* Compat   - Requires PHP 8.1 or newer, the same as the Reign theme.
 
 = 4.7.5 - December 2026 =
 

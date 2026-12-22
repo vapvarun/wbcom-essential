@@ -121,7 +121,7 @@ Learn more in the [Easy Digital Downloads documentation](https://easydigitaldown
 
 **Install:** go to **Plugins > Add New**, search for Elementor, then install and activate it. You need Elementor 3.5 or later. If it is older, Wbcom Essential shows a notice with an **Update Elementor** button.
 
-**What matters for Wbcom Essential:** Elementor is needed only for the widgets. The 35 blocks work in the block editor without it. If Elementor is missing, you see a dismissible notice you can ignore.
+**What matters for Wbcom Essential:** Elementor is needed only for the widgets. The 38 blocks work in the block editor without it. If Elementor is missing, you see a dismissible notice you can ignore.
 
 **You'll know it worked when:**
 

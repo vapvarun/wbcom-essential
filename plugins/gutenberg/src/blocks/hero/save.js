@@ -14,8 +14,10 @@ export default function save( { attributes } ) {
 		subheading,
 		buttonOneText,
 		buttonOneUrl,
+		buttonOneNewTab,
 		buttonTwoText,
 		buttonTwoUrl,
+		buttonTwoNewTab,
 		backgroundType,
 		backgroundColor,
 		gradientStart,
@@ -30,6 +32,8 @@ export default function save( { attributes } ) {
 		buttonTwoBg,
 		buttonTwoColor,
 		contentAlign,
+		headingLevel,
+		contentWidth,
 		minHeight,
 		minHeightUnit,
 		hideOnDesktop,
@@ -75,9 +79,12 @@ export default function save( { attributes } ) {
 					style={ { backgroundColor: overlayColor, opacity: overlayOpacity / 100 } }
 				/>
 			) }
-			<div className={ `wbe-hero__content wbe-hero__content--${ contentAlign }` }>
+			<div
+				className={ `wbe-hero__content wbe-hero__content--${ contentAlign }` }
+				style={ contentWidth && contentWidth !== 860 ? { maxWidth: `${ contentWidth }px` } : undefined }
+			>
 				<RichText.Content
-					tagName="h1"
+					tagName={ headingLevel || 'h1' }
 					className="wbe-hero__heading"
 					value={ heading }
 					style={ { color: headingColor } }
@@ -94,6 +101,8 @@ export default function save( { attributes } ) {
 							<a
 								className="wbe-hero__btn wbe-hero__btn--primary"
 								href={ buttonOneUrl }
+								target={ buttonOneNewTab ? '_blank' : undefined }
+								rel={ buttonOneNewTab ? 'noopener noreferrer' : undefined }
 								style={ { backgroundColor: buttonOneBg, color: buttonOneColor } }
 							>
 								<RichText.Content value={ buttonOneText } />
@@ -103,6 +112,8 @@ export default function save( { attributes } ) {
 							<a
 								className="wbe-hero__btn wbe-hero__btn--secondary"
 								href={ buttonTwoUrl }
+								target={ buttonTwoNewTab ? '_blank' : undefined }
+								rel={ buttonTwoNewTab ? 'noopener noreferrer' : undefined }
 								style={ {
 									backgroundColor: buttonTwoBg,
 									color: buttonTwoColor,

@@ -31,6 +31,8 @@ import { useUniqueId } from '../../../src/shared/hooks';
 import { generateBlockCSS } from '../../../src/shared/utils/css';
 import '../../../assets/shared/design-tokens.css';
 import '../../../assets/shared/base.css';
+import ElementStyles from '../../shared/components/ElementStyles';
+import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
@@ -193,8 +195,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					</BaseControl>
 				</PanelBody>
 
-				{ /* Advanced Panel */ }
-				<PanelBody title={ __( 'Advanced', 'wbcom-essential' ) } initialOpen={ false }>
+				{ /* Spacing, Border & Visibility panel */ }
+				<PanelBody title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) } initialOpen={ false }>
 					<SpacingControl
 						label={ __( 'Padding', 'wbcom-essential' ) }
 						values={ padding }
@@ -240,6 +242,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			{ blockCSS && <style>{ blockCSS }</style> }
 

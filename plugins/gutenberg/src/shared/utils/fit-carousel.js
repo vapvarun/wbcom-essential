@@ -39,11 +39,6 @@ export default function initFitCarousel( swiperEl, options, minSlideWidth, useBr
 		};
 	}
 
-	if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
-		options.autoplay = false;
-		options.speed    = 0;
-	}
-
 	const caps = options.breakpoints || {};
 	delete options.breakpoints;
 

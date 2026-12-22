@@ -310,7 +310,7 @@ Block pages: [Design](website/blocks/design-blocks.md), [Content](website/blocks
 | `wbcom_essential_posts_revolution_elementor_thumbs` | [developer-guide/hooks-and-filters.md](website/developer-guide/hooks-and-filters.md) |
 | `wbcom_essential_product_catalog_public_permission` | [developer-guide/hooks-and-filters.md](website/developer-guide/hooks-and-filters.md) |
 | `wbcom_essential_upgraded` | [developer-guide/hooks-and-filters.md](website/developer-guide/hooks-and-filters.md) |
-| `wbcom_essential_user_progress_formatted` | [developer-guide/hooks-and-filters.md](website/developer-guide/hooks-and-filters.md) |
+| `wbcom_essential_profile_progress` | [developer-guide/hooks-and-filters.md](website/developer-guide/hooks-and-filters.md) |
 | `wbcom_essential_wp_cron_disabled` | [developer-guide/hooks-and-filters.md](website/developer-guide/hooks-and-filters.md) |
 | `wbcom_essential/get_elements` | [developer-guide/hooks-and-filters.md](website/developer-guide/hooks-and-filters.md) |
 | `wbcom_essential/init` | [developer-guide/hooks-and-filters.md](website/developer-guide/hooks-and-filters.md) |

@@ -1,8 +1,8 @@
-# Blocks Overview (All 35 blocks)
+# Blocks Overview (All 38 blocks)
 
 **Also called:** Gutenberg blocks, block editor blocks, page building blocks, hero banner, pricing table, testimonial slider, product slider, member grid, countdown timer.
 
-Wbcom Essential adds 35 blocks to the WordPress block editor. They cover animated cards, FAQs, tabs, hero banners, pricing tables and countdown timers. They also cover post and product sliders, member grids and a download store. You add them like any other block and style them from the block sidebar. No code is needed.
+Wbcom Essential adds 38 blocks to the WordPress block editor. They cover animated cards, FAQs, tabs, hero banners, pricing tables and countdown timers. They also cover post and product sliders, member grids, forum lists, a community header bar and a download store. You add them like any other block and style them from the block sidebar. No code is needed.
 
 ## Find the blocks
 
@@ -10,7 +10,7 @@ Wbcom Essential adds 35 blocks to the WordPress block editor. They cover animate
 2. Open the block inserter.
 3. Search for the block name, or scroll to one of the **Essential** categories.
 
-The blocks are grouped in seven inserter categories:
+The blocks are grouped in eight inserter categories:
 
 | Inserter category | Blocks | Needs | Page |
 |-------------------|--------|-------|------|
@@ -18,15 +18,16 @@ The blocks are grouped in seven inserter categories:
 | Essential - Content | 5 | Nothing extra | [Content Blocks](content-blocks.md) |
 | Essential - Blog | 3 | Nothing extra | [Blog Blocks](blog-blocks.md) |
 | Essential - Marketing | 7 | Nothing extra | [Marketing Blocks](marketing-blocks.md) |
-| Essential - BuddyPress | 5 | BuddyPress or BuddyBoss Platform | [BuddyPress Blocks](buddypress-blocks.md) |
+| Essential - BuddyPress | 7 | BuddyPress or BuddyBoss Platform | [BuddyPress Blocks](buddypress-blocks.md) |
+| Essential - Forums | 1 | bbPress | [BuddyPress Blocks](buddypress-blocks.md#forums) |
 | Essential - WooCommerce | 3 | WooCommerce | [WooCommerce Blocks](woocommerce-blocks.md) |
 | Essential - EDD | 8 (7 show in the inserter) | Easy Digital Downloads | [EDD Blocks](edd-blocks.md) |
 
-BuddyPress, WooCommerce and EDD blocks work only when their plugin is active. Until then they still appear in the inserter, and a copy on a page shows a notice that the plugin is required. See [Set up the plugins Wbcom Essential works with](../intro/set-up-companion-plugins.md).
+BuddyPress, bbPress, WooCommerce and EDD blocks work only when their plugin is active. Until then they still appear in the inserter, and a copy on a page shows a notice that the plugin is required. Two blocks are hidden from the inserter on some sites: see [BuddyPress Blocks](buddypress-blocks.md). See [Set up the plugins Wbcom Essential works with](../intro/set-up-companion-plugins.md).
 
 ## Settings shared by all blocks
 
-Most blocks have the same Spacing, Style and Advanced controls in the block sidebar.
+Most blocks have the same Spacing, Style and Visibility controls in the block sidebar.
 
 | Setting | What it does |
 |---------|--------------|
@@ -36,7 +37,37 @@ Most blocks have the same Spacing, Style and Advanced controls in the block side
 | Box Shadow | Turns a shadow on, then sets X, Y, Blur, Spread and Shadow Color. |
 | Device Visibility | Hide on Desktop, Hide on Tablet and Hide on Mobile. |
 
-Some blocks show these under Style or Spacing, others under one Advanced panel. The four EDD checkout section blocks have only Padding and Device Visibility.
+Some blocks show these under Style or Spacing, others under one **Spacing, Border & Visibility** panel. Blocks that keep spacing elsewhere have a **Visibility** panel for Device Visibility. The four EDD checkout section blocks have only Padding and Device Visibility. The **Advanced** panel at the bottom is the WordPress one, with the HTML anchor and extra CSS classes.
+
+## Style each part of a block
+
+Every block except the hidden EDD Enhanced Checkout block lists its text parts, such as the title, the details or the button, in the **Styles** tab of the block sidebar. Each part has its own panel.
+
+1. Select the block.
+2. Open the **Styles** tab in the block sidebar.
+3. Open the panel of the part you want to change, for example **Title** or **Button**.
+4. Change the settings you need.
+
+![The Styles tab of a Hero block with the Heading panel open: font, size, weight, line height, letter spacing and letter case](../images/block-styles-per-part.webp)
+
+| Setting | What it does |
+|---------|--------------|
+| Font | Picks one of your theme's fonts. Shown only when the theme has font presets. |
+| Size | Font size for Desktop, Tablet and Mobile, in px, em, rem or vw. |
+| Weight | Light to Extra bold. |
+| Line height | Space between lines of text. |
+| Letter spacing (px) | Space between letters. |
+| Letter case | None, Uppercase, Lowercase or Capitalize. |
+| Colours > Text | Text colour. Only on parts that can take a colour. |
+| Colours > Text on hover | Text colour when a visitor points at or tabs to the part. Only on links and buttons. |
+| Colours > Background on hover | Background colour in the same state. Only on links and buttons. |
+
+A setting you leave empty keeps the block's own look. The editor preview updates as you change a setting.
+
+## Link and anchor settings
+
+- Buttons with a link have an **Open in new tab** switch under the link field. It is on Hero Section (both buttons), CTA Section, Promo Banner, Pricing Table (each plan) and the back of Flip Box.
+- Every block except the hidden EDD Enhanced Checkout block has an **HTML anchor** field in the **Advanced** panel. Type a word such as `pricing`, then link to `#pricing` from a menu or button to jump to the block.
 
 ## Settings for each screen size
 
@@ -50,7 +81,7 @@ You search for a block name in the inserter and it appears. After you add it, th
 
 ### Which blocks need another plugin?
 
-BuddyPress, WooCommerce and EDD blocks need their own plugin. The other 19 blocks work alone.
+BuddyPress, bbPress, WooCommerce and EDD blocks need their own plugin. The other 19 blocks work alone. The Community Header Bar also shows search and Sign in without BuddyPress, but its message, friend request and notification items need it.
 
 ### Why does a block show a short note in the editor and nothing on the page?
 

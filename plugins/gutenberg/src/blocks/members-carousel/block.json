@@ -189,6 +189,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",
@@ -207,5 +208,10 @@
 	"viewScript": [
 		"file:./view.js",
 		"swiper"
-	]
+	],
+	"wbeElements": {
+		"name": { "selector": ".wbe-members-carousel__name" },
+		"meta": { "selector": ".wbe-members-carousel__meta" },
+		"button": { "selector": ".wbe-members-carousel__action", "hover": true }
+	}
 }

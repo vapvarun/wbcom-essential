@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-get_header();
+wbcom_essential_get_header();
 
 /**
  * Fires after the header, before an Essential blog layout. A theme prints its content wrapper and left sidebar here.
@@ -55,4 +55,4 @@ global $wp_query;
  */
 do_action( 'wbcom_essential_after_blog_layout', 'list' );
 
-get_footer();
+wbcom_essential_get_footer();

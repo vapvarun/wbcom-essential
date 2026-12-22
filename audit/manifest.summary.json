@@ -1,29 +1,33 @@
 {
   "slug": "wbcom-essential",
-  "version": "4.7.3",
-  "branch": "4.7.3",
-  "generated_at": "2026-11-19",
+  "version": "4.8.0",
+  "branch": "4.8.0",
+  "generated_at": "2026-12-22",
   "generator": "wp-plugin-qa-mcp write-manifest.mjs (stub packs excluded)",
   "counts": {
-    "blocks": 35,
+    "blocks": 38,
     "elementor_widgets": 43,
-    "rest_routes": 6,
+    "rest_routes": 9,
     "ajax_actions": 2,
     "admin_pages": 6,
     "cron": 3,
     "shortcodes": 1,
     "tables": 0,
-    "hooks_fired": 108
+    "hooks_fired": 115,
+    "abilities": 7,
+    "admin_post": 3
   },
   "count_notes": {
     "admin_pages": "6 static registrations; 2 more submenus are added in loops (shared dashboard and loader)",
-    "hooks_fired": "includes dynamic and slash-named hooks a literal grep misses (grep finds 76 literal names)",
-    "ajax_actions": "own actions only; the vendored EDD SL SDK adds its own"
+    "hooks_fired": "includes dynamic and slash-named hooks a literal grep misses",
+    "ajax_actions": "own actions only; the vendored EDD SL SDK adds its own",
+    "rest_routes": "5 under wbcom/v1 (edd-account x3, products, product-categories) and 4 under wbcom-essential/v1 (activity-feed, forums, xprofile-groups, ai-draft)"
   },
   "see": {
     "manifest": "audit/manifest.json",
     "capabilities": "CAPABILITIES.md",
     "roles": "audit/ROLE_MATRIX.md",
     "qa": "docs/qa/"
-  }
+  },
+  "note_4_8_0": "Refreshed at 4.8.0 head (7293673c): forums and ai-draft routes, abilities, page_template_chrome helpers, blog-index hooks. Generator write-manifest.mjs is not installed on this machine; manifest edited by verified delta."
 }

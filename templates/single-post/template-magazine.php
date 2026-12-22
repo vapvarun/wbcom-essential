@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-get_header();
+wbcom_essential_get_header();
 
 $wbcom_partials = WBCOM_ESSENTIAL_PATH . 'templates/single-post/partials/';
 ?>
@@ -26,8 +26,7 @@ $wbcom_partials = WBCOM_ESSENTIAL_PATH . 'templates/single-post/partials/';
 		the_post();
 
 		$wbcom_thumb_url  = get_the_post_thumbnail_url( get_the_ID(), 'full' );
-		$wbcom_word_count = str_word_count( wp_strip_all_tags( get_the_content() ) );
-		$wbcom_read_time  = max( 1, (int) ceil( $wbcom_word_count / 250 ) );
+		$wbcom_read_time = Wbcom_Blog_Index_Templates::reading_minutes();
 		?>
 
 		<?php if ( $wbcom_thumb_url ) : ?>
@@ -142,7 +141,7 @@ $wbcom_partials = WBCOM_ESSENTIAL_PATH . 'templates/single-post/partials/';
 
 				<?php
 				if ( comments_open() || get_comments_number() ) {
-					comments_template();
+					wbcom_essential_comments();
 				}
 				?>
 			</main>
@@ -151,4 +150,4 @@ $wbcom_partials = WBCOM_ESSENTIAL_PATH . 'templates/single-post/partials/';
 </div>
 
 <?php
-get_footer();
+wbcom_essential_get_footer();

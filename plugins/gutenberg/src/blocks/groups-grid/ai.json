@@ -1,4 +1,5 @@
 {
+	"requires": [ "buddypress", "buddypress-groups" ],
 	"purpose": "Shows real BuddyPress groups as a grid of cards with avatar, name, description, member count, last activity and a join button.",
 	"use_when": [
 		"A community page should list groups people can join",

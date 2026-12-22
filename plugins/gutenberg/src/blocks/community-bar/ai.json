@@ -1,0 +1,17 @@
+{
+	"requires": [],
+	"purpose": "A site header strip with search, messages, friend requests, notifications, the WooCommerce cart and the member menu; visitors get Sign in and Register.",
+	"use_when": [
+		"A block theme or a header template part needs community account controls",
+		"A theme without its own member header needs one"
+	],
+	"avoid_when": [
+		"The theme already prints a member header (Reign, BuddyX and BuddyX Pro do; the block is hidden from the inserter there)"
+	],
+	"sections": [ "header" ],
+	"pairs_with": [ "core/site-logo", "core/navigation" ],
+	"limits": [
+		"Each panel lists the latest 5 items and links to the full page",
+		"Parts whose BuddyPress component is off are left out"
+	]
+}

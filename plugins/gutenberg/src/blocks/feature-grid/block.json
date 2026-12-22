@@ -181,6 +181,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",
@@ -196,5 +197,9 @@
 		"cardBg": ["", "#ffffff"],
 		"titleColor": ["", "#1e1e2e"],
 		"descriptionColor": ["", "#6c757d"]
+	},
+	"wbeElements": {
+		"title": { "selector": ".wbe-feature-grid__title" },
+		"text": { "selector": ".wbe-feature-grid__description" }
 	}
 }

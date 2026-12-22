@@ -1,4 +1,5 @@
 {
+	"requires": [ "edd", "edd-recommended-products" ],
 	"purpose": "Suggests other downloads that customers bought together with what is in the cart, on an Easy Digital Downloads checkout.",
 	"use_when": [
 		"An EDD checkout should offer related products before payment"

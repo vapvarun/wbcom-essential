@@ -20,6 +20,8 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 
+require_once __DIR__ . '/trait-card-style-controls.php';
+
 /**
  * Elementor groups carousel widget.
  *
@@ -29,6 +31,8 @@ use Elementor\Group_Control_Box_Shadow;
  * @subpackage Wbcom_Essential/plugins/elementor/widget/buddypress
  */
 class GroupCarousel extends \Elementor\Widget_Base {
+
+	use Card_Style_Controls;
 
 	/**
 	 * Construct.
@@ -338,6 +342,13 @@ class GroupCarousel extends \Elementor\Widget_Base {
 		);
 
 			$this->end_controls_section();
+
+		$this->add_card_style_controls(
+			array(
+				'name' => '.item-title, .item-title a',
+				'meta' => '.item-meta',
+			)
+		);
 
 		do_action( 'reign_wp_menu_elementor_controls', $this );
 

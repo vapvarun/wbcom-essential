@@ -53,7 +53,7 @@ Install these only for the features you need.
 | BuddyPress or BuddyBoss Platform | BuddyPress blocks and widgets |
 | WooCommerce | WooCommerce blocks and the Product Tab and Universal Product widgets |
 | Easy Digital Downloads | EDD blocks |
-| bbPress | Forums widgets |
+| bbPress | Forums block and widgets |
 
 Blocks work without Elementor. If Elementor is missing, the plugin shows a notice you can dismiss and ignore.
 

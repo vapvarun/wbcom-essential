@@ -208,6 +208,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",
@@ -239,5 +240,13 @@
       "--wbe-sc-sep-color",
       "#e9ecef"
     ]
+  },
+  "wbeElements": {
+    "number": {
+      "selector": ".wbe-stats-counter__number-wrap"
+    },
+    "label": {
+      "selector": ".wbe-stats-counter__label"
+    }
   }
 }

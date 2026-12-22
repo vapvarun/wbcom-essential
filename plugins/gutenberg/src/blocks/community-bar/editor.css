@@ -1,0 +1,15 @@
+/**
+ * Community Header Bar Block - Editor-only Styles
+ *
+ * @package wbcom-essential
+ */
+
+.wbe-community-bar-editor {
+	min-height: 44px;
+}
+
+/* Panels stay closed and links inert while editing. */
+.wbe-community-bar-editor a,
+.wbe-community-bar-editor button {
+	pointer-events: none;
+}

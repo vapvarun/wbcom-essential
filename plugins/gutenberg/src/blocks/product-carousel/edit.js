@@ -26,6 +26,8 @@ import {
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
+import ElementStyles from '../../shared/components/ElementStyles';
+import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
@@ -302,7 +304,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 				{ /* Advanced */ }
 				<PanelBody
-					title={ __( 'Advanced', 'wbcom-essential' ) }
+					title={ __( 'Visibility', 'wbcom-essential' ) }
 					initialOpen={ false }
 				>
 					<DeviceVisibility
@@ -313,6 +315,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			{ blockCSS && <style>{ blockCSS }</style> }
 

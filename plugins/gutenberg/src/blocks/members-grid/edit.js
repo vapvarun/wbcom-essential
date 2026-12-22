@@ -25,12 +25,15 @@ import {
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
+import ElementStyles from '../../shared/components/ElementStyles';
+import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
 		uniqueId,
 		totalMembers,
 		columns,
+		cardLayout,
 		columnsTablet,
 		columnsMobile,
 		sortType,
@@ -108,27 +111,40 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 				{ /* Layout */ }
 				<PanelBody title={ __( 'Layout', 'wbcom-essential' ) } initialOpen={ false }>
-					<RangeControl
-						label={ __( 'Columns (Desktop)', 'wbcom-essential' ) }
-						value={ columns }
-						onChange={ ( value ) => setAttributes( { columns: value } ) }
-						min={ 1 }
-						max={ 6 }
+					<SelectControl
+						label={ __( 'Layout', 'wbcom-essential' ) }
+						value={ cardLayout }
+						options={ [
+							{ label: __( 'Grid', 'wbcom-essential' ), value: 'grid' },
+							{ label: __( 'List', 'wbcom-essential' ), value: 'list' },
+						] }
+						onChange={ ( value ) => setAttributes( { cardLayout: value } ) }
 					/>
-					<RangeControl
-						label={ __( 'Columns (Tablet)', 'wbcom-essential' ) }
-						value={ columnsTablet }
-						onChange={ ( value ) => setAttributes( { columnsTablet: value } ) }
-						min={ 1 }
-						max={ 4 }
-					/>
-					<RangeControl
-						label={ __( 'Columns (Mobile)', 'wbcom-essential' ) }
-						value={ columnsMobile }
-						onChange={ ( value ) => setAttributes( { columnsMobile: value } ) }
-						min={ 1 }
-						max={ 2 }
-					/>
+					{ 'list' !== cardLayout && (
+						<>
+							<RangeControl
+								label={ __( 'Columns (Desktop)', 'wbcom-essential' ) }
+								value={ columns }
+								onChange={ ( value ) => setAttributes( { columns: value } ) }
+								min={ 1 }
+								max={ 6 }
+							/>
+							<RangeControl
+								label={ __( 'Columns (Tablet)', 'wbcom-essential' ) }
+								value={ columnsTablet }
+								onChange={ ( value ) => setAttributes( { columnsTablet: value } ) }
+								min={ 1 }
+								max={ 4 }
+							/>
+							<RangeControl
+								label={ __( 'Columns (Mobile)', 'wbcom-essential' ) }
+								value={ columnsMobile }
+								onChange={ ( value ) => setAttributes( { columnsMobile: value } ) }
+								min={ 1 }
+								max={ 2 }
+							/>
+						</>
+					) }
 					<RangeControl
 						label={ __( 'Gap (px)', 'wbcom-essential' ) }
 						value={ gap }
@@ -181,7 +197,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				{ /* Advanced */ }
-				<PanelBody title={ __( 'Advanced', 'wbcom-essential' ) } initialOpen={ false }>
+				<PanelBody title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) } initialOpen={ false }>
 					<SpacingControl
 						label={ __( 'Padding', 'wbcom-essential' ) }
 						values={ padding }
@@ -223,6 +239,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			<div { ...blockProps }>
 				{ blockCSS && <style>{ blockCSS }</style> }

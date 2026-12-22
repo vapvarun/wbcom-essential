@@ -23,7 +23,7 @@ Find your problem below. Each item lists the cause and the fix.
 
 1. BuddyPress widgets need BuddyPress active.
 2. Groups Grid, Groups Lists and Group Carousel also need the User Groups component. Enable it at **Settings > BuddyPress > Components**.
-3. Forums and Forums Activity need bbPress.
+3. The Forums block and the Forums and Forums Activity widgets need bbPress.
 4. Product Tab and Universal Product need WooCommerce.
 5. Header Notification Area needs the Reign theme.
 

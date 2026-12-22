@@ -1,8 +1,9 @@
 <?php
 /**
- * WordPress Abilities API: lets an AI agent list Wbcom Essential's components, read one, and compose a draft page.
+ * WordPress Abilities API: lets an AI agent list Wbcom Essential's components and the site's patterns, compose a
+ * draft page, read the blocks of a page, change a dynamic block's settings, and count the site's content.
  *
- * All three read includes/ai/component-index.json (built by npm run build:ai-catalog). Static blocks are composed
+ * The component abilities read includes/ai/component-index.json (built by npm run build:ai-catalog). Static blocks are composed
  * from the named variants in that index: each variant is a markup template whose slots take plain text, escaped
  * here exactly as the block's save() escapes it (plugins/gutenberg/tests/variant-template.js is the reference and
  * proves the equivalence). Dynamic blocks take attributes, checked against the registered block type's schema.
@@ -30,7 +31,7 @@ function wbcom_essential_register_ability_category() {
 		'wbcom-essential',
 		array(
 			'label'       => __( 'Wbcom Essential', 'wbcom-essential' ),
-			'description' => __( 'Read the Wbcom Essential blocks and widgets catalog and compose draft pages from it.', 'wbcom-essential' ),
+			'description' => __( 'Read the Wbcom Essential blocks and widgets catalog, compose draft pages from it, and change the settings of its blocks on existing pages.', 'wbcom-essential' ),
 		)
 	);
 }
@@ -67,7 +68,7 @@ function wbcom_essential_register_abilities() {
 			'slug'         => array( 'type' => 'string' ),
 			'type'         => array(
 				'type' => 'string',
-				'enum' => array( 'block', 'widget' ),
+				'enum' => array( 'block', 'widget', 'pattern' ),
 			),
 			'title'        => array( 'type' => 'string' ),
 			'purpose'      => array( 'type' => 'string' ),
@@ -95,8 +96,8 @@ function wbcom_essential_register_abilities() {
 				'properties'           => array(
 					'type'           => array(
 						'type'        => 'string',
-						'enum'        => array( 'block', 'widget' ),
-						'description' => __( 'Only blocks or only Elementor widgets.', 'wbcom-essential' ),
+						'enum'        => array( 'block', 'widget', 'pattern' ),
+						'description' => __( 'Only blocks, only Elementor widgets, or the registered block patterns (theme, core and plugins) compose-page can copy in. Patterns are listed only when asked for.', 'wbcom-essential' ),
 					),
 					'section'        => array(
 						'type'        => 'string',
@@ -162,7 +163,7 @@ function wbcom_essential_register_abilities() {
 		'wbcom-essential/compose-page',
 		array(
 			'label'               => __( 'Compose a draft page', 'wbcom-essential' ),
-			'description'         => __( 'Creates a new draft page from Wbcom Essential blocks, top to bottom. Static blocks take a variant and plain-text content for its slots; dynamic blocks take attributes. Never publishes and never changes an existing page.', 'wbcom-essential' ),
+			'description'         => __( 'Creates a new draft page from Wbcom Essential blocks and registered block patterns, top to bottom. Static blocks take a variant and plain-text content for its slots; dynamic blocks take attributes; patterns are copied in as they are. Never publishes and never changes an existing page.', 'wbcom-essential' ),
 			'category'            => 'wbcom-essential',
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -193,6 +194,11 @@ function wbcom_essential_register_abilities() {
 									'type'      => 'string',
 									'minLength' => 1,
 								),
+								'pattern'    => array(
+									'type'        => 'string',
+									'minLength'   => 1,
+									'description' => __( 'A registered block pattern slug, used instead of component. Its blocks are copied in as they are.', 'wbcom-essential' ),
+								),
 								'variant'    => array( 'type' => 'string' ),
 								'content'    => array(
 									'type'                 => 'object',
@@ -204,7 +210,6 @@ function wbcom_essential_register_abilities() {
 									'description' => __( 'Dynamic blocks only: attribute values from the catalog entry.', 'wbcom-essential' ),
 								),
 							),
-							'required'             => array( 'component' ),
 							'additionalProperties' => false,
 						),
 					),
@@ -249,6 +254,144 @@ function wbcom_essential_register_abilities() {
 			'meta'                => wbcom_essential_ability_meta( false ),
 		)
 	);
+
+	wp_register_ability(
+		'wbcom-essential/list-pages',
+		array(
+			'label'               => __( 'List pages', 'wbcom-essential' ),
+			'description'         => __( 'Lists the site\'s pages, newest change first, with how many Wbcom Essential blocks each one uses. Paged, 20 per page by default.', 'wbcom-essential' ),
+			'category'            => 'wbcom-essential',
+			'input_schema'        => array(
+				'type'                 => 'object',
+				'default'              => array(),
+				'properties'           => array(
+					'search'   => array( 'type' => 'string' ),
+					'status'   => array(
+						'type'    => 'string',
+						'enum'    => array( 'any', 'publish', 'draft', 'pending', 'private', 'future' ),
+						'default' => 'any',
+					),
+					'page'     => array(
+						'type'    => 'integer',
+						'minimum' => 1,
+						'default' => 1,
+					),
+					'per_page' => array(
+						'type'    => 'integer',
+						'minimum' => 1,
+						'maximum' => 50,
+						'default' => 20,
+					),
+				),
+				'additionalProperties' => false,
+			),
+			'output_schema'       => array(
+				'type'       => 'object',
+				'properties' => array(
+					'total' => array( 'type' => 'integer' ),
+					'pages' => array(
+						'type'  => 'array',
+						'items' => array(
+							'type'       => 'object',
+							'properties' => array(
+								'id'               => array( 'type' => 'integer' ),
+								'title'            => array( 'type' => 'string' ),
+								'status'           => array( 'type' => 'string' ),
+								'modified'         => array( 'type' => 'string' ),
+								'url'              => array( 'type' => 'string' ),
+								'essential_blocks' => array( 'type' => 'integer' ),
+							),
+						),
+					),
+				),
+			),
+			'execute_callback'    => 'wbcom_essential_ability_list_pages',
+			'permission_callback' => static function () {
+				return current_user_can( 'edit_pages' );
+			},
+			'meta'                => wbcom_essential_ability_meta( true ),
+		)
+	);
+
+	$post_id_schema = array(
+		'type'    => 'integer',
+		'minimum' => 1,
+	);
+	$can_edit       = static function ( $input = array() ) {
+		return current_user_can( 'edit_post', (int) ( $input['post_id'] ?? 0 ) );
+	};
+
+	wp_register_ability(
+		'wbcom-essential/get-page-blocks',
+		array(
+			'label'               => __( 'Read the blocks of a page', 'wbcom-essential' ),
+			'description'         => __( 'Returns every block of a page or post in order, nested blocks included, each with its path, attributes and a short text excerpt. Blocks marked editable can be changed with wbcom-essential/update-block.', 'wbcom-essential' ),
+			'category'            => 'wbcom-essential',
+			'input_schema'        => array(
+				'type'                 => 'object',
+				'properties'           => array( 'post_id' => $post_id_schema ),
+				'required'             => array( 'post_id' ),
+				'additionalProperties' => false,
+			),
+			'output_schema'       => array( 'type' => 'object' ),
+			'execute_callback'    => 'wbcom_essential_ability_get_page_blocks',
+			'permission_callback' => $can_edit,
+			'meta'                => wbcom_essential_ability_meta( true ),
+		)
+	);
+
+	wp_register_ability(
+		'wbcom-essential/update-block',
+		array(
+			'label'               => __( 'Change a block\'s settings', 'wbcom-essential' ),
+			'description'         => __( 'Changes settings of one dynamic Wbcom Essential block on a page (what it shows, how many, layout), found by the path from wbcom-essential/get-page-blocks. Settings not given keep their value. The page is saved as a revision first, so the change can be undone from the editor. Refused while someone else is editing the page.', 'wbcom-essential' ),
+			'category'            => 'wbcom-essential',
+			'input_schema'        => array(
+				'type'                 => 'object',
+				'properties'           => array(
+					'post_id'    => $post_id_schema,
+					'path'       => array(
+						'type'    => 'string',
+						'pattern' => '^\\d+(\\.\\d+)*$',
+					),
+					'attributes' => array(
+						'type'          => 'object',
+						'minProperties' => 1,
+					),
+				),
+				'required'             => array( 'post_id', 'path', 'attributes' ),
+				'additionalProperties' => false,
+			),
+			'output_schema'       => array( 'type' => 'object' ),
+			'execute_callback'    => 'wbcom_essential_ability_update_block',
+			'permission_callback' => $can_edit,
+			'meta'                => wbcom_essential_ability_meta( false ),
+		)
+	);
+
+	wp_register_ability(
+		'wbcom-essential/site-counts',
+		array(
+			'label'               => __( 'Count the site\'s content', 'wbcom-essential' ),
+			'description'         => __( 'Returns how many published posts, pages, members, groups, forum topics, products and downloads the site has, so a page only gets sections there is content for. Parts whose plugin is inactive are left out.', 'wbcom-essential' ),
+			'category'            => 'wbcom-essential',
+			'input_schema'        => array(
+				'type'                 => 'object',
+				'default'              => array(),
+				'properties'           => array(),
+				'additionalProperties' => false,
+			),
+			'output_schema'       => array(
+				'type'                 => 'object',
+				'additionalProperties' => array( 'type' => 'integer' ),
+			),
+			'execute_callback'    => 'wbcom_essential_ability_site_counts',
+			'permission_callback' => static function () {
+				return current_user_can( 'edit_posts' );
+			},
+			'meta'                => wbcom_essential_ability_meta( true ),
+		)
+	);
 }
 
 /**
@@ -285,8 +428,9 @@ function wbcom_essential_ai_dependencies( $entry ) {
 /**
  * Whether a component works on this site.
  *
- * Blocks: registered (BlockRegistrar skips blocks whose plugin is inactive). Widgets: Elementor loaded and every
- * gate from Plugins.php get_elements() met; the catalog stores class_exists() gates as the lower-cased class name.
+ * Blocks: registered, and the plugin (and BuddyPress component) each one reads is active: every block
+ * registers, and one without them shows visitors nothing. Widgets: Elementor loaded and every gate from Plugins.php get_elements() met; the
+ * catalog stores class_exists() gates as the lower-cased class name.
  *
  * @param string               $type  block or widget.
  * @param string               $slug  Component slug.
@@ -295,6 +439,22 @@ function wbcom_essential_ai_dependencies( $entry ) {
  */
 function wbcom_essential_ai_available( $type, $slug, $entry ) {
 	if ( 'block' === $type ) {
+		$active = array(
+			'buddypress'               => function_exists( 'buddypress' ),
+			'bbpress'                  => function_exists( 'bbpress' ),
+			'woocommerce'              => class_exists( 'WooCommerce' ),
+			'edd'                      => function_exists( 'EDD' ),
+			'edd-recommended-products' => function_exists( 'edd_rp_get_multi_suggestions' ),
+		);
+		foreach ( (array) ( $entry['requires'] ?? array() ) as $need ) {
+			if ( 0 === strpos( $need, 'buddypress-' ) ) {
+				if ( ! $active['buddypress'] || ! bp_is_active( substr( $need, 11 ) ) ) {
+					return false;
+				}
+			} elseif ( empty( $active[ $need ] ) ) {
+				return false;
+			}
+		}
 		return WP_Block_Type_Registry::get_instance()->is_registered( $slug );
 	}
 	if ( ! did_action( 'elementor/loaded' ) ) {
@@ -322,6 +482,25 @@ function wbcom_essential_ability_list_components( $input = array() ) {
 	$input          = (array) $input;
 	$available_only = $input['available_only'] ?? true;
 	$components     = array();
+
+	if ( 'pattern' === ( $input['type'] ?? '' ) ) {
+		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
+			$sections = array_map( 'strval', (array) ( $pattern['categories'] ?? array() ) );
+			if ( ( isset( $pattern['inserter'] ) && ! $pattern['inserter'] ) || ( ! empty( $input['section'] ) && ! in_array( $input['section'], $sections, true ) ) ) {
+				continue;
+			}
+			$components[] = array(
+				'slug'         => (string) $pattern['name'],
+				'type'         => 'pattern',
+				'title'        => (string) $pattern['title'],
+				'purpose'      => (string) ( $pattern['description'] ?? '' ),
+				'sections'     => $sections,
+				'dependencies' => array(),
+				'available'    => true,
+			);
+		}
+		return array( 'components' => $components );
+	}
 
 	foreach ( wbcom_essential_ai_catalog() as $half => $entries ) {
 		$type = 'blocks' === $half ? 'block' : 'widget';
@@ -479,15 +658,17 @@ function wbcom_essential_ai_fill_variant( $name, $variant, $content, &$notes ) {
 }
 
 /**
- * Serialize a dynamic block from attributes the catalog lists, validated against the registered schema.
+ * Check requested attributes of a dynamic block against the catalog and the registered schema.
+ *
+ * Only attributes the catalog lists are settable; uniqueId never is. Strings lose any markup.
  *
  * @param string               $name  Block name.
  * @param array<string, mixed> $entry Catalog entry.
  * @param array<string, mixed> $given Requested attributes.
  * @param array<int, string>   $notes Notes for the caller, appended to.
- * @return string
+ * @return array<string, mixed> The attributes that passed.
  */
-function wbcom_essential_ai_dynamic_block( $name, $entry, $given, &$notes ) {
+function wbcom_essential_ai_dynamic_attrs( $name, $entry, $given, &$notes ) {
 	$type  = WP_Block_Type_Registry::get_instance()->get_registered( $name );
 	$attrs = array();
 	foreach ( $given as $key => $value ) {
@@ -503,7 +684,6 @@ function wbcom_essential_ai_dynamic_block( $name, $entry, $given, &$notes ) {
 			$notes[] = sprintf( __( 'Attribute "%1$s" was dropped: %2$s', 'wbcom-essential' ), $key, $valid->get_error_message() );
 			continue;
 		}
-		// Plain text only: strings lose any markup.
 		$attrs[ $key ] = map_deep(
 			rest_sanitize_value_from_schema( $value, $schema, $key ),
 			static function ( $v ) {
@@ -511,6 +691,21 @@ function wbcom_essential_ai_dynamic_block( $name, $entry, $given, &$notes ) {
 			}
 		);
 	}
+	return $attrs;
+}
+
+/**
+ * Serialize a dynamic block from checked attributes, with a fresh uniqueId.
+ *
+ * @param string               $name  Block name.
+ * @param array<string, mixed> $entry Catalog entry.
+ * @param array<string, mixed> $given Requested attributes.
+ * @param array<int, string>   $notes Notes for the caller, appended to.
+ * @return string
+ */
+function wbcom_essential_ai_dynamic_block( $name, $entry, $given, &$notes ) {
+	$attrs = wbcom_essential_ai_dynamic_attrs( $name, $entry, $given, $notes );
+	$type  = WP_Block_Type_Registry::get_instance()->get_registered( $name );
 	if ( $type && isset( $type->attributes['uniqueId'] ) ) {
 		$attrs['uniqueId'] = substr( str_replace( '-', '', wp_generate_uuid4() ), 0, 8 );
 	}
@@ -544,12 +739,24 @@ function wbcom_essential_ability_compose_page( $input = array() ) {
 	$notes   = array();
 
 	foreach ( (array) $input['sections'] as $section ) {
-		$name    = (string) $section['component'];
-		$entry   = $catalog['blocks'][ $name ] ?? null;
-		$reason  = '';
+		$name          = (string) ( $section['component'] ?? $section['pattern'] ?? '' );
+		$entry         = $catalog['blocks'][ $name ] ?? null;
+		$reason        = '';
 		$section_notes = array();
 
-		if ( ! $entry ) {
+		if ( isset( $section['pattern'] ) ) {
+			// A registered pattern (theme, core or plugin) is copied in, so the page stays editable after a theme switch.
+			$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $name );
+			if ( isset( $section['component'] ) ) {
+				$reason = __( 'Give either component or pattern, not both.', 'wbcom-essential' );
+			} elseif ( ! $pattern ) {
+				$reason = __( 'Unknown pattern. Use wbcom-essential/list-components with type "pattern".', 'wbcom-essential' );
+			} else {
+				$blocks[] = trim( (string) $pattern['content'] );
+			}
+		} elseif ( '' === $name ) {
+			$reason = __( 'Each section needs a component or a pattern.', 'wbcom-essential' );
+		} elseif ( ! $entry ) {
 			$reason = isset( $catalog['widgets'][ $name ] )
 				? __( 'This is an Elementor widget; block pages take blocks.', 'wbcom-essential' )
 				: __( 'Unknown component. Use wbcom-essential/list-components.', 'wbcom-essential' );
@@ -641,4 +848,210 @@ function wbcom_essential_ability_compose_page( $input = array() ) {
 		'skipped'        => $skipped,
 		'notes'          => $notes,
 	);
+}
+
+/**
+ * Execute wbcom-essential/list-pages.
+ *
+ * @param array<string, mixed> $input Input.
+ * @return array{total: int, pages: array<int, array<string, mixed>>}
+ */
+function wbcom_essential_ability_list_pages( $input = array() ) {
+	$input  = (array) $input;
+	$status = (string) ( $input['status'] ?? 'any' );
+	$query  = new WP_Query(
+		array(
+			'post_type'              => 'page',
+			// An explicit list, because WP_Query ignores perm for "any".
+			'post_status'            => 'any' === $status ? array( 'publish', 'draft', 'pending', 'private', 'future' ) : $status,
+			'perm'                   => 'editable', // Only pages this user may edit: no one else's drafts or private pages.
+			's'                      => (string) ( $input['search'] ?? '' ),
+			'paged'                  => (int) ( $input['page'] ?? 1 ),
+			'posts_per_page'         => (int) ( $input['per_page'] ?? 20 ),
+			'orderby'                => 'modified',
+			'order'                  => 'DESC',
+			'update_post_term_cache' => false,
+		)
+	);
+	$pages  = array();
+	foreach ( $query->posts as $page ) {
+		// A new draft has no GMT modified time; get_post_datetime() reads the local one with the site timezone.
+		$modified = get_post_datetime( $page, 'modified' );
+		$pages[]  = array(
+			'id'               => $page->ID,
+			'title'            => $page->post_title,
+			'status'           => $page->post_status,
+			'modified'         => $modified ? $modified->format( DATE_ATOM ) : '',
+			'url'              => (string) get_permalink( $page ),
+			'essential_blocks' => substr_count( $page->post_content, '<!-- wp:wbcom-essential/' ),
+		);
+	}
+	return array(
+		'total' => (int) $query->found_posts,
+		'pages' => $pages,
+	);
+}
+
+/**
+ * Whether a block is one update-block may change: a dynamic Wbcom Essential block from the catalog.
+ *
+ * @param string|null $name Block name.
+ * @return array<string, mixed>|null Catalog entry, or null.
+ */
+function wbcom_essential_ai_editable_entry( $name ) {
+	$entry = wbcom_essential_ai_catalog()['blocks'][ (string) $name ] ?? null;
+	return $entry && 'dynamic' === ( $entry['render'] ?? '' ) ? $entry : null;
+}
+
+/**
+ * Flatten parsed blocks into a list with dotted paths (2.0 is the first block inside the third).
+ *
+ * @param array<int, array<string, mixed>> $blocks Parsed blocks.
+ * @param string                           $prefix Path of the parent.
+ * @return array<int, array<string, mixed>>
+ */
+function wbcom_essential_ai_block_list( $blocks, $prefix = '' ) {
+	$list = array();
+	foreach ( array_values( array_filter( $blocks, static fn( $b ) => ! empty( $b['blockName'] ) ) ) as $i => $block ) {
+		$path   = $prefix . $i;
+		$list[] = array(
+			'path'       => $path,
+			'name'       => $block['blockName'],
+			'editable'   => null !== wbcom_essential_ai_editable_entry( $block['blockName'] ),
+			'attributes' => (object) $block['attrs'],
+			'text'       => wp_html_excerpt( trim( (string) preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $block['innerHTML'] ) ) ), 120, '...' ),
+		);
+		$list   = array_merge( $list, wbcom_essential_ai_block_list( $block['innerBlocks'], $path . '.' ) );
+	}
+	return $list;
+}
+
+/**
+ * Execute wbcom-essential/get-page-blocks.
+ *
+ * @param array<string, mixed> $input Input.
+ * @return array<string, mixed>|WP_Error
+ */
+function wbcom_essential_ability_get_page_blocks( $input = array() ) {
+	$post = get_post( (int) $input['post_id'] );
+	if ( ! $post ) {
+		return new WP_Error( 'not_found', __( 'No page or post has that ID.', 'wbcom-essential' ), array( 'status' => 404 ) );
+	}
+	return array(
+		'post_id' => $post->ID,
+		'title'   => get_the_title( $post ),
+		'blocks'  => wbcom_essential_ai_block_list( parse_blocks( $post->post_content ) ),
+	);
+}
+
+/**
+ * Execute wbcom-essential/update-block.
+ *
+ * @param array<string, mixed> $input Input.
+ * @return array<string, mixed>|WP_Error
+ */
+function wbcom_essential_ability_update_block( $input = array() ) {
+	$post = get_post( (int) $input['post_id'] );
+	if ( ! $post ) {
+		return new WP_Error( 'not_found', __( 'No page or post has that ID.', 'wbcom-essential' ), array( 'status' => 404 ) );
+	}
+	if ( ! function_exists( 'wp_check_post_lock' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/post.php';
+	}
+	$editor = wp_check_post_lock( $post->ID );
+	if ( $editor ) {
+		$user = get_userdata( $editor );
+		/* translators: %s: name of the person editing the page. */
+		return new WP_Error( 'post_locked', sprintf( __( '%s is editing this page right now. Try again when they are done.', 'wbcom-essential' ), $user ? $user->display_name : __( 'Someone', 'wbcom-essential' ) ), array( 'status' => 409 ) );
+	}
+
+	// Walk to the block by path; non-block whitespace entries are skipped, as in get-page-blocks.
+	$blocks = parse_blocks( $post->post_content );
+	$list   = &$blocks;
+	$target = null;
+	foreach ( explode( '.', (string) $input['path'] ) as $depth => $index ) {
+		$real = array_keys( array_filter( $list, static fn( $b ) => ! empty( $b['blockName'] ) ) );
+		if ( ! isset( $real[ (int) $index ] ) ) {
+			$target = null;
+			break;
+		}
+		$target = &$list[ $real[ (int) $index ] ];
+		$list   = &$target['innerBlocks'];
+	}
+	unset( $list );
+	if ( null === $target ) {
+		return new WP_Error( 'no_block', __( 'No block at that path. Read the paths with wbcom-essential/get-page-blocks.', 'wbcom-essential' ), array( 'status' => 404 ) );
+	}
+	$entry = wbcom_essential_ai_editable_entry( $target['blockName'] );
+	if ( ! $entry ) {
+		return new WP_Error( 'not_editable', __( 'Only dynamic Wbcom Essential blocks can be changed this way. Edit other blocks in the editor.', 'wbcom-essential' ), array( 'status' => 400 ) );
+	}
+
+	$notes   = array();
+	$changes = wbcom_essential_ai_dynamic_attrs( $target['blockName'], $entry, (array) $input['attributes'], $notes );
+	if ( ! $changes ) {
+		return new WP_Error(
+			'nothing_to_change',
+			__( 'None of the given settings could be applied, so the page was not changed.', 'wbcom-essential' ),
+			array(
+				'status' => 400,
+				'notes'  => $notes,
+			)
+		);
+	}
+	$target['attrs'] = array_merge( (array) $target['attrs'], $changes );
+	$attributes      = $target['attrs'];
+	unset( $target );
+
+	// Keep the page as it is now, so the change can be undone from the editor's revisions.
+	$revision = wp_save_post_revision( $post->ID );
+	$updated  = wp_update_post(
+		wp_slash(
+			array(
+				'ID'           => $post->ID,
+				'post_content' => serialize_blocks( $blocks ),
+			)
+		),
+		true
+	);
+	if ( is_wp_error( $updated ) ) {
+		return $updated;
+	}
+	if ( ! wp_revisions_enabled( $post ) ) {
+		$notes[] = __( 'Revisions are turned off for this content type, so this change cannot be undone from the editor.', 'wbcom-essential' );
+	}
+
+	return array(
+		'post_id'     => $post->ID,
+		'path'        => (string) $input['path'],
+		'attributes'  => (object) $attributes,
+		'revision_id' => (int) $revision,
+		'notes'       => $notes,
+	);
+}
+
+/**
+ * Execute wbcom-essential/site-counts. Every count is one cached core or plugin call.
+ *
+ * @return array<string, int>
+ */
+function wbcom_essential_ability_site_counts() {
+	$counts            = array(
+		'posts' => (int) wp_count_posts( 'post' )->publish,
+		'pages' => (int) wp_count_posts( 'page' )->publish,
+	);
+	$counts['members'] = function_exists( 'bp_get_total_member_count' ) ? (int) bp_get_total_member_count() : (int) get_user_count();
+	if ( function_exists( 'bp_is_active' ) && bp_is_active( 'groups' ) ) {
+		$counts['groups'] = (int) groups_get_total_group_count();
+	}
+	foreach ( array(
+		'forum_topics' => function_exists( 'bbp_get_topic_post_type' ) ? bbp_get_topic_post_type() : '',
+		'products'     => class_exists( 'WooCommerce' ) ? 'product' : '',
+		'downloads'    => class_exists( 'Easy_Digital_Downloads' ) ? 'download' : '',
+	) as $key => $type ) {
+		if ( $type ) {
+			$counts[ $key ] = (int) wp_count_posts( $type )->publish;
+		}
+	}
+	return $counts;
 }

@@ -189,6 +189,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",
@@ -211,5 +212,9 @@
 		"trackColor": ["--wbe-pb-track-color", "#e9ecef"],
 		"labelColor": ["--wbe-pb-label-color", "#1e1e2e"],
 		"percentColor": ["--wbe-pb-percent-color", "#6c757d"]
+	},
+	"wbeElements": {
+		"label": { "selector": ".wbe-progress-bar__label" },
+		"number": { "selector": ".wbe-progress-bar__percent" }
 	}
 }

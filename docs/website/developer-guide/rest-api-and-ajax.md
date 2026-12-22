@@ -7,6 +7,8 @@ The plugin registers a few REST routes, one AJAX action and one shortcode. There
 | Route | Method | Who can call it | What it does |
 |-------|--------|-----------------|--------------|
 | `/wbcom-essential/v1/xprofile-groups` | GET | Users who can edit posts | Lists BuddyPress profile field groups and photo choices for the block editor, as `fieldGroups` (`id`, `name`) and `photoOptions` (`id`, `name`). The lists are empty when BuddyPress is not active. |
+| `/wbcom-essential/v1/forums` | GET | Users who can edit posts | Lists bbPress forums for the Forums block's forum picker, as `id` and `title`, by title, up to 200. Public, private and hidden forums are included. Returns an empty list when bbPress is not active. |
+| `/wbcom-essential/v1/ai-draft` | POST | Users who can edit posts | Writes the text of a Hero, Call to action, FAQ accordion or Pricing table block from a brief. See [Write with AI](#write-with-ai). |
 | `/wbcom-essential/v1/activity-feed` | GET | Public. BuddyPress checks what each visitor may see | Returns the next page of Activity Feed cards as `html` and `totalPages`. Parameters: `page`, `per_page` (1 to 100, default 10), `type`, `avatarSize` (0 to 512, default 44) and the switches `showAvatar`, `showTime`, `showAction`, `showContent`, `showTypeIcon`, `showFavoriteBtn`, `showCommentCount`. Exists only when BuddyPress Activity is active. |
 | `/wbcom/v1/products` | GET | Public by default | Returns EDD products for the Product Catalog block. Parameters: `category`, `search`, `orderby` (`title`, `date`, `price`, `popular`), `order` (`ASC`, `DESC`), `per_page` (default 12), `page` and `price_range` (`all`, `free`, `under25`, `25to99`, `100plus`). |
 | `/wbcom/v1/product-categories` | GET | Public by default | Lists EDD download categories for the catalog filter. |
@@ -74,6 +76,36 @@ wp.apiFetch( {
 ```
 
 A successful claim returns `{ "claimed": true, "download_url": "...", "message": "Added to your library!" }`. `download_url` is empty when the download has no file.
+
+### Write with AI
+
+`POST /wp-json/wbcom-essential/v1/ai-draft` asks the WordPress AI client (WordPress 7.0) for new block text, through the provider connected in **Settings > Connectors**. The plugin has no keys of its own. It is the only route that calls an AI model.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `block` | string, required | `hero`, `cta`, `faq` or `pricing`. |
+| `brief` | string, required | What the section is about, 3 to 1000 characters. |
+| `current` | object | The block's current text, for tone. Hero: `heading`, `subheading`, `buttonOneText`, `buttonTwoText`. CTA: `heading`, `description`, `buttonText`. FAQ: `faqs` (`question`, `answer`). Pricing: `plans`. |
+
+It returns `{ "attributes": { ... } }`: block attributes you can pass to `setAttributes`. Only the text fields listed above come back, as plain text. For `pricing` the plans you sent come back with new `name`, `features` and `buttonText`, and every other plan key, such as price, period, link and featured, unchanged. Extra keys in the model's answer are dropped. The route changes no post: the editor applies the result.
+
+| Status | Code | Meaning |
+|--------|------|---------|
+| 503 | `ai_unavailable` | WordPress is older than 7.0, or no AI provider that can write text is connected. |
+| 502 | `ai_failed` | The provider did not answer. |
+| 502 | `ai_bad_answer` | The answer did not match the block's text fields. |
+
+```js
+wp.apiFetch( {
+	path: '/wbcom-essential/v1/ai-draft',
+	method: 'POST',
+	data: {
+		block: 'cta',
+		brief: 'Weekend woodworking classes for beginners',
+		current: { heading: 'Join us', description: '', buttonText: 'Book' },
+	},
+} ).then( ( result ) => console.log( result.attributes ) );
+```
 
 ## AJAX
 

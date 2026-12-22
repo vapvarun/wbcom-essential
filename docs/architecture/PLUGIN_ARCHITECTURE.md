@@ -390,7 +390,7 @@ The `Plugin` class registers:
 - `wbcom_essential_login_register_url`
 
 #### Profile
-- `wbcom_essential_user_progress_formatted`
+- `wbcom_essential_profile_progress`
 
 #### WooCommerce
 - `wbcom_product_query_args`

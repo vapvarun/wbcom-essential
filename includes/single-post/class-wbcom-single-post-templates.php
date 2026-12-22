@@ -142,10 +142,11 @@ class Wbcom_Single_Post_Templates {
 		$base_url = WBCOM_ESSENTIAL_URL . 'assets/single-post/';
 		$version  = WBCOM_ESSENTIAL_VERSION;
 
+		// The shared tokens map the theme's light and dark colours (Reign, BuddyX, BuddyX Pro) to --wbcom-*.
 		wp_enqueue_style(
 			'wbcom-sp-base',
 			$base_url . 'css/single-post-base.css',
-			array(),
+			wp_style_is( 'wbe-design-tokens', 'registered' ) ? array( 'wbe-design-tokens' ) : array(),
 			$version
 		);
 

@@ -188,6 +188,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",
@@ -224,5 +225,14 @@
       "--wbe-tabs-border-color",
       "#e9ecef"
     ]
+  },
+  "wbeElements": {
+    "tab": {
+      "selector": ".wbe-tabs__tab",
+      "hover": true
+    },
+    "text": {
+      "selector": ".wbe-tabs__panel"
+    }
   }
 }

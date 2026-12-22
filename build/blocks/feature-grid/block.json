@@ -193,6 +193,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",
@@ -217,5 +218,13 @@
       "",
       "#6c757d"
     ]
+  },
+  "wbeElements": {
+    "title": {
+      "selector": ".wbe-feature-grid__title"
+    },
+    "text": {
+      "selector": ".wbe-feature-grid__description"
+    }
   }
 }

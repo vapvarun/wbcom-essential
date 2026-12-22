@@ -64,7 +64,7 @@
 - filter wbcom_essential_posts_revolution_elementor_format_icon | includes/wbcom-essential-function.php:628
 - filter wbcom_essential_posts_revolution_elementor_thumbs | includes/wbcom-essential-function.php:590
 - filter wbcom_essential_product_catalog_public_permission | includes/edd-product-catalog-rest.php:100
-- filter wbcom_essential_user_progress_formatted | plugins/elementor/widgets/Buddypress/ProfileCompletion.php:1225
+- filter wbcom_essential_profile_progress | includes/wbcom-essential-function.php:1240
 - filter wbcom_essential_wp_cron_disabled | includes/class-wbcom-essential-preset-activation.php:161
 - filter wbcom_post_name_options | plugins/elementor/wbcom-essential-woocommerce.php:97
 - filter wbcom_post_name_query_args | plugins/elementor/wbcom-essential-woocommerce.php:81

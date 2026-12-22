@@ -182,6 +182,7 @@
     }
   },
   "supports": {
+    "anchor": true,
     "html": false,
     "align": [
       "wide",
@@ -217,5 +218,16 @@
       "--wbe-cd-box-border",
       "#e9ecef"
     ]
+  },
+  "wbeElements": {
+    "number": {
+      "selector": ".wbe-countdown-timer__number"
+    },
+    "label": {
+      "selector": ".wbe-countdown-timer__label"
+    },
+    "text": {
+      "selector": ".wbe-countdown-timer__expire"
+    }
   }
 }

@@ -14,14 +14,15 @@
 	--cat-image-ratio: 0.75;
 	--cat-card-bg: #f8f9fa;
 	--cat-name-color: #ffffff;
-	--cat-count-color: rgba(255, 255, 255, 0.85);
+	// Full white: 85% white fell under 4.5:1 on placeholder tiles. A colour the owner picks is inline and still wins.
+	--cat-count-color: #ffffff;
 	--cat-overlay-color: rgba(0, 0, 0, 0.45);
 
 	// Theme colors mode.
 	&.use-theme-colors {
 		--cat-card-bg: var(--wbcom-card-bg, var(--wbcom-color-base, #f8f9fa));
 		--cat-name-color: #ffffff;
-		--cat-count-color: rgba(255, 255, 255, 0.85);
+		--cat-count-color: #ffffff;
 		--cat-overlay-color: rgba(0, 0, 0, 0.45);
 	}
 
@@ -200,7 +201,8 @@
 		padding: 0.5rem 1rem;
 		box-sizing: border-box;
 		overflow: hidden;
-		background: hsl(var(--cat-placeholder-hue, 200), 55%, 50%);
+		// 30% lightness keeps white text at 4.5:1 or better on every generated hue (yellow and green are the worst).
+		background: hsl(var(--cat-placeholder-hue, 200), 55%, 30%);
 
 		// The accent, deepened so the white name and count stay readable in light and dark mode (a dark-mode
 		// accent is a light tint, which on its own gave white text 2.5:1).

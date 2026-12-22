@@ -4,7 +4,7 @@
 
 This page covers three blocks that show your blog. **Category Grid** shows your categories as cards. **Post Carousel** is a post slider or grid. **Posts Ticker** is a scrolling news bar. They appear in the block inserter under **Essential - Blog** and need no other plugin.
 
-Every block here also has the Spacing and Advanced settings described in [Blocks Overview](blocks-overview.md).
+Every block here also has the Spacing and Visibility settings described in [Blocks Overview](blocks-overview.md).
 
 ## Category Grid
 
@@ -41,7 +41,7 @@ Your WordPress categories in a grid, with an image, name, post count and hover e
 | Color Settings | Category Name | Color of the name. Shown when Use Theme Colors is off. | Blank |
 | Color Settings | Post Count | Color of the count. Shown when Use Theme Colors is off. | Blank |
 | Color Settings | Overlay Color | Color of the hover overlay. Shown when Use Theme Colors is off. | Blank |
-| Advanced | Box Shadow, Border Radius | Adds a shadow and rounds the block corners. | Shadow off |
+| Spacing, Border & Visibility | Box Shadow, Border Radius | Adds a shadow and rounds the block corners. | Shadow off |
 
 ### Tips
 

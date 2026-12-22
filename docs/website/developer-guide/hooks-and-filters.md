@@ -81,13 +81,14 @@ add_filter( 'wbcom_essential_product_catalog_public_permission', function () {
 |------|------|---------|
 | `wbcom_essential_locate_template` | Filter | The resolved template path. Receives `$template`, `$template_name`, `$template_path`, `$default_path`. See [Template Overrides](template-overrides.md). |
 | `wbcom_essential_friend_requests_data` | Filter | The friend requests shown in the header widgets. Receives `$requests`, `$user_id`, `$limit`. |
-| `wbcom_essential_user_progress_formatted` | Filter | The formatted progress data of the Profile Completion widget. |
+| `wbcom_essential_profile_progress` | Filter | A member's profile progress, before the Profile Completion block or widget shows it. Replaces `wbcom_essential_user_progress_formatted`, which no longer runs. Since 4.8.0. See below. |
 | `wbcom_essential_posts_revolution_elementor_thumbs` | Filter | Thumbnail markup in Posts Revolution. Receives `$return`, `$post`. |
 | `wbcom_essential_posts_revolution_elementor_format_icon` | Filter | The post format icon in Posts Revolution. Receives `$return`, `$format`. |
 | `wbcom_essential_wp_cron_disabled` | Filter | Whether the background licence activation should treat WP-Cron as unusable. Return `false` if you run a real system cron with `DISABLE_WP_CRON`. |
 | `wbcom_essential_header_user_menu_items` | Action | Runs inside the Header Bar user menu, so you can add items. |
 | `wbcom_essential_before_blog_layout` | Action | Runs after `get_header()` in the Grid, List, Magazine and Newspaper blog layouts. Receives `$layout`. A theme opens its content wrapper and prints its left sidebar here. Since 4.7.5. |
 | `wbcom_essential_after_blog_layout` | Action | Runs before `get_footer()` in the same layouts. Receives `$layout`. A theme closes its wrapper and prints its right sidebar here. Since 4.7.5. |
+| `wbcom_essential_blog_theme_sidebar` | Filter | Whether a classic theme's `sidebar.php` prints beside the Grid, List, Magazine and Newspaper layouts. Receives `$show`, which is `false` when the theme marked the page as having no sidebar (body class `no-sidebar`, `ast-no-sidebar`, `full-width-content` or `content-full-width`). Return `false` to keep the posts full width, or `true` to keep the sidebar. Which side it goes on follows the theme's body classes (left: `left-sidebar`, `ast-left-sidebar`, `content-left-sidebar`, `sidebar-content`; two sidebars: GeneratePress `both-sidebars`, `both-left`, `both-right`). Since 4.8.0. |
 
 Load the Members Grid loop from your own folder, `my-templates/` in the child theme, when the file exists.
 
@@ -102,6 +103,70 @@ add_filter( 'wbcom_essential_locate_template', function ( $template, $template_n
 	return $template;
 }, 10, 2 );
 ```
+
+### Profile progress
+
+`wbcom_essential_profile_progress` replaces the removed filter `wbcom_essential_user_progress_formatted`. Update any code that used the old name.
+
+It runs inside `wbcom_essential_profile_progress( $user_id, $args )`, which the Profile Completion block and the Elementor widget both use. The result is kept for the rest of the page view, once per member and set of steps.
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| `$result` | array | The progress, or an empty array when there is nothing to count. |
+| `$user_id` | int | The member's ID. |
+| `$args` | array | Steps counted: `photo` (bool), `cover` (bool) and `groups` (array of field group IDs, or `null` for every group). |
+
+`$result` has these keys. Return the same shape.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `percent` | int | Completion, 0 to 100. |
+| `total` | int | Fields and photos counted. |
+| `completed` | int | How many of them are filled in. |
+| `edit_url` | string | The member's profile edit URL. |
+| `steps` | array | One entry per step: `label`, `link`, `total`, `completed` and `done` (bool). |
+
+Count a member as complete when their bio is filled in, whatever else is empty.
+
+```php
+add_filter( 'wbcom_essential_profile_progress', function ( $progress, $user_id ) {
+	if ( $progress && get_user_meta( $user_id, 'description', true ) ) {
+		$progress['percent'] = 100;
+	}
+	return $progress;
+}, 10, 2 );
+```
+
+## Essential panel
+
+The panel at **Wbcom Designs > Essential** is built from two lists. Add to either one from a theme or plugin, and the menu, the search box, saving, export, import and reset all pick it up.
+
+| Hook | Type | Purpose |
+|------|------|---------|
+| `wbcom_essential_integrations` | Filter | The plugins Essential supports. Each entry: `label`, `icon` (a panel icon name, default `plug`), `active` (bool), `desc`, `url`, `block_categories` (block category slugs) and `widgets` (Elementor widget names). Blocks in those categories and those widgets are grouped under the plugin on the Blocks and Elementor widgets screens, and show **Needs** and the plugin name while it is inactive. |
+| `wbcom_essential_settings_sections` | Filter | The panel's menu items. Each entry: `label`, `icon`, `desc`, `group` (`site`, `build`, `content`, `integrations` or `support`), `requires` (an integration id; the item hides while that plugin is inactive), `keywords` (extra search words), and either `render` (a callback that prints the screen) or `fields`. |
+
+A section with `fields` needs no render code. Each field is registered with `register_setting()` and shown in the REST API, saved to the option `wbcom_essential_{section}_{key}`, and checked by its type: `toggle`, `select` (`choices`), `number` (`min`, `max`), `color` or `text`. Read it back with `\WBCOM_ESSENTIAL\Wbcom_Essential_Settings::get( $section, $key )`. Add the filter when your plugin loads: the panel reads both lists on `init`.
+
+```php
+add_filter( 'wbcom_essential_settings_sections', function ( $sections ) {
+	$sections['my_feature'] = array(
+		'label'    => __( 'My feature', 'my-plugin' ),
+		'icon'     => 'plug',
+		'group'    => 'integrations',
+		'requires' => 'woocommerce',
+		'fields'   => array(
+			'enabled' => array( 'type' => 'toggle', 'label' => __( 'Turn it on', 'my-plugin' ), 'default' => true ),
+			'columns' => array( 'type' => 'number', 'label' => __( 'Columns', 'my-plugin' ), 'default' => 3, 'min' => 1, 'max' => 6 ),
+		),
+	);
+	return $sections;
+} );
+```
+
+Icons: `home`, `grid`, `box`, `plug`, `news`, `file`, `tool`, `help`, `users`, `cart`, `chat`, `star`, `book`, `link`.
+
+Blocks and widgets an owner switches off are stored in `wbcom_essential_disabled_blocks` (block names) and `wbcom_essential_disabled_widgets` (widget names).
 
 ## Widget extension points
 

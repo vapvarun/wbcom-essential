@@ -204,6 +204,7 @@
 		}
 	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"align": [
 			"wide",
@@ -223,5 +224,12 @@
 		"featuredColor": ["", "#ffffff", "keep"],
 		"buttonBg": ["", "#667eea", "keep"],
 		"buttonColor": ["", "#ffffff", "keep"]
+	},
+	"wbeElements": {
+		"name": { "selector": ".wbe-pricing-cards__name" },
+		"price": { "selector": ".wbe-pricing-cards__amount" },
+		"text": { "selector": ".wbe-pricing-cards__feature" },
+		"badge": { "selector": ".wbe-pricing-cards__badge" },
+		"button": { "selector": ".wbe-pricing-cards__btn", "hover": true }
 	}
 }

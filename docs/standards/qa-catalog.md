@@ -224,6 +224,19 @@ Every skill, runbook and `qa-config.json` points here. Do not list themes anywhe
 - **Direction:** RTL on the primary theme at 1440 and 390 at G4 (`matrix.full`).
 - `matrix.fast` (push, per card) = primary theme, 1440 + 390, light + dark.
 
+## Options matrix: what is enabled is what is displayed (browser, every plugin)
+
+Owner standard, 2026-12-18: a flow shows only what is switched on and applies, so admins and members are never confused. Checked in a real browser, not by code reading alone, on every plugin and theme, at every release and for every card that adds or changes an option or a surface.
+
+1. **Inventory:** every owner option (all settings screens and tabs, Free and Pro, plus module toggles), its key and default, and the surfaces it should affect: frontend, member dashboards, emails, PDFs, admin, REST/app.
+2. **Each switch really changes the site:** note the setting, open each affected surface as the right role (1440, and 390 for layout), flip the option through the admin UI, reload and compare the visible text, then restore. A switch with no visible effect is a finding.
+3. **Off means nothing about it shows:** no heading, row, tab, button, field, count, $0.00 line or wording for a feature that is off or doesn't apply. Examples: refund wording on a free order; an email promise with email off; Sign up with registration closed; a video link for an in-person booking.
+4. **Parent switch hides its children:** untick each parent in the admin without saving; its sub-options must hide (values kept when saved). Credentials may stay visible, as WooCommerce does.
+5. **Missing plugin:** an option that needs a plugin that isn't installed is disabled with a hint, not offered silently.
+6. **Restore and prove it:** back up each option before touching it, restore it after, and diff against the backup to show it is identical.
+
+Findings are grouped by switch (one class per switch, fixed through one reader on every surface). Each card carries the full blast radius, a test that fails on the old code, and the browser recipe above as its QA bar.
+
 ## Fast order (cheapest first, stop at the first red)
 
 | Budget | What runs |
@@ -296,7 +309,7 @@ The pipeline itself is never copied into a repo.
 
 ## Verdict
 
-Every G3/G4 run writes `audit/READINESS.md`: one line per pipeline step —
+Every G3/G4 run writes `docs/qa/READINESS.md` (a run verdict, never `audit/`: `audit/` holds only the indexed long-term record, `audit/README.yaml`): one line per pipeline step —
 PASS / FAIL / N-A(reason) / SKIPPED(reason, counts as FAIL). The Basecamp RFT
 comment links this verdict. `wppqa_readiness` / `wppqa_certify` provide the
 machine-readable equivalent; `wppqa_readiness_portfolio` ranks every plugin

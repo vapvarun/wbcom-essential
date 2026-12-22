@@ -1121,3 +1121,219 @@ function wbcom_essential_site_datetime_to_iso( $local ) {
 	$date  = '' !== $local ? date_create_immutable( $local, wp_timezone() ) : false;
 	return $date ? $date->format( 'c' ) : '';
 }
+
+/**
+ * How complete a member's BuddyPress profile is, step by step.
+ *
+ * Shared by the Profile completion block and Elementor widget. Each profile field group is one step
+ * (a repeater group counts its first set of fields only), plus the profile and cover photo when
+ * uploads for them are on. Worked out once per page view per member and set of steps.
+ *
+ * @since 4.8.0
+ *
+ * @param int   $user_id Member ID.
+ * @param array $args {
+ *     Steps to count.
+ *
+ *     @type bool  $photo  Count the profile photo. Default true.
+ *     @type bool  $cover  Count the cover photo. Default true.
+ *     @type int[]|null $groups Field group IDs to count; null counts every group. Default null.
+ * }
+ * @return array{percent:int,total:int,completed:int,edit_url:string,steps:array<int,array{label:string,link:string,total:int,completed:int,done:bool}>}|array Empty when there is nothing to count.
+ */
+function wbcom_essential_profile_progress( $user_id, $args = array() ) {
+	static $cache = array();
+
+	$user_id = absint( $user_id );
+	$args    = wp_parse_args(
+		$args,
+		array(
+			'photo'  => true,
+			'cover'  => true,
+			'groups' => null,
+		)
+	);
+	$groups  = null === $args['groups'] ? null : array_filter( array_map( 'absint', (array) $args['groups'] ) );
+	$key     = $user_id . '|' . (int) $args['photo'] . (int) $args['cover'] . '|' . ( null === $groups ? 'all' : implode( ',', $groups ) );
+	if ( isset( $cache[ $key ] ) ) {
+		return $cache[ $key ];
+	}
+	if ( ! $user_id || ! function_exists( 'bp_is_active' ) || ! bp_is_active( 'xprofile' ) ) {
+		$cache[ $key ] = array();
+		return array();
+	}
+
+	$url = static function ( $chunks ) use ( $user_id ) {
+		return trailingslashit( trailingslashit( wbcom_essential_get_user_domain( $user_id ) ) . implode( '/', $chunks ) );
+	};
+
+	$steps = array();
+	foreach ( bp_xprofile_get_groups(
+		array(
+			'user_id'          => $user_id,
+			'fetch_fields'     => true,
+			'fetch_field_data' => true,
+		)
+	) as $group ) {
+		if ( empty( $group->fields ) || ( null !== $groups && ! in_array( (int) $group->id, $groups, true ) ) ) {
+			continue;
+		}
+		$repeater = 'on' === bp_xprofile_get_meta( $group->id, 'group', 'is_repeater_enabled', true );
+		$total    = 0;
+		$done     = 0;
+		foreach ( $group->fields as $field ) {
+			if ( $repeater && (int) bp_xprofile_get_meta( $field->id, 'field', '_clone_number', true ) > 1 ) {
+				continue;
+			}
+			++$total;
+			if ( ! empty( maybe_unserialize( $field->data->value ?? '' ) ) ) {
+				++$done;
+			}
+		}
+		$steps[] = array(
+			'label'     => $group->name,
+			'link'      => $url( array( bp_get_profile_slug(), 'edit', 'group', (int) $group->id ) ),
+			'total'     => $total,
+			'completed' => $done,
+			'done'      => $total === $done,
+		);
+	}
+	if ( $args['photo'] && ! bp_disable_avatar_uploads() ) {
+		$has     = (int) bp_get_user_has_avatar( $user_id );
+		$steps[] = array(
+			'label'     => __( 'Profile Photo', 'wbcom-essential' ),
+			'link'      => $url( array( bp_get_profile_slug(), 'change-avatar' ) ),
+			'total'     => 1,
+			'completed' => $has,
+			'done'      => (bool) $has,
+		);
+	}
+	if ( $args['cover'] && ! bp_disable_cover_image_uploads() ) {
+		$has     = (int) bp_attachments_get_user_has_cover_image( $user_id );
+		$steps[] = array(
+			'label'     => __( 'Cover Photo', 'wbcom-essential' ),
+			'link'      => $url( array( bp_get_profile_slug(), 'change-cover-image' ) ),
+			'total'     => 1,
+			'completed' => $has,
+			'done'      => (bool) $has,
+		);
+	}
+
+	$total     = array_sum( wp_list_pluck( $steps, 'total' ) );
+	$completed = array_sum( wp_list_pluck( $steps, 'completed' ) );
+	$result    = $total ? array(
+		'percent'   => (int) round( $completed * 100 / $total ),
+		'total'     => $total,
+		'completed' => $completed,
+		'steps'     => $steps,
+		'edit_url'  => $url( array( bp_get_profile_slug(), 'edit' ) ),
+	) : array();
+
+	/**
+	 * Filters a member's profile progress before the block or widget shows it.
+	 *
+	 * @since 4.8.0
+	 * @param array $result  Progress: percent, total, completed, steps, edit_url.
+	 * @param int   $user_id Member ID.
+	 * @param array $args    Steps counted.
+	 */
+	$cache[ $key ] = (array) apply_filters( 'wbcom_essential_profile_progress', $result, $user_id, $args );
+	return $cache[ $key ];
+}
+
+if ( ! function_exists( 'wbcom_essential_get_header' ) ) {
+	/**
+	 * Opens an Essential page template. A classic theme gets get_header(). A block theme has no header.php, so this
+	 * renders the theme's header template part and buffers the template; wbcom_essential_get_footer() prints the page.
+	 *
+	 * @since 4.8.0
+	 */
+	function wbcom_essential_get_header() {
+		if ( ! wp_is_block_theme() ) {
+			get_header();
+			return;
+		}
+		$GLOBALS['wbcom_essential_block_header'] = do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' );
+		ob_start();
+	}
+}
+
+if ( ! function_exists( 'wbcom_essential_get_footer' ) ) {
+	/**
+	 * Closes an Essential page template: get_footer() on a classic theme. On a block theme it prints the whole page
+	 * as core's template-canvas.php does: everything is rendered before wp_head(), because a block theme prints
+	 * block-support styles (layout, spacing) in the head only.
+	 *
+	 * @since 4.8.0
+	 */
+	function wbcom_essential_get_footer() {
+		if ( ! wp_is_block_theme() ) {
+			get_footer();
+			return;
+		}
+		$content = (string) ob_get_clean();
+		$footer  = do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' );
+		$header  = (string) ( $GLOBALS['wbcom_essential_block_header'] ?? '' );
+		if ( ! has_action( 'wp_head', '_block_template_viewport_meta_tag' ) ) {
+			add_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
+		}
+		?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>" />
+		<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+		<?php wp_body_open(); ?>
+<div class="wp-site-blocks">
+		<?php
+		echo $header . $content . $footer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup and the template's own escaped output.
+		?>
+</div>
+		<?php wp_footer(); ?>
+</body>
+</html>
+		<?php
+	}
+}
+
+if ( ! function_exists( 'wbcom_essential_comments' ) ) {
+	/**
+	 * Prints the comments of the current post: comments_template() on a classic theme, core's Comments block on a
+	 * block theme (it has no comments.php, so comments_template() would print core's unstyled fallback).
+	 *
+	 * @since 4.8.0
+	 */
+	function wbcom_essential_comments() {
+		if ( ! wp_is_block_theme() ) {
+			comments_template();
+			return;
+		}
+		// Core's default Comments block layout, as the block editor inserts it.
+		$markup = '<!-- wp:comments --><div class="wp-block-comments">'
+			. '<!-- wp:comments-title /-->'
+			. '<!-- wp:comment-template -->'
+			. '<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} --><div class="wp-block-group">'
+			. '<!-- wp:avatar {"size":40,"style":{"border":{"radius":"20px"}}} /-->'
+			. '<!-- wp:group {"layout":{"type":"default"}} --><div class="wp-block-group">'
+			. '<!-- wp:comment-author-name {"fontSize":"small"} /-->'
+			. '<!-- wp:group {"layout":{"type":"flex"},"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} --><div class="wp-block-group" style="margin-top:0px;margin-bottom:0px">'
+			. '<!-- wp:comment-date {"fontSize":"small"} /--><!-- wp:comment-edit-link {"fontSize":"small"} /-->'
+			. '</div><!-- /wp:group -->'
+			. '<!-- wp:comment-content /--><!-- wp:comment-reply-link {"fontSize":"small"} /-->'
+			. '</div><!-- /wp:group -->'
+			. '</div><!-- /wp:group -->'
+			. '<!-- /wp:comment-template -->'
+			. '<!-- wp:comments-pagination --><!-- wp:comments-pagination-previous /--><!-- wp:comments-pagination-numbers /--><!-- wp:comments-pagination-next /--><!-- /wp:comments-pagination -->'
+			. '<!-- wp:post-comments-form /-->'
+			. '</div><!-- /wp:comments -->';
+		$context = array(
+			'postId'   => get_the_ID(),
+			'postType' => get_post_type(),
+		);
+		foreach ( parse_blocks( $markup ) as $block ) {
+			echo ( new WP_Block( $block, $context ) )->render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup.
+		}
+	}
+}

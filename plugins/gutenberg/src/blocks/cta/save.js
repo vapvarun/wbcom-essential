@@ -14,6 +14,7 @@ export default function save( { attributes } ) {
 		description,
 		buttonText,
 		buttonUrl,
+		buttonNewTab,
 		layout,
 		backgroundColor,
 		headingColor,
@@ -67,6 +68,8 @@ export default function save( { attributes } ) {
 					<a
 						className="wbe-cta__btn"
 						href={ buttonUrl }
+						target={ buttonNewTab ? '_blank' : undefined }
+						rel={ buttonNewTab ? 'noopener noreferrer' : undefined }
 						style={ { backgroundColor: buttonBg || undefined, color: buttonColor || undefined } }
 					>
 						<RichText.Content value={ buttonText } />
