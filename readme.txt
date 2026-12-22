@@ -137,7 +137,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - The list-pages ability now returns the last-modified time of new drafts.
 * Fix      - The AI abilities no longer offer or place BuddyPress, bbPress, WooCommerce or EDD blocks on a site where that plugin, the BuddyPress component the block reads, or the EDD Recommended Products add-on is not active.
 * Fix      - The category label on the Modern and Magazine single post templates takes the theme's button colours, so it stays readable in dark mode.
-* Fix      - Category Grid tiles without an image use deeper colours, so the white name and post count are readable on every tile.
+* Fix      - Category Grid tiles without an image use deeper colours and the post count is full white, so the name and count are readable on every tile.
 * Fix      - Carousels and sliders (blocks and Elementor widgets) no longer stop after one move when the visitor's device asks for reduced motion; autoplay stays off and slides change instantly.
 * Fix      - Hero block: Left and Right content alignment now move the content to that side of the hero, not only its text.
 * Fix      - Blog Index layouts keep the theme's sidebar on BuddyX, BuddyX Pro and other classic themes that have one, not only on Reign, and never print it twice.

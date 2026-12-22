@@ -14,14 +14,15 @@
 	--cat-image-ratio: 0.75;
 	--cat-card-bg: #f8f9fa;
 	--cat-name-color: #ffffff;
-	--cat-count-color: rgba(255, 255, 255, 0.85);
+	// Full white: 85% white fell under 4.5:1 on placeholder tiles. A colour the owner picks is inline and still wins.
+	--cat-count-color: #ffffff;
 	--cat-overlay-color: rgba(0, 0, 0, 0.45);
 
 	// Theme colors mode.
 	&.use-theme-colors {
 		--cat-card-bg: var(--wbcom-card-bg, var(--wbcom-color-base, #f8f9fa));
 		--cat-name-color: #ffffff;
-		--cat-count-color: rgba(255, 255, 255, 0.85);
+		--cat-count-color: #ffffff;
 		--cat-overlay-color: rgba(0, 0, 0, 0.45);
 	}
 
