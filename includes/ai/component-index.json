@@ -7084,6 +7084,207 @@
                 "rich": "<!-- wp:wbcom-essential/product-grid /-->"
             }
         },
+        "wbcom-essential/profile-completion": {
+            "title": "Profile Completion",
+            "description": "Shows signed-in members how complete their profile is, with a link to each missing part.",
+            "category": "essential-buddypress",
+            "requires": [
+                "buddypress"
+            ],
+            "render": "dynamic",
+            "purpose": "Shows a signed-in member how complete their BuddyPress profile is, as a bar or a ring, with a link to each missing part.",
+            "use_when": [
+                "A member dashboard or welcome page should nudge new members to fill in their profile",
+                "A community home page is shown to signed-in members"
+            ],
+            "avoid_when": [
+                "BuddyPress Extended Profiles is not active; the block is not available",
+                "The page is meant for visitors; visitors see nothing"
+            ],
+            "sections": [
+                "community",
+                "member-dashboard"
+            ],
+            "pairs_with": [
+                "wbcom-essential/members-grid",
+                "wbcom-essential/activity-feed"
+            ],
+            "limits": [
+                "Shows the current member's own progress only",
+                "Hides itself once the profile is complete unless that setting is off"
+            ],
+            "attributes": {
+                "uniqueId": {
+                    "type": "string",
+                    "default": ""
+                },
+                "displayStyle": {
+                    "type": "string",
+                    "enum": [
+                        "bar",
+                        "ring"
+                    ],
+                    "default": "bar"
+                },
+                "countPhoto": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "countCover": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "fieldGroups": {
+                    "type": "array",
+                    "default": []
+                },
+                "showSteps": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "hideComplete": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "heading": {
+                    "type": "string",
+                    "default": ""
+                },
+                "buttonText": {
+                    "type": "string",
+                    "default": ""
+                },
+                "progressColor": {
+                    "type": "string",
+                    "default": ""
+                },
+                "trackColor": {
+                    "type": "string",
+                    "default": ""
+                },
+                "cardBg": {
+                    "type": "string",
+                    "default": ""
+                },
+                "padding": {
+                    "type": "object",
+                    "default": {
+                        "top": 20,
+                        "right": 20,
+                        "bottom": 20,
+                        "left": 20
+                    }
+                },
+                "paddingTablet": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "default": null
+                },
+                "paddingMobile": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "default": null
+                },
+                "paddingUnit": {
+                    "type": "string",
+                    "default": "px"
+                },
+                "margin": {
+                    "type": "object",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    }
+                },
+                "marginTablet": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "default": null
+                },
+                "marginMobile": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "default": null
+                },
+                "marginUnit": {
+                    "type": "string",
+                    "default": "px"
+                },
+                "boxShadow": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "shadowHorizontal": {
+                    "type": "number",
+                    "default": 0
+                },
+                "shadowVertical": {
+                    "type": "number",
+                    "default": 4
+                },
+                "shadowBlur": {
+                    "type": "number",
+                    "default": 8
+                },
+                "shadowSpread": {
+                    "type": "number",
+                    "default": 0
+                },
+                "shadowColor": {
+                    "type": "string",
+                    "default": "rgba(0, 0, 0, 0.12)"
+                },
+                "borderRadius": {
+                    "type": "object",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0
+                    }
+                },
+                "borderRadiusUnit": {
+                    "type": "string",
+                    "default": "px"
+                },
+                "hideOnDesktop": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "hideOnTablet": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "hideOnMobile": {
+                    "type": "boolean",
+                    "default": false
+                }
+            },
+            "supports": {
+                "anchor": true,
+                "html": false,
+                "align": [
+                    "wide",
+                    "full"
+                ],
+                "color": false,
+                "spacing": false
+            },
+            "examples": {
+                "minimal": "<!-- wp:wbcom-essential/profile-completion /-->",
+                "rich": "<!-- wp:wbcom-essential/profile-completion /-->"
+            }
+        },
         "wbcom-essential/progress-bar": {
             "title": "Progress Bar",
             "description": "Animated horizontal progress bars that trigger on scroll. Display skills, goals, or any percentage-based data.",

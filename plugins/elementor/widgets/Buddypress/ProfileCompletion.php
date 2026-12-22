@@ -884,7 +884,14 @@ class ProfileCompletion extends \Elementor\Widget_Base {
 			return;
 		}
 
-		$profile_percent = $this->profile_calculate_profile_percentage( get_current_user_id(), $settings );
+		$profile_percent = wbcom_essential_profile_progress(
+			get_current_user_id(),
+			array(
+				'photo'  => in_array( 'profile_photo', $profile_phototype_selected, true ),
+				'cover'  => in_array( 'cover_photo', $profile_phototype_selected, true ),
+				'groups' => $selected_groups,
+			)
+		);
 
 		if ( ! empty( $profile_percent ) ) {
 
@@ -892,9 +899,9 @@ class ProfileCompletion extends \Elementor\Widget_Base {
 			$settings_options['profile_groups']     = $selected_groups;
 			$settings_options['profile_photo_type'] = $profile_phototype_selected;
 			$user_progress                          = $profile_percent;
-			$progress_label = $user_progress['completion_percentage'];
+			$progress_label = $user_progress['percent'];
 
-			if ( ( 'yes' === $settings['switch_hide_widget'] || ! isset( $settings['switch_hide_widget'] ) ) && ( 100 === $user_progress['completion_percentage'] ) ) { ?>
+			if ( ( 'yes' === $settings['switch_hide_widget'] || ! isset( $settings['switch_hide_widget'] ) ) && ( 100 === $user_progress['percent'] ) ) { ?>
 				<div class="profile_bit_wrapper profile_bit_wrapper--blank"></div>
 				<?php
 			} else {
@@ -905,7 +912,7 @@ class ProfileCompletion extends \Elementor\Widget_Base {
 							<div class="progress_container">
 								<div class="progress_bit">
 									<div class="progress_bit_graph">
-										<div class="progress-bit__ring <?php echo ( 100 === $user_progress['completion_percentage'] ) ? 'wbcom-essential-completed' : 'wbcom-essential-not-completed'; ?>" data-percentage="<?php echo esc_attr( $user_progress['completion_percentage'] ); ?>">
+										<div class="progress-bit__ring <?php echo ( 100 === $user_progress['percent'] ) ? 'wbcom-essential-completed' : 'wbcom-essential-not-completed'; ?>" data-percentage="<?php echo esc_attr( $user_progress['percent'] ); ?>">
 											<span class="progress-bit__left"><span class="progress-bit__disc"></span></span>
 											<span class="progress-bit__right"><span class="progress-bit__disc"></span></span>
 										</div>
@@ -914,8 +921,8 @@ class ProfileCompletion extends \Elementor\Widget_Base {
 										<div class="progress_bit__heading">
 											<h3><?php echo esc_html( $settings['heading_text'] ); ?></h3>
 											<i class="eicon-chevron-right"></i></div>
-										<div class="progress_bit__line <?php echo ( 100 === $user_progress['completion_percentage'] ) ? 'wbcom-essential-completed' : 'wbcom-essential-not-completed'; ?>">
-											<div class="progress_bit__scale" style="width: <?php echo esc_attr( $user_progress['completion_percentage'] ); ?>%"></div>
+										<div class="progress_bit__line <?php echo ( 100 === $user_progress['percent'] ) ? 'wbcom-essential-completed' : 'wbcom-essential-not-completed'; ?>">
+											<div class="progress_bit__scale" style="width: <?php echo esc_attr( $user_progress['percent'] ); ?>%"></div>
 										</div>
 									</div>
 									<div class="progress_bit__data">
@@ -925,7 +932,7 @@ class ProfileCompletion extends \Elementor\Widget_Base {
 								</div>
 								<?php if ( $settings['switch_profile_btn'] && 'linear' === $settings['skin_style'] ) { ?>
 									<div class="profile_bit_action">
-										<a class="profile_bit_action__link" href="<?php echo esc_url( bp_loggedin_user_domain() . 'profile/edit/' ); ?>"><?php echo esc_html( ( 100 === $user_progress['completion_percentage'] ) ? $settings['edit_button_text'] : $settings['completion_button_text'] ); ?>
+										<a class="profile_bit_action__link" href="<?php echo esc_url( $user_progress['edit_url'] ); ?>"><?php echo esc_html( ( 100 === $user_progress['percent'] ) ? $settings['edit_button_text'] : $settings['completion_button_text'] ); ?>
 											<i class="eicon-chevron-right"></i></a>
 									</div>
 								<?php } ?>
@@ -936,7 +943,7 @@ class ProfileCompletion extends \Elementor\Widget_Base {
 										<span class="progress-num"><?php echo esc_html( $progress_label ); ?><span><?php esc_html_e( '%', 'wbcom-essential' ); ?></span></span>
 										<span class="progress-figure">
 										<div class="progress_bit_graph progress_bit_graph--sm">
-											<div class="progress-bit__ring <?php echo ( 100 === $user_progress['completion_percentage'] ) ? 'wbcom-essential-completed' : 'wbcom-essential-not-completed'; ?>" data-percentage="<?php echo esc_attr( $user_progress['completion_percentage'] ); ?>">
+											<div class="progress-bit__ring <?php echo ( 100 === $user_progress['percent'] ) ? 'wbcom-essential-completed' : 'wbcom-essential-not-completed'; ?>" data-percentage="<?php echo esc_attr( $user_progress['percent'] ); ?>">
 												<span class="progress-bit__left"><span class="progress-bit__disc"></span></span>
 												<span class="progress-bit__right"><span class="progress-bit__disc"></span></span>
 											</div>
@@ -948,10 +955,10 @@ class ProfileCompletion extends \Elementor\Widget_Base {
 								<ul class="profile_bit__list">
 									<?php
 									// Loop through all sections and show progress.
-									foreach ( $user_progress['groups'] as $single_section_details ) :
+									foreach ( $user_progress['steps'] as $single_section_details ) :
 										$user_progress_status = ( 0 === $single_section_details['completed'] && $single_section_details['total'] > 0 ) ? 'progress_not_started' : '';
 										?>
-										<li class="single_section_wrap <?php echo esc_attr( $single_section_details['is_group_completed'] ) ? esc_attr( 'completed ' ) : esc_attr( 'incomplete ' ); ?> <?php echo esc_attr( $user_progress_status ); ?>">
+										<li class="single_section_wrap <?php echo esc_attr( $single_section_details['done'] ) ? esc_attr( 'completed ' ) : esc_attr( 'incomplete ' ); ?> <?php echo esc_attr( $user_progress_status ); ?>">
 											<?php if ( $settings['switch_completion_icon'] ) : ?>
 												<span class="section_number"></span>
 											<?php endif; ?>
@@ -972,7 +979,7 @@ class ProfileCompletion extends \Elementor\Widget_Base {
 						</div>
 						<?php if ( $settings['switch_profile_btn'] && 'circle' === $settings['skin_style'] ) { ?>
 							<div class="profile_bit_action">
-								<a class="profile_bit_action__link" href="<?php echo esc_url( bp_loggedin_user_domain() . 'profile/edit/' ); ?>"><?php echo esc_html( ( 100 === $user_progress['completion_percentage'] ) ? $settings['edit_button_text'] : $settings['completion_button_text'] ); ?>
+								<a class="profile_bit_action__link" href="<?php echo esc_url( $user_progress['edit_url'] ); ?>"><?php echo esc_html( ( 100 === $user_progress['percent'] ) ? $settings['edit_button_text'] : $settings['completion_button_text'] ); ?>
 									<i class="eicon-chevron-right"></i></a>
 							</div>
 						<?php } ?>
@@ -983,246 +990,4 @@ class ProfileCompletion extends \Elementor\Widget_Base {
 		}
 
 	}
-
-	/**
-	 * Calculate the profile percentage.
-	 *
-	 * @param  int   $user_id Get User ID.
-	 * @param  array $settings Get Widget Setting.
-	 */
-	public function profile_calculate_profile_percentage( $user_id, $settings ) {
-
-		/* User Progress specific VARS. */
-		$progress_details       = array();
-		$grand_total_fields     = 0;
-		$grand_completed_fields = 0;
-		$total_fields           = 0;
-		$completed_fields       = 0;
-		// Profile Photo.
-		$is_profile_photo_disabled = bp_disable_avatar_uploads();
-		if ( ! $is_profile_photo_disabled && isset( $settings['profile_photo'] ) && 'yes' === $settings['profile_photo'] ) {
-
-			++$grand_total_fields;
-
-			remove_filter( 'bp_core_avatar_default', 'reign_alter_bp_core_avatar_default', 10, 2 );
-			remove_filter( 'bp_core_default_avatar_user', 'reign_alter_bp_core_default_avatar_user', 10, 2 );
-
-			$is_profile_photo_uploaded = ( bp_get_user_has_avatar( $user_id ) ) ? 1 : 0;
-
-			if ( $is_profile_photo_uploaded ) {
-				++$grand_completed_fields;
-			}
-
-			$progress_details['photo_type']['profile_photo'] = array(
-				'is_uploaded' => $is_profile_photo_uploaded,
-				'name'        => __( 'Profile Photo', 'wbcom-essential' ),
-			);
-		}
-
-		/*
-		 * Cover Photo
-		 */
-
-		$is_cover_photo_disabled = bp_disable_cover_image_uploads();
-		if ( ! $is_cover_photo_disabled && isset( $settings['cover_photo'] ) && 'yes' === $settings['cover_photo'] ) {
-
-			++$grand_total_fields;
-
-			$is_cover_photo_uploaded = ( bp_attachments_get_user_has_cover_image( $user_id ) ) ? 1 : 0;
-
-			if ( $is_cover_photo_uploaded ) {
-				++$grand_completed_fields;
-			}
-
-			$progress_details['photo_type']['cover_photo'] = array(
-				'is_uploaded' => $is_cover_photo_uploaded,
-				'name'        => __( 'Cover Photo', 'wbcom-essential' ),
-			);
-		}
-
-		/*
-		 * Groups Fields
-		 */
-		$profile_groups = array();
-		if ( function_exists( 'bp_xprofile_get_groups' ) ) {
-			$profile_groups = bp_xprofile_get_groups(
-				array(
-					'fetch_fields'     => true,
-					'fetch_field_data' => true,
-					'user_id'          => $user_id,
-				)
-			);
-		}
-
-		if ( ! empty( $profile_groups ) ) {
-
-			foreach ( $profile_groups as $single_group_details ) {
-
-				if ( empty( $single_group_details->fields ) ) {
-					continue;
-				}
-
-				/* Single Group Specific VARS */
-				$group_id              = $single_group_details->id;
-				$single_group_progress = array();
-
-				/*
-				 * Consider only selected Groups ids from the widget form settings, skip all others.
-				 */
-				if ( isset( $settings[ 'profile_field_' . $group_id ] ) && 'yes' !== $settings[ 'profile_field_' . $group_id ] ) {
-					continue;
-				}
-
-				// Check if Current Group is repeater if YES then get number of fields inside current group.
-				$is_group_repeater_str = bp_xprofile_get_meta( $group_id, 'group', 'is_repeater_enabled', true );
-				$is_group_repeater     = ( 'on' === $is_group_repeater_str ) ? true : false;
-
-				/* Loop through all the fields and check if fields completed or not. */
-				$group_total_fields     = 0;
-				$group_completed_fields = 0;
-				foreach ( $single_group_details->fields as $group_single_field ) {
-					/*
-					 * If current group is repeater then only consider first set of fields.
-					 */
-					if ( $is_group_repeater ) {
-						/*
-						 * If field not a "clone number 1" then stop. That means proceed with the first set of fields and restrict others.
-						 */
-						$field_id     = $group_single_field->id;
-						$clone_number = bp_xprofile_get_meta( $field_id, 'field', '_clone_number', true );
-						if ( $clone_number > 1 ) {
-							continue;
-						}
-					}
-
-					$field_data_value = maybe_unserialize( $group_single_field->data->value );
-
-					if ( ! empty( $field_data_value ) ) {
-						++$group_completed_fields;
-					}
-
-					++$group_total_fields;
-				}
-
-				/*
-				 * Prepare array to return group specific progress details
-				 */
-				$single_group_progress['group_name']             = $single_group_details->name;
-				$single_group_progress['group_total_fields']     = $group_total_fields;
-				$single_group_progress['group_completed_fields'] = $group_completed_fields;
-
-				$grand_total_fields     += $group_total_fields;
-				$grand_completed_fields += $group_completed_fields;
-
-				$total_fields     += $group_total_fields;
-				$completed_fields += $group_completed_fields;
-
-				// $progress_details[ 'groups' ][ $group_id ] = $single_group_progress;
-			}
-		}
-
-		$progress_details['groups'][] = array(
-			'group_name'             => __( 'Profile Fields', 'wbcom-essential' ),
-			'group_total_fields'     => $total_fields,
-			'group_completed_fields' => $completed_fields,
-		);
-
-		/*
-		 * Total Fields vs completed fields to calculate progress percentage.
-		 */
-		$progress_details['total_fields']     = $grand_total_fields;
-		$progress_details['completed_fields'] = $grand_completed_fields;
-
-		$user_progress_formmatted = array();
-		$user_progress_formmatted = $this->get_user_profile_progress_formatted( $progress_details, $settings );
-		return $user_progress_formmatted;
-	}
-
-	/**
-	 * Get User profile progress formatted.
-	 *
-	 * @param  array $user_progress_arr User progress attributes.
-	 * @param  array $settings  Get Widget Setting.
-	 */
-	public function get_user_profile_progress_formatted( $user_progress_arr, $settings ) {
-
-		/* Groups */
-
-		$loggedin_user_domain = bp_loggedin_user_domain();
-		$profile_slug         = bp_get_profile_slug();
-
-		/*
-		 * Calculate Total Progress percentage.
-		 */
-		if ( $user_progress_arr['total_fields'] > 0 ) {
-			$profile_completion_percentage = round( ( $user_progress_arr['completed_fields'] * 100 ) / $user_progress_arr['total_fields'] );
-			$user_prgress_formatted        = array(
-				'completion_percentage' => $profile_completion_percentage,
-			);
-		}
-
-		/*
-		 * Group specific details
-		 */
-		$listing_number = 1;
-		foreach ( $user_progress_arr['groups'] as $group_id => $group_details ) {
-
-			$group_link = trailingslashit( $loggedin_user_domain . $profile_slug . '/edit/group/' . $group_id );
-
-			$user_prgress_formatted['groups'][] = array(
-				'number'             => $listing_number,
-				'label'              => $group_details['group_name'],
-				'link'               => $group_link,
-				'is_group_completed' => ( $group_details['group_total_fields'] === $group_details['group_completed_fields'] ) ? true : false,
-				'total'              => $group_details['group_total_fields'],
-				'completed'          => $group_details['group_completed_fields'],
-			);
-
-			$listing_number++;
-		}
-
-		/* Profile Photo */
-
-		if ( isset( $user_progress_arr['photo_type']['profile_photo'] ) ) {
-
-			$change_avatar_link  = trailingslashit( $loggedin_user_domain . $profile_slug . '/change-avatar' );
-			$is_profile_uploaded = ( 1 === $user_progress_arr['photo_type']['profile_photo']['is_uploaded'] );
-
-			$user_prgress_formatted['groups'][] = array(
-				'number'             => $listing_number,
-				'label'              => $user_progress_arr['photo_type']['profile_photo']['name'],
-				'link'               => $change_avatar_link,
-				'is_group_completed' => ( $is_profile_uploaded ) ? true : false,
-				'total'              => 1,
-				'completed'          => ( $is_profile_uploaded ) ? 1 : 0,
-			);
-
-			$listing_number++;
-		}
-
-		/* Cover Photo */
-
-		if ( isset( $user_progress_arr['photo_type']['cover_photo'] ) ) {
-
-			$change_cover_link = trailingslashit( $loggedin_user_domain . $profile_slug . '/change-cover-image' );
-			$is_cover_uploaded = ( 1 === $user_progress_arr['photo_type']['cover_photo']['is_uploaded'] );
-
-			$user_prgress_formatted['groups'][] = array(
-				'number'             => $listing_number,
-				'label'              => $user_progress_arr['photo_type']['cover_photo']['name'],
-				'link'               => $change_cover_link,
-				'is_group_completed' => ( $is_cover_uploaded ) ? true : false,
-				'total'              => 1,
-				'completed'          => ( $is_cover_uploaded ) ? 1 : 0,
-			);
-
-			$listing_number++;
-		}
-
-		/**
-		 * Filter returns User Progress array in the template friendly format.
-		 */
-		return apply_filters( 'wbcom_essential_user_progress_formatted', $user_prgress_formatted );
-	}
-
 }

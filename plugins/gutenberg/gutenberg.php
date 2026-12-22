@@ -237,6 +237,25 @@ add_filter(
 );
 
 /**
+ * Blocks a platform already ships its own version of stay out of the inserter there.
+ * A block already placed on a page keeps rendering.
+ *
+ * BuddyNext has its own Profile completion bar block.
+ */
+add_filter(
+	'register_block_type_args',
+	static function ( $args, $name ) {
+		if ( 'wbcom-essential/profile-completion' === $name && defined( 'BUDDYNEXT_VERSION' ) ) {
+			$args['supports']             = (array) ( $args['supports'] ?? array() );
+			$args['supports']['inserter'] = false;
+		}
+		return $args;
+	},
+	10,
+	2
+);
+
+/**
  * Bootstrap block registration.
  *
  * Points to the build/blocks/ directory where compiled block.json + assets live.

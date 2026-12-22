@@ -1121,3 +1121,126 @@ function wbcom_essential_site_datetime_to_iso( $local ) {
 	$date  = '' !== $local ? date_create_immutable( $local, wp_timezone() ) : false;
 	return $date ? $date->format( 'c' ) : '';
 }
+
+/**
+ * How complete a member's BuddyPress profile is, step by step.
+ *
+ * Shared by the Profile completion block and Elementor widget. Each profile field group is one step
+ * (a repeater group counts its first set of fields only), plus the profile and cover photo when
+ * uploads for them are on. Worked out once per page view per member and set of steps.
+ *
+ * @since 4.8.0
+ *
+ * @param int   $user_id Member ID.
+ * @param array $args {
+ *     Steps to count.
+ *
+ *     @type bool  $photo  Count the profile photo. Default true.
+ *     @type bool  $cover  Count the cover photo. Default true.
+ *     @type int[]|null $groups Field group IDs to count; null counts every group. Default null.
+ * }
+ * @return array{percent:int,total:int,completed:int,edit_url:string,steps:array<int,array{label:string,link:string,total:int,completed:int,done:bool}>}|array Empty when there is nothing to count.
+ */
+function wbcom_essential_profile_progress( $user_id, $args = array() ) {
+	static $cache = array();
+
+	$user_id = absint( $user_id );
+	$args    = wp_parse_args(
+		$args,
+		array(
+			'photo'  => true,
+			'cover'  => true,
+			'groups' => null,
+		)
+	);
+	$groups  = null === $args['groups'] ? null : array_filter( array_map( 'absint', (array) $args['groups'] ) );
+	$key     = $user_id . '|' . (int) $args['photo'] . (int) $args['cover'] . '|' . ( null === $groups ? 'all' : implode( ',', $groups ) );
+	if ( isset( $cache[ $key ] ) ) {
+		return $cache[ $key ];
+	}
+	if ( ! $user_id || ! function_exists( 'bp_is_active' ) || ! bp_is_active( 'xprofile' ) ) {
+		$cache[ $key ] = array();
+		return array();
+	}
+
+	$url = static function ( $chunks ) use ( $user_id ) {
+		if ( function_exists( 'bp_members_get_user_url' ) && function_exists( 'bp_members_get_path_chunks' ) ) {
+			return bp_members_get_user_url( $user_id, bp_members_get_path_chunks( $chunks ) );
+		}
+		// BuddyBoss and BuddyPress before 12.
+		return trailingslashit( bp_core_get_user_domain( $user_id ) . implode( '/', $chunks ) );
+	};
+
+	$steps = array();
+	foreach ( bp_xprofile_get_groups(
+		array(
+			'user_id'          => $user_id,
+			'fetch_fields'     => true,
+			'fetch_field_data' => true,
+		)
+	) as $group ) {
+		if ( empty( $group->fields ) || ( null !== $groups && ! in_array( (int) $group->id, $groups, true ) ) ) {
+			continue;
+		}
+		$repeater = 'on' === bp_xprofile_get_meta( $group->id, 'group', 'is_repeater_enabled', true );
+		$total    = 0;
+		$done     = 0;
+		foreach ( $group->fields as $field ) {
+			if ( $repeater && (int) bp_xprofile_get_meta( $field->id, 'field', '_clone_number', true ) > 1 ) {
+				continue;
+			}
+			++$total;
+			if ( ! empty( maybe_unserialize( $field->data->value ?? '' ) ) ) {
+				++$done;
+			}
+		}
+		$steps[] = array(
+			'label'     => $group->name,
+			'link'      => $url( array( bp_get_profile_slug(), 'edit', 'group', (int) $group->id ) ),
+			'total'     => $total,
+			'completed' => $done,
+			'done'      => $total === $done,
+		);
+	}
+	if ( $args['photo'] && ! bp_disable_avatar_uploads() ) {
+		$has     = (int) bp_get_user_has_avatar( $user_id );
+		$steps[] = array(
+			'label'     => __( 'Profile Photo', 'wbcom-essential' ),
+			'link'      => $url( array( bp_get_profile_slug(), 'change-avatar' ) ),
+			'total'     => 1,
+			'completed' => $has,
+			'done'      => (bool) $has,
+		);
+	}
+	if ( $args['cover'] && ! bp_disable_cover_image_uploads() ) {
+		$has     = (int) bp_attachments_get_user_has_cover_image( $user_id );
+		$steps[] = array(
+			'label'     => __( 'Cover Photo', 'wbcom-essential' ),
+			'link'      => $url( array( bp_get_profile_slug(), 'change-cover-image' ) ),
+			'total'     => 1,
+			'completed' => $has,
+			'done'      => (bool) $has,
+		);
+	}
+
+	$total     = array_sum( wp_list_pluck( $steps, 'total' ) );
+	$completed = array_sum( wp_list_pluck( $steps, 'completed' ) );
+	$result    = $total ? array(
+		'percent'   => (int) round( $completed * 100 / $total ),
+		'total'     => $total,
+		'completed' => $completed,
+		'steps'     => $steps,
+		'edit_url'  => $url( array( bp_get_profile_slug(), 'edit' ) ),
+	) : array();
+
+	/**
+	 * Filters a member's profile progress before the block or widget shows it.
+	 *
+	 * @since 4.8.0
+	 * @param array $result  Progress: percent, total, completed, steps, edit_url.
+	 * @param int   $user_id Member ID.
+	 * @param array $args    Steps counted.
+	 */
+	$cache[ $key ] = (array) apply_filters( 'wbcom_essential_profile_progress', $result, $user_id, $args );
+	return $cache[ $key ];
+}

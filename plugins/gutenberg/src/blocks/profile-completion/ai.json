@@ -1,0 +1,17 @@
+{
+	"purpose": "Shows a signed-in member how complete their BuddyPress profile is, as a bar or a ring, with a link to each missing part.",
+	"use_when": [
+		"A member dashboard or welcome page should nudge new members to fill in their profile",
+		"A community home page is shown to signed-in members"
+	],
+	"avoid_when": [
+		"BuddyPress Extended Profiles is not active; the block is not available",
+		"The page is meant for visitors; visitors see nothing"
+	],
+	"sections": [ "community", "member-dashboard" ],
+	"pairs_with": [ "wbcom-essential/members-grid", "wbcom-essential/activity-feed" ],
+	"limits": [
+		"Shows the current member's own progress only",
+		"Hides itself once the profile is complete unless that setting is off"
+	]
+}
