@@ -34,6 +34,7 @@ import {
 import { useUniqueId } from '../../../src/shared/hooks';
 import { generateBlockCSS } from '../../../src/shared/utils/css';
 import ElementStyles from '../../../src/shared/components/ElementStyles';
+import AiDraftPanel from '../../shared/components/AiDraftPanel';
 import metadata from './block.json';
 import '../../../assets/shared/design-tokens.css';
 import '../../../assets/shared/base.css';
@@ -141,6 +142,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				{ /* Layout Panel */ }
+				<AiDraftPanel block="hero" current={ { heading, subheading, buttonOneText, buttonTwoText } } setAttributes={ setAttributes } />
 				<PanelBody title={ __( 'Layout', 'wbcom-essential' ) } initialOpen={ false }>
 					<SelectControl
 						label={ __( 'Content Alignment', 'wbcom-essential' ) }

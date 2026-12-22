@@ -27,6 +27,7 @@ import {
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 import ElementStyles from '../../shared/components/ElementStyles';
+import AiDraftPanel from '../../shared/components/AiDraftPanel';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -165,6 +166,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						{ __( '+ Add FAQ Item', 'wbcom-essential' ) }
 					</Button>
 				</PanelBody>
+				<AiDraftPanel block="faq" current={ { faqs } } setAttributes={ setAttributes } />
 
 				{ faqs[ selectedIndex ] && (
 					<PanelBody

@@ -28,6 +28,7 @@ import { generateBlockCSS } from '../../../src/shared/utils/css';
 import '../../../assets/shared/design-tokens.css';
 import '../../../assets/shared/base.css';
 import ElementStyles from '../../shared/components/ElementStyles';
+import AiDraftPanel from '../../shared/components/AiDraftPanel';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -241,6 +242,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				{ /* Layout Panel */ }
+				<AiDraftPanel block="pricing" current={ { plans } } setAttributes={ setAttributes } />
 				<PanelBody title={ __( 'Layout', 'wbcom-essential' ) } initialOpen={ false }>
 					<RangeControl
 						label={ __( 'Columns', 'wbcom-essential' ) }

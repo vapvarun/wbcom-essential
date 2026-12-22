@@ -22,6 +22,7 @@ require_once __DIR__ . '/includes/class-wbe-elements.php';
 require_once __DIR__ . '/includes/class-wbe-schema.php';
 require_once __DIR__ . '/includes/class-wbe-fonts.php';
 require_once __DIR__ . '/includes/activity-feed.php';
+require_once __DIR__ . '/includes/ai-draft.php';
 require_once __DIR__ . '/patterns/wbcom-patterns.php';
 
 /**
@@ -138,10 +139,16 @@ add_action(
 add_action(
 	'enqueue_block_editor_assets',
 	function () {
-		// Lets an EDD block's editor skip REST routes that only exist while EDD is active.
+		// eddActive: an EDD block's editor skips REST routes that only exist while EDD is active.
+		// aiDraft: the "Write with AI" panel shows only where WordPress AI can write text.
 		wp_add_inline_script(
 			'wp-blocks',
-			'window.wbeEditor = ' . wp_json_encode( array( 'eddActive' => class_exists( 'Easy_Digital_Downloads' ) ) ) . ';',
+			'window.wbeEditor = ' . wp_json_encode(
+				array(
+					'eddActive' => class_exists( 'Easy_Digital_Downloads' ),
+					'aiDraft'   => current_user_can( 'edit_posts' ) && wbcom_essential_ai_draft_available(),
+				)
+			) . ';',
 			'before'
 		);
 		wp_enqueue_style(
