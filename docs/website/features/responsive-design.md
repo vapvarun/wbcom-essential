@@ -67,7 +67,7 @@ Some widgets add their own device options:
 
 ## Reduced motion
 
-If a visitor's device asks for reduced motion, the blocks cut animations and transitions to almost nothing. This applies to every Wbcom Essential block.
+If a visitor's device asks for reduced motion, the blocks cut animations and transitions to almost nothing. This applies to every Wbcom Essential block. Carousels and sliders, in blocks and Elementor widgets alike, also stop playing on their own and change slides at once when a visitor uses the arrows or dots.
 
 ## Check your layout
 
