@@ -203,6 +203,11 @@ add_filter(
 				'icon'  => 'groups',
 			),
 			array(
+				'slug'  => 'essential-forums',
+				'title' => __( 'Essential - Forums', 'wbcom-essential' ),
+				'icon'  => 'format-chat',
+			),
+			array(
 				'slug'  => 'essential-woocommerce',
 				'title' => __( 'Essential - WooCommerce', 'wbcom-essential' ),
 				'icon'  => 'cart',
@@ -247,7 +252,20 @@ $wbcom_block_registrar->init();
 add_action(
 	'rest_api_init',
 	function () {
-		// BuddyPress xProfile groups endpoint for profile-completion and members blocks.
+		// Forums list for the Forums block's forum picker (bbPress registers no REST routes of its own).
+		register_rest_route(
+			'wbcom-essential/v1',
+			'/forums',
+			array(
+				'methods'             => 'GET',
+				'callback'            => 'wbe_get_forums',
+				'permission_callback' => function () {
+					return current_user_can( 'edit_posts' );
+				},
+			)
+		);
+
+		// BuddyPress xProfile groups endpoint for the Profile completion block.
 		register_rest_route(
 			'wbcom-essential/v1',
 			'/xprofile-groups',
@@ -261,6 +279,36 @@ add_action(
 		);
 	}
 );
+
+/**
+ * Forums for the Forums block's forum picker: id and title, by title, at most 200.
+ *
+ * @return WP_REST_Response
+ */
+function wbe_get_forums() {
+	if ( ! function_exists( 'bbp_get_forum_post_type' ) ) {
+		return rest_ensure_response( array() );
+	}
+	$ids = get_posts(
+		array(
+			'post_type'      => bbp_get_forum_post_type(),
+			'post_status'    => array( bbp_get_public_status_id(), bbp_get_private_status_id(), bbp_get_hidden_status_id() ),
+			'posts_per_page' => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Editor picker, ids only, capped.
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+			'fields'         => 'ids',
+		)
+	);
+	return rest_ensure_response(
+		array_map(
+			static fn( $id ) => array(
+				'id'    => $id,
+				'title' => html_entity_decode( get_the_title( $id ), ENT_QUOTES ),
+			),
+			$ids
+		)
+	);
+}
 
 /**
  * Get BuddyPress xProfile groups for the block editor.

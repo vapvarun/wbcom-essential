@@ -1,0 +1,17 @@
+{
+	"purpose": "Shows bbPress content in a page: the forum list, the most recent topics or the most recent replies, with paging.",
+	"use_when": [
+		"A community home page should show what people are discussing",
+		"A landing page links visitors into the forums"
+	],
+	"avoid_when": [
+		"bbPress is not active; the block is not available",
+		"The forums have no topics yet; an empty list works against social proof"
+	],
+	"sections": [ "community", "social-proof" ],
+	"pairs_with": [ "wbcom-essential/members-grid", "wbcom-essential/activity-feed", "wbcom-essential/cta" ],
+	"limits": [
+		"Topics and replies come from the site's bbPress data; the block cannot show sample discussions",
+		"Private and hidden forums show only to members who can see them"
+	]
+}

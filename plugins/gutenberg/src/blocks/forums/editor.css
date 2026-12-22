@@ -1,0 +1,15 @@
+/**
+ * Forums Block - Editor-only Styles
+ *
+ * @package wbcom-essential
+ */
+
+.wp-block-wbcom-essential-forums {
+	min-height: 60px;
+}
+
+/* Page links in the preview do not navigate the editor. */
+.wp-block-wbcom-essential-forums .wbe-forums__pager,
+.wp-block-wbcom-essential-forums .wbe-forums__title {
+	pointer-events: none;
+}
