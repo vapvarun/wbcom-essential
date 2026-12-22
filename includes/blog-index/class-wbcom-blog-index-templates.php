@@ -27,6 +27,11 @@ class Wbcom_Blog_Index_Templates {
 	private $sidebar_side = 'right';
 
 	/**
+	 * Chinese and Japanese characters: written without spaces between words.
+	 */
+	const CJK = '/[\p{Han}\p{Hiragana}\p{Katakana}]/u';
+
+	/**
 	 * Whether the theme printed a sidebar before the layout opened (Twenty Fifteen does in header.php).
 	 *
 	 * @var bool
@@ -265,9 +270,8 @@ class Wbcom_Blog_Index_Templates {
 	 */
 	public static function reading_minutes( $post = null ) {
 		$text  = wp_check_invalid_utf8( wp_strip_all_tags( (string) get_post_field( 'post_content', $post ) ), true );
-		$cjk   = '/[\p{Han}\p{Hiragana}\p{Katakana}]/u';
-		$chars = (int) preg_match_all( $cjk, $text );
-		$words = (int) preg_match_all( '/\S+/u', (string) preg_replace( $cjk, ' ', $text ) );
+		$chars = (int) preg_match_all( self::CJK, $text );
+		$words = (int) preg_match_all( '/\S+/u', (string) preg_replace( self::CJK, ' ', $text ) );
 		return max( 1, (int) ceil( ( $words + $chars / 2 ) / 250 ) );
 	}
 
@@ -565,8 +569,8 @@ class Wbcom_Blog_Index_Templates {
 			? wp_trim_words( get_the_excerpt( $post ), (int) $args['excerpt_words'] )
 			: '';
 		$tag       = 'h' . (int) $level;
-		// Chinese and Japanese have no spaces, so wp_trim_words() sees one word: cap the display width too (wide characters count twice).
-		if ( $excerpt && function_exists( 'mb_strimwidth' ) ) {
+		// Chinese and Japanese have no spaces, so wp_trim_words() sees one word: cap their display width instead (wide characters count twice).
+		if ( $excerpt && function_exists( 'mb_strimwidth' ) && preg_match( self::CJK, $excerpt ) ) {
 			$excerpt = mb_strimwidth( $excerpt, 0, 8 * (int) $args['excerpt_words'], '…' );
 		}
 		?>
