@@ -31,6 +31,7 @@ A card that flips on hover to show a back face with a title, description and but
 | Back Face | Description | Text on the back. | This is the back of the card |
 | Back Face | Button Text | Label of the back button. | Learn More |
 | Back Face | Button URL | Where the back button links. | # |
+| Back Face | Open in new tab | Opens the back button link in a new browser tab. | Off |
 | Back Face | Background Color | Back background. | #764ba2 |
 | Back Face | Text Color | Back text. | #ffffff |
 | Layout | Flip Direction | Horizontal (left to right) or Vertical (top to bottom). | Horizontal |

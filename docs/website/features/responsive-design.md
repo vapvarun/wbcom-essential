@@ -22,7 +22,7 @@ In the block editor, switch device with the preview buttons in the toolbar. Resp
 
 | Setting | Where it appears |
 |---------|------------------|
-| Device Visibility | All 35 blocks. |
+| Device Visibility | All 38 blocks. |
 | Padding and margin per device | Blocks with a spacing control, such as Hero, Promo Banner, Timeline, Category Grid, Groups Grid and Activity Feed. The control has Desktop, Tablet and Mobile tabs; a smaller screen follows the larger one until you set its own value. With the sides unlinked, the four sides show two by two with labels. |
 | Columns per device | The grid blocks: Category Grid, Groups Grid, Members Grid, Portfolio Grid and Product Grid. |
 

@@ -81,7 +81,7 @@ add_filter( 'wbcom_essential_product_catalog_public_permission', function () {
 |------|------|---------|
 | `wbcom_essential_locate_template` | Filter | The resolved template path. Receives `$template`, `$template_name`, `$template_path`, `$default_path`. See [Template Overrides](template-overrides.md). |
 | `wbcom_essential_friend_requests_data` | Filter | The friend requests shown in the header widgets. Receives `$requests`, `$user_id`, `$limit`. |
-| `wbcom_essential_user_progress_formatted` | Filter | The formatted progress data of the Profile Completion widget. |
+| `wbcom_essential_profile_progress` | Filter | A member's profile progress, before the Profile Completion block or widget shows it. Replaces `wbcom_essential_user_progress_formatted`, which no longer runs. Since 4.8.0. See below. |
 | `wbcom_essential_posts_revolution_elementor_thumbs` | Filter | Thumbnail markup in Posts Revolution. Receives `$return`, `$post`. |
 | `wbcom_essential_posts_revolution_elementor_format_icon` | Filter | The post format icon in Posts Revolution. Receives `$return`, `$format`. |
 | `wbcom_essential_wp_cron_disabled` | Filter | Whether the background licence activation should treat WP-Cron as unusable. Return `false` if you run a real system cron with `DISABLE_WP_CRON`. |
@@ -101,6 +101,39 @@ add_filter( 'wbcom_essential_locate_template', function ( $template, $template_n
 		}
 	}
 	return $template;
+}, 10, 2 );
+```
+
+### Profile progress
+
+`wbcom_essential_profile_progress` replaces the removed filter `wbcom_essential_user_progress_formatted`. Update any code that used the old name.
+
+It runs inside `wbcom_essential_profile_progress( $user_id, $args )`, which the Profile Completion block and the Elementor widget both use. The result is kept for the rest of the page view, once per member and set of steps.
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| `$result` | array | The progress, or an empty array when there is nothing to count. |
+| `$user_id` | int | The member's ID. |
+| `$args` | array | Steps counted: `photo` (bool), `cover` (bool) and `groups` (array of field group IDs, or `null` for every group). |
+
+`$result` has these keys. Return the same shape.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `percent` | int | Completion, 0 to 100. |
+| `total` | int | Fields and photos counted. |
+| `completed` | int | How many of them are filled in. |
+| `edit_url` | string | The member's profile edit URL. |
+| `steps` | array | One entry per step: `label`, `link`, `total`, `completed` and `done` (bool). |
+
+Count a member as complete when their bio is filled in, whatever else is empty.
+
+```php
+add_filter( 'wbcom_essential_profile_progress', function ( $progress, $user_id ) {
+	if ( $progress && get_user_meta( $user_id, 'description', true ) ) {
+		$progress['percent'] = 100;
+	}
+	return $progress;
 }, 10, 2 );
 ```
 

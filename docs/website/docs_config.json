@@ -44,11 +44,11 @@
     {
       "name": "Gutenberg Blocks",
       "folder": "blocks",
-      "description": "The 35 blocks for design, content, blogs, marketing, BuddyPress, WooCommerce and Easy Digital Downloads.",
+      "description": "The 38 blocks for design, content, blogs, marketing, BuddyPress, forums, WooCommerce and Easy Digital Downloads.",
       "pages": [
         {
           "slug": "blocks-overview",
-          "title": "Blocks Overview (All 35 blocks)"
+          "title": "Blocks Overview (All 38 blocks)"
         },
         {
           "slug": "design-blocks",
@@ -68,7 +68,7 @@
         },
         {
           "slug": "buddypress-blocks",
-          "title": "BuddyPress Blocks (Activity feed, member grid, group slider)"
+          "title": "BuddyPress Blocks (Activity feed, member grid, forums, header bar)"
         },
         {
           "slug": "woocommerce-blocks",
@@ -188,7 +188,7 @@
     {
       "name": "Developer Guide",
       "folder": "developer-guide",
-      "description": "Hooks and filters, the REST routes, AJAX action and shortcode, and which templates a theme can override, and the AI abilities that let an agent compose draft pages.",
+      "description": "Hooks and filters, the REST routes, AJAX action and shortcode, which templates a theme can override, how a block declares its styleable parts, and the AI abilities that let an agent build and edit pages.",
       "pages": [
         {
           "slug": "hooks-and-filters",
@@ -203,8 +203,12 @@
           "title": "Template Overrides"
         },
         {
+          "slug": "element-styles",
+          "title": "Per-part Block Styles (wbeElements)"
+        },
+        {
           "slug": "ai-abilities",
-          "title": "AI Abilities (let an AI agent compose draft pages)"
+          "title": "AI Abilities (let an AI agent build and edit pages)"
         }
       ]
     },

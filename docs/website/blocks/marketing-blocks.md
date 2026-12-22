@@ -54,6 +54,8 @@ A call-to-action section with a heading, a description and one button.
 | Panel | Setting | What it does | Default |
 |-------|---------|--------------|---------|
 | Content | Button URL | Where the button links. | # |
+| Content | Open in new tab | Opens the button link in a new browser tab. | Off |
+| Write with AI | What is this section about? | Writes the heading, description and button text from a short brief. See [Write with AI](#write-with-ai). | - |
 | Layout | Layout Style | Stacked (Vertical) or Inline (Side by Side). | Stacked |
 | Layout | Content Alignment | Left, Center or Right. | Center |
 | Style | Background Color | Section background. | Theme surface |
@@ -116,7 +118,10 @@ A full-width hero with a gradient, solid color or image background, a heading, a
 | Panel | Setting | What it does | Default |
 |-------|---------|--------------|---------|
 | Content | Button 1 URL | Where the first button links. | # |
+| Content | Open in new tab (under Button 1 URL) | Opens the first button link in a new browser tab. | Off |
 | Content | Button 2 URL | Where the second button links. | # |
+| Content | Open in new tab (under Button 2 URL) | Opens the second button link in a new browser tab. | Off |
+| Write with AI | What is this section about? | Writes the heading, subheading and both button labels from a short brief. See [Write with AI](#write-with-ai). | - |
 | Layout | Content Alignment | Left, Center or Right. Left and Right move the content to that side of the hero (mirrored on right-to-left sites). | Center |
 | Layout | Content Width (px) | Widest the heading, text and buttons get. | 860 |
 | Layout | Heading Level | H1, H2 or H3. Pick H2 when the page already shows its title as the main heading, so the page keeps one H1. | H1 |
@@ -166,8 +171,10 @@ A pricing comparison with one to four plans, a highlighted featured plan and a b
 | Content | Period (e.g. /mo) | Billing period shown after the price. | Per plan |
 | Content | Button Text | Label of the plan button. | Per plan |
 | Content | Button URL | Where the plan button links. | Per plan |
+| Content | Open in new tab | Opens that plan's button link in a new browser tab. | Off |
 | Content | Featured Plan | Highlights the plan. | Per plan |
 | Content | Features | The list of features for a plan. Each can be removed. | Per plan |
+| Write with AI | What is this section about? | Writes plan names, features and button labels from a short brief. Prices stay as you set them. See [Write with AI](#write-with-ai). | - |
 | Layout | Columns | Number of columns, 1 to 4. | 3 |
 | Style | Card Background | Background of plan cards. | #ffffff |
 | Style | Featured Card Background | Background of the featured plan. | #667eea |
@@ -198,6 +205,7 @@ A promotional banner with an image, a heading, a description and a button.
 | Layout | Content Alignment | Left, Center or Right. | Center |
 | Layout | Min Height (px) | Minimum height of the banner. | 300 |
 | Content | Button URL | Where the button links. | # |
+| Content | Open in new tab | Opens the button link in a new browser tab. | Off |
 | Style | Background Image | The banner image. | None |
 | Style | Overlay Color | Color laid over the image. | rgba(0,0,0,0.4) |
 | Style | Heading Color | Color of the heading. | #ffffff |
@@ -238,6 +246,34 @@ Customer quotes in a carousel with dots, arrows and autoplay.
 | Style | Role Color | Color of the role. | Theme muted text |
 | Style | Accent Color (dots, decorations) | Color of the dots and decorations. | Theme accent |
 | Style | Border Radius, Box Shadow | Rounds the card corners and adds a shadow. | Shadow off |
+
+## Write with AI
+
+Hero Section, CTA Section, Pricing Table and FAQ Accordion (see [Content Blocks](content-blocks.md#faq-accordion)) have a **Write with AI** panel in the block sidebar. It writes the text of the block from a short description.
+
+### Before you start
+
+- You need WordPress 7.0 or later.
+- Connect an AI provider in **Settings > Connectors**. Wbcom Essential has no keys or accounts of its own.
+- Without both, the panel does not appear.
+
+### Write the text
+
+1. Select the block.
+2. Open the **Write with AI** panel in the block sidebar.
+3. In **What is this section about?**, type a short brief. For example: weekend woodworking classes for beginners, small groups, tools provided.
+4. Click **Write the text**.
+5. Check the new text on the page and edit it as needed.
+
+To go back, press Undo once. It restores all the old text.
+
+### What it changes
+
+- Only text changes: headings, descriptions, button labels, plan names, feature lines, questions and answers.
+- Pricing Table keeps your prices, billing periods, links and the featured plan. It writes the same number of plans you already have.
+- FAQ Accordion gets a new list of 3 to 8 questions in place of the old list.
+- Design, colours, links and settings stay as they are.
+- The AI provider you connected receives your brief, the site name and tagline, and the block's current text. Read your provider's terms before you use it on private content.
 
 ## You'll know it worked when
 

@@ -202,6 +202,8 @@ Use it for a compact list of members, with optional filter tabs.
 
 Use it to show a member how much of their profile is filled in, with a button to finish it.
 
+The list under the progress shows one row for each profile field group, plus the profile photo and cover photo when uploads for them are on. Each row links to that part of the profile. With **Show Completion Status** on, it also shows how many of its fields are filled in. The same count is used by the Profile Completion block. See [BuddyPress Blocks](../blocks/buddypress-blocks.md#profile-completion).
+
 ### Content settings
 
 | Setting | What it does |
