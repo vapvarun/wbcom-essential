@@ -657,16 +657,7 @@ class Wbcom_Shared_Loader {
      */
     public function show_dashboard()
     {
-        try {
-            if (class_exists('Wbcom_Shared_Dashboard')) {
-                $dashboard = new Wbcom_Shared_Dashboard($this->registered_plugins);
-                $dashboard->render_dashboard();
-            } else {
-                $this->show_fallback_dashboard();
-            }
-        } catch (Exception $e) {
-            $this->show_fallback_dashboard();
-        }
+        $this->show_fallback_dashboard();
     }
 
     /**
@@ -965,7 +956,6 @@ class Wbcom_Shared_Loader {
             'js_file_exists' => file_exists($this->shared_path . 'wbcom-shared-admin.js'),
             'registered_plugins_count' => count($this->registered_plugins),
             'registered_plugins' => array_keys($this->registered_plugins),
-            'dashboard_class_exists' => class_exists('Wbcom_Shared_Dashboard'),
             'current_hook' => isset($GLOBALS['hook_suffix']) ? $GLOBALS['hook_suffix'] : 'unknown',
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Debug info, read-only.
             'current_page' => isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : 'none',

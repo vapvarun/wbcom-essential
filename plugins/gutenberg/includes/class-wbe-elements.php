@@ -212,4 +212,21 @@ class WBE_Elements {
 	public static function is_color( $value ) {
 		return is_string( $value ) && 1 === preg_match( '/^(#[0-9a-fA-F]{3,8}|(rgb|hsl)a?\([0-9.,%\s]+\)|var\(--wp--preset--color--[a-z0-9-]+\))$/', $value );
 	}
+
+	/**
+	 * CSS custom properties for a block's colour settings, keeping only valid colours.
+	 *
+	 * @param array<string, mixed>  $attributes Block attributes.
+	 * @param array<string, string> $map        Attribute name => custom property name.
+	 * @return string Declarations such as "--x:#fff;", or ''.
+	 */
+	public static function color_vars( $attributes, $map ) {
+		$style = '';
+		foreach ( $map as $attr => $var ) {
+			if ( self::is_color( $attributes[ $attr ] ?? '' ) ) {
+				$style .= $var . ':' . $attributes[ $attr ] . ';';
+			}
+		}
+		return $style;
+	}
 }

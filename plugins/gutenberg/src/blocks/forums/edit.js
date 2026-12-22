@@ -11,8 +11,6 @@ import {
 	SelectControl,
 	RangeControl,
 	ToggleControl,
-	ColorPalette,
-	BaseControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
@@ -28,6 +26,7 @@ import {
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 import ElementStyles from '../../shared/components/ElementStyles';
+import ColorField from '../../shared/components/ColorField';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -141,20 +140,16 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Style', 'wbcom-essential' ) } initialOpen={ false }>
-					<BaseControl label={ __( 'Row background', 'wbcom-essential' ) }>
-						<ColorPalette
-							value={ itemBg }
-							onChange={ ( value ) => setAttributes( { itemBg: value || '' } ) }
-							clearable
-						/>
-					</BaseControl>
-					<BaseControl label={ __( 'Divider colour', 'wbcom-essential' ) }>
-						<ColorPalette
-							value={ dividerColor }
-							onChange={ ( value ) => setAttributes( { dividerColor: value || '' } ) }
-							clearable
-						/>
-					</BaseControl>
+					<ColorField
+						label={ __( 'Row background', 'wbcom-essential' ) }
+						value={ itemBg }
+						onChange={ ( value ) => setAttributes( { itemBg: value } ) }
+					/>
+					<ColorField
+						label={ __( 'Divider colour', 'wbcom-essential' ) }
+						value={ dividerColor }
+						onChange={ ( value ) => setAttributes( { dividerColor: value } ) }
+					/>
 				</PanelBody>
 
 				<PanelBody title={ __( 'Spacing, Border & Visibility', 'wbcom-essential' ) } initialOpen={ false }>

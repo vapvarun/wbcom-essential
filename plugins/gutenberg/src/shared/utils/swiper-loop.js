@@ -6,7 +6,7 @@
  * watchOverflow on, Swiper locks a carousel that fits in one view and adds
  * the swiper-*-lock classes that hide its arrows and dots.
  *
- * Call before `new Swiper`; it changes `config` in place.
+ * Also applies reduced motion. Call before `new Swiper`; it changes `config` in place.
  *
  * @param {HTMLElement} swiperEl The .swiper element.
  * @param {Object}      config   Swiper options.
@@ -18,6 +18,11 @@ export default function guardLoop( swiperEl, config ) {
 		.map( ( n ) => parseFloat( n ) || 1 );
 
 	config.watchOverflow = true;
+	// Reduced motion: no autoplay, and instant moves (speed 0 does not wait for transitionend).
+	if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+		config.autoplay = false;
+		config.speed = 0;
+	}
 	if ( count <= Math.max( ...perView ) ) {
 		config.loop = false;
 	}

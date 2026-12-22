@@ -233,15 +233,13 @@ if ( ! $items ) {
 	return;
 }
 
-$style = '';
-foreach ( array(
-	'iconColor'  => '--wbe-cb-icon',
-	'badgeColor' => '--wbe-cb-badge',
-) as $attr => $var ) {
-	if ( \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::is_color( $attributes[ $attr ] ?? '' ) ) {
-		$style .= $var . ':' . $attributes[ $attr ] . ';';
-	}
-}
+$style = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::color_vars(
+	$attributes,
+	array(
+		'iconColor'  => '--wbe-cb-icon',
+		'badgeColor' => '--wbe-cb-badge',
+	)
+);
 
 $justify = in_array( $attributes['justify'] ?? 'end', array( 'start', 'center', 'end' ), true ) ? $attributes['justify'] : 'end';
 $wrapper = get_block_wrapper_attributes(

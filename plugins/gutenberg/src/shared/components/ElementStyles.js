@@ -34,7 +34,6 @@ const LABELS = {
 	question: __( 'Question', 'wbcom-essential' ),
 	answer: __( 'Answer', 'wbcom-essential' ),
 	quote: __( 'Quote', 'wbcom-essential' ),
-	author: __( 'Author', 'wbcom-essential' ),
 	badge: __( 'Badge', 'wbcom-essential' ),
 	date: __( 'Date', 'wbcom-essential' ),
 	field: __( 'Fields', 'wbcom-essential' ),

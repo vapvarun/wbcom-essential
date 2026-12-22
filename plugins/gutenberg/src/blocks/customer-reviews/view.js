@@ -92,12 +92,6 @@ import guardLoop from '../../shared/utils/swiper-loop';
 				};
 			}
 
-			// Respect prefers-reduced-motion: no autoplay, and instant moves (speed 0 does not wait for transitionend).
-			if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
-				swiperConfig.autoplay = false;
-				swiperConfig.speed = 0;
-			}
-
 			const instance = new Swiper( el, guardLoop( el, swiperConfig ) );
 			el._swiperInstance = instance;
 		} );

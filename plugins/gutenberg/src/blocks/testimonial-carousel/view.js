@@ -67,12 +67,6 @@ import guardLoop from '../../shared/utils/swiper-loop';
 				grabCursor: true,
 			};
 
-			// Respect prefers-reduced-motion.
-			if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
-				swiperConfig.autoplay = false;
-				swiperConfig.speed = 0;
-			}
-
 			const instance = new Swiper( el, guardLoop( el, swiperConfig ) );
 			el._swiperInstance = instance;
 		} );

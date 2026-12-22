@@ -79,12 +79,6 @@ import initFitCarousel from '../../shared/utils/fit-carousel';
 			swiperConfig.spaceBetween = 0;
 			swiperConfig.effect = 'slide';
 
-			// Respect prefers-reduced-motion.
-			if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
-				swiperConfig.autoplay = false;
-				swiperConfig.speed = 0;
-			}
-
 			const instance = new Swiper( el, guardLoop( el, swiperConfig ) );
 			el._swiperInstance = instance;
 		} );

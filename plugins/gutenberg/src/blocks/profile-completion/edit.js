@@ -12,8 +12,6 @@ import {
 	TextControl,
 	ToggleControl,
 	CheckboxControl,
-	ColorPalette,
-	BaseControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
@@ -29,6 +27,7 @@ import {
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 import ElementStyles from '../../shared/components/ElementStyles';
+import ColorField from '../../shared/components/ColorField';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -88,9 +87,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	} );
 
 	const colour = ( label, key, value ) => (
-		<BaseControl label={ label }>
-			<ColorPalette value={ value } onChange={ ( v ) => setAttributes( { [ key ]: v || '' } ) } clearable />
-		</BaseControl>
+		<ColorField label={ label } value={ value } onChange={ ( v ) => setAttributes( { [ key ]: v } ) } />
 	);
 
 	return (
