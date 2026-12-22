@@ -12,6 +12,14 @@
 	margin: 0 auto;
 }
 
+/* Some themes (GeneratePress) make the content area a flex row: let the layout fill it and shrink with it,
+   or a slider sized from its own content pushes the page wider than the screen. */
+.wbcom-blog,
+.wbcom-blog-layout {
+	width: 100%;
+	min-width: 0;
+}
+
 .wbcom-blog__container {
 	max-width: 1200px;
 	margin: 0 auto;
