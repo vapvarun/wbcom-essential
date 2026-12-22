@@ -205,7 +205,7 @@ if ( ! class_exists( 'WBCOM_ESSENTIAL\WBCOMESSENTIAL' ) ) {
 				wbcom_integrate_plugin(
 					WBCOM_ESSENTIAL_FILE,
 					array(
-						'menu_title'   => __( 'Essential Widgets', 'wbcom-essential' ),
+						'menu_title'   => __( 'Essential', 'wbcom-essential' ),
 						'slug'         => 'essential',
 						'priority'     => 5,
 						'icon'         => 'dashicons-screenoptions',
@@ -237,11 +237,11 @@ if ( ! class_exists( 'WBCOM_ESSENTIAL\WBCOMESSENTIAL' ) ) {
 			\Wbcom_Shared_Loader::quick_register(
 				WBCOM_ESSENTIAL_FILE,
 				array(
-					'menu_title'   => __( 'Essential Widgets', 'wbcom-essential' ),
+					'menu_title'   => __( 'Essential', 'wbcom-essential' ),
 					'slug'         => 'wbcom-essential',
 					'priority'     => 5,
 					'icon'         => 'dashicons-screenoptions',
-					'description'  => __( '35 Gutenberg blocks and 43 Elementor widgets for BuddyPress, WooCommerce, EDD and general websites.', 'wbcom-essential' ),
+					'description'  => __( 'Blocks, Elementor widgets and blog layouts, with support for BuddyPress, bbPress, WooCommerce and Easy Digital Downloads.', 'wbcom-essential' ),
 					'settings_url' => admin_url( 'admin.php?page=wbcom-essential' ),
 					'docs_url'     => 'https://docs.wbcomdesigns.com/wordpress-family/wbcom-essential/',
 					'status'       => 'active',

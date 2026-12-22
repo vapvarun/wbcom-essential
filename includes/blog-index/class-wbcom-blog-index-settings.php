@@ -279,7 +279,7 @@ class Wbcom_Blog_Index_Settings {
 		}
 		echo '</div>';
 		if ( $docs ) {
-			echo '<a class="button wbe-docs" href="' . esc_url( $docs ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Docs', 'wbcom-essential' ) . '</a>';
+			echo '<a class="wbe-btn wbe-btn--outline wbe-btn--sm" href="' . esc_url( $docs ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Docs', 'wbcom-essential' ) . '</a>';
 		}
 		echo '</div><div class="wbe-card__body">';
 	}
@@ -298,19 +298,9 @@ class Wbcom_Blog_Index_Settings {
 			array(),
 			'https://docs.wbcomdesigns.com/wordpress-family/wbcom-essential/features/blog-and-post-templates/'
 		);
-		echo '<div class="wbe-tiles" role="radiogroup" aria-labelledby="wbe-card-layout">';
-		foreach ( self::layout_choices() as $value => $choice ) {
-			printf(
-				'<label class="wbe-tile"><input type="radio" name="wbcom_essential_blog_index_layout" value="%s"%s /><span class="wbe-tile__label">%s</span><span class="wbe-tile__desc">%s</span></label>',
-				esc_attr( $value ),
-				checked( $layout, $value, false ),
-				esc_html( $choice['label'] ),
-				esc_html( $choice['desc'] )
-			);
-		}
-		echo '</div></div></section>';
-
-		echo '<p class="wbe-note" data-wbe-layouts=""' . ( '' === $layout ? '' : ' hidden' ) . '>' . esc_html__( 'Your theme shows the blog. Pick a layout above to style it with Essential.', 'wbcom-essential' ) . '</p>';
+		\WBCOM_ESSENTIAL\Wbcom_Essential_Widget_Showcase::layout_tiles( 'wbcom_essential_blog_index_layout', self::layout_choices(), $layout, 'wbe-card-layout', 'blog' );
+		echo '<p class="wbe-note" data-wbe-layouts=""' . ( '' === $layout ? '' : ' hidden' ) . '>' . esc_html__( 'Your theme shows the blog now. Pick a layout to style it with Essential.', 'wbcom-essential' ) . '</p>';
+		echo '</div></section>';
 
 		self::card_open( 'details', __( 'Post details on cards', 'wbcom-essential' ), __( 'Same details, same order, on every card. Comments show only on posts that have comments or are open for them.', 'wbcom-essential' ), $all );
 		$current = Wbcom_Blog_Index_Templates::post_meta_items();

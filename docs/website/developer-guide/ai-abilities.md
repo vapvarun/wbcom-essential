@@ -12,7 +12,7 @@ You do not need to set anything up. On older WordPress versions nothing changes.
 | `wbcom-essential/get-component` | Users who can edit posts | Returns everything about one block or widget: settings, when to use it and when not, examples, and for the marketing blocks the ready-made designs ("variants") and the text slots each one has. |
 | `wbcom-essential/compose-page` | Users who can edit pages | Creates a new draft page from a list of sections, top to bottom, and returns its edit and preview links. |
 
-A line under the requirements on the **Overview** tab of **Wbcom Designs > Essential** links to the component catalog and to the abilities endpoint.
+The **Developers and AI** card on **Wbcom Designs > Essential > Help** links to the component catalog and to the abilities endpoint.
 
 ## How a draft page is built
 

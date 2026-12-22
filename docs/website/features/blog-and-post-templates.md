@@ -13,7 +13,7 @@ Wbcom Essential can change how your blog page, archives and single posts look, w
 3. Choose your layouts, as described below.
 4. Click **Save changes** at the top of the page.
 
-**Overview**, the first item in that menu, shows how many blocks and blog layouts are available and what the plugin needs.
+Each choice shows a small drawing of the layout. The rest of the panel is described in [Manage blocks, widgets and settings](essential-panel.md).
 
 ![The Single posts page with the Default post template choices](../images/blog-settings-post-templates-blog-index.webp)
 

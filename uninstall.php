@@ -26,6 +26,8 @@ $wbcom_essential_options = array(
 	'wbcom_essential_blog_sections',
 	'wbcom_essential_blog_post_meta',
 	'wbcom_essential_single_post_template',
+	'wbcom_essential_disabled_blocks',
+	'wbcom_essential_disabled_widgets',
 	'wbcom_essential_elementor_notice_dismissed',
 	'wbcom_essential_license_key',
 	// EDD SL SDK: licence status and the usage-tracking choice, stored next to the key.

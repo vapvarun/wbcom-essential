@@ -676,7 +676,7 @@ class Wbcom_Shared_Loader {
     {
     ?>
         <div class="wrap wbcom-fallback-dashboard">
-            <h1>🌟 Wbcom Designs</h1>
+            <h1>Wbcom Designs</h1>
 
             <div class="notice notice-info">
                 <p><strong><?php esc_html_e( 'Welcome to Wbcom Designs!', 'wbcom-essential' ); ?></strong> <?php esc_html_e( 'Your plugins are being loaded...', 'wbcom-essential' ); ?></p>
@@ -705,7 +705,6 @@ class Wbcom_Shared_Loader {
                 <h2><?php esc_html_e( 'Quick Links', 'wbcom-essential' ); ?></h2>
                 <p>
                     <a href="https://wbcomdesigns.com/support/" target="_blank" class="button button-secondary"><?php esc_html_e( 'Get Support', 'wbcom-essential' ); ?></a>
-                    <a href="https://wbcomdesigns.com/plugins/" target="_blank" class="button button-secondary"><?php esc_html_e( 'Browse Premium Plugins', 'wbcom-essential' ); ?></a>
                     <a href="https://docs.wbcomdesigns.com/" target="_blank" class="button button-secondary"><?php esc_html_e( 'Documentation', 'wbcom-essential' ); ?></a>
                 </p>
             </div>

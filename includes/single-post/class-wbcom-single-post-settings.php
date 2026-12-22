@@ -87,18 +87,10 @@ class Wbcom_Single_Post_Settings {
 					<h2 class="wbe-card__title" id="wbe-template-title"><?php esc_html_e( 'Default post template', 'wbcom-essential' ); ?></h2>
 					<p class="wbe-card__desc"><?php esc_html_e( 'Used for every post. A post can pick another in its edit screen.', 'wbcom-essential' ); ?></p>
 				</div>
-				<a class="button wbe-docs" href="https://docs.wbcomdesigns.com/wordpress-family/wbcom-essential/features/blog-and-post-templates/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'wbcom-essential' ); ?></a>
+				<a class="wbe-btn wbe-btn--outline wbe-btn--sm" href="https://docs.wbcomdesigns.com/wordpress-family/wbcom-essential/features/blog-and-post-templates/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'wbcom-essential' ); ?></a>
 			</div>
 			<div class="wbe-card__body">
-				<div class="wbe-tiles" role="radiogroup" aria-labelledby="wbe-template-title">
-					<?php foreach ( $choices as $value => $choice ) : ?>
-						<label class="wbe-tile">
-							<input type="radio" name="wbcom_essential_single_post_template" value="<?php echo esc_attr( $value ); ?>" <?php checked( $current, $value ); ?> />
-							<span class="wbe-tile__label"><?php echo esc_html( $choice['label'] ); ?></span>
-							<span class="wbe-tile__desc"><?php echo esc_html( $choice['desc'] ); ?></span>
-						</label>
-					<?php endforeach; ?>
-				</div>
+				<?php \WBCOM_ESSENTIAL\Wbcom_Essential_Widget_Showcase::layout_tiles( 'wbcom_essential_single_post_template', $choices, $current, 'wbe-template-title', 'post' ); ?>
 			</div>
 		</section>
 		<?php

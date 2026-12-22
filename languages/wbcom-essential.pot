@@ -9,14 +9,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T05:31:55+00:00\n"
+"POT-Creation-Date: 2026-12-22T07:19:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wbcom-essential\n"
 
 #. Plugin Name of the plugin
 #: loader.php
-#: admin/class-wbcom-essential-widget-showcase.php:157
 #: includes/abilities.php:32
 #: plugins/elementor/hooks/ElementorHooks.php:119
 #: plugins/elementor/wbcom-essential-elementor.php:100
@@ -35,11 +34,6 @@ msgstr ""
 
 #. Author of the plugin
 #: loader.php
-#: admin/class-wbcom-essential-widget-showcase.php:65
-#: admin/class-wbcom-essential-widget-showcase.php:66
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:46
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:47
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:103
 msgid "Wbcom Designs"
 msgstr ""
 
@@ -52,127 +46,696 @@ msgstr ""
 msgid "https://wbcomdesigns.com/"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:76
-#: admin/class-wbcom-essential-widget-showcase.php:77
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:546
-msgid "Essential"
+#: admin/class-wbcom-essential-settings.php:70
+msgid "Adds the Essential widgets to the Elementor editor."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:122
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:128
-msgid "Overview"
+#: admin/class-wbcom-essential-settings.php:76
+msgid "Members, groups and activity blocks and widgets."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:123
-msgid "Single posts"
+#: admin/class-wbcom-essential-settings.php:84
+msgid "Forum lists and recent forum activity."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:124
-msgid "Blog page"
+#: admin/class-wbcom-essential-settings.php:91
+msgid "Product grids, carousels and reviews."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:158
-msgid "Blocks, widgets and blog layouts for any theme"
+#: admin/class-wbcom-essential-settings.php:99
+msgid "Product catalog, checkout extras and the customer account page."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:161
-#: includes/shared-admin/class-wbcom-shared-loader.php:622
-#: includes/shared-admin/class-wbcom-shared-loader.php:709
-msgid "Documentation"
+#: admin/class-wbcom-essential-settings.php:162
+msgid "Home"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:164
-msgid "Save changes"
+#: admin/class-wbcom-essential-settings.php:164
+msgid "What Essential is doing on this site."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:172
-msgid "Essential settings"
-msgstr ""
-
-#: admin/class-wbcom-essential-widget-showcase.php:203
+#: admin/class-wbcom-essential-settings.php:169
+#: admin/class-wbcom-essential-widget-showcase.php:261
+#: admin/class-wbcom-essential-widget-showcase.php:493
+#: admin/class-wbcom-essential-widget-showcase.php:708
 msgid "Blocks"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:206
+#: admin/class-wbcom-essential-settings.php:171
+msgid "Switch off blocks this site does not use. Blocks that are off are not loaded or offered in the editor."
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:175
+msgid "Turn off blocks"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:175
+msgid "Block usage"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:178
+#: admin/class-wbcom-essential-widget-showcase.php:265
+#: admin/class-wbcom-essential-widget-showcase.php:709
 msgid "Elementor widgets"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:208
-msgid "Blog layouts"
+#: admin/class-wbcom-essential-settings.php:180
+msgid "Switch off widgets this site does not use. Widgets that are off are not loaded or offered in Elementor."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:218
-msgid "Elementor"
+#: admin/class-wbcom-essential-settings.php:187
+#: admin/class-wbcom-essential-widget-showcase.php:283
+#: admin/class-wbcom-essential-widget-showcase.php:501
+msgid "Integrations"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:218
-msgid "for the widgets"
+#: admin/class-wbcom-essential-settings.php:189
+msgid "The plugins Essential works with, and what each one adds."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:219
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:253
-msgid "BuddyPress"
+#: admin/class-wbcom-essential-settings.php:195
+#: admin/class-wbcom-essential-widget-showcase.php:479
+msgid "Blog page"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:219
-msgid "for the community blocks"
+#: admin/class-wbcom-essential-settings.php:197
+msgid "How the posts page and post archives look."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:225
-msgid "What's included"
+#: admin/class-wbcom-essential-settings.php:201
+#: plugins/elementor/helper/skins/skin-base.php:362
+#: plugins/elementor/widgets/Buddypress/Forums.php:96
+#: plugins/elementor/widgets/Buddypress/ForumsActivity.php:95
+#: plugins/elementor/widgets/Buddypress/GroupGrid.php:152
+#: plugins/elementor/widgets/Buddypress/GroupsLists.php:103
+#: plugins/elementor/widgets/Buddypress/MembersGrid.php:150
+#: plugins/elementor/widgets/Buddypress/MembersLists.php:103
+#: plugins/elementor/widgets/Buddypress/ProfileCompletion.php:104
+#: plugins/elementor/widgets/General/Countdown.php:430
+#: plugins/elementor/widgets/General/PostCarousel.php:721
+#: plugins/elementor/widgets/General/PostCarousel.php:1225
+#: plugins/elementor/widgets/General/PostTimeline.php:372
+#: plugins/elementor/widgets/General/Tabs.php:297
+#: plugins/elementor/widgets/General/Timeline.php:241
+#: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:127
+#: build/blocks/activity-feed/index.js:2
+#: build/blocks/category-grid/index.js:2
+#: build/blocks/countdown-timer/index.js:3
+#: build/blocks/cta/index.js:2
+#: build/blocks/faq-accordion/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/flip-box/index.js:2
+#: build/blocks/groups-grid/index.js:2
+#: build/blocks/hero/index.js:2
+#: build/blocks/members-grid/index.js:2
+#: build/blocks/portfolio-grid/index.js:2
+#: build/blocks/pricing-table/index.js:3
+#: build/blocks/product-catalog/index.js:2
+#: build/blocks/product-grid/index.js:2
+#: build/blocks/progress-bar/index.js:2
+#: build/blocks/promo-banner/index.js:2
+#: build/blocks/stats-counter/index.js:2
+#: build/blocks/tabs/index.js:2
+#: build/blocks/testimonial-carousel/index.js:2
+#: build/blocks/timeline/index.js:2
+msgid "Layout"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:226
-msgid "Counted from what is active on this site."
+#: admin/class-wbcom-essential-settings.php:201
+#: includes/blog-index/class-wbcom-blog-index-settings.php:315
+#: includes/blog-index/class-wbcom-blog-index-settings.php:318
+msgid "Posts per page"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:240
-msgid "Requirements"
+#: admin/class-wbcom-essential-settings.php:201
+msgid "Post details"
 msgstr ""
 
-#. translators: 1: WordPress version, 2: PHP version.
-#: admin/class-wbcom-essential-widget-showcase.php:247
-#, php-format
-msgid "WordPress %1$s or newer and PHP %2$s or newer"
+#: admin/class-wbcom-essential-settings.php:201
+#: includes/blog-index/class-wbcom-blog-index-settings.php:64
+#: includes/single-post/class-wbcom-single-post-settings.php:43
+msgid "Magazine"
 msgstr ""
 
-#. translators: 1: plugin name, 2: what it is needed for, 3: active or not active.
-#: admin/class-wbcom-essential-widget-showcase.php:256
-#, php-format
-msgid "%1$s (optional, %2$s): %3$s"
+#: admin/class-wbcom-essential-settings.php:201
+#: includes/blog-index/class-wbcom-blog-index-settings.php:68
+msgid "Newspaper"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:259
-#: plugins/elementor/widgets/Buddypress/GroupsLists.php:618
-#: plugins/elementor/widgets/Buddypress/MembersLists.php:644
-msgid "active"
+#: admin/class-wbcom-essential-settings.php:201
+#: includes/blog-index/class-wbcom-blog-index-settings.php:56
+#: plugins/elementor/widgets/General/PortfolioGrid.php:276
+msgid "Grid"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:259
-msgid "not active"
+#: admin/class-wbcom-essential-settings.php:201
+#: includes/blog-index/class-wbcom-blog-index-settings.php:60
+#: plugins/elementor/widgets/General/PortfolioGrid.php:280
+#: plugins/elementor/widgets/General/PostCarousel.php:1286
+msgid "List"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:273
-msgid "Developers and AI"
+#: admin/class-wbcom-essential-settings.php:204
+#: admin/class-wbcom-essential-widget-showcase.php:486
+msgid "Single posts"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:274
-msgid "For AI agents and tools that build pages with these blocks."
+#: admin/class-wbcom-essential-settings.php:206
+msgid "The template every post opens in."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:276
+#: admin/class-wbcom-essential-settings.php:210
+msgid "Post template"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:210
+#: includes/single-post/class-wbcom-single-post-settings.php:39
+#: plugins/elementor/helper/skins/skin-classic.php:40
+msgid "Classic"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:210
+#: includes/single-post/class-wbcom-single-post-settings.php:47
+#: build/blocks/countdown-timer/index.js:3
+msgid "Minimal"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:210
+#: includes/single-post/class-wbcom-single-post-settings.php:51
+msgid "Modern"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:213
+msgid "Tools"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:215
+msgid "Move settings between sites, reset a section, and copy system info for support."
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:218
+#: admin/class-wbcom-essential-widget-showcase.php:650
+msgid "Export"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:218
+#: admin/class-wbcom-essential-widget-showcase.php:654
+msgid "Import"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:218
+#: admin/class-wbcom-essential-widget-showcase.php:662
+msgid "Reset"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:218
+#: admin/class-wbcom-essential-widget-showcase.php:666
+msgid "System info"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:221
+msgid "Help"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:223
+msgid "Guides, support and developer resources."
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:226
+#: includes/shared-admin/class-wbcom-shared-loader.php:622
+#: includes/shared-admin/class-wbcom-shared-loader.php:708
+msgid "Documentation"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:226
+#: admin/class-wbcom-essential-widget-showcase.php:284
+msgctxt "admin menu heading"
+msgid "Support"
+msgstr ""
+
+#: admin/class-wbcom-essential-settings.php:581
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:66
+#: admin/class-wbcom-essential-widget-showcase.php:293
+#: wbcom-essential.php:208
+#: wbcom-essential.php:240
+msgid "Essential"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:252
+msgid "Section"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:281
+msgid "Build"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:282
+#: plugins/elementor/helper/skins/skin-base.php:500
+#: plugins/elementor/widgets/Buddypress/DashboardIntro.php:96
+#: plugins/elementor/widgets/Buddypress/DashboardIntro.php:303
+#: plugins/elementor/widgets/Buddypress/Forums.php:192
+#: plugins/elementor/widgets/Buddypress/Forums.php:402
+#: plugins/elementor/widgets/Buddypress/ForumsActivity.php:294
+#: plugins/elementor/widgets/Buddypress/GroupsLists.php:190
+#: plugins/elementor/widgets/Buddypress/GroupsLists.php:408
+#: plugins/elementor/widgets/Buddypress/HeaderBar.php:122
+#: plugins/elementor/widgets/Buddypress/MembersLists.php:239
+#: plugins/elementor/widgets/General/Accordion.php:104
+#: plugins/elementor/widgets/General/Accordion.php:163
+#: plugins/elementor/widgets/General/Accordion.php:870
+#: plugins/elementor/widgets/General/Countdown.php:422
+#: plugins/elementor/widgets/General/FlipBox.php:170
+#: plugins/elementor/widgets/General/FlipBox.php:227
+#: plugins/elementor/widgets/General/FlipBox.php:908
+#: plugins/elementor/widgets/General/FlipBox.php:1345
+#: plugins/elementor/widgets/General/PostsCarousel.php:193
+#: plugins/elementor/widgets/General/PostsRevolution.php:187
+#: plugins/elementor/widgets/General/PostsTicker.php:192
+#: plugins/elementor/widgets/General/PostTimeline.php:580
+#: plugins/elementor/widgets/General/Slider.php:182
+#: plugins/elementor/widgets/General/Tabs.php:100
+#: plugins/elementor/widgets/General/Tabs.php:136
+#: plugins/elementor/widgets/General/Tabs.php:525
+#: plugins/elementor/widgets/General/Testimonial.php:130
+#: plugins/elementor/widgets/General/Testimonial.php:579
+#: plugins/elementor/widgets/General/TestimonialCarousel.php:139
+#: plugins/elementor/widgets/General/TestimonialCarousel.php:716
+#: plugins/elementor/widgets/General/Timeline.php:111
+#: plugins/elementor/widgets/General/Timeline.php:207
+#: plugins/elementor/widgets/General/Timeline.php:405
+#: build/blocks/activity-feed/index.js:2
+#: build/blocks/cta/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/group-carousel/index.js:2
+#: build/blocks/groups-grid/index.js:2
+#: build/blocks/hero/index.js:2
+#: build/blocks/members-carousel/index.js:2
+#: build/blocks/members-grid/index.js:2
+#: build/blocks/pricing-table/index.js:2
+#: build/blocks/promo-banner/index.js:2
+#: build/blocks/text-rotator/index.js:2
+msgid "Content"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:296
+msgid "Search settings"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:297
+msgid "Search settings..."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:301
+#: admin/class-wbcom-essential-widget-showcase.php:729
 #: includes/blog-index/class-wbcom-blog-index-settings.php:282
 #: includes/single-post/class-wbcom-single-post-settings.php:90
 #: wbcom-essential.php:112
 msgid "Docs"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:280
-msgid "Component catalog (JSON)"
+#: admin/class-wbcom-essential-widget-showcase.php:303
+#: admin/class-wbcom-essential-widget-showcase.php:347
+msgid "Save changes"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:290
+#: admin/class-wbcom-essential-widget-showcase.php:308
+msgid "Essential settings"
+msgstr ""
+
+#. translators: %d: number of settings.
+#: admin/class-wbcom-essential-widget-showcase.php:368
+#, php-format
+msgid "%d setting imported."
+msgid_plural "%d settings imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:369
+msgid "That file is not a Wbcom Essential settings file. Nothing was changed."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:370
+msgid "The section is back to its defaults."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:371
+msgid "Choose a section and tick the box to reset it. Nothing was changed."
+msgstr ""
+
+#. translators: %s: version number.
+#: admin/class-wbcom-essential-widget-showcase.php:417
+#: admin/class-wbcom-essential-widget-showcase.php:516
+#: includes/shared-admin/class-wbcom-shared-loader.php:694
+#: plugins/elementor/widgets/Buddypress/GroupCarousel.php:127
+#: plugins/elementor/widgets/Buddypress/GroupGrid.php:103
+#: plugins/elementor/widgets/Buddypress/MemberCarousel.php:127
+#: plugins/elementor/widgets/Buddypress/MembersGrid.php:103
+#: plugins/elementor/widgets/General/Accordion.php:227
+#: plugins/elementor/widgets/General/TextRotator.php:154
+#: build/blocks/edd-account-dashboard/index.js:2
+msgid "Settings"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:470
+msgid "Your setup"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:470
+msgid "Each line opens the setting it describes."
+msgstr ""
+
+#. translators: %s: theme name.
+#: admin/class-wbcom-essential-widget-showcase.php:474
+#, php-format
+msgid "Theme: %s"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:475
+msgid "Built-in support: the blog page and posts use its layout, sidebar and colours."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:475
+msgid "The blog page and posts show your theme's sidebar."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:480
+msgid "Your theme's own blog page. Pick a layout to use an Essential one."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:482
+#: admin/class-wbcom-essential-widget-showcase.php:489
+msgid "Change"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:487
+msgid "Your theme's own post template."
+msgstr ""
+
+#. translators: 1: blocks switched on, 2: all blocks.
+#: admin/class-wbcom-essential-widget-showcase.php:495
+#, php-format
+msgid "%1$d of %2$d switched on"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:497
+msgid "Manage"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:502
+msgid "None of the supported plugins is active. Essential's general blocks work on their own."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:504
+msgid "View"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:513
+msgid "Your Wbcom plugins"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:513
+msgid "Other Wbcom Designs plugins on this site."
+msgstr ""
+
+#. translators: %s: version number.
+#: admin/class-wbcom-essential-widget-showcase.php:516
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:556
+msgid "Block library"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:556
+msgid "Widget library"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:557
+msgid "A block that is used on a page should stay on: switched off, it shows nothing there."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:557
+msgid "A widget that is used on a page should stay on: switched off, Elementor cannot show it there."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:560
+msgid "Search the list"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:560
+msgid "Search..."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:561
+msgid "Filter by plugin"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:561
+#: build/blocks/portfolio-grid/render.php:114
+#: includes/edd-account-dashboard-functions.php:1945
+#: includes/edd-account-dashboard-functions.php:2155
+#: build/blocks/activity-feed/index.js:2
+#: build/blocks/category-grid/index.js:2
+#: build/blocks/countdown-timer/index.js:2
+#: build/blocks/cta/index.js:2
+#: build/blocks/customer-reviews/index.js:2
+#: build/blocks/edd-account-dashboard/index.js:2
+#: build/blocks/edd-checkout-enhanced/index.js:2
+#: build/blocks/edd-checkout-progress/index.js:2
+#: build/blocks/edd-checkout-recommendations/index.js:2
+#: build/blocks/edd-checkout-social/index.js:2
+#: build/blocks/edd-checkout-trust/index.js:2
+#: build/blocks/edd-order-success/index.js:2
+#: build/blocks/faq-accordion/index.js:2
+#: build/blocks/feature-grid/index.js:2
+#: build/blocks/flip-box/index.js:2
+#: build/blocks/group-carousel/index.js:2
+#: build/blocks/groups-grid/index.js:2
+#: build/blocks/hero/index.js:2
+#: build/blocks/login-form/index.js:2
+#: build/blocks/members-carousel/index.js:2
+#: build/blocks/members-grid/index.js:2
+#: build/blocks/portfolio-grid/index.js:2
+#: build/blocks/post-carousel/index.js:2
+#: build/blocks/posts-ticker/index.js:2
+#: build/blocks/pricing-table/index.js:2
+#: build/blocks/product-carousel/index.js:2
+#: build/blocks/product-catalog/index.js:2
+#: build/blocks/product-grid/index.js:2
+#: build/blocks/progress-bar/index.js:2
+#: build/blocks/promo-banner/index.js:2
+#: build/blocks/stats-counter/index.js:2
+#: build/blocks/tabs/index.js:2
+#: build/blocks/testimonial-carousel/index.js:2
+#: build/blocks/text-rotator/index.js:2
+#: build/blocks/timeline/index.js:2
+msgid "All"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:563
+#: plugins/elementor/widgets/General/TextRotator.php:232
+msgid "General"
+msgstr ""
+
+#. translators: %d: number of pages.
+#: admin/class-wbcom-essential-widget-showcase.php:575
+#, php-format
+msgid "Used on %d page"
+msgid_plural "Used on %d pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of pages.
+#: admin/class-wbcom-essential-widget-showcase.php:575
+msgid "Not used yet"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: admin/class-wbcom-essential-widget-showcase.php:577
+#, php-format
+msgid "Needs %s"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:587
+msgid "Switched off, the pages using it lose it."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:599
+msgid "Nothing matches that search."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:611
+msgid "Supported plugins"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:611
+msgid "Essential adds blocks and widgets for these plugins while they are active."
+msgstr ""
+
+#. translators: %d: number of blocks.
+#: admin/class-wbcom-essential-widget-showcase.php:617
+#, php-format
+msgid "%d block"
+msgid_plural "%d blocks"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of widgets.
+#: admin/class-wbcom-essential-widget-showcase.php:621
+#, php-format
+msgid "%d Elementor widget"
+msgid_plural "%d Elementor widgets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:624
+#: includes/edd-account-dashboard-functions.php:2156
+#: includes/shared-admin/class-wbcom-shared-loader.php:609
+#: plugins/elementor/widgets/Buddypress/GroupsLists.php:116
+#: plugins/elementor/widgets/Buddypress/GroupsLists.php:510
+#: plugins/elementor/widgets/Buddypress/MembersLists.php:116
+#: plugins/elementor/widgets/General/PostSlider.php:1706
+#: plugins/elementor/widgets/General/Slider.php:1785
+#: plugins/elementor/widgets/General/SmartMenu.php:560
+#: plugins/elementor/widgets/General/SmartMenu.php:916
+#: plugins/elementor/widgets/General/Tabs.php:244
+msgid "Active"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:624
+msgid "Not active"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:630
+msgid "See its blocks"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:632
+msgid "About this plugin"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:646
+msgid "Move settings"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:646
+msgid "Copy every Essential setting to another site, or start a section again."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:650
+msgid "Downloads a JSON file with every section's settings."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:654
+msgid "A file exported from Essential. Each value is checked before it is saved."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:658
+msgid "Reset a section"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:658
+msgid "Puts one section back to its defaults. This cannot be undone; export first to keep a copy."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:658
+msgid "Choose a section"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:662
+msgid "Yes, reset it"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:667
+msgid "Paste this into a support ticket."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:668
+#: includes/edd-account-dashboard-functions.php:2272
+#: build/blocks/edd-account-dashboard/view.js:1
+msgid "Copy"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:707
+msgid "Getting started"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:707
+msgid "Install, then set up the blog page and posts."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:708
+msgid "What each block does and its settings."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:709
+msgid "Every widget and where to find it."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:710
+msgid "Troubleshooting"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:710
+msgid "A layout looks wrong, a block is missing, an update does not show."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:712
+msgid "Guides"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:712
+msgid "Step-by-step help in the documentation."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:714
+#: admin/class-wbcom-essential-widget-showcase.php:730
+#: admin/class-wbcom-essential-widget-showcase.php:731
+msgid "Open"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:718
+msgid "Support"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:718
+msgid "Open a ticket and paste the System info from Tools, so we can help faster."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:718
+msgid "Contact support"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:729
+msgid "Developers and AI"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:729
+msgid "For AI agents and tools that build pages with these blocks."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:730
+msgid "Component catalog"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:731
 msgid "Abilities endpoint"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:734
+msgid "Need a hand with your site?"
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:734
+msgid "Wbcom Designs builds, extends and looks after community and store sites."
+msgstr ""
+
+#: admin/class-wbcom-essential-widget-showcase.php:734
+msgid "Wbcom services"
 msgstr ""
 
 #: build/blocks/activity-feed/render.php:85
@@ -200,7 +763,7 @@ msgstr ""
 
 #: build/blocks/activity-feed/render.php:89
 #: build/blocks/product-catalog/render.php:63
-#: includes/shared-admin/class-wbcom-shared-loader.php:796
+#: includes/shared-admin/class-wbcom-shared-loader.php:795
 msgid "Loading..."
 msgstr ""
 
@@ -332,8 +895,6 @@ msgid "Lost your password?"
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/render.php:181
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:58
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:59
 #: includes/shared-admin/class-wbcom-shared-loader.php:435
 #: includes/shared-admin/class-wbcom-shared-loader.php:436
 #: build/blocks/edd-account-dashboard/index.js:2
@@ -753,47 +1314,6 @@ msgstr ""
 msgid "No portfolio items found."
 msgstr ""
 
-#: build/blocks/portfolio-grid/render.php:114
-#: includes/edd-account-dashboard-functions.php:1945
-#: includes/edd-account-dashboard-functions.php:2155
-#: build/blocks/activity-feed/index.js:2
-#: build/blocks/category-grid/index.js:2
-#: build/blocks/countdown-timer/index.js:2
-#: build/blocks/cta/index.js:2
-#: build/blocks/customer-reviews/index.js:2
-#: build/blocks/edd-account-dashboard/index.js:2
-#: build/blocks/edd-checkout-enhanced/index.js:2
-#: build/blocks/edd-checkout-progress/index.js:2
-#: build/blocks/edd-checkout-recommendations/index.js:2
-#: build/blocks/edd-checkout-social/index.js:2
-#: build/blocks/edd-checkout-trust/index.js:2
-#: build/blocks/edd-order-success/index.js:2
-#: build/blocks/faq-accordion/index.js:2
-#: build/blocks/feature-grid/index.js:2
-#: build/blocks/flip-box/index.js:2
-#: build/blocks/group-carousel/index.js:2
-#: build/blocks/groups-grid/index.js:2
-#: build/blocks/hero/index.js:2
-#: build/blocks/login-form/index.js:2
-#: build/blocks/members-carousel/index.js:2
-#: build/blocks/members-grid/index.js:2
-#: build/blocks/portfolio-grid/index.js:2
-#: build/blocks/post-carousel/index.js:2
-#: build/blocks/posts-ticker/index.js:2
-#: build/blocks/pricing-table/index.js:2
-#: build/blocks/product-carousel/index.js:2
-#: build/blocks/product-catalog/index.js:2
-#: build/blocks/product-grid/index.js:2
-#: build/blocks/progress-bar/index.js:2
-#: build/blocks/promo-banner/index.js:2
-#: build/blocks/stats-counter/index.js:2
-#: build/blocks/tabs/index.js:2
-#: build/blocks/testimonial-carousel/index.js:2
-#: build/blocks/text-rotator/index.js:2
-#: build/blocks/timeline/index.js:2
-msgid "All"
-msgstr ""
-
 #: build/blocks/portfolio-grid/render.php:161
 msgid "Portfolio filter"
 msgstr ""
@@ -879,7 +1399,6 @@ msgid "Any Price"
 msgstr ""
 
 #: build/blocks/product-catalog/render.php:45
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:779
 msgid "Free"
 msgstr ""
 
@@ -1098,36 +1617,16 @@ msgstr ""
 msgid "Your theme decides"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:56
-#: plugins/elementor/widgets/General/PortfolioGrid.php:276
-msgid "Grid"
-msgstr ""
-
 #: includes/blog-index/class-wbcom-blog-index-settings.php:57
 msgid "Cards in columns"
-msgstr ""
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:60
-#: plugins/elementor/widgets/General/PortfolioGrid.php:280
-#: plugins/elementor/widgets/General/PostCarousel.php:1286
-msgid "List"
 msgstr ""
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:61
 msgid "Horizontal cards"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:64
-#: includes/single-post/class-wbcom-single-post-settings.php:43
-msgid "Magazine"
-msgstr ""
-
 #: includes/blog-index/class-wbcom-blog-index-settings.php:65
 msgid "Category sections"
-msgstr ""
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:68
-msgid "Newspaper"
 msgstr ""
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:69
@@ -1167,7 +1666,7 @@ msgid "Featured"
 msgstr ""
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:238
-#: includes/blog-index/class-wbcom-blog-index-settings.php:443
+#: includes/blog-index/class-wbcom-blog-index-settings.php:433
 #: plugins/gutenberg/patterns/category-archive.php:23
 #: build/blocks/product-catalog/index.js:2
 msgid "Category"
@@ -1220,92 +1719,87 @@ msgstr ""
 msgid "The blog page and category, tag, author and date archives. Your theme's sidebar stays."
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:313
-msgid "Your theme shows the blog. Pick a layout above to style it with Essential."
+#: includes/blog-index/class-wbcom-blog-index-settings.php:302
+msgid "Your theme shows the blog now. Pick a layout to style it with Essential."
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:315
-#: includes/blog-index/class-wbcom-blog-index-settings.php:317
+#: includes/blog-index/class-wbcom-blog-index-settings.php:305
+#: includes/blog-index/class-wbcom-blog-index-settings.php:307
 msgid "Post details on cards"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:315
+#: includes/blog-index/class-wbcom-blog-index-settings.php:305
 msgid "Same details, same order, on every card. Comments show only on posts that have comments or are open for them."
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:325
-#: includes/blog-index/class-wbcom-blog-index-settings.php:328
-msgid "Posts per page"
-msgstr ""
-
 #. translators: %d: posts per page from Settings > Reading.
-#: includes/blog-index/class-wbcom-blog-index-settings.php:333
+#: includes/blog-index/class-wbcom-blog-index-settings.php:323
 #, php-format
 msgid "0 uses Settings > Reading (%d)."
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:340
+#: includes/blog-index/class-wbcom-blog-index-settings.php:330
 msgid "Magazine page parts"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:340
-#: includes/blog-index/class-wbcom-blog-index-settings.php:345
+#: includes/blog-index/class-wbcom-blog-index-settings.php:330
+#: includes/blog-index/class-wbcom-blog-index-settings.php:335
 msgid "Shown above the sections."
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:342
+#: includes/blog-index/class-wbcom-blog-index-settings.php:332
 msgid "Category bar"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:345
+#: includes/blog-index/class-wbcom-blog-index-settings.php:335
 msgid "Newspaper page parts"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:347
+#: includes/blog-index/class-wbcom-blog-index-settings.php:337
 msgid "Breaking news ticker"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:348
+#: includes/blog-index/class-wbcom-blog-index-settings.php:338
 msgid "Hero slider"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:351
+#: includes/blog-index/class-wbcom-blog-index-settings.php:341
 msgid "Sections"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:351
+#: includes/blog-index/class-wbcom-blog-index-settings.php:341
 msgid "Drag to reorder. The last section carries the page numbers. Leave Category on Auto to fill it with a category that has posts."
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:399
+#: includes/blog-index/class-wbcom-blog-index-settings.php:389
 msgid "Add section"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:434
+#: includes/blog-index/class-wbcom-blog-index-settings.php:424
 msgid "Title from category"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:435
+#: includes/blog-index/class-wbcom-blog-index-settings.php:425
 msgid "Section title"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:437
+#: includes/blog-index/class-wbcom-blog-index-settings.php:427
 msgid "Remove section"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:445
+#: includes/blog-index/class-wbcom-blog-index-settings.php:435
 msgid "Auto (random with posts)"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:446
+#: includes/blog-index/class-wbcom-blog-index-settings.php:436
 msgid "All Categories (Latest)"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:455
+#: includes/blog-index/class-wbcom-blog-index-settings.php:445
 msgid "Display Style"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:465
+#: includes/blog-index/class-wbcom-blog-index-settings.php:455
 #: includes/blog-index/class-wbcom-blog-index-templates.php:533
 #: plugins/elementor/widgets/General/PostCarousel.php:105
 #: plugins/elementor/widgets/General/PostSlider.php:103
@@ -1313,7 +1807,7 @@ msgstr ""
 msgid "Posts"
 msgstr ""
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:638
+#: includes/blog-index/class-wbcom-blog-index-settings.php:628
 msgid "Latest"
 msgstr ""
 
@@ -1808,21 +2302,6 @@ msgstr ""
 msgid "No licenses found."
 msgstr ""
 
-#: includes/edd-account-dashboard-functions.php:2156
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:254
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:259
-#: includes/shared-admin/class-wbcom-shared-loader.php:609
-#: plugins/elementor/widgets/Buddypress/GroupsLists.php:116
-#: plugins/elementor/widgets/Buddypress/GroupsLists.php:510
-#: plugins/elementor/widgets/Buddypress/MembersLists.php:116
-#: plugins/elementor/widgets/General/PostSlider.php:1706
-#: plugins/elementor/widgets/General/Slider.php:1785
-#: plugins/elementor/widgets/General/SmartMenu.php:560
-#: plugins/elementor/widgets/General/SmartMenu.php:916
-#: plugins/elementor/widgets/General/Tabs.php:244
-msgid "Active"
-msgstr ""
-
 #: includes/edd-account-dashboard-functions.php:2161
 msgid "Recently added"
 msgstr ""
@@ -1841,11 +2320,6 @@ msgstr ""
 
 #: includes/edd-account-dashboard-functions.php:2270
 msgid "Copy to clipboard"
-msgstr ""
-
-#: includes/edd-account-dashboard-functions.php:2272
-#: build/blocks/edd-account-dashboard/view.js:1
-msgid "Copy"
 msgstr ""
 
 #: includes/edd-account-dashboard-functions.php:2279
@@ -2018,7 +2492,7 @@ msgid "Pro Counterpart"
 msgstr ""
 
 #: includes/edd-account-marketing-functions.php:273
-#: includes/single-post/class-wbcom-single-post-settings.php:174
+#: includes/single-post/class-wbcom-single-post-settings.php:166
 #: plugins/elementor/helper/skins/skin-base.php:102
 #: plugins/elementor/helper/skins/skin-cards.php:562
 #: plugins/elementor/widgets/Buddypress/GroupCarousel.php:216
@@ -2153,523 +2627,6 @@ msgstr ""
 msgid "Added to your library!"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:132
-msgid "Installed Plugins"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:136
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:237
-msgid "Premium Plugins"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:140
-msgid "Premium Themes"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:144
-msgid "News & Updates"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:193
-msgid "Welcome to Wbcom Designs Dashboard"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:195
-msgid "Your central hub for managing premium WordPress and BuddyPress solutions. At Wbcom Designs, we specialize in creating powerful community plugins, custom development services, and comprehensive support solutions. Our Care Plan ensures your site stays optimized and secure with priority support, regular updates, and expert maintenance."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:208
-msgid "Don't Risk Your Website's Success"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:211
-msgid "WordPress updates can break your site, security vulnerabilities expose your data, and performance issues drive visitors away. Our Care Plan ensures all updates are tested before deployment, security is monitored 24/7, and your site stays optimized. Stop worrying about crashes and focus on growing your business."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:220
-msgid "Schedule Free Consultation"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:224
-msgid "No Commitment Required"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:234
-msgid "Our Services"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:236
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:571
-msgid "Get Care Plan"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:238
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:582
-msgid "Custom Development"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:239
-#: includes/shared-admin/class-wbcom-shared-loader.php:629
-#: includes/shared-admin/class-wbcom-shared-loader.php:707
-msgid "Get Support"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:244
-msgid "System Status"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:248
-msgid "WordPress Version"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:254
-msgid "Inactive"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:258
-msgid "Production Mode"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:259
-msgid "Debug On"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:275
-#: includes/shared-admin/class-wbcom-shared-loader.php:686
-msgid "Installed Wbcom Plugins"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:284
-msgid "No Wbcom Plugins Found"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:285
-msgid "Looks like you haven't installed any Wbcom Designs plugins yet."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:287
-#: includes/shared-admin/class-wbcom-shared-loader.php:708
-msgid "Browse Premium Plugins"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:302
-#: includes/shared-admin/class-wbcom-shared-loader.php:604
-msgid "Version:"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:311
-#: includes/shared-admin/class-wbcom-shared-loader.php:694
-#: plugins/elementor/widgets/Buddypress/GroupCarousel.php:127
-#: plugins/elementor/widgets/Buddypress/GroupGrid.php:103
-#: plugins/elementor/widgets/Buddypress/MemberCarousel.php:127
-#: plugins/elementor/widgets/Buddypress/MembersGrid.php:103
-#: plugins/elementor/widgets/General/Accordion.php:227
-#: plugins/elementor/widgets/General/TextRotator.php:154
-#: build/blocks/edd-account-dashboard/index.js:2
-msgid "Settings"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:333
-msgid "Premium BuddyPress Plugins"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:334
-msgid "Enhance your community with these powerful premium plugins designed specifically for BuddyPress."
-msgstr ""
-
-#. translators: %s: premium plugin name.
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:394
-#, php-format
-msgid "Get %s"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:409
-msgid "Browse All Premium Plugins"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:428
-msgid "Premium Community Themes"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:429
-msgid "Transform your vision with these powerful multi-purpose themes designed to create any type of community platform."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:479
-msgid "View Theme"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:493
-msgid "Browse All Premium Themes"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:510
-msgid "Latest News from Wbcom Designs"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:511
-msgid "Stay updated with the latest plugin releases, updates, and WordPress community news."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:517
-msgid "Loading latest news..."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:527
-msgid "Visit Our Blog"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:545
-msgid "WordPress Care Plan"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:551
-msgid "/month per site"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:555
-msgid "WordPress updates breaking your site?"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:555
-msgid "We test everything before deployment."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:555
-msgid "Worried about security breaches?"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:555
-msgid "We monitor and protect 24/7."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:555
-msgid "Site running slow?"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:555
-msgid "We optimize performance continuously."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:560
-msgid "No More Broken Sites from Updates"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:561
-msgid "Protected from Security Threats"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:562
-msgid "Always Fast & Optimized Performance"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:563
-msgid "Automatic Daily Backups"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:564
-msgid "Expert Support When You Need It"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:565
-msgid "Peace of Mind - Focus on Business"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:574
-msgid "Schedule Free Call"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:583
-msgid "Pay-as-you-go"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:587
-msgid "Flexible"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:588
-#: plugins/elementor/widgets/General/Countdown.php:146
-#: plugins/elementor/widgets/General/Countdown.php:158
-#: plugins/elementor/widgets/General/Countdown.php:160
-#: plugins/elementor/widgets/General/Countdown.php:757
-#: plugins/gutenberg/BlockRegistrar.php:179
-#: build/blocks/countdown-timer/index.js:2
-msgid "Hours"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:592
-msgid "Professional WordPress development services with flexible engagement model. Expert developers available for custom projects with transparent pricing and no hidden costs."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:597
-msgid "Fully Customizable Project Scope"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:598
-msgid "Flexible Development Hours"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:599
-msgid "Transparent Pay-Per-Need Pricing"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:600
-msgid "No Hidden Costs or Surprises"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:601
-msgid "Direct Developer Consultation"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:602
-msgid "Specialized Custom Solutions"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:608
-msgid "Start Project"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:611
-msgid "Book Consultation"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:628
-msgid "Not Active"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:666
-#: includes/shared-admin/class-wbcom-shared-loader.php:682
-msgid "Welcome to Wbcom Designs!"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:667
-msgid "No Wbcom plugins are currently active. Activate plugins to see them here."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:679
-msgid "Complete BuddyPress Community Solution - 25+ Plugins"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:680
-msgid "Complete BuddyPress community solution with over 25 essential plugins for building a thriving online community."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:684
-msgid "All BuddyPress premium plugins included"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:685
-msgid "Activity feeds enhancement"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:686
-msgid "Advanced member management"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:687
-msgid "Community engagement tools"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:688
-msgid "Professional support included"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:689
-msgid "Regular updates and new features"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:694
-msgid "Service Booking & Management Platform"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:695
-msgid "Transform your WooCommerce store to sell services with booking, appointments, and service management features."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:700
-msgid "Service booking and appointments"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:701
-msgid "Staff and resource management"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:702
-msgid "Service packages and pricing"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:703
-msgid "Calendar integration"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:704
-msgid "Customer booking management"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:705
-msgid "Payment and invoice handling"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:710
-msgid "Advanced Learning Analytics & Management"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:711
-msgid "Advanced dashboard for LearnDash with comprehensive analytics, reporting, and student management tools."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:716
-msgid "Advanced course analytics"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:717
-msgid "Student progress tracking"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:718
-msgid "Custom reporting system"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:719
-msgid "Instructor dashboard"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:720
-msgid "Revenue and enrollment insights"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:721
-msgid "Export and data visualization"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:732
-msgid "Reign Theme + All Reign Addons"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:733
-msgid "The ultimate all-in-one package. Get Reign theme plus all premium addons for building any type of community - social networks, learning platforms, marketplaces, or directories."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:737
-msgid "Complete multi-purpose solution for any community type"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:738
-msgid "Works seamlessly with BuddyPress & BuddyBoss"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:739
-msgid "Built-in monetization & membership capabilities"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:740
-msgid "Professional templates for every industry"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:741
-msgid "Advanced branding & white-label options"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:742
-msgid "Priority support with lifetime updates"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:747
-msgid "Multi-Purpose Community Powerhouse"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:748
-msgid "One theme, unlimited possibilities. Transform your site into any type of community - social networks, learning platforms, marketplaces, or professional directories with BuddyPress & BuddyBoss compatibility."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:752
-msgid "Multi-platform support (BuddyPress, BuddyBoss, PeepSo)"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:753
-msgid "Transform into social network, LMS, or marketplace"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:754
-msgid "Advanced customization without coding"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:755
-msgid "Mobile-first responsive design"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:756
-msgid "Built-in SEO optimization & performance"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:757
-msgid "Integrates with all major plugins"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:762
-msgid "Trusted by 6000+ Successful Communities"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:763
-msgid "Join thousands of thriving communities worldwide. Create Facebook-like social experiences, integrate learning platforms, build marketplaces, or launch membership sites with complete customization."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:767
-msgid "Facebook-style social networking experience"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:768
-msgid "Multi-LMS support (LearnDash, LearnPress, LifterLMS)"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:769
-msgid "WooCommerce multi-vendor marketplace ready"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:770
-msgid "Membership & subscription monetization"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:771
-msgid "Elementor page builder integration"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:772
-msgid "Dark/light modes with custom branding"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:777
-msgid "Professional Community Foundation"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:778
-msgid "Start building your community with our powerful free foundation. Perfect for testing and small communities, with a clear upgrade path to Pro features when ready to scale."
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:782
-msgid "Complete community foundation at zero cost"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:783
-msgid "Modern, mobile-responsive design"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:784
-msgid "Essential social networking features"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:785
-msgid "Compatible with popular plugins"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:786
-msgid "Upgrade path to Pro when ready"
-msgstr ""
-
-#: includes/shared-admin/class-wbcom-shared-dashboard.php:787
-msgid "Active community support"
-msgstr ""
-
 #: includes/shared-admin/class-wbcom-shared-loader.php:595
 msgid "Plugin Loaded Successfully!"
 msgstr ""
@@ -2682,12 +2639,21 @@ msgstr ""
 msgid "Plugin Information"
 msgstr ""
 
+#: includes/shared-admin/class-wbcom-shared-loader.php:604
+msgid "Version:"
+msgstr ""
+
 #: includes/shared-admin/class-wbcom-shared-loader.php:608
 msgid "Status:"
 msgstr ""
 
 #: includes/shared-admin/class-wbcom-shared-loader.php:612
 msgid "Description:"
+msgstr ""
+
+#: includes/shared-admin/class-wbcom-shared-loader.php:629
+#: includes/shared-admin/class-wbcom-shared-loader.php:707
+msgid "Get Support"
 msgstr ""
 
 #: includes/shared-admin/class-wbcom-shared-loader.php:646
@@ -2703,7 +2669,15 @@ msgid "Back to Dashboard"
 msgstr ""
 
 #: includes/shared-admin/class-wbcom-shared-loader.php:682
+msgid "Welcome to Wbcom Designs!"
+msgstr ""
+
+#: includes/shared-admin/class-wbcom-shared-loader.php:682
 msgid "Your plugins are being loaded..."
+msgstr ""
+
+#: includes/shared-admin/class-wbcom-shared-loader.php:686
+msgid "Installed Wbcom Plugins"
 msgstr ""
 
 #: includes/shared-admin/class-wbcom-shared-loader.php:700
@@ -2714,83 +2688,78 @@ msgstr ""
 msgid "Quick Links"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:738
+#: includes/shared-admin/class-wbcom-shared-loader.php:737
 msgid "Wbcom Shared System Conflict"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:739
+#: includes/shared-admin/class-wbcom-shared-loader.php:738
 msgid "Multiple versions of the Wbcom shared system detected. Please update all Wbcom plugins to ensure compatibility."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:797
+#: includes/shared-admin/class-wbcom-shared-loader.php:796
 msgid "Error loading content."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:798
+#: includes/shared-admin/class-wbcom-shared-loader.php:797
 msgid "Settings saved successfully."
 msgstr ""
 
 #. translators: %s: post author name.
-#: includes/shared-admin/class-wbcom-shared-loader.php:800
+#: includes/shared-admin/class-wbcom-shared-loader.php:799
 #, php-format
 msgid "by %s"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:801
+#: includes/shared-admin/class-wbcom-shared-loader.php:800
 msgid "No News Available"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:802
+#: includes/shared-admin/class-wbcom-shared-loader.php:801
 msgid "Unable to load recent news at this time."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:803
+#: includes/shared-admin/class-wbcom-shared-loader.php:802
 msgid "Unable to Load News"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:804
+#: includes/shared-admin/class-wbcom-shared-loader.php:803
 msgid "Please check your internet connection and try again later."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:805
+#: includes/shared-admin/class-wbcom-shared-loader.php:804
 msgid "Stay Connected"
 msgstr ""
 
 #. translators: %s: Wbcom Designs blog URL.
-#: includes/shared-admin/class-wbcom-shared-loader.php:807
+#: includes/shared-admin/class-wbcom-shared-loader.php:806
 #, php-format
 msgid "Visit our <a href=\"%s\" target=\"_blank\">blog</a> for the latest updates"
 msgstr ""
 
 #. translators: %s: Wbcom Designs X (Twitter) profile URL.
-#: includes/shared-admin/class-wbcom-shared-loader.php:809
+#: includes/shared-admin/class-wbcom-shared-loader.php:808
 #, php-format
 msgid "Follow us on <a href=\"%s\" target=\"_blank\">X</a>"
 msgstr ""
 
 #. translators: %s: Wbcom Designs Facebook page URL.
-#: includes/shared-admin/class-wbcom-shared-loader.php:811
+#: includes/shared-admin/class-wbcom-shared-loader.php:810
 #, php-format
 msgid "Join our <a href=\"%s\" target=\"_blank\">Facebook</a> community"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:812
+#: includes/shared-admin/class-wbcom-shared-loader.php:811
 msgid "Refreshing..."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:813
+#: includes/shared-admin/class-wbcom-shared-loader.php:812
 msgid "Dismiss this notice."
 msgstr ""
 
 #. translators: %s: name of the dashboard section where the error happened.
-#: includes/shared-admin/class-wbcom-shared-loader.php:815
+#: includes/shared-admin/class-wbcom-shared-loader.php:814
 #, php-format
 msgid "An error occurred in %s. Check console for details."
-msgstr ""
-
-#: includes/single-post/class-wbcom-single-post-settings.php:39
-#: plugins/elementor/helper/skins/skin-classic.php:40
-msgid "Classic"
 msgstr ""
 
 #: includes/single-post/class-wbcom-single-post-settings.php:40
@@ -2801,17 +2770,8 @@ msgstr ""
 msgid "Full-width hero with overlay"
 msgstr ""
 
-#: includes/single-post/class-wbcom-single-post-settings.php:47
-#: build/blocks/countdown-timer/index.js:3
-msgid "Minimal"
-msgstr ""
-
 #: includes/single-post/class-wbcom-single-post-settings.php:48
 msgid "Centered, clean typography"
-msgstr ""
-
-#: includes/single-post/class-wbcom-single-post-settings.php:51
-msgid "Modern"
 msgstr ""
 
 #: includes/single-post/class-wbcom-single-post-settings.php:52
@@ -2826,24 +2786,24 @@ msgstr ""
 msgid "Used for every post. A post can pick another in its edit screen."
 msgstr ""
 
-#: includes/single-post/class-wbcom-single-post-settings.php:149
+#: includes/single-post/class-wbcom-single-post-settings.php:141
 msgid "Post Template"
 msgstr ""
 
-#: includes/single-post/class-wbcom-single-post-settings.php:169
+#: includes/single-post/class-wbcom-single-post-settings.php:161
 msgid "Global Default"
 msgstr ""
 
-#: includes/single-post/class-wbcom-single-post-settings.php:170
+#: includes/single-post/class-wbcom-single-post-settings.php:162
 msgid "Inherits the site-wide setting"
 msgstr ""
 
-#: includes/single-post/class-wbcom-single-post-settings.php:175
+#: includes/single-post/class-wbcom-single-post-settings.php:167
 msgid "Use theme default template"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/single-post/class-wbcom-single-post-settings.php:207
+#: includes/single-post/class-wbcom-single-post-settings.php:199
 #, php-format
 msgid "Site default: %s"
 msgstr ""
@@ -3412,44 +3372,6 @@ msgstr ""
 msgid "Separator Between"
 msgstr ""
 
-#: plugins/elementor/helper/skins/skin-base.php:362
-#: plugins/elementor/widgets/Buddypress/Forums.php:96
-#: plugins/elementor/widgets/Buddypress/ForumsActivity.php:95
-#: plugins/elementor/widgets/Buddypress/GroupGrid.php:152
-#: plugins/elementor/widgets/Buddypress/GroupsLists.php:103
-#: plugins/elementor/widgets/Buddypress/MembersGrid.php:150
-#: plugins/elementor/widgets/Buddypress/MembersLists.php:103
-#: plugins/elementor/widgets/Buddypress/ProfileCompletion.php:104
-#: plugins/elementor/widgets/General/Countdown.php:430
-#: plugins/elementor/widgets/General/PostCarousel.php:721
-#: plugins/elementor/widgets/General/PostCarousel.php:1225
-#: plugins/elementor/widgets/General/PostTimeline.php:372
-#: plugins/elementor/widgets/General/Tabs.php:297
-#: plugins/elementor/widgets/General/Timeline.php:241
-#: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:127
-#: build/blocks/activity-feed/index.js:2
-#: build/blocks/category-grid/index.js:2
-#: build/blocks/countdown-timer/index.js:3
-#: build/blocks/cta/index.js:2
-#: build/blocks/faq-accordion/index.js:2
-#: build/blocks/feature-grid/index.js:2
-#: build/blocks/flip-box/index.js:2
-#: build/blocks/groups-grid/index.js:2
-#: build/blocks/hero/index.js:2
-#: build/blocks/members-grid/index.js:2
-#: build/blocks/portfolio-grid/index.js:2
-#: build/blocks/pricing-table/index.js:3
-#: build/blocks/product-catalog/index.js:2
-#: build/blocks/product-grid/index.js:2
-#: build/blocks/progress-bar/index.js:2
-#: build/blocks/promo-banner/index.js:2
-#: build/blocks/stats-counter/index.js:2
-#: build/blocks/tabs/index.js:2
-#: build/blocks/testimonial-carousel/index.js:2
-#: build/blocks/timeline/index.js:2
-msgid "Layout"
-msgstr ""
-
 #: plugins/elementor/helper/skins/skin-base.php:370
 msgid "Columns Gap"
 msgstr ""
@@ -3795,53 +3717,6 @@ msgstr ""
 #: build/blocks/text-rotator/index.js:2
 #: build/blocks/timeline/index.js:2
 msgid "Spacing"
-msgstr ""
-
-#: plugins/elementor/helper/skins/skin-base.php:500
-#: plugins/elementor/widgets/Buddypress/DashboardIntro.php:96
-#: plugins/elementor/widgets/Buddypress/DashboardIntro.php:303
-#: plugins/elementor/widgets/Buddypress/Forums.php:192
-#: plugins/elementor/widgets/Buddypress/Forums.php:402
-#: plugins/elementor/widgets/Buddypress/ForumsActivity.php:294
-#: plugins/elementor/widgets/Buddypress/GroupsLists.php:190
-#: plugins/elementor/widgets/Buddypress/GroupsLists.php:408
-#: plugins/elementor/widgets/Buddypress/HeaderBar.php:122
-#: plugins/elementor/widgets/Buddypress/MembersLists.php:239
-#: plugins/elementor/widgets/General/Accordion.php:104
-#: plugins/elementor/widgets/General/Accordion.php:163
-#: plugins/elementor/widgets/General/Accordion.php:870
-#: plugins/elementor/widgets/General/Countdown.php:422
-#: plugins/elementor/widgets/General/FlipBox.php:170
-#: plugins/elementor/widgets/General/FlipBox.php:227
-#: plugins/elementor/widgets/General/FlipBox.php:908
-#: plugins/elementor/widgets/General/FlipBox.php:1345
-#: plugins/elementor/widgets/General/PostsCarousel.php:193
-#: plugins/elementor/widgets/General/PostsRevolution.php:187
-#: plugins/elementor/widgets/General/PostsTicker.php:192
-#: plugins/elementor/widgets/General/PostTimeline.php:580
-#: plugins/elementor/widgets/General/Slider.php:182
-#: plugins/elementor/widgets/General/Tabs.php:100
-#: plugins/elementor/widgets/General/Tabs.php:136
-#: plugins/elementor/widgets/General/Tabs.php:525
-#: plugins/elementor/widgets/General/Testimonial.php:130
-#: plugins/elementor/widgets/General/Testimonial.php:579
-#: plugins/elementor/widgets/General/TestimonialCarousel.php:139
-#: plugins/elementor/widgets/General/TestimonialCarousel.php:716
-#: plugins/elementor/widgets/General/Timeline.php:111
-#: plugins/elementor/widgets/General/Timeline.php:207
-#: plugins/elementor/widgets/General/Timeline.php:405
-#: build/blocks/activity-feed/index.js:2
-#: build/blocks/cta/index.js:2
-#: build/blocks/feature-grid/index.js:2
-#: build/blocks/group-carousel/index.js:2
-#: build/blocks/groups-grid/index.js:2
-#: build/blocks/hero/index.js:2
-#: build/blocks/members-carousel/index.js:2
-#: build/blocks/members-grid/index.js:2
-#: build/blocks/pricing-table/index.js:2
-#: build/blocks/promo-banner/index.js:2
-#: build/blocks/text-rotator/index.js:2
-msgid "Content"
 msgstr ""
 
 #: plugins/elementor/helper/skins/skin-base.php:519
@@ -5902,6 +5777,11 @@ msgstr ""
 msgid "Filter Types"
 msgstr ""
 
+#: plugins/elementor/widgets/Buddypress/GroupsLists.php:618
+#: plugins/elementor/widgets/Buddypress/MembersLists.php:644
+msgid "active"
+msgstr ""
+
 #: plugins/elementor/widgets/Buddypress/GroupsLists.php:619
 #: plugins/elementor/widgets/Buddypress/MembersLists.php:645
 msgid "popular"
@@ -6866,6 +6746,15 @@ msgstr ""
 #: plugins/gutenberg/BlockRegistrar.php:178
 #: build/blocks/countdown-timer/index.js:2
 msgid "Days"
+msgstr ""
+
+#: plugins/elementor/widgets/General/Countdown.php:146
+#: plugins/elementor/widgets/General/Countdown.php:158
+#: plugins/elementor/widgets/General/Countdown.php:160
+#: plugins/elementor/widgets/General/Countdown.php:757
+#: plugins/gutenberg/BlockRegistrar.php:179
+#: build/blocks/countdown-timer/index.js:2
+msgid "Hours"
 msgstr ""
 
 #: plugins/elementor/widgets/General/Countdown.php:170
@@ -10544,10 +10433,6 @@ msgstr ""
 msgid "Suffix Text"
 msgstr ""
 
-#: plugins/elementor/widgets/General/TextRotator.php:232
-msgid "General"
-msgstr ""
-
 #: plugins/elementor/widgets/General/TextRotator.php:329
 msgid "Animated Text"
 msgstr ""
@@ -11753,13 +11638,28 @@ msgstr[1] ""
 msgid "Tags:"
 msgstr ""
 
-#: wbcom-essential.php:208
-#: wbcom-essential.php:240
-msgid "Essential Widgets"
+#: wbcom-essential.php:244
+msgid "Blocks, Elementor widgets and blog layouts, with support for BuddyPress, bbPress, WooCommerce and Easy Digital Downloads."
 msgstr ""
 
-#: wbcom-essential.php:244
-msgid "35 Gutenberg blocks and 43 Elementor widgets for BuddyPress, WooCommerce, EDD and general websites."
+#: admin/js/panel.js:36
+msgid "No setting matches."
+msgstr ""
+
+#. translators: 1: items shown, 2: of those, switched on.
+#: admin/js/panel.js:120
+#, js-format
+msgid "%1$d shown, %2$d on"
+msgid_plural "%1$d shown, %2$d on"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/js/panel.js:156
+msgid "Copied"
+msgstr ""
+
+#: admin/js/panel.js:159
+msgid "Select the text to copy it"
 msgstr ""
 
 #: build/blocks/activity-feed/index.js:1

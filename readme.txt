@@ -111,10 +111,15 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 
 = 4.8.0 - In development =
 
+* New      - Wbcom Designs > Essential is one settings panel with a side menu (Home, Blocks, Elementor widgets, Integrations, Blog page, Single posts, Tools, Help) and a search box that finds any setting, block or widget.
+* New      - Switch off blocks and Elementor widgets the site does not use; each one shows how many pages use it and warns before you turn off one that is in use.
+* New      - Integrations screen lists the supported plugins, whether each is active and the blocks and widgets it adds.
+* New      - Tools: export settings to a file, import them on another site, reset one section, and copy system info for a support ticket.
 * New      - Hero block: Heading Level (H1, H2 or H3) and Content Width settings. Existing heroes keep H1 and 860px.
 * New      - Translations in Arabic, Dutch, French, German (informal and formal), Italian, Portuguese (Brazil), Russian, Spanish and Turkish, for every admin screen, block and widget.
 * New      - Blog Index setting Post details on cards: choose Category, Author, Date, Comments and Reading time; every layout and card size shows the same details in the same order.
-* Improve  - Wbcom Designs > Essential is organised into Overview, Single posts and Blog page, picked from a side menu; each layout shows only its own settings, with one Save changes button at the top.
+* Improve  - Blog page and post layout choices show a small drawing of each layout.
+* Improve  - The Wbcom Designs menu opens the Essential panel; the old Dashboard page with its sales tabs is gone.
 * Improve  - Blog Index cards load every author in one query instead of one per card.
 * Improve  - Blocks no longer show two panels called Advanced: the block's own panel is now Visibility, or Spacing, Border & Visibility, and Advanced is the WordPress panel (HTML anchor, CSS classes).
 * Fix      - Carousels and sliders (blocks and Elementor widgets) no longer stop after one move when the visitor's device asks for reduced motion; autoplay stays off and slides change instantly.
@@ -127,6 +132,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Reading time counts words in every language, so Russian, Greek and other posts no longer show 1 min read, and Chinese and Japanese are counted by characters; cards and single posts use the same 250 words a minute.
 * Fix      - Deleting the plugin also removes the Post details on cards setting.
 * Fix      - Blog Index card pictures fill their box on themes that size post thumbnails inline, such as Twenty Twenty-One.
+* Dev      - Filters wbcom_essential_integrations and wbcom_essential_settings_sections add a supported plugin or a settings screen to the panel without editing Essential.
 * Compat   - Requires PHP 8.1 or newer, the same as the Reign theme.
 
 = 4.7.5 - December 2026 =

@@ -104,6 +104,37 @@ add_filter( 'wbcom_essential_locate_template', function ( $template, $template_n
 }, 10, 2 );
 ```
 
+## Essential panel
+
+The panel at **Wbcom Designs > Essential** is built from two lists. Add to either one from a theme or plugin, and the menu, the search box, saving, export, import and reset all pick it up.
+
+| Hook | Type | Purpose |
+|------|------|---------|
+| `wbcom_essential_integrations` | Filter | The plugins Essential supports. Each entry: `label`, `active` (bool), `desc`, `url`, `block_categories` (block category slugs) and `widgets` (Elementor widget names). Blocks in those categories and those widgets are grouped under the plugin on the Blocks and Elementor widgets screens, and show **Needs** and the plugin name while it is inactive. |
+| `wbcom_essential_settings_sections` | Filter | The panel's menu items. Each entry: `label`, `icon`, `desc`, `group` (`site`, `build`, `content`, `integrations` or `support`), `requires` (an integration id; the item hides while that plugin is inactive), `keywords` (extra search words), and either `render` (a callback that prints the screen) or `fields`. |
+
+A section with `fields` needs no render code. Each field is registered with `register_setting()` and shown in the REST API, saved to the option `wbcom_essential_{section}_{key}`, and checked by its type: `toggle`, `select` (`choices`), `number` (`min`, `max`), `color` or `text`. Read it back with `\WBCOM_ESSENTIAL\Wbcom_Essential_Settings::get( $section, $key )`. Add the filter when your plugin loads: the panel reads both lists on `init`.
+
+```php
+add_filter( 'wbcom_essential_settings_sections', function ( $sections ) {
+	$sections['my_feature'] = array(
+		'label'    => __( 'My feature', 'my-plugin' ),
+		'icon'     => 'plug',
+		'group'    => 'integrations',
+		'requires' => 'woocommerce',
+		'fields'   => array(
+			'enabled' => array( 'type' => 'toggle', 'label' => __( 'Turn it on', 'my-plugin' ), 'default' => true ),
+			'columns' => array( 'type' => 'number', 'label' => __( 'Columns', 'my-plugin' ), 'default' => 3, 'min' => 1, 'max' => 6 ),
+		),
+	);
+	return $sections;
+} );
+```
+
+Icons: `home`, `grid`, `box`, `plug`, `news`, `file`, `tool`, `help`, `users`, `cart`, `chat`, `star`, `book`, `link`.
+
+Blocks and widgets an owner switches off are stored in `wbcom_essential_disabled_blocks` (block names) and `wbcom_essential_disabled_widgets` (widget names).
+
 ## Widget extension points
 
 | Hook | Type | Purpose |

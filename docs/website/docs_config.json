@@ -109,6 +109,10 @@
       "description": "Choosing the right block or widget, theme colours, blog layouts, patterns, login security, updates, responsive controls and performance.",
       "pages": [
         {
+          "slug": "essential-panel",
+          "title": "Manage blocks, widgets and settings (Essential panel)"
+        },
+        {
           "slug": "solution-finder",
           "title": "Which block or widget to use (Solution finder)"
         },

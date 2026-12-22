@@ -5256,28 +5256,14 @@
       "type": "menu",
       "capability": "manage_options",
       "title": "Wbcom Designs",
-      "file": "admin/class-wbcom-essential-widget-showcase.php:64"
+      "file": "admin/class-wbcom-essential-widget-showcase.php:65"
     },
     {
       "page": "wbcom-essential",
       "type": "submenu",
       "capability": "manage_options",
       "title": "Essential",
-      "file": "admin/class-wbcom-essential-widget-showcase.php:74"
-    },
-    {
-      "page": "wbcom-designs",
-      "type": "menu",
-      "capability": "manage_options",
-      "title": "Wbcom Designs",
-      "file": "includes/shared-admin/class-wbcom-shared-dashboard.php:45"
-    },
-    {
-      "page": "wbcom-designs",
-      "type": "submenu",
-      "capability": "manage_options",
-      "title": "Dashboard",
-      "file": "includes/shared-admin/class-wbcom-shared-dashboard.php:56"
+      "file": "admin/class-wbcom-essential-widget-showcase.php:66"
     },
     {
       "page": "wbcom-designs",
@@ -5835,6 +5821,16 @@
       "hook": "the_content",
       "type": "filter",
       "file": "templates/single-post/template-modern.php:53"
+    },
+    {
+      "hook": "wbcom_essential_integrations",
+      "type": "filter",
+      "file": "admin/class-wbcom-essential-settings.php:111"
+    },
+    {
+      "hook": "wbcom_essential_settings_sections",
+      "type": "filter",
+      "file": "admin/class-wbcom-essential-settings.php:240"
     }
   ],
   "cron": [
@@ -6106,5 +6102,25 @@
       "mcp.public": true
     },
     "theme_contract": "get_theme_support('wbcom-page-layout')['apply'] names an ability called with {post_id, preset}"
-  }
+  },
+  "admin_post": [
+    {
+      "action": "wbcom_essential_export",
+      "capability": "manage_options",
+      "hasNonceCheck": true,
+      "file": "admin/class-wbcom-essential-settings.php:49"
+    },
+    {
+      "action": "wbcom_essential_import",
+      "capability": "manage_options",
+      "hasNonceCheck": true,
+      "file": "admin/class-wbcom-essential-settings.php:50"
+    },
+    {
+      "action": "wbcom_essential_reset",
+      "capability": "manage_options",
+      "hasNonceCheck": true,
+      "file": "admin/class-wbcom-essential-settings.php:51"
+    }
+  ]
 }
