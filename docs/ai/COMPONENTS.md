@@ -21,7 +21,7 @@ The index holds every attribute and control and a ready-to-insert example for ea
 | `wbcom-essential/edd-checkout-trust` | EDD Checkout Trust Badges | edd | checkout | Shows secure-payment, money-back guarantee and support badges with accepted payment icons, built for an Easy Digital Downloads checkout. |
 | `wbcom-essential/edd-order-success` | EDD Order Success | edd | checkout | Shows an Easy Digital Downloads purchase confirmation with a thank-you header, the order receipt and next steps. |
 | `wbcom-essential/faq-accordion` | FAQ Accordion | - | faq | Lists questions and answers that open and close on click, and can add FAQPage structured data for search engines. |
-| `wbcom-essential/feature-grid` | Feature Grid | - | features | Shows product or service features as a grid of cards, each with an icon or emoji, a title and a short description. |
+| `wbcom-essential/feature-grid` | Feature Grid | - | features | Shows product or service features as a grid of cards, each with a line icon or emoji, a title and a short description, centred or left-aligned. |
 | `wbcom-essential/flip-box` | Flip Box | - | features | Shows a card that flips on hover to reveal a back face with a title, description and button. |
 | `wbcom-essential/forums` | Forums | bbpress | community, social-proof | Shows bbPress content in a page: the forum list, the most recent topics or the most recent replies, with paging. |
 | `wbcom-essential/group-carousel` | Group Carousel | buddypress, buddypress-groups | community | Shows real BuddyPress groups in a sliding carousel with avatar, name, member count and a join button. |
