@@ -123,6 +123,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Blog Index layouts follow the theme's own blog sidebar choice on GeneratePress, Astra and similar themes: no sidebar, left sidebar, and GeneratePress's two-sidebar layouts.
 * Fix      - Blog Index card excerpts in Chinese and Japanese are shortened like other languages instead of showing the whole post.
 * Fix      - Blog Index Newspaper layout no longer scrolls sideways on phones with themes such as GeneratePress.
+* Fix      - Single post templates follow the theme's dark mode on Reign, BuddyX and BuddyX Pro, so post text is no longer near-black on a dark page.
 * Fix      - Reading time counts words in every language, so Russian, Greek and other posts no longer show 1 min read, and Chinese and Japanese are counted by characters; cards and single posts use the same 250 words a minute.
 * Fix      - Deleting the plugin also removes the Post details on cards setting.
 * Fix      - Blog Index card pictures fill their box on themes that size post thumbnails inline, such as Twenty Twenty-One.
