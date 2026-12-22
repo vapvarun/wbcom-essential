@@ -193,5 +193,10 @@
 		"labelColor": ["--wbe-cd-label-color", "#6c757d"],
 		"boxBg": ["--wbe-cd-box-bg", "#f8f9fa"],
 		"boxBorderColor": ["--wbe-cd-box-border", "#e9ecef"]
+	},
+	"wbeElements": {
+		"number": { "selector": ".wbe-countdown-timer__number" },
+		"label": { "selector": ".wbe-countdown-timer__label" },
+		"text": { "selector": ".wbe-countdown-timer__expire" }
 	}
 }

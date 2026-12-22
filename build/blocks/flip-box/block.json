@@ -231,5 +231,17 @@
       "#ffffff",
       "keep"
     ]
+  },
+  "wbeElements": {
+    "title": {
+      "selector": ".wbe-flip-box__title"
+    },
+    "text": {
+      "selector": ".wbe-flip-box__description"
+    },
+    "button": {
+      "selector": ".wbe-flip-box__btn",
+      "hover": true
+    }
   }
 }

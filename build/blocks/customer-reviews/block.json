@@ -37,6 +37,12 @@
       "type": "number",
       "default": 2
     },
+    "slidesPerViewTablet": {
+      "type": "number"
+    },
+    "slidesPerViewMobile": {
+      "type": "number"
+    },
     "autoplay": {
       "type": "boolean",
       "default": true
@@ -214,5 +220,16 @@
     "file:./view.js",
     "swiper"
   ],
-  "render": "file:./render.php"
+  "render": "file:./render.php",
+  "wbeElements": {
+    "text": {
+      "selector": ".wbe-customer-reviews__text"
+    },
+    "name": {
+      "selector": ".wbe-customer-reviews__name"
+    },
+    "meta": {
+      "selector": ".wbe-customer-reviews__product"
+    }
+  }
 }

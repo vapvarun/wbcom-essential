@@ -209,5 +209,11 @@
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",
 	"viewScript": "file:./view.js",
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"wbeElements": {
+		"title": { "selector": ".wbe-portfolio-grid__title" },
+		"text": { "selector": ".wbe-portfolio-grid__excerpt" },
+		"label": { "selector": ".wbe-portfolio-grid__cat-label" },
+		"tab": { "selector": ".wbe-portfolio-grid__filter-btn", "hover": true }
+	}
 }

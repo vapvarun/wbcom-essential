@@ -192,5 +192,17 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
-  "viewScript": "file:./view.js"
+  "viewScript": "file:./view.js",
+  "wbeElements": {
+    "name": {
+      "selector": ".wbe-members-grid__name"
+    },
+    "meta": {
+      "selector": ".wbe-members-grid__meta"
+    },
+    "button": {
+      "selector": ".wbe-members-grid__action",
+      "hover": true
+    }
+  }
 }

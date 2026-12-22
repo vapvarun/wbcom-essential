@@ -163,29 +163,29 @@ Editor controls should allow:
 
 ## 4. Typography Controls
 
-### Standard Typography Attributes
-Every block with text MUST support:
+### Per-part controls (blocks)
+Each text part a site owner would want to style gets its own panel in the Styles tab. A block lists its parts in `block.json`; the shared code adds the attributes, the editor panels and the CSS:
+
 ```json
-{
-  "fontFamily": { "type": "string", "default": "" },
-  "fontSize": { "type": "number" },
-  "fontSizeTablet": { "type": "number" },
-  "fontSizeMobile": { "type": "number" },
-  "fontSizeUnit": { "type": "string", "default": "px" },
-  "fontWeight": { "type": "string", "default": "" },
-  "lineHeight": { "type": "number" },
-  "lineHeightTablet": { "type": "number" },
-  "lineHeightMobile": { "type": "number" },
-  "lineHeightUnit": { "type": "string", "default": "" },
-  "letterSpacing": { "type": "number" },
-  "textTransform": { "type": "string", "default": "" }
+"wbeElements": {
+	"heading": { "selector": ".wbe-hero__heading" },
+	"button": { "selector": ".wbe-hero__btn", "hover": true },
+	"price": { "selector": ".wbe-x__price", "color": true }
 }
 ```
 
-### Font Loading
-- If `fontFamily` is set and is a Google Font, enqueue it
-- Support local font loading option (GDPR compliance)
-- Use `font-display: swap` always
+- Every part gets `{part}FontFamily`, `FontSize` (+ `Tablet`, `Mobile`, `Unit`), `FontWeight`, `LineHeight`, `LetterSpacing`, `TextTransform`.
+- `"hover": true` (clickable parts) adds `{part}HoverColor` and `{part}HoverBg`.
+- `"color": true` adds a text colour `{part}Color`, for blocks that have no colour settings of their own.
+- `"&"` as a selector means the block wrapper itself. Several selectors are comma separated.
+- None of these attributes has a default, so a block looks the same until the owner sets something (no look change on upgrade, saved content stays valid).
+- A block's own attribute with the same name wins. Do not add a part whose setting the block already has (CTA keeps its own button hover background).
+- Font choices are the theme's font presets only (`var(--wp--preset--font-family--slug)`), so no font files are loaded by the plugin.
+- Code: `plugins/gutenberg/includes/class-wbe-elements.php` (attributes + front-end CSS, every value validated), `src/shared/components/ElementStyles.js` + `TypographyControl.js` (editor), `elementCSS()` in `src/shared/utils/css.js` (editor preview, mirrors the PHP).
+- Editor usage: `<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />` after the block's `InspectorControls`.
+
+### Per-part controls (Elementor widgets)
+BuddyPress member and group widgets use `Card_Style_Controls::add_card_style_controls()` (name, details, description, button: typography, colour, hover, button background and corners). Other widgets add Normal / Hover / Active tabs where a part is clickable.
 
 ---
 

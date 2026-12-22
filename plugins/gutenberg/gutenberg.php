@@ -17,6 +17,8 @@ require_once __DIR__ . '/BlockRegistrar.php';
 
 // Shared PHP infrastructure for v2 blocks.
 require_once __DIR__ . '/includes/class-wbe-css.php';
+require_once __DIR__ . '/includes/class-wbe-elements.php';
+\WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::init();
 require_once __DIR__ . '/includes/class-wbe-schema.php';
 require_once __DIR__ . '/includes/class-wbe-fonts.php';
 require_once __DIR__ . '/includes/activity-feed.php';

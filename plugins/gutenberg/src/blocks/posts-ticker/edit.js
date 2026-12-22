@@ -26,6 +26,8 @@ import {
 	DeviceVisibility,
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
+import ElementStyles from '../../shared/components/ElementStyles';
+import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
@@ -245,6 +247,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			<div { ...blockProps }>
 				<ServerSideRender

@@ -198,5 +198,17 @@
   },
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
-  "style": "file:./style-index.css"
+  "style": "file:./style-index.css",
+  "wbeElements": {
+    "heading": {
+      "selector": ".wbe-promo-banner__heading"
+    },
+    "text": {
+      "selector": ".wbe-promo-banner__description"
+    },
+    "button": {
+      "selector": ".wbe-promo-banner__btn",
+      "hover": true
+    }
+  }
 }

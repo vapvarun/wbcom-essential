@@ -246,5 +246,16 @@
       "--wbe-tl-desc-color",
       "#6c757d"
     ]
+  },
+  "wbeElements": {
+    "date": {
+      "selector": ".wbe-timeline__date"
+    },
+    "title": {
+      "selector": ".wbe-timeline__title"
+    },
+    "text": {
+      "selector": ".wbe-timeline__description"
+    }
   }
 }

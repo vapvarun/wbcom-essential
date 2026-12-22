@@ -247,5 +247,18 @@
     "file:./view.js",
     "swiper"
   ],
-  "render": "file:./render.php"
+  "render": "file:./render.php",
+  "wbeElements": {
+    "title": {
+      "selector": ".wbe-product-carousel__title, .wbe-product-carousel__title a",
+      "hover": true
+    },
+    "price": {
+      "selector": ".wbe-product-carousel__price"
+    },
+    "button": {
+      "selector": ".wbe-product-carousel__atc",
+      "hover": true
+    }
+  }
 }

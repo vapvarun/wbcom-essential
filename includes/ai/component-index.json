@@ -996,6 +996,12 @@
                     "type": "number",
                     "default": 2
                 },
+                "slidesPerViewTablet": {
+                    "type": "number"
+                },
+                "slidesPerViewMobile": {
+                    "type": "number"
+                },
                 "autoplay": {
                     "type": "boolean",
                     "default": true
@@ -5240,6 +5246,12 @@
                     "type": "number",
                     "default": 3
                 },
+                "slidesPerViewTablet": {
+                    "type": "number"
+                },
+                "slidesPerViewMobile": {
+                    "type": "number"
+                },
                 "gridColumns": {
                     "type": "number",
                     "default": 3
@@ -8207,6 +8219,12 @@
                 "slidesPerView": {
                     "type": "number",
                     "default": 1
+                },
+                "slidesPerViewTablet": {
+                    "type": "number"
+                },
+                "slidesPerViewMobile": {
+                    "type": "number"
                 },
                 "autoplay": {
                     "type": "boolean",

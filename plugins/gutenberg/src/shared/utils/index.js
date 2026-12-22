@@ -8,4 +8,4 @@ export {
 	getStandardAttributes,
 } from './attributes';
 
-export { generateBlockCSS, renderBlockStyle } from './css';
+export { generateBlockCSS, renderBlockStyle, elementCSS } from './css';

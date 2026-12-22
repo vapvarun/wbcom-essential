@@ -230,5 +230,14 @@
       "--wbe-faq-border-color",
       "#e9ecef"
     ]
+  },
+  "wbeElements": {
+    "question": {
+      "selector": ".wbe-faq-accordion__question",
+      "hover": true
+    },
+    "answer": {
+      "selector": ".wbe-faq-accordion__answer"
+    }
   }
 }

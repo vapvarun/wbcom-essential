@@ -195,5 +195,11 @@
 	"render": "file:./render.php",
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
-	"style": "file:./style-index.css"
+	"style": "file:./style-index.css",
+	"wbeElements": {
+		"label": { "selector": "label" },
+		"field": { "selector": "input[type=text], input[type=password]" },
+		"button": { "selector": ".login-submit input, .login-submit button", "hover": true },
+		"link": { "selector": ".wbe-login-form__link", "hover": true }
+	}
 }

@@ -239,6 +239,48 @@ class Tabs extends \Elementor\Widget_Base {
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
+			'tab_title_hover',
+			array(
+				'label' => esc_html__( 'Hover', 'wbcom-essential' ),
+			)
+		);
+
+		$this->add_control(
+			'title_hover_color',
+			array(
+				'label'     => esc_html__( 'Color', 'wbcom-essential' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .wbcom_tab_head li:not(.is-open):hover,{{WRAPPER}} .wbaccordion-mobile-title:not(.is-open):hover' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'title_hover_border_color',
+			array(
+				'label'     => esc_html__( 'Border Color', 'wbcom-essential' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .wbcom_tab_head li:not(.is-open):hover,{{WRAPPER}} .wbaccordion-mobile-title:not(.is-open):hover' => 'border-color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'title_hover_bg_color',
+			array(
+				'label'     => esc_html__( 'Background Color', 'wbcom-essential' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .wbcom_tab_head li:not(.is-open):hover,{{WRAPPER}} .wbaccordion-mobile-title:not(.is-open):hover' => 'background: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
 			'tab_title_active',
 			array(
 				'label' => esc_html__( 'Active', 'wbcom-essential' ),

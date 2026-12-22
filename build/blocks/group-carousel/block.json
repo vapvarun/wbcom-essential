@@ -215,5 +215,20 @@
   "viewScript": [
     "file:./view.js",
     "swiper"
-  ]
+  ],
+  "wbeElements": {
+    "name": {
+      "selector": ".wbe-group-carousel__name"
+    },
+    "meta": {
+      "selector": ".wbe-group-carousel__count"
+    },
+    "text": {
+      "selector": ".wbe-group-carousel__desc"
+    },
+    "button": {
+      "selector": ".wbe-group-carousel__action",
+      "hover": true
+    }
+  }
 }

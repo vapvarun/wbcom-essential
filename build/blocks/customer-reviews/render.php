@@ -120,8 +120,8 @@ $swiper_options = array(
 	'delay'         => $autoplay_delay,
 	'loop'          => $loop,
 	'slidesDesktop' => $slides,
-	'slidesTablet'  => min( $slides, 2 ),
-	'slidesMobile'  => 1,
+	'slidesTablet'  => absint( $attributes['slidesPerViewTablet'] ?? 0 ) ?: min( $slides, 2 ),
+	'slidesMobile'  => absint( $attributes['slidesPerViewMobile'] ?? 0 ) ?: 1,
 	'showDots'      => $show_dots,
 	'showArrows'    => $show_arrows,
 );

@@ -199,5 +199,9 @@
 		"inactiveColor": ["--wbe-tabs-inactive-color", "#6c757d"],
 		"contentBg": ["--wbe-tabs-content-bg", "#ffffff"],
 		"borderColor": ["--wbe-tabs-border-color", "#e9ecef"]
+	},
+	"wbeElements": {
+		"tab": { "selector": ".wbe-tabs__tab", "hover": true },
+		"text": { "selector": ".wbe-tabs__panel" }
 	}
 }

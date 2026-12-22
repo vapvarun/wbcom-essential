@@ -221,5 +221,13 @@
       "#667eea",
       "keep"
     ]
+  },
+  "wbeElements": {
+    "text": {
+      "selector": ".wbe-text-rotator__sentence"
+    },
+    "heading": {
+      "selector": ".wbe-text-rotator__rotating"
+    }
   }
 }

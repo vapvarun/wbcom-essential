@@ -203,5 +203,10 @@
 		"frontColor": ["--wbe-flip-front-color", "#ffffff", "keep"],
 		"backBg": ["--wbe-flip-back-bg", "#764ba2", "keep"],
 		"backColor": ["--wbe-flip-back-color", "#ffffff", "keep"]
+	},
+	"wbeElements": {
+		"title": { "selector": ".wbe-flip-box__title" },
+		"text": { "selector": ".wbe-flip-box__description" },
+		"button": { "selector": ".wbe-flip-box__btn", "hover": true }
 	}
 }

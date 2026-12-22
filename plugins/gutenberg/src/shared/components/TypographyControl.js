@@ -1,128 +1,133 @@
+/**
+ * Text settings for one part of a block: font, size per device, weight, line height, letter spacing, case.
+ *
+ * Reads and writes {part}FontFamily, {part}FontSize, {part}FontSizeTablet, {part}FontSizeMobile,
+ * {part}FontSizeUnit, {part}FontWeight, {part}LineHeight, {part}LetterSpacing, {part}TextTransform
+ * (registered by includes/class-wbe-elements.php from block.json "wbeElements").
+ *
+ * @package
+ */
+
 import { __ } from '@wordpress/i18n';
 import {
 	SelectControl,
 	__experimentalNumberControl as NumberControl,
-	BaseControl,
 	Flex,
 	FlexItem,
 } from '@wordpress/components';
+import ResponsiveControl from './ResponsiveControl';
 
 const FONT_WEIGHTS = [
 	{ label: __( 'Default', 'wbcom-essential' ), value: '' },
-	{ label: '100', value: '100' },
-	{ label: '200', value: '200' },
-	{ label: '300', value: '300' },
-	{ label: '400', value: '400' },
-	{ label: '500', value: '500' },
-	{ label: '600', value: '600' },
-	{ label: '700', value: '700' },
-	{ label: '800', value: '800' },
-	{ label: '900', value: '900' },
+	{ label: __( 'Light', 'wbcom-essential' ), value: '300' },
+	{ label: __( 'Regular', 'wbcom-essential' ), value: '400' },
+	{ label: __( 'Medium', 'wbcom-essential' ), value: '500' },
+	{ label: __( 'Semi bold', 'wbcom-essential' ), value: '600' },
+	{ label: __( 'Bold', 'wbcom-essential' ), value: '700' },
+	{ label: __( 'Extra bold', 'wbcom-essential' ), value: '800' },
 ];
 
 const TEXT_TRANSFORMS = [
 	{ label: __( 'Default', 'wbcom-essential' ), value: '' },
+	{ label: __( 'None', 'wbcom-essential' ), value: 'none' },
 	{ label: __( 'Uppercase', 'wbcom-essential' ), value: 'uppercase' },
 	{ label: __( 'Lowercase', 'wbcom-essential' ), value: 'lowercase' },
 	{ label: __( 'Capitalize', 'wbcom-essential' ), value: 'capitalize' },
-	{ label: __( 'None', 'wbcom-essential' ), value: 'none' },
 ];
 
 const SIZE_UNITS = [
 	{ label: 'px', value: 'px' },
 	{ label: 'em', value: 'em' },
 	{ label: 'rem', value: 'rem' },
+	{ label: 'vw', value: 'vw' },
 ];
 
+const SIZE_KEY = {
+	Desktop: 'FontSize',
+	Tablet: 'FontSizeTablet',
+	Mobile: 'FontSizeMobile',
+};
+
+const toNumber = ( val ) =>
+	val === '' || val === undefined ? undefined : Number( val );
+
 export default function TypographyControl( {
-	fontFamily,
-	fontSize,
-	fontSizeUnit = 'px',
-	fontWeight,
-	lineHeight,
-	lineHeightUnit = '',
-	letterSpacing,
-	textTransform,
-	onChangeFontFamily,
-	onChangeFontSize,
-	onChangeFontSizeUnit,
-	onChangeFontWeight,
-	onChangeLineHeight,
-	onChangeLetterSpacing,
-	onChangeTextTransform,
+	part,
+	attributes,
+	setAttributes,
+	fontOptions,
 } ) {
+	const set = ( key, value ) => setAttributes( { [ part + key ]: value } );
+
 	return (
-		<BaseControl className="wbe-typography-control">
-			{ onChangeFontFamily && (
+		<div className="wbe-typography-control">
+			{ fontOptions.length > 1 && (
 				<SelectControl
-					label={ __( 'Font Family', 'wbcom-essential' ) }
-					value={ fontFamily || '' }
-					options={ [
-						{ label: __( 'Default', 'wbcom-essential' ), value: '' },
-						{ label: __( 'System UI', 'wbcom-essential' ), value: 'system-ui, -apple-system, sans-serif' },
-						{ label: 'Inter', value: "'Inter', sans-serif" },
-						{ label: 'Roboto', value: "'Roboto', sans-serif" },
-						{ label: 'Open Sans', value: "'Open Sans', sans-serif" },
-						{ label: 'Lato', value: "'Lato', sans-serif" },
-						{ label: 'Montserrat', value: "'Montserrat', sans-serif" },
-						{ label: 'Poppins', value: "'Poppins', sans-serif" },
-						{ label: 'Raleway', value: "'Raleway', sans-serif" },
-						{ label: 'Playfair Display', value: "'Playfair Display', serif" },
-						{ label: 'Merriweather', value: "'Merriweather', serif" },
-					] }
-					onChange={ onChangeFontFamily }
+					label={ __( 'Font', 'wbcom-essential' ) }
+					value={ attributes[ part + 'FontFamily' ] || '' }
+					options={ fontOptions }
+					onChange={ ( v ) => set( 'FontFamily', v || undefined ) }
 					__nextHasNoMarginBottom
 				/>
 			) }
-			<Flex align="flex-end" gap={ 2 }>
-				<FlexItem isBlock>
-					<NumberControl
-						label={ __( 'Size', 'wbcom-essential' ) }
-						value={ fontSize ?? '' }
-						onChange={ ( val ) =>
-							onChangeFontSize( val !== '' ? Number( val ) : undefined )
-						}
-						min={ 0 }
-						max={ 200 }
-					/>
-				</FlexItem>
-				<FlexItem>
-					<SelectControl
-						value={ fontSizeUnit }
-						options={ SIZE_UNITS }
-						onChange={ onChangeFontSizeUnit }
-						hideLabelFromVision
-						label={ __( 'Unit', 'wbcom-essential' ) }
-						__nextHasNoMarginBottom
-					/>
-				</FlexItem>
-			</Flex>
+			<ResponsiveControl label={ __( 'Size', 'wbcom-essential' ) }>
+				{ ( device ) => (
+					<Flex align="flex-end" gap={ 2 }>
+						<FlexItem isBlock>
+							<NumberControl
+								label={ __( 'Size', 'wbcom-essential' ) }
+								hideLabelFromVision
+								value={
+									attributes[ part + SIZE_KEY[ device ] ] ??
+									''
+								}
+								onChange={ ( v ) =>
+									set( SIZE_KEY[ device ], toNumber( v ) )
+								}
+								min={ 0 }
+								max={ 200 }
+								step={ 0.5 }
+							/>
+						</FlexItem>
+						<FlexItem>
+							<SelectControl
+								label={ __( 'Unit', 'wbcom-essential' ) }
+								hideLabelFromVision
+								value={
+									attributes[ part + 'FontSizeUnit' ] || 'px'
+								}
+								options={ SIZE_UNITS }
+								onChange={ ( v ) => set( 'FontSizeUnit', v ) }
+								__nextHasNoMarginBottom
+							/>
+						</FlexItem>
+					</Flex>
+				) }
+			</ResponsiveControl>
 			<SelectControl
 				label={ __( 'Weight', 'wbcom-essential' ) }
-				value={ fontWeight || '' }
+				value={ attributes[ part + 'FontWeight' ] || '' }
 				options={ FONT_WEIGHTS }
-				onChange={ onChangeFontWeight }
+				onChange={ ( v ) => set( 'FontWeight', v || undefined ) }
 				__nextHasNoMarginBottom
 			/>
 			<Flex align="flex-end" gap={ 2 }>
 				<FlexItem isBlock>
 					<NumberControl
-						label={ __( 'Line Height', 'wbcom-essential' ) }
-						value={ lineHeight ?? '' }
-						onChange={ ( val ) =>
-							onChangeLineHeight( val !== '' ? Number( val ) : undefined )
-						}
+						label={ __( 'Line height', 'wbcom-essential' ) }
+						value={ attributes[ part + 'LineHeight' ] ?? '' }
+						onChange={ ( v ) => set( 'LineHeight', toNumber( v ) ) }
 						min={ 0 }
-						max={ 10 }
+						max={ 5 }
 						step={ 0.1 }
 					/>
 				</FlexItem>
 				<FlexItem isBlock>
 					<NumberControl
-						label={ __( 'Letter Spacing', 'wbcom-essential' ) }
-						value={ letterSpacing ?? '' }
-						onChange={ ( val ) =>
-							onChangeLetterSpacing( val !== '' ? Number( val ) : undefined )
+						label={ __( 'Letter spacing (px)', 'wbcom-essential' ) }
+						value={ attributes[ part + 'LetterSpacing' ] ?? '' }
+						onChange={ ( v ) =>
+							set( 'LetterSpacing', toNumber( v ) )
 						}
 						min={ -5 }
 						max={ 20 }
@@ -131,12 +136,12 @@ export default function TypographyControl( {
 				</FlexItem>
 			</Flex>
 			<SelectControl
-				label={ __( 'Transform', 'wbcom-essential' ) }
-				value={ textTransform || '' }
+				label={ __( 'Letter case', 'wbcom-essential' ) }
+				value={ attributes[ part + 'TextTransform' ] || '' }
 				options={ TEXT_TRANSFORMS }
-				onChange={ onChangeTextTransform }
+				onChange={ ( v ) => set( 'TextTransform', v || undefined ) }
 				__nextHasNoMarginBottom
 			/>
-		</BaseControl>
+		</div>
 	);
 }

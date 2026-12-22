@@ -1,8 +1,8 @@
 /**
  * Generate scoped CSS for a WBcom Essential block instance.
  *
- * @param {string} uniqueId  - Unique block instance ID.
- * @param {Object} attrs     - Block attributes.
+ * @param {string} uniqueId - Unique block instance ID.
+ * @param {Object} attrs    - Block attributes.
  * @return {string} CSS string with desktop, tablet, and mobile rules.
  */
 export function generateBlockCSS( uniqueId, attrs ) {
@@ -77,7 +77,9 @@ export function generateBlockCSS( uniqueId, attrs ) {
 		const b = attrs.shadowBlur || 8;
 		const s = attrs.shadowSpread || 0;
 		const c = attrs.shadowColor || 'rgba(0,0,0,0.12)';
-		desktop.push( `box-shadow: ${ h }px ${ v }px ${ b }px ${ s }px ${ c };` );
+		desktop.push(
+			`box-shadow: ${ h }px ${ v }px ${ b }px ${ s }px ${ c };`
+		);
 	}
 
 	// Font size (responsive)
@@ -151,4 +153,105 @@ export function generateBlockCSS( uniqueId, attrs ) {
  */
 export function renderBlockStyle( uniqueId, attrs ) {
 	return generateBlockCSS( uniqueId, attrs );
+}
+
+const PRESET_FONT = /^var\(--wp--preset--font-family--[a-z0-9-]+\)$/;
+const COLOR =
+	/^(#[0-9a-fA-F]{3,8}|(rgb|hsl)a?\([0-9.,%\s]+\)|var\(--wp--preset--color--[a-z0-9-]+\))$/;
+const isNum = ( v ) => typeof v === 'number' && ! Number.isNaN( v );
+
+/**
+ * Scope each selector of a list to the block ("&" is the block itself).
+ *
+ * @param {string} uid    Block uniqueId.
+ * @param {string} list   Selector list.
+ * @param {string} suffix Pseudo-class.
+ * @return {string} Selector.
+ */
+function scope( uid, list, suffix = '' ) {
+	return list
+		.split( ',' )
+		.map(
+			( s ) =>
+				`.wbe-block-${ uid }${ s.trim() === '&' ? '' : ' ' + s.trim() }${ suffix }`
+		)
+		.join( ',' );
+}
+
+/**
+ * CSS for the parts a block lists in block.json "wbeElements". Mirrors WBE_Elements::css() in
+ * includes/class-wbe-elements.php, which prints the same rules on the front end.
+ *
+ * @param {string} uid      Block uniqueId.
+ * @param {Object} elements Parts from block.json.
+ * @param {Object} a        Block attributes.
+ * @return {string} CSS.
+ */
+export function elementCSS( uid, elements, a ) {
+	if ( ! uid || ! /^[A-Za-z0-9_-]+$/.test( uid ) || ! elements ) {
+		return '';
+	}
+	let desktop = '';
+	let tablet = '';
+	let mobile = '';
+	Object.entries( elements ).forEach( ( [ part, args ] ) => {
+		const sel = scope( uid, args.selector || '' );
+		const unit = [ 'px', 'em', 'rem', 'vw' ].includes(
+			a[ part + 'FontSizeUnit' ]
+		)
+			? a[ part + 'FontSizeUnit' ]
+			: 'px';
+		const rule = [];
+		if ( isNum( a[ part + 'FontSize' ] ) ) {
+			rule.push( `font-size:${ a[ part + 'FontSize' ] }${ unit };` );
+		}
+		if ( isNum( a[ part + 'FontSizeTablet' ] ) ) {
+			tablet += `${ sel }{font-size:${ a[ part + 'FontSizeTablet' ] }${ unit };}`;
+		}
+		if ( isNum( a[ part + 'FontSizeMobile' ] ) ) {
+			mobile += `${ sel }{font-size:${ a[ part + 'FontSizeMobile' ] }${ unit };}`;
+		}
+		if ( PRESET_FONT.test( a[ part + 'FontFamily' ] || '' ) ) {
+			rule.push( `font-family:${ a[ part + 'FontFamily' ] };` );
+		}
+		if ( /^[1-9]00$/.test( a[ part + 'FontWeight' ] || '' ) ) {
+			rule.push( `font-weight:${ a[ part + 'FontWeight' ] };` );
+		}
+		if ( isNum( a[ part + 'LineHeight' ] ) ) {
+			rule.push( `line-height:${ a[ part + 'LineHeight' ] };` );
+		}
+		if ( isNum( a[ part + 'LetterSpacing' ] ) ) {
+			rule.push( `letter-spacing:${ a[ part + 'LetterSpacing' ] }px;` );
+		}
+		if (
+			[ 'none', 'uppercase', 'lowercase', 'capitalize' ].includes(
+				a[ part + 'TextTransform' ]
+			)
+		) {
+			rule.push( `text-transform:${ a[ part + 'TextTransform' ] };` );
+		}
+		if ( args.color && COLOR.test( a[ part + 'Color' ] || '' ) ) {
+			rule.push( `color:${ a[ part + 'Color' ] };` );
+		}
+		if ( rule.length ) {
+			desktop += `${ sel }{${ rule.join( '' ) }}`;
+		}
+		const hover = [];
+		if ( COLOR.test( a[ part + 'HoverColor' ] || '' ) ) {
+			hover.push( `color:${ a[ part + 'HoverColor' ] }!important;` );
+		}
+		if ( COLOR.test( a[ part + 'HoverBg' ] || '' ) ) {
+			hover.push(
+				`background-color:${ a[ part + 'HoverBg' ] }!important;`
+			);
+		}
+		if ( args.hover && hover.length ) {
+			desktop += `${ scope( uid, args.selector, ':hover' ) },${ scope( uid, args.selector, ':focus-visible' ) }{${ hover.join( '' ) }}`;
+		}
+	} );
+	return (
+		desktop +
+		( tablet ? `@media (max-width:1024px){${ tablet }}` : '' ) +
+		( mobile ? `@media (max-width:767px){${ mobile }}` : '' )
+	);
 }

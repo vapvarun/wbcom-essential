@@ -218,5 +218,9 @@
 		"numberColor": ["--wbe-sc-number-color", "#1e1e2e"],
 		"labelColor": ["--wbe-sc-label-color", "#6c757d"],
 		"separatorColor": ["--wbe-sc-sep-color", "#e9ecef"]
+	},
+	"wbeElements": {
+		"number": { "selector": ".wbe-stats-counter__number-wrap" },
+		"label": { "selector": ".wbe-stats-counter__label" }
 	}
 }

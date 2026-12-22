@@ -182,5 +182,24 @@
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
   "render": "file:./render.php",
-  "viewScript": "file:./view.js"
+  "viewScript": "file:./view.js",
+  "wbeElements": {
+    "title": {
+      "selector": ".wbcom-catalog__card-title",
+      "color": true
+    },
+    "text": {
+      "selector": ".wbcom-catalog__card-excerpt",
+      "color": true
+    },
+    "price": {
+      "selector": ".wbcom-catalog__card-price",
+      "color": true
+    },
+    "button": {
+      "selector": ".wbcom-catalog__card-btn",
+      "color": true,
+      "hover": true
+    }
+  }
 }

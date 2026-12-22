@@ -66,8 +66,8 @@ import initFitCarousel from '../../shared/utils/fit-carousel';
 				// Responsive carousel: the owner's count per screen size is the maximum, and the
 				// container decides how many cards of at least 160px fit (Columns, sidebars).
 				swiperConfig.breakpoints = {
-					0: { slidesPerView: 1, spaceBetween: 16 },
-					640: { slidesPerView: Math.min( slides, 2 ), spaceBetween: 20 },
+					0: { slidesPerView: parseInt( el.dataset.slidesMobile, 10 ) || 1, spaceBetween: 16 },
+					640: { slidesPerView: parseInt( el.dataset.slidesTablet, 10 ) || Math.min( slides, 2 ), spaceBetween: 20 },
 					1024: { slidesPerView: slides, spaceBetween: 28 },
 				};
 				initFitCarousel( el, swiperConfig, 160, true );

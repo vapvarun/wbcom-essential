@@ -24,6 +24,8 @@ import {
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
+import ElementStyles from '../../shared/components/ElementStyles';
+import metadata from './block.json';
 
 const LAYOUT_OPTIONS = [
 	{ label: __( 'Cards', 'wbcom-essential' ), value: 'cards' },
@@ -302,6 +304,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
+			<ElementStyles elements={ metadata.wbeElements } attributes={ attributes } setAttributes={ setAttributes } />
 
 			<div { ...blockProps }>
 				{ blockCSS && <style>{ blockCSS }</style> }

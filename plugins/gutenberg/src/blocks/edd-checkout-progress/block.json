@@ -124,5 +124,8 @@
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"wbeElements": {
+		"label": { "selector": ".wbcom-edd-checkout__step-label", "color": true }
+	}
 }

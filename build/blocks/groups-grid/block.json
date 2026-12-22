@@ -200,5 +200,20 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
-  "viewScript": "file:./view.js"
+  "viewScript": "file:./view.js",
+  "wbeElements": {
+    "name": {
+      "selector": ".wbe-groups-grid__name"
+    },
+    "meta": {
+      "selector": ".wbe-groups-grid__meta, .wbe-groups-grid__count"
+    },
+    "text": {
+      "selector": ".wbe-groups-grid__desc"
+    },
+    "button": {
+      "selector": ".wbe-groups-grid__action",
+      "hover": true
+    }
+  }
 }

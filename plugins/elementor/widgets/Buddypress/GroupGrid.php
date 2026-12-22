@@ -20,6 +20,8 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
+
+require_once __DIR__ . '/trait-card-style-controls.php';
 /**
  * Elementor groups grid widget.
  *
@@ -29,6 +31,8 @@ use Elementor\Group_Control_Typography;
  * @subpackage Wbcom_Essential/plugins/elementor/widget/buddypress
  */
 class GroupGrid extends \Elementor\Widget_Base {
+
+	use Card_Style_Controls;
 
 	/**
 	 * Construct.
@@ -163,6 +167,15 @@ class GroupGrid extends \Elementor\Widget_Base {
 		}
 
 		$this->end_controls_section();
+
+		$this->add_card_style_controls(
+			array(
+				'name'   => '.list-title, .list-title a',
+				'meta'   => '.item-meta, .last-activity, .groups-meta',
+				'desc'   => '.group-desc',
+				'button' => '.generic-button a, .generic-button button, .group-button',
+			)
+		);
 	}
 
 	/**

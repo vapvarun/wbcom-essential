@@ -231,5 +231,21 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
-  "render": "file:./render.php"
+  "render": "file:./render.php",
+  "wbeElements": {
+    "title": {
+      "selector": ".wbe-product-grid__title, .wbe-product-grid__title a",
+      "hover": true
+    },
+    "price": {
+      "selector": ".wbe-product-grid__price"
+    },
+    "badge": {
+      "selector": ".wbe-product-grid__sale-badge"
+    },
+    "button": {
+      "selector": ".wbe-product-grid__atc",
+      "hover": true
+    }
+  }
 }

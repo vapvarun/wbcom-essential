@@ -217,5 +217,13 @@
       "",
       "#6c757d"
     ]
+  },
+  "wbeElements": {
+    "title": {
+      "selector": ".wbe-feature-grid__title"
+    },
+    "text": {
+      "selector": ".wbe-feature-grid__description"
+    }
   }
 }

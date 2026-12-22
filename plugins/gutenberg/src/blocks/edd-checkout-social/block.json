@@ -178,5 +178,11 @@
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"wbeElements": {
+		"heading": { "selector": ".wbcom-edd-checkout__reviews-title", "color": true },
+		"title": { "selector": ".wbcom-edd-checkout__review-title", "color": true },
+		"text": { "selector": ".wbcom-edd-checkout__review-text", "color": true },
+		"meta": { "selector": ".wbcom-edd-checkout__review-meta", "color": true }
+	}
 }

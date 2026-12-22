@@ -64,6 +64,12 @@
       "type": "number",
       "default": 1
     },
+    "slidesPerViewTablet": {
+      "type": "number"
+    },
+    "slidesPerViewMobile": {
+      "type": "number"
+    },
     "autoplay": {
       "type": "boolean",
       "default": true
@@ -254,5 +260,16 @@
       "--wbe-tc-accent",
       "#667eea"
     ]
+  },
+  "wbeElements": {
+    "quote": {
+      "selector": ".wbe-testimonial-carousel__quote"
+    },
+    "name": {
+      "selector": ".wbe-testimonial-carousel__name"
+    },
+    "meta": {
+      "selector": ".wbe-testimonial-carousel__role"
+    }
   }
 }
