@@ -77,18 +77,23 @@ if ( $query->posts ) {
 	_prime_post_caches( array_unique( wp_list_pluck( $query->posts, 'post_parent' ) ), false, false );
 }
 
+// Colours are checked like the per-part styles: hex, rgb()/hsl() or a theme preset variable only.
 $style = '';
-if ( ! empty( $attributes['itemBg'] ) ) {
-	$style .= '--wbe-forums-item-bg:' . $attributes['itemBg'] . ';';
-}
-if ( ! empty( $attributes['dividerColor'] ) ) {
-	$style .= '--wbe-forums-divider:' . $attributes['dividerColor'] . ';';
+foreach ( array(
+	'itemBg'       => '--wbe-forums-item-bg',
+	'dividerColor' => '--wbe-forums-divider',
+) as $attr => $var ) {
+	if ( \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::is_color( $attributes[ $attr ] ?? '' ) ) {
+		$style .= $var . ':' . $attributes[ $attr ] . ';';
+	}
 }
 
 $wrapper = get_block_wrapper_attributes(
-	array(
-		'class' => trim( 'wbe-block-' . $unique_id . ' wbe-forums wbe-forums--' . $forums_show . ' ' . \WBCOM_ESSENTIAL\Gutenberg\WBE_CSS::get_visibility_classes( $attributes ) ),
-		'style' => esc_attr( $style ),
+	array_filter(
+		array(
+			'class' => trim( 'wbe-block-' . $unique_id . ' wbe-forums wbe-forums--' . $forums_show . ' ' . \WBCOM_ESSENTIAL\Gutenberg\WBE_CSS::get_visibility_classes( $attributes ) ),
+			'style' => $style,
+		)
 	)
 );
 

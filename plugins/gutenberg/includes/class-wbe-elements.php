@@ -209,7 +209,7 @@ class WBE_Elements {
 	 * @param mixed $value Value.
 	 * @return bool
 	 */
-	private static function is_color( $value ) {
+	public static function is_color( $value ) {
 		return is_string( $value ) && 1 === preg_match( '/^(#[0-9a-fA-F]{3,8}|(rgb|hsl)a?\([0-9.,%\s]+\)|var\(--wp--preset--color--[a-z0-9-]+\))$/', $value );
 	}
 }
