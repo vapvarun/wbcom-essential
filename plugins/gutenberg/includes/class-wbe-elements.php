@@ -35,7 +35,8 @@ class WBE_Elements {
 	 */
 	public static function init() {
 		add_filter( 'block_type_metadata', array( __CLASS__, 'add_attributes' ) );
-		add_filter( 'render_block', array( __CLASS__, 'print_styles' ), 9, 2 );
+		// After BlockRegistrar::scope_blocks_without_id (10), so a block saved without a uniqueId uses its per-render scope.
+		add_filter( 'render_block', array( __CLASS__, 'print_styles' ), 11, 2 );
 	}
 
 	/**
@@ -99,7 +100,11 @@ class WBE_Elements {
 		if ( empty( self::$elements[ $name ] ) || '' === $content ) {
 			return $content;
 		}
-		$css = self::css( (string) ( $block['attrs']['uniqueId'] ?? '' ), self::$elements[ $name ], (array) ( $block['attrs'] ?? array() ) );
+		$uid = (string) ( $block['attrs']['uniqueId'] ?? '' );
+		if ( '' === $uid && preg_match( '/wbe-block-(auto-\d+)/', $content, $m ) ) {
+			$uid = $m[1];
+		}
+		$css = self::css( $uid, self::$elements[ $name ], (array) ( $block['attrs'] ?? array() ) );
 		return $css ? '<style>' . $css . '</style>' . $content : $content;
 	}
 
