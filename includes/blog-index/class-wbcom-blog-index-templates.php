@@ -20,6 +20,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Wbcom_Blog_Index_Templates {
 
 	/**
+	 * Where a classic theme puts its sidebars on this blog page: right, left, both-sidebars, both-left or both-right.
+	 *
+	 * @var string
+	 */
+	private $sidebar_side = 'right';
+
+	/**
+	 * Whether the theme printed a sidebar before the layout opened (Twenty Fifteen does in header.php).
+	 *
+	 * @var bool
+	 */
+	private $theme_printed_sidebar = false;
+
+	/**
 	 * Valid layout slugs.
 	 *
 	 * @var array
@@ -101,8 +115,8 @@ class Wbcom_Blog_Index_Templates {
 		if ( function_exists( '\BuddyxPro\BuddyxPro\buddyxpro' ) || function_exists( '\BuddyX\Buddyx\buddyx' ) ) {
 			add_action( 'wbcom_essential_before_blog_layout', array( $this, 'open_buddyx_layout' ) );
 			add_action( 'wbcom_essential_after_blog_layout', array( $this, 'close_buddyx_layout' ) );
-		} elseif ( ! wp_is_block_theme() && ( file_exists( get_stylesheet_directory() . '/sidebar.php' ) || file_exists( get_template_directory() . '/sidebar.php' ) ) && self::theme_shows_sidebar() ) {
-			// The theme's own sidebar.php only: locate_template() also finds core's theme-compat fallback.
+		} elseif ( ! wp_is_block_theme() && self::theme_has_file( 'sidebar.php' ) && self::theme_shows_sidebar() ) {
+			$this->sidebar_side = self::theme_sidebar_side();
 			add_action( 'wbcom_essential_before_blog_layout', array( $this, 'open_fallback_layout' ) );
 			add_action( 'wbcom_essential_after_blog_layout', array( $this, 'close_fallback_layout' ) );
 		}
@@ -161,6 +175,64 @@ class Wbcom_Blog_Index_Templates {
 	}
 
 	/**
+	 * Whether the active theme (child or parent) ships a file. Unlike locate_template(), never core's theme-compat fallback.
+	 *
+	 * @param string $file File name in the theme root.
+	 * @return bool
+	 */
+	private static function theme_has_file( $file ) {
+		return file_exists( get_stylesheet_directory() . '/' . $file ) || file_exists( get_template_directory() . '/' . $file );
+	}
+
+	/**
+	 * Where the theme puts its sidebars on this blog page, read from the body classes it sets.
+	 *
+	 * Left: left-sidebar (GeneratePress), ast-left-sidebar (Astra), content-left-sidebar (OceanWP),
+	 * sidebar-content (Genesis). Two sidebars: GeneratePress both-sidebars, both-left and both-right.
+	 *
+	 * @return string right, left, both-sidebars, both-left or both-right.
+	 */
+	private static function theme_sidebar_side() {
+		$classes = get_body_class();
+		foreach ( array( 'both-sidebars', 'both-left', 'both-right' ) as $both ) {
+			if ( in_array( $both, $classes, true ) ) {
+				return $both;
+			}
+		}
+		$left = array( 'left-sidebar', 'ast-left-sidebar', 'content-left-sidebar', 'sidebar-content' );
+		return array_intersect( $left, $classes ) ? 'left' : 'right';
+	}
+
+	/**
+	 * Print the theme's sidebars that sit on one side of the posts, in the order the theme shows them.
+	 *
+	 * @param string $position before or after the posts.
+	 */
+	private function print_sidebars( $position ) {
+		// A theme that already printed its sidebar on this page keeps that one.
+		if ( $this->theme_printed_sidebar ) {
+			return;
+		}
+		$parts = array(
+			'right'         => array( 'after' => array( '' ) ),
+			'left'          => array( 'before' => array( '' ) ),
+			'both-sidebars' => array(
+				'before' => array( 'left' ),
+				'after'  => array( '' ),
+			),
+			'both-left'     => array( 'before' => array( 'left', '' ) ),
+			'both-right'    => array( 'after' => array( 'left', '' ) ),
+		);
+		foreach ( $parts[ $this->sidebar_side ][ $position ] ?? array() as $name ) {
+			if ( '' === $name ) {
+				get_sidebar();
+			} elseif ( self::theme_has_file( 'sidebar-' . $name . '.php' ) ) {
+				get_sidebar( $name );
+			}
+		}
+	}
+
+	/**
 	 * Whether a classic theme wants its sidebar on this blog page.
 	 *
 	 * Themes such as GeneratePress and Astra decide "no sidebar" in their own index.php, which an Essential
@@ -200,21 +272,21 @@ class Wbcom_Blog_Index_Templates {
 	}
 
 	/**
-	 * Opens the two-column wrapper for other classic themes.
+	 * Opens the wrapper for other classic themes and prints the sidebars that sit before the posts.
 	 */
 	public function open_fallback_layout() {
-		echo '<div class="wbcom-blog-layout"><div class="wbcom-blog-layout__main">';
+		$this->theme_printed_sidebar = did_action( 'get_sidebar' ) > 0;
+		echo '<div class="wbcom-blog-layout wbcom-blog-layout--' . esc_attr( $this->sidebar_side ) . '">';
+		$this->print_sidebars( 'before' );
+		echo '<div class="wbcom-blog-layout__main">';
 	}
 
 	/**
-	 * Closes the wrapper and prints the theme's sidebar.php beside the posts.
+	 * Closes the posts column, prints the sidebars that sit after the posts, closes the wrapper.
 	 */
 	public function close_fallback_layout() {
 		echo '</div>';
-		// A theme that already printed its sidebar on this page (Twenty Fifteen does in header.php) keeps that one.
-		if ( ! did_action( 'get_sidebar' ) ) {
-			get_sidebar();
-		}
+		$this->print_sidebars( 'after' );
 		echo '</div>';
 	}
 
@@ -493,6 +565,10 @@ class Wbcom_Blog_Index_Templates {
 			? wp_trim_words( get_the_excerpt( $post ), (int) $args['excerpt_words'] )
 			: '';
 		$tag       = 'h' . (int) $level;
+		// Chinese and Japanese have no spaces, so wp_trim_words() sees one word: cap the display width too (wide characters count twice).
+		if ( $excerpt && function_exists( 'mb_strimwidth' ) ) {
+			$excerpt = mb_strimwidth( $excerpt, 0, 8 * (int) $args['excerpt_words'], '…' );
+		}
 		?>
 		<article class="wbcom-post wbcom-post--<?php echo esc_attr( $style ); ?><?php echo $has_image ? '' : ' wbcom-post--no-image'; ?>">
 			<?php if ( $has_image ) : ?>

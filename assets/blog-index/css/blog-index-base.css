@@ -358,6 +358,13 @@
 	padding-block: 32px;
 }
 
+/* Two sidebars (GeneratePress): narrower columns so the posts keep room. The theme's order is the source order. */
+.wbcom-blog-layout--both-sidebars > :not(.wbcom-blog-layout__main),
+.wbcom-blog-layout--both-left > :not(.wbcom-blog-layout__main),
+.wbcom-blog-layout--both-right > :not(.wbcom-blog-layout__main) {
+	flex-basis: 240px;
+}
+
 @media (max-width: 1024px) {
 	.wbcom-blog-layout {
 		flex-direction: column;
@@ -366,5 +373,10 @@
 
 	.wbcom-blog-layout > :not(.wbcom-blog-layout__main) {
 		flex-basis: auto;
+	}
+
+	/* Posts first on tablets and phones, whichever side the sidebars sit on. */
+	.wbcom-blog-layout__main {
+		order: -1;
 	}
 }

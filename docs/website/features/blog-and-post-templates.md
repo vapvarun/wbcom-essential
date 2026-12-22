@@ -72,7 +72,7 @@ Every layout keeps your theme's sidebar, the same as the theme's own blog page:
 
 - **Reign** (8.1.4 and later): Reign's sidebar setting for archives decides which side it is on, or whether there is one. To give Magazine or Newspaper the full page width, set that sidebar setting to full width.
 - **BuddyX and BuddyX Pro**: the theme's sidebar setting decides, and on BuddyX Pro its Blog archive sidebar setting comes first when set.
-- **Other classic themes with a sidebar**: the theme's sidebar shows beside the posts, and below them on screens narrower than 1024px. When the theme's own setting turns the blog sidebar off, as GeneratePress and Astra allow, the posts use the full width. Themes without one, such as Twenty Twenty-One (its widgets sit in the footer), keep the posts full width.
+- **Other classic themes with a sidebar**: the theme's sidebar shows beside the posts, and below them on screens narrower than 1024px. The theme's own blog sidebar setting is followed: no sidebar keeps the posts full width, a left sidebar shows on the left, and GeneratePress's two-sidebar layouts show both sidebars in its order. On screens narrower than 1024px the posts come first. Themes without one, such as Twenty Twenty-One (its widgets sit in the footer), keep the posts full width.
 - **Block themes** (such as Twenty Twenty-Five) have no sidebar, so the posts use the full width.
 
 ### Page parts
