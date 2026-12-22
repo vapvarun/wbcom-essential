@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: elementor, gutenberg, buddypress, woocommerce, blocks
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 4.7.5
+Stable tag: 4.8.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -109,7 +109,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 
 == Changelog ==
 
-= 4.8.0 - In development =
+= 4.8.0 - December 2026 =
 
 * New      - Wbcom Designs > Essential is one settings panel with a side menu (Home, Blocks, Elementor widgets, Integrations, Blog page, Single posts, Tools, Help) and a search box that finds any setting, block or widget.
 * New      - Switch off blocks and Elementor widgets the site does not use; each one shows how many pages use it and warns before you turn off one that is in use.
