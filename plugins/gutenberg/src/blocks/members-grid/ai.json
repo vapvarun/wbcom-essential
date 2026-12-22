@@ -1,4 +1,5 @@
 {
+	"requires": [ "buddypress", "buddypress-members" ],
 	"purpose": "Shows real BuddyPress members as a grid of cards with avatar, name, last-active time and a friend button.",
 	"use_when": [
 		"A community landing page should show that real people are here",

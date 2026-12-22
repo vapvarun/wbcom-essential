@@ -1,4 +1,5 @@
 {
+	"requires": [ "buddypress", "buddypress-activity" ],
 	"purpose": "Shows recent BuddyPress activity as cards, a timeline or a compact list, with avatars, times, and like and comment counts.",
 	"use_when": [
 		"A community home page should show what members are doing right now",

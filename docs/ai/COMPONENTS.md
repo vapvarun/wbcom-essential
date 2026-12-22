@@ -7,9 +7,9 @@ The index holds every attribute and control and a ready-to-insert example for ea
 
 | Name | Title | Needs | Sections | Purpose |
 |---|---|---|---|---|
-| `wbcom-essential/activity-feed` | Activity Feed | buddypress | community, social-proof | Shows recent BuddyPress activity as cards, a timeline or a compact list, with avatars, times, and like and comment counts. |
+| `wbcom-essential/activity-feed` | Activity Feed | buddypress, buddypress-activity | community, social-proof | Shows recent BuddyPress activity as cards, a timeline or a compact list, with avatars, times, and like and comment counts. |
 | `wbcom-essential/category-grid` | Category Grid | - | content | Shows blog categories as a grid of cards with an optional image and post count, each linking to the category archive. |
-| `wbcom-essential/community-bar` | Community Header Bar | buddypress | header | A site header strip with search, messages, friend requests, notifications, the WooCommerce cart and the member menu; visitors get Sign in and Register. |
+| `wbcom-essential/community-bar` | Community Header Bar | - | header | A site header strip with search, messages, friend requests, notifications, the WooCommerce cart and the member menu; visitors get Sign in and Register. |
 | `wbcom-essential/countdown-timer` | Countdown Timer | - | cta | Counts down live in days, hours, minutes and seconds to a fixed date and time, then shows an expiry message. |
 | `wbcom-essential/cta` | CTA Section | - | cta | Asks the visitor to take one action: a short heading, one sentence and a single button, stacked or inline. |
 | `wbcom-essential/customer-reviews` | Customer Reviews | woocommerce | social-proof, shop | Shows the latest approved WooCommerce product reviews in a carousel with avatar, star rating, reviewer name and product link. |
@@ -24,12 +24,12 @@ The index holds every attribute and control and a ready-to-insert example for ea
 | `wbcom-essential/feature-grid` | Feature Grid | - | features | Shows product or service features as a grid of cards, each with an icon or emoji, a title and a short description. |
 | `wbcom-essential/flip-box` | Flip Box | - | features | Shows a card that flips on hover to reveal a back face with a title, description and button. |
 | `wbcom-essential/forums` | Forums | bbpress | community, social-proof | Shows bbPress content in a page: the forum list, the most recent topics or the most recent replies, with paging. |
-| `wbcom-essential/group-carousel` | Group Carousel | buddypress | community | Shows real BuddyPress groups in a sliding carousel with avatar, name, member count and a join button. |
-| `wbcom-essential/groups-grid` | Groups Grid | buddypress | community | Shows real BuddyPress groups as a grid of cards with avatar, name, description, member count, last activity and a join button. |
+| `wbcom-essential/group-carousel` | Group Carousel | buddypress, buddypress-groups | community | Shows real BuddyPress groups in a sliding carousel with avatar, name, member count and a join button. |
+| `wbcom-essential/groups-grid` | Groups Grid | buddypress, buddypress-groups | community | Shows real BuddyPress groups as a grid of cards with avatar, name, description, member count, last activity and a join button. |
 | `wbcom-essential/hero` | Hero Section | - | hero | Opens a landing page with one big promise: a headline, a supporting line and up to two buttons over a gradient, colour or image background. |
 | `wbcom-essential/login-form` | Login Form | - | account | Shows the WordPress login form with optional remember-me, register and lost-password links, and a choice of what logged-in visitors see. |
-| `wbcom-essential/members-carousel` | Members Carousel | buddypress | community, social-proof | Shows real BuddyPress members in a sliding carousel with avatar, name, last-active time and a friend button. |
-| `wbcom-essential/members-grid` | Members Grid | buddypress | community, social-proof | Shows real BuddyPress members as a grid of cards with avatar, name, last-active time and a friend button. |
+| `wbcom-essential/members-carousel` | Members Carousel | buddypress, buddypress-members | community, social-proof | Shows real BuddyPress members in a sliding carousel with avatar, name, last-active time and a friend button. |
+| `wbcom-essential/members-grid` | Members Grid | buddypress, buddypress-members | community, social-proof | Shows real BuddyPress members as a grid of cards with avatar, name, last-active time and a friend button. |
 | `wbcom-essential/portfolio-grid` | Portfolio Grid | - | content | Shows posts as an image grid with category filter tabs above it, for portfolios and project showcases. |
 | `wbcom-essential/post-carousel` | Post Carousel | - | content | Shows recent posts as a multi-card carousel, a one-at-a-time slider or a static grid, with image, excerpt, date and category. |
 | `wbcom-essential/posts-ticker` | Posts Ticker | - | content | Scrolls the latest post titles across one line like a news ticker, with a label, date and category. |
@@ -37,7 +37,7 @@ The index holds every attribute and control and a ready-to-insert example for ea
 | `wbcom-essential/product-carousel` | Product Carousel | woocommerce | shop | Shows WooCommerce products in a sliding carousel with image, price, rating and add-to-cart button. |
 | `wbcom-essential/product-catalog` | Product Catalog | edd | shop | Shows Easy Digital Downloads products in a grid that visitors filter by search, category and price and sort without reloading the page. |
 | `wbcom-essential/product-grid` | Product Grid | woocommerce | shop | Shows WooCommerce products in a grid with image, sale badge, price, star rating and add-to-cart button. |
-| `wbcom-essential/profile-completion` | Profile Completion | buddypress | community, member-dashboard | Shows a signed-in member how complete their BuddyPress profile is, as a bar or a ring, with a link to each missing part. |
+| `wbcom-essential/profile-completion` | Profile Completion | buddypress, buddypress-xprofile | community, member-dashboard | Shows a signed-in member how complete their BuddyPress profile is, as a bar or a ring, with a link to each missing part. |
 | `wbcom-essential/progress-bar` | Progress Bar | - | stats | Shows labelled horizontal bars filled to a percentage, animated when they scroll into view. |
 | `wbcom-essential/promo-banner` | Promo Banner | - | cta, shop | Shows a promotional banner with a background image, heading, short text and one button, as an overlay or side-by-side layout. |
 | `wbcom-essential/stats-counter` | Stats Counter | - | stats, social-proof | Shows key numbers with labels that count up when they scroll into view, such as customers, projects or years. |

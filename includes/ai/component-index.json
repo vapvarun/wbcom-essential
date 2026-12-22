@@ -6,7 +6,8 @@
             "description": "Shows recent BuddyPress activity as cards, a timeline or a compact list.",
             "category": "essential-buddypress",
             "requires": [
-                "buddypress"
+                "buddypress",
+                "buddypress-activity"
             ],
             "render": "dynamic",
             "purpose": "Shows recent BuddyPress activity as cards, a timeline or a compact list, with avatars, times, and like and comment counts.",
@@ -466,9 +467,7 @@
             "title": "Community Header Bar",
             "description": "Search, messages, friend requests, notifications, cart and the member menu for a site header. Visitors get Sign in and Register.",
             "category": "essential-buddypress",
-            "requires": [
-                "buddypress"
-            ],
+            "requires": [],
             "render": "dynamic",
             "purpose": "A site header strip with search, messages, friend requests, notifications, the WooCommerce cart and the member menu; visitors get Sign in and Register.",
             "use_when": [
@@ -3976,7 +3975,8 @@
             "description": "Display BuddyPress groups in an interactive Swiper carousel with configurable slides, autoplay, and card styles.",
             "category": "essential-buddypress",
             "requires": [
-                "buddypress"
+                "buddypress",
+                "buddypress-groups"
             ],
             "render": "dynamic",
             "purpose": "Shows real BuddyPress groups in a sliding carousel with avatar, name, member count and a join button.",
@@ -4198,7 +4198,8 @@
             "description": "Display BuddyPress groups in a responsive grid layout.",
             "category": "essential-buddypress",
             "requires": [
-                "buddypress"
+                "buddypress",
+                "buddypress-groups"
             ],
             "render": "dynamic",
             "purpose": "Shows real BuddyPress groups as a grid of cards with avatar, name, description, member count, last activity and a join button.",
@@ -4970,7 +4971,8 @@
             "description": "Display BuddyPress members in an interactive Swiper carousel.",
             "category": "essential-buddypress",
             "requires": [
-                "buddypress"
+                "buddypress",
+                "buddypress-members"
             ],
             "render": "dynamic",
             "purpose": "Shows real BuddyPress members in a sliding carousel with avatar, name, last-active time and a friend button.",
@@ -5197,7 +5199,8 @@
             "description": "Display BuddyPress members in a responsive grid layout.",
             "category": "essential-buddypress",
             "requires": [
-                "buddypress"
+                "buddypress",
+                "buddypress-members"
             ],
             "render": "dynamic",
             "purpose": "Shows real BuddyPress members as a grid of cards with avatar, name, last-active time and a friend button.",
@@ -7287,7 +7290,8 @@
             "description": "Shows signed-in members how complete their profile is, with a link to each missing part.",
             "category": "essential-buddypress",
             "requires": [
-                "buddypress"
+                "buddypress",
+                "buddypress-xprofile"
             ],
             "render": "dynamic",
             "purpose": "Shows a signed-in member how complete their BuddyPress profile is, as a bar or a ring, with a link to each missing part.",
@@ -19781,6 +19785,7 @@
                         "e-floating-buttons": "Floating Elements",
                         "elementor_component": "Components",
                         "elementor_library": "My Templates",
+                        "scheduled-action": "Scheduled Actions",
                         "product": "Products",
                         "product_variation": "Variations",
                         "shop_order": "Orders",
@@ -20172,6 +20177,7 @@
                         "e-floating-buttons": "Floating Elements",
                         "elementor_component": "Components",
                         "elementor_library": "My Templates",
+                        "scheduled-action": "Scheduled Actions",
                         "product": "Products",
                         "product_variation": "Variations",
                         "shop_order": "Orders",
@@ -20532,6 +20538,7 @@
                         "e-floating-buttons": "Floating Elements",
                         "elementor_component": "Components",
                         "elementor_library": "My Templates",
+                        "scheduled-action": "Scheduled Actions",
                         "product": "Products",
                         "product_variation": "Variations",
                         "shop_order": "Orders",

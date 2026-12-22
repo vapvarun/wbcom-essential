@@ -1,4 +1,5 @@
 {
+	"requires": [ "buddypress", "buddypress-xprofile" ],
 	"purpose": "Shows a signed-in member how complete their BuddyPress profile is, as a bar or a ring, with a link to each missing part.",
 	"use_when": [
 		"A member dashboard or welcome page should nudge new members to fill in their profile",

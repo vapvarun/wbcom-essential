@@ -1,4 +1,5 @@
 {
+	"requires": [],
 	"purpose": "A site header strip with search, messages, friend requests, notifications, the WooCommerce cart and the member menu; visitors get Sign in and Register.",
 	"use_when": [
 		"A block theme or a header template part needs community account controls",

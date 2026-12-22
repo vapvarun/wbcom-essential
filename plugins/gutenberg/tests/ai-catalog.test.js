@@ -105,7 +105,8 @@ BLOCKS.forEach( ( slug ) => {
 describe( 'AI component catalog: blocks', () => {
 	it.each( BLOCKS )( '%s has a valid ai.json sidecar and an example', ( slug ) => {
 		const sidecar = readJson( path.join( SRC, slug, 'ai.json' ) );
-		const keys = [ 'purpose', ...SIDECAR_LISTS, ...( STATIC_BLOCKS.includes( slug ) ? [ 'variants' ] : [] ) ];
+		// Optional 'requires' overrides the category default (a block that needs a BuddyPress component, or none).
+		const keys = [ 'purpose', ...SIDECAR_LISTS, ...( STATIC_BLOCKS.includes( slug ) ? [ 'variants' ] : [] ), ...( sidecar.requires ? [ 'requires' ] : [] ) ];
 		expect( Object.keys( sidecar ).sort() ).toEqual( keys.sort() );
 		expect( typeof sidecar.purpose ).toBe( 'string' );
 		expect( sidecar.purpose.length ).toBeGreaterThan( 0 );

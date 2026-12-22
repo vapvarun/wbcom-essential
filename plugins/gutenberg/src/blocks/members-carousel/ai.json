@@ -1,4 +1,5 @@
 {
+	"requires": [ "buddypress", "buddypress-members" ],
 	"purpose": "Shows real BuddyPress members in a sliding carousel with avatar, name, last-active time and a friend button.",
 	"use_when": [
 		"A community landing page should show real people without using much height",

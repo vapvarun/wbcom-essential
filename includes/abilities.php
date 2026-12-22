@@ -428,8 +428,8 @@ function wbcom_essential_ai_dependencies( $entry ) {
 /**
  * Whether a component works on this site.
  *
- * Blocks: registered, and the plugin each one reads is active (every block registers; one without its plugin
- * shows visitors nothing). Widgets: Elementor loaded and every gate from Plugins.php get_elements() met; the
+ * Blocks: registered, and the plugin (and BuddyPress component) each one reads is active: every block
+ * registers, and one without them shows visitors nothing. Widgets: Elementor loaded and every gate from Plugins.php get_elements() met; the
  * catalog stores class_exists() gates as the lower-cased class name.
  *
  * @param string               $type  block or widget.
@@ -446,7 +446,11 @@ function wbcom_essential_ai_available( $type, $slug, $entry ) {
 			'edd'         => function_exists( 'EDD' ),
 		);
 		foreach ( (array) ( $entry['requires'] ?? array() ) as $need ) {
-			if ( empty( $active[ $need ] ) ) {
+			if ( 0 === strpos( $need, 'buddypress-' ) ) {
+				if ( ! $active['buddypress'] || ! bp_is_active( substr( $need, 11 ) ) ) {
+					return false;
+				}
+			} elseif ( empty( $active[ $need ] ) ) {
 				return false;
 			}
 		}
