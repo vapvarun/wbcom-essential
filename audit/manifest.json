@@ -1591,7 +1591,29 @@
         ],
         "permissionCallback": "closure",
         "file": "plugins/gutenberg/gutenberg.php",
-        "line": 248,
+        "line": 298,
+        "requestArgs": []
+      },
+      {
+        "namespace": "wbcom-essential/v1",
+        "route": "/forums",
+        "methods": [
+          "GET"
+        ],
+        "permissionCallback": "closure",
+        "file": "plugins/gutenberg/gutenberg.php",
+        "line": 285,
+        "requestArgs": []
+      },
+      {
+        "namespace": "wbcom-essential/v1",
+        "route": "/ai-draft",
+        "methods": [
+          "POST"
+        ],
+        "permissionCallback": "edit_posts",
+        "file": "plugins/gutenberg/includes/ai-draft.php",
+        "line": 224,
         "requestArgs": []
       }
     ],
@@ -5227,6 +5249,15 @@
         "file": "includes/edd-product-catalog-rest.php:78"
       },
       {
+        "route": "/wbcom-essential/v1/forums",
+        "methods": [
+          "GET"
+        ],
+        "permission": "closure",
+        "gated_by": "edit_posts (forum picker in the Forums block; bbPress has no REST routes of its own)",
+        "file": "plugins/gutenberg/gutenberg.php:285"
+      },
+      {
         "route": "/wbcom-essential/v1/activity-feed",
         "methods": [
           "GET"
@@ -5241,8 +5272,8 @@
           "GET"
         ],
         "permission": "closure",
-        "gated_by": null,
-        "file": "plugins/gutenberg/gutenberg.php:248"
+        "gated_by": "edit_posts (Profile completion block picker)",
+        "file": "plugins/gutenberg/gutenberg.php:298"
       },
       {
         "route": "/wbcom-essential/v1/ai-draft",
@@ -5856,6 +5887,31 @@
       "hook": "wbcom_essential_settings_sections",
       "type": "filter",
       "file": "admin/class-wbcom-essential-settings.php:240"
+    },
+    {
+      "hook": "buddyx_before_content",
+      "type": "action",
+      "file": "includes/blog-index/class-wbcom-blog-index-templates.php:158"
+    },
+    {
+      "hook": "buddyx_after_content",
+      "type": "action",
+      "file": "includes/blog-index/class-wbcom-blog-index-templates.php:179"
+    },
+    {
+      "hook": "wbcom_essential_blog_theme_sidebar",
+      "type": "filter",
+      "file": "includes/blog-index/class-wbcom-blog-index-templates.php:260"
+    },
+    {
+      "hook": "wbcom_essential_before_blog_layout",
+      "type": "action",
+      "file": "templates/blog-index/template-list.php:24"
+    },
+    {
+      "hook": "wbcom_essential_after_blog_layout",
+      "type": "action",
+      "file": "templates/blog-index/template-list.php:56"
     }
   ],
   "cron": [
@@ -6128,7 +6184,7 @@
         "permission": "edit_pages",
         "readonly": true,
         "callback": "wbcom_essential_ability_list_pages",
-        "note": "WP_Query perm=editable: only pages the user may edit"
+        "note": "WP_Query perm=editable: only pages the user may edit; modified time via get_post_datetime() so new drafts (no GMT modified time) still return one"
       },
       {
         "name": "wbcom-essential/get-page-blocks",
@@ -6141,7 +6197,7 @@
         "permission": "edit_post (per post)",
         "readonly": false,
         "callback": "wbcom_essential_ability_update_block",
-        "writes": "attributes of one dynamic Wbcom Essential block on an existing post; revision saved first; refuses (409 post_locked) while another user edits"
+        "writes": "attributes of one dynamic Wbcom Essential block on an existing post; revision saved first; refuses (409 post_locked) while another user edits; adds a note when revisions are off for the post type"
       },
       {
         "name": "wbcom-essential/site-counts",
@@ -6188,5 +6244,19 @@
     ],
     "model_call": "wp_ai_client_prompt() only; no plugin keys",
     "editor_flag": "window.wbeEditor.aiDraft"
-  }
+  },
+  "page_template_chrome": {
+    "file": "includes/wbcom-essential-function.php",
+    "since": "4.8.0",
+    "functions": [
+      "wbcom_essential_get_header",
+      "wbcom_essential_get_footer"
+    ],
+    "behaviour": "Classic theme: get_header()/get_footer(). Block theme: prints the document shell and the theme header/footer template parts (as template-canvas.php does).",
+    "used_by": [
+      "templates/blog-index/template-{grid,list,magazine,newspaper}.php",
+      "templates/single-post/template-{classic,magazine,minimal,modern}.php"
+    ]
+  },
+  "blocks_note_4_8_0": "community-bar sign-in link returns to the current request URL (plugins/gutenberg/src/blocks/community-bar/render.php); WBE_Elements::color_vars() builds block colour custom properties."
 }
