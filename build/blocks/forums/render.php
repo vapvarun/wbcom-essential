@@ -78,15 +78,13 @@ if ( $query->posts ) {
 }
 
 // Colours are checked like the per-part styles: hex, rgb()/hsl() or a theme preset variable only.
-$style = '';
-foreach ( array(
-	'itemBg'       => '--wbe-forums-item-bg',
-	'dividerColor' => '--wbe-forums-divider',
-) as $attr => $var ) {
-	if ( \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::is_color( $attributes[ $attr ] ?? '' ) ) {
-		$style .= $var . ':' . $attributes[ $attr ] . ';';
-	}
-}
+$style = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::color_vars(
+	$attributes,
+	array(
+		'itemBg'       => '--wbe-forums-item-bg',
+		'dividerColor' => '--wbe-forums-divider',
+	)
+);
 
 $wrapper = get_block_wrapper_attributes(
 	array_filter(
