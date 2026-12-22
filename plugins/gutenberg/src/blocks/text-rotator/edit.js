@@ -11,11 +11,11 @@ import {
 	Button,
 	RangeControl,
 	SelectControl,
-	ColorPicker,
 	TextControl,
 	BaseControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
 	SpacingControl,
@@ -197,15 +197,15 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						onChange={ ( value ) => setAttributes( { textAlign: value } ) }
 					/>
 					<BaseControl label={ __( 'Text Color', 'wbcom-essential' ) } id="wbe-tr-text-color">
-						<ColorPicker
-							color={ textColor }
+						<ThemeColorPalette
+							value={ textColor }
 							onChange={ ( value ) => setAttributes( { textColor: value } ) }
 							enableAlpha
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Rotating Text Color', 'wbcom-essential' ) } id="wbe-tr-rotating-color">
-						<ColorPicker
-							color={ rotatingColor }
+						<ThemeColorPalette
+							value={ rotatingColor }
 							onChange={ ( value ) => setAttributes( { rotatingColor: value } ) }
 							enableAlpha
 						/>

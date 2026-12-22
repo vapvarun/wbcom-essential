@@ -130,7 +130,7 @@
 /* ---- Description ---- */
 .wbe-flip-box__description {
 	margin: 0;
-	font-size: 0.9rem;
+	font-size: var(--wbe-font-md, 16px);
 	line-height: 1.6;
 	opacity: 0.9;
 	color: inherit;

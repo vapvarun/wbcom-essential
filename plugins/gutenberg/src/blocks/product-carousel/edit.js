@@ -13,9 +13,9 @@ import {
 	ToggleControl,
 	SelectControl,
 	RangeControl,
-	ColorPicker,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import ServerSideRender from '@wordpress/server-side-render';
 
 import {
@@ -233,31 +233,31 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					initialOpen={ false }
 				>
 					<p><strong>{ __( 'Card Background', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ cardBg }
+					<ThemeColorPalette
+						value={ cardBg }
 						onChange={ ( val ) => setAttributes( { cardBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Title Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ titleColor }
+					<ThemeColorPalette
+						value={ titleColor }
 						onChange={ ( val ) => setAttributes( { titleColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Price Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ priceColor }
+					<ThemeColorPalette
+						value={ priceColor }
 						onChange={ ( val ) => setAttributes( { priceColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Add to Cart Background', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ atcBg }
+					<ThemeColorPalette
+						value={ atcBg }
 						onChange={ ( val ) => setAttributes( { atcBg: val } ) }
 					/>
 					<p><strong>{ __( 'Add to Cart Text', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ atcColor }
+					<ThemeColorPalette
+						value={ atcColor }
 						onChange={ ( val ) => setAttributes( { atcColor: val } ) }
 					/>
 					<p className="components-base-control__help">{ __( 'Empty colours follow the theme.', 'wbcom-essential' ) }</p>

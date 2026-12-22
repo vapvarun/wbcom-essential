@@ -11,10 +11,10 @@ import {
 	SelectControl,
 	TextControl,
 	ToggleControl,
-	ColorPicker,
 	RangeControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { useState } from '@wordpress/element';
 
 import {
@@ -123,14 +123,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						onChange={ ( val ) => setAttributes( { frontDescription: val } ) }
 					/>
 					<p><strong>{ __( 'Background Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ frontBg }
+					<ThemeColorPalette
+						value={ frontBg }
 						onChange={ ( val ) => setAttributes( { frontBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Text Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ frontColor }
+					<ThemeColorPalette
+						value={ frontColor }
 						onChange={ ( val ) => setAttributes( { frontColor: val } ) }
 						enableAlpha
 					/>
@@ -168,14 +168,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						onChange={ ( v ) => setAttributes( { backButtonNewTab: v } ) }
 					/>
 					<p><strong>{ __( 'Background Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ backBg }
+					<ThemeColorPalette
+						value={ backBg }
 						onChange={ ( val ) => setAttributes( { backBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Text Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ backColor }
+					<ThemeColorPalette
+						value={ backColor }
 						onChange={ ( val ) => setAttributes( { backColor: val } ) }
 						enableAlpha
 					/>

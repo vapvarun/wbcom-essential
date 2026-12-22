@@ -199,7 +199,7 @@ The index holds every attribute and control and a ready-to-insert example for ea
 - **Use when:** Explaining what a product does right after the hero; Listing three to six benefits that are equally important
 - **Avoid when:** There are only one or two points; a sentence in the hero or CTA is enough; Each point needs a long explanation or a screenshot; use tabs or separate sections
 - **Pairs with:** wbcom-essential/hero; wbcom-essential/stats-counter; wbcom-essential/cta
-- **Limits:** One to four columns; The icon is a text character or emoji, not an uploaded image
+- **Limits:** One to four columns; The icon is one of 24 Lucide line icons, or a text character or emoji; not an uploaded image
 
 ### `wbcom-essential/flip-box`
 

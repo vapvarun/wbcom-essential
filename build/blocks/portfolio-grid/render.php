@@ -46,8 +46,8 @@ $overlay_color     = sanitize_text_field( $attributes['overlayColor'] ?? '' );
 if ( $overlay_color && ! preg_match( '/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\(\s*[\d.\s,%deg\/]+\))$/i', $overlay_color ) ) {
 	$overlay_color = '';
 }
-$title_color       = sanitize_hex_color( $attributes['titleColor'] ?? '' );
-$filter_active_clr = sanitize_hex_color( $attributes['filterActiveColor'] ?? '' );
+$title_color       = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['titleColor'] ?? '' );
+$filter_active_clr = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['filterActiveColor'] ?? '' );
 // The hover label colour follows a picked filter colour; the fixed default keeps the theme text (style.css).
 $filter_hover_text = $filter_active_clr;
 if ( ! $follow_theme ) {

@@ -13,9 +13,9 @@ import {
 	ToggleControl,
 	SelectControl,
 	RangeControl,
-	ColorPicker,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import ServerSideRender from '@wordpress/server-side-render';
 import { useSelect } from '@wordpress/data';
 
@@ -319,32 +319,32 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					initialOpen={ false }
 				>
 					<p><strong>{ __( 'Card Background', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ cardBg }
+					<ThemeColorPalette
+						value={ cardBg }
 						onChange={ ( val ) => setAttributes( { cardBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Title Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ titleColor }
+					<ThemeColorPalette
+						value={ titleColor }
 						onChange={ ( val ) => setAttributes( { titleColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Excerpt Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ excerptColor }
+					<ThemeColorPalette
+						value={ excerptColor }
 						onChange={ ( val ) => setAttributes( { excerptColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Meta Color (date, author)', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ metaColor }
+					<ThemeColorPalette
+						value={ metaColor }
 						onChange={ ( val ) => setAttributes( { metaColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Accent Color (category, links)', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ accentColor }
+					<ThemeColorPalette
+						value={ accentColor }
 						onChange={ ( val ) => setAttributes( { accentColor: val } ) }
 						enableAlpha
 					/>

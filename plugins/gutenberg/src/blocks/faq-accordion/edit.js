@@ -13,9 +13,9 @@ import {
 	SelectControl,
 	TextControl,
 	TextareaControl,
-	ColorPicker,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { useState } from '@wordpress/element';
 
 import {
@@ -235,32 +235,32 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					initialOpen={ false }
 				>
 					<p><strong>{ __( 'Question Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ questionColor }
+					<ThemeColorPalette
+						value={ questionColor }
 						onChange={ ( val ) => setAttributes( { questionColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Question Background', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ questionBg }
+					<ThemeColorPalette
+						value={ questionBg }
 						onChange={ ( val ) => setAttributes( { questionBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Answer Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ answerColor }
+					<ThemeColorPalette
+						value={ answerColor }
 						onChange={ ( val ) => setAttributes( { answerColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Border Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ borderColor }
+					<ThemeColorPalette
+						value={ borderColor }
 						onChange={ ( val ) => setAttributes( { borderColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Icon Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ iconColor }
+					<ThemeColorPalette
+						value={ iconColor }
 						onChange={ ( val ) => setAttributes( { iconColor: val } ) }
 						enableAlpha
 					/>

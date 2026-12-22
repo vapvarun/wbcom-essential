@@ -7,6 +7,22 @@
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { generateBlockCSS } from '../../shared/utils/css';
 
+/**
+ * Icon tile style. The colours are written only when picked, so blocks saved before they existed stay valid.
+ *
+ * @param {number} iconSize  Icon size in px.
+ * @param {string} iconBg    Picked tile background.
+ * @param {string} iconColor Picked icon colour.
+ * @return {Object} Style.
+ */
+export function iconStyle( iconSize, iconBg, iconColor ) {
+	return {
+		fontSize: iconSize,
+		...( iconBg ? { backgroundColor: iconBg } : {} ),
+		...( iconColor ? { color: iconColor } : {} ),
+	};
+}
+
 export default function save( { attributes } ) {
 	const {
 		uniqueId,
@@ -17,6 +33,9 @@ export default function save( { attributes } ) {
 		titleColor,
 		descriptionColor,
 		iconSize,
+		iconBg,
+		iconColor,
+		contentAlign,
 		hideOnDesktop,
 		hideOnTablet,
 		hideOnMobile,
@@ -31,7 +50,7 @@ export default function save( { attributes } ) {
 		.join( ' ' );
 
 	const blockProps = useBlockProps.save( {
-		className: `wbe-block-${ uniqueId } wbe-feature-grid${ visibilityClasses ? ' ' + visibilityClasses : '' }`,
+		className: `wbe-block-${ uniqueId } wbe-feature-grid${ 'left' === contentAlign ? ' wbe-feature-grid--align-left' : '' }${ visibilityClasses ? ' ' + visibilityClasses : '' }`,
 	} );
 
 	const css = generateBlockCSS( uniqueId, attributes );
@@ -49,12 +68,14 @@ export default function save( { attributes } ) {
 						className={ `wbe-feature-grid__card wbe-feature-grid__card--${ cardStyle }` }
 						style={ { backgroundColor: cardBg } }
 					>
+						{ /* A Lucide icon is saved as an empty placeholder; BlockRegistrar::feature_grid_icons() draws it. */ }
 						<div
 							className="wbe-feature-grid__icon"
-							style={ { fontSize: iconSize } }
+							style={ iconStyle( iconSize, iconBg, iconColor ) }
 							aria-hidden="true"
+							data-wbe-icon={ feat.lucide || undefined }
 						>
-							{ feat.icon }
+							{ feat.lucide ? null : feat.icon }
 						</div>
 						<RichText.Content
 							tagName="h3"

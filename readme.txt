@@ -127,11 +127,15 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * New      - Blocks: per-part text and hover controls (colour, size, weight) for headings, buttons, names and other parts of each block.
 * New      - Buttons in blocks can open their link in a new tab, and blocks take an HTML anchor so menus can link to them.
 * New      - AI abilities: agents can list your pages, read a page's blocks, change the settings of a Wbcom Essential block on an existing page (a revision is saved first) and count site content; draft pages can use your block patterns.
+* New      - Feature Grid: choose centred or left-aligned cards, pick one of 24 Lucide line icons for each card, and set the icon tile and icon colours.
+* Improve  - Block colour settings show your theme's palette; a palette colour follows later palette changes and dark mode, and a custom colour stays as picked.
+* Improve  - Feature Grid, Timeline, Flip Box and Customer Reviews card text is body size (16px) instead of 14-15px, unless you set a text size.
 * Improve  - Blog page and post layout choices show a small drawing of each layout.
 * Improve  - The Wbcom Designs menu opens the Essential panel; the old Dashboard page with its sales tabs is gone.
 * Improve  - Blog Index cards load every author in one query instead of one per card.
 * Improve  - Blocks no longer show two panels called Advanced: the block's own panel is now Visibility, or Spacing, Border & Visibility, and Advanced is the WordPress panel (HTML anchor, CSS classes).
 * Improve  - Elementor Profile Completion widget lists one row per profile field group, and shares its progress count with the new block.
+* Fix      - Feature Grid icon tiles and the bordered-card hover border take the theme accent instead of a fixed purple, unless you picked a colour.
 * Fix      - Blog Index layouts and single post templates keep the theme's header, menu, footer and comments styling on block themes such as Twenty Twenty-Five.
 * Fix      - Community Header Bar: Sign in brings the visitor back to the page they were on (profiles, groups, forums, archives, search), not the home page.
 * Fix      - The list-pages ability now returns the last-modified time of new drafts.

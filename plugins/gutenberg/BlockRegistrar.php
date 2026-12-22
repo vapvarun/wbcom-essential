@@ -63,6 +63,7 @@ final class BlockRegistrar {
 		add_filter( 'render_block_wbcom-essential/feature-grid', array( $this, 'translate_saved_markup' ), 10, 2 );
 		add_filter( 'render_block_wbcom-essential/testimonial-carousel', array( $this, 'translate_saved_markup' ), 10, 2 );
 		add_filter( 'render_block_wbcom-essential/hero', array( $this, 'translate_saved_markup' ), 10, 2 );
+		add_filter( 'render_block_wbcom-essential/feature-grid', array( $this, 'feature_grid_icons' ) );
 		add_filter( 'render_block', array( $this, 'drop_zero_margin' ), 10, 2 );
 		add_filter( 'render_block', array( $this, 'scope_blocks_without_id' ), 10, 2 );
 	}
@@ -131,6 +132,37 @@ final class BlockRegistrar {
 			return $block_content;
 		}
 		return str_replace( $lines, '', $block_content );
+	}
+
+	/**
+	 * Draw the Lucide icons Feature Grid saved as placeholders.
+	 *
+	 * The block saves a picked icon as an empty <div data-wbe-icon="name">, because post content filters strip
+	 * inline SVG for authors without unfiltered_html. The drawing comes from includes/lucide-icons.json, the
+	 * same file the editor previews from; an unknown name leaves the placeholder empty.
+	 *
+	 * @param string $block_content Rendered block HTML.
+	 * @return string
+	 */
+	public function feature_grid_icons( $block_content ) {
+		static $icons = null;
+		if ( false === strpos( $block_content, 'data-wbe-icon="' ) ) {
+			return $block_content;
+		}
+		if ( null === $icons ) {
+			$data  = wp_json_file_decode( __DIR__ . '/includes/lucide-icons.json', array( 'associative' => true ) );
+			$icons = is_array( $data ) && isset( $data['icons'] ) && is_array( $data['icons'] ) ? $data['icons'] : array();
+		}
+		return (string) preg_replace_callback(
+			'/(<div [^>]*\bdata-wbe-icon="([a-z0-9-]+)"[^>]*>)(<\/div>)/',
+			static function ( $m ) use ( $icons ) {
+				if ( empty( $icons[ $m[2] ] ) ) {
+					return $m[0];
+				}
+				return $m[1] . '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $icons[ $m[2] ] . '</svg>' . $m[3];
+			},
+			$block_content
+		);
 	}
 
 	/**

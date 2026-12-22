@@ -4,12 +4,13 @@
  * @package wbcom-essential
  */
 
-import { BaseControl, ColorPalette } from '@wordpress/components';
+import { BaseControl } from '@wordpress/components';
+import ThemeColorPalette from './ThemeColorPalette';
 
 export default function ColorField( { label, value, onChange } ) {
 	return (
 		<BaseControl label={ label }>
-			<ColorPalette value={ value } onChange={ ( v ) => onChange( v || '' ) } clearable />
+			<ThemeColorPalette value={ value } onChange={ ( v ) => onChange( v || '' ) } clearable />
 		</BaseControl>
 	);
 }

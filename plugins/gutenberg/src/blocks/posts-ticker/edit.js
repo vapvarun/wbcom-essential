@@ -14,9 +14,9 @@ import {
 	SelectControl,
 	RangeControl,
 	TextControl,
-	ColorPicker,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import ServerSideRender from '@wordpress/server-side-render';
 
 import {
@@ -164,32 +164,32 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					initialOpen={ false }
 				>
 					<p><strong>{ __( 'Label Background', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ labelBg }
+					<ThemeColorPalette
+						value={ labelBg }
 						onChange={ ( val ) => setAttributes( { labelBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Label Text Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ labelColor }
+					<ThemeColorPalette
+						value={ labelColor }
 						onChange={ ( val ) => setAttributes( { labelColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Ticker Background', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ tickerBg }
+					<ThemeColorPalette
+						value={ tickerBg }
 						onChange={ ( val ) => setAttributes( { tickerBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Text Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ textColor }
+					<ThemeColorPalette
+						value={ textColor }
 						onChange={ ( val ) => setAttributes( { textColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Link / Accent Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ linkColor }
+					<ThemeColorPalette
+						value={ linkColor }
 						onChange={ ( val ) => setAttributes( { linkColor: val } ) }
 						enableAlpha
 					/>

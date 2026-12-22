@@ -22,11 +22,10 @@ import {
 	ToggleControl,
 	Button,
 	BaseControl,
-	ColorPalette,
-	ColorPicker,
 	__experimentalDivider as Divider,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
 	SpacingControl,
@@ -198,8 +197,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						<>
 							<Divider />
 							<BaseControl label={ __( 'Overlay Color', 'wbcom-essential' ) }>
-								<ColorPicker
-									color={ overlayColor }
+								<ThemeColorPalette
+									value={ overlayColor }
 									onChange={ ( val ) => setAttributes( { overlayColor: val || 'rgba(0,0,0,0.4)' } ) }
 									enableAlpha
 								/>
@@ -210,7 +209,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<Divider />
 
 					<BaseControl label={ __( 'Heading Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ headingColor }
 							onChange={ ( val ) => setAttributes( { headingColor: val || '#ffffff' } ) }
 							clearable={ false }
@@ -218,7 +217,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					</BaseControl>
 
 					<BaseControl label={ __( 'Description Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ descriptionColor }
 							onChange={ ( val ) => setAttributes( { descriptionColor: val || 'rgba(255,255,255,0.9)' } ) }
 							clearable={ false }
@@ -228,7 +227,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<Divider />
 
 					<BaseControl label={ __( 'Button Background', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonBg }
 							onChange={ ( val ) => setAttributes( { buttonBg: val || '#ffffff' } ) }
 							clearable={ false }
@@ -236,7 +235,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					</BaseControl>
 
 					<BaseControl label={ __( 'Button Text Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonColor }
 							onChange={ ( val ) => setAttributes( { buttonColor: val || '#1e1e2e' } ) }
 							clearable={ false }

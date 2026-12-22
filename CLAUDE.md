@@ -97,6 +97,7 @@ Every block uses the shared components in `plugins/gutenberg/src/shared/`:
 | `TypographyControl.js` | Font family/size/weight/line-height (responsive) |
 | `BoxShadowControl.js` | Shadow editor |
 | `BorderRadiusControl.js` | Per-corner radius control |
+| `ThemeColorPalette.js` | The one colour control: theme palette + custom picker; a palette pick is stored as `var(--wp--preset--color--<slug>)`, a custom pick as hex. Every block colour setting uses it (render.php reads colours with `WBE_Elements::sanitize_color()`) |
 | `ColorHoverControl.js` | Color picker with Normal/Hover tabs |
 | `DeviceVisibility.js` | Hide on desktop/tablet/mobile toggles |
 | `ElementStyles.js` | Per-part text and hover styles, declared as `wbeElements` in block.json and printed by `includes/class-wbe-elements.php` |

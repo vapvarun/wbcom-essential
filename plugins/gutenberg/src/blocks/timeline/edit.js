@@ -12,10 +12,10 @@ import {
 	SelectControl,
 	TextControl,
 	TextareaControl,
-	ColorPicker,
 	RangeControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { useState } from '@wordpress/element';
 
 import {
@@ -229,38 +229,38 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					initialOpen={ false }
 				>
 					<p><strong>{ __( 'Line Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ lineColor }
+					<ThemeColorPalette
+						value={ lineColor }
 						onChange={ ( val ) => setAttributes( { lineColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Dot Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ dotColor }
+					<ThemeColorPalette
+						value={ dotColor }
 						onChange={ ( val ) => setAttributes( { dotColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Card Background', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ cardBg }
+					<ThemeColorPalette
+						value={ cardBg }
 						onChange={ ( val ) => setAttributes( { cardBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Date Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ dateColor }
+					<ThemeColorPalette
+						value={ dateColor }
 						onChange={ ( val ) => setAttributes( { dateColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Title Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ titleColor }
+					<ThemeColorPalette
+						value={ titleColor }
 						onChange={ ( val ) => setAttributes( { titleColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Description Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ descriptionColor }
+					<ThemeColorPalette
+						value={ descriptionColor }
 						onChange={ ( val ) => setAttributes( { descriptionColor: val } ) }
 						enableAlpha
 					/>

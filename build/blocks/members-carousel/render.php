@@ -37,9 +37,9 @@ $show_dots          = ! empty( $attributes['showDots'] );
 $show_arrows        = ! empty( $attributes['showArrows'] );
 $space_between      = absint( $attributes['spaceBetween'] ?? 24 );
 $avatar_size        = absint( $attributes['avatarSize'] ?? 80 );
-$card_bg            = sanitize_hex_color( $attributes['cardBg'] ?? '' );
-$name_color         = sanitize_hex_color( $attributes['nameColor'] ?? '' );
-$meta_color         = sanitize_hex_color( $attributes['metaColor'] ?? '' );
+$card_bg            = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['cardBg'] ?? '' );
+$name_color         = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['nameColor'] ?? '' );
+$meta_color         = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['metaColor'] ?? '' );
 $card_radius        = absint( $attributes['cardBorderRadius'] ?? 12 );
 
 // ── Swiper options ────────────────────────────────────────────────────────────

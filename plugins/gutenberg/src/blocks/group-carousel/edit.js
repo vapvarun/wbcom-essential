@@ -13,10 +13,10 @@ import {
 	SelectControl,
 	RangeControl,
 	ToggleControl,
-	ColorPalette,
 	BaseControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import ServerSideRender from '@wordpress/server-side-render';
 
 import {
@@ -199,7 +199,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						max={ 160 }
 					/>
 					<BaseControl label={ __( 'Card Background', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ cardBg }
 							onChange={ ( value ) => setAttributes( { cardBg: value || '' } ) }
 							clearable
@@ -207,7 +207,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Group Name Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ nameColor }
 							onChange={ ( value ) => setAttributes( { nameColor: value || '' } ) }
 							clearable

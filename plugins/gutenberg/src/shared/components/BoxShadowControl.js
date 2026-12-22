@@ -2,11 +2,11 @@ import { __ } from '@wordpress/i18n';
 import {
 	ToggleControl,
 	__experimentalNumberControl as NumberControl,
-	ColorPalette,
 	BaseControl,
 	Flex,
 	FlexItem,
 } from '@wordpress/components';
+import ThemeColorPalette from './ThemeColorPalette';
 
 export default function BoxShadowControl( {
 	enabled = false,
@@ -81,7 +81,7 @@ export default function BoxShadowControl( {
 						</FlexItem>
 					</Flex>
 					<BaseControl label={ __( 'Shadow Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ color }
 							onChange={ handleColor }
 							clearable={ false }

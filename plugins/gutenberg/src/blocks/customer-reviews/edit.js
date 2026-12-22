@@ -12,9 +12,9 @@ import {
 	PanelBody,
 	ToggleControl,
 	RangeControl,
-	ColorPicker,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import ServerSideRender from '@wordpress/server-side-render';
 
 import {
@@ -191,26 +191,26 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					initialOpen={ false }
 				>
 					<p><strong>{ __( 'Card Background', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ quoteBg }
+					<ThemeColorPalette
+						value={ quoteBg }
 						onChange={ ( val ) => setAttributes( { quoteBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Quote Text Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ quoteColor }
+					<ThemeColorPalette
+						value={ quoteColor }
 						onChange={ ( val ) => setAttributes( { quoteColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Reviewer Name Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ nameColor }
+					<ThemeColorPalette
+						value={ nameColor }
 						onChange={ ( val ) => setAttributes( { nameColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Star Rating Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ ratingColor }
+					<ThemeColorPalette
+						value={ ratingColor }
 						onChange={ ( val ) => setAttributes( { ratingColor: val } ) }
 						enableAlpha
 					/>

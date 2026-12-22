@@ -36,11 +36,11 @@ $show_category = ! empty( $attributes['showCategory'] );
 $show_author   = ! empty( $attributes['showAuthor'] );
 $excerpt_len   = absint( $attributes['excerptLength'] ?? 20 );
 $image_ratio   = sanitize_text_field( $attributes['imageRatio'] ?? '16/9' );
-$card_bg       = sanitize_hex_color( $attributes['cardBg'] ?? '' ) ?: 'var(--wbcom-card-bg, #ffffff)';
-$title_color   = sanitize_hex_color( $attributes['titleColor'] ?? '' ) ?: 'var(--wbcom-heading-color, #1e1e2e)';
-$excerpt_color = sanitize_hex_color( $attributes['excerptColor'] ?? '' ) ?: 'var(--wbcom-text-color, #6c757d)';
-$meta_color    = sanitize_hex_color( $attributes['metaColor'] ?? '' ) ?: 'var(--wbe-color-text-muted, #6b7280)';
-$accent_color  = sanitize_hex_color( $attributes['accentColor'] ?? '' ) ?: 'var(--wbe-color-accent, #667eea)';
+$card_bg       = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['cardBg'] ?? '' ) ?: 'var(--wbcom-card-bg, #ffffff)';
+$title_color   = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['titleColor'] ?? '' ) ?: 'var(--wbcom-heading-color, #1e1e2e)';
+$excerpt_color = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['excerptColor'] ?? '' ) ?: 'var(--wbcom-text-color, #6c757d)';
+$meta_color    = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['metaColor'] ?? '' ) ?: 'var(--wbe-color-text-muted, #6b7280)';
+$accent_color  = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['accentColor'] ?? '' ) ?: 'var(--wbe-color-accent, #667eea)';
 
 // Visibility classes.
 $visibility_classes = '';
@@ -145,7 +145,7 @@ if ( $unique_id ) {
 		esc_attr( $ratio_css )
 	);
 	// An owner-picked accent colours the category badge exactly as picked.
-	if ( ! empty( $attributes['accentColor'] ) && sanitize_hex_color( $attributes['accentColor'] ) ) {
+	if ( ! empty( $attributes['accentColor'] ) && \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['accentColor'] ) ) {
 		$token_style .= ' --wbe-pc-badge-color: ' . esc_attr( $accent_color ) . ';';
 	}
 }

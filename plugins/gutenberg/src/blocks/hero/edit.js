@@ -18,11 +18,11 @@ import {
 	RangeControl,
 	TextControl,
 	Button,
-	ColorPalette,
 	BaseControl,
 	ToggleControl,
 	__experimentalDivider as Divider,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { useSelect } from '@wordpress/data';
 
 import {
@@ -210,14 +210,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					{ backgroundType === 'gradient' && (
 						<>
 							<BaseControl label={ __( 'Gradient Start Color', 'wbcom-essential' ) }>
-								<ColorPalette
+								<ThemeColorPalette
 									value={ gradientStart }
 									onChange={ ( value ) => setAttributes( { gradientStart: value || '#5a6fce' } ) }
 									clearable={ false }
 								/>
 							</BaseControl>
 							<BaseControl label={ __( 'Gradient End Color', 'wbcom-essential' ) }>
-								<ColorPalette
+								<ThemeColorPalette
 									value={ gradientEnd }
 									onChange={ ( value ) => setAttributes( { gradientEnd: value || '#68428f' } ) }
 									clearable={ false }
@@ -228,7 +228,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 					{ backgroundType === 'color' && (
 						<BaseControl label={ __( 'Background Color', 'wbcom-essential' ) }>
-							<ColorPalette
+							<ThemeColorPalette
 								value={ backgroundColor }
 								onChange={ ( value ) => setAttributes( { backgroundColor: value || '#1e1e2e' } ) }
 								clearable={ false }
@@ -283,7 +283,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							</BaseControl>
 							<Divider />
 							<BaseControl label={ __( 'Overlay Color', 'wbcom-essential' ) }>
-								<ColorPalette
+								<ThemeColorPalette
 									value={ overlayColor }
 									onChange={ ( value ) => setAttributes( { overlayColor: value || 'rgba(0,0,0,0.5)' } ) }
 									clearable={ false }
@@ -302,14 +302,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<Divider />
 
 					<BaseControl label={ __( 'Heading Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ headingColor }
 							onChange={ ( value ) => setAttributes( { headingColor: value || '#ffffff' } ) }
 							clearable={ false }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Subheading Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ subheadingColor }
 							onChange={ ( value ) => setAttributes( { subheadingColor: value || '#ffffff' } ) }
 							clearable={ false }
@@ -319,28 +319,28 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<Divider />
 
 					<BaseControl label={ __( 'Button 1 Background', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonOneBg }
 							onChange={ ( value ) => setAttributes( { buttonOneBg: value || '#ffffff' } ) }
 							clearable={ false }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Button 1 Text Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonOneColor }
 							onChange={ ( value ) => setAttributes( { buttonOneColor: value || '#1e1e2e' } ) }
 							clearable={ false }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Button 2 Background', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonTwoBg }
 							onChange={ ( value ) => setAttributes( { buttonTwoBg: value || 'transparent' } ) }
 							clearable={ false }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Button 2 Text Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonTwoColor }
 							onChange={ ( value ) => setAttributes( { buttonTwoColor: value || '#ffffff' } ) }
 							clearable={ false }

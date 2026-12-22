@@ -12,11 +12,10 @@ import {
 	ToggleControl,
 	TextControl,
 	TextareaControl,
-	ColorPicker,
-	ColorPalette,
 	RangeControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { useState } from '@wordpress/element';
 
 import {
@@ -283,31 +282,31 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					initialOpen={ false }
 				>
 					<p><strong>{ __( 'Card Background', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ quoteBg }
+					<ThemeColorPalette
+						value={ quoteBg }
 						onChange={ ( val ) => setAttributes( { quoteBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Quote Text Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ quoteColor }
+					<ThemeColorPalette
+						value={ quoteColor }
 						onChange={ ( val ) => setAttributes( { quoteColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Name Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ nameColor }
+					<ThemeColorPalette
+						value={ nameColor }
 						onChange={ ( val ) => setAttributes( { nameColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Role Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ roleColor }
+					<ThemeColorPalette
+						value={ roleColor }
 						onChange={ ( val ) => setAttributes( { roleColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Accent Color (dots, decorations)', 'wbcom-essential' ) }</strong></p>
-					<ColorPalette
+					<ThemeColorPalette
 						value={ accentColor }
 						onChange={ ( val ) => setAttributes( { accentColor: val || '' } ) }
 						clearable

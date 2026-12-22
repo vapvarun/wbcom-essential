@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wbcom Essential 4.7.5\n"
+"Project-Id-Version: Wbcom Essential 4.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wbcom-essential\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T11:10:19+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:39:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wbcom-essential\n"
@@ -267,7 +267,7 @@ msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:233
 #: includes/shared-admin/class-wbcom-shared-loader.php:622
-#: includes/shared-admin/class-wbcom-shared-loader.php:708
+#: includes/shared-admin/class-wbcom-shared-loader.php:699
 msgid "Documentation"
 msgstr ""
 
@@ -394,7 +394,7 @@ msgstr ""
 #. translators: %s: version number.
 #: admin/class-wbcom-essential-widget-showcase.php:400
 #: admin/class-wbcom-essential-widget-showcase.php:499
-#: includes/shared-admin/class-wbcom-shared-loader.php:694
+#: includes/shared-admin/class-wbcom-shared-loader.php:685
 #: plugins/elementor/widgets/Buddypress/GroupCarousel.php:131
 #: plugins/elementor/widgets/Buddypress/GroupGrid.php:107
 #: plugins/elementor/widgets/Buddypress/MemberCarousel.php:131
@@ -402,6 +402,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Accordion.php:227
 #: plugins/elementor/widgets/General/TextRotator.php:154
 #: build/blocks/edd-account-dashboard/index.js:2
+#: build/blocks/feature-grid/index.js:2
 msgid "Settings"
 msgstr ""
 
@@ -708,6 +709,7 @@ msgid "Open"
 msgstr ""
 
 #: admin/class-wbcom-essential-widget-showcase.php:701
+#: build/blocks/feature-grid/index.js:2
 msgid "Support"
 msgstr ""
 
@@ -772,7 +774,7 @@ msgstr ""
 
 #: build/blocks/activity-feed/render.php:89
 #: build/blocks/product-catalog/render.php:63
-#: includes/shared-admin/class-wbcom-shared-loader.php:795
+#: includes/shared-admin/class-wbcom-shared-loader.php:786
 msgid "Loading..."
 msgstr ""
 
@@ -904,12 +906,12 @@ msgstr ""
 msgid "Account menu for %s"
 msgstr ""
 
-#: build/blocks/community-bar/render.php:224
+#: build/blocks/community-bar/render.php:226
 #: plugins/elementor/widgets/Buddypress/header-bar/templates/header-aside.php:164
 msgid "Sign in"
 msgstr ""
 
-#: build/blocks/community-bar/render.php:227
+#: build/blocks/community-bar/render.php:229
 #: build/blocks/login-form/render.php:136
 #: plugins/elementor/widgets/General/LoginForm.php:227
 #: plugins/elementor/widgets/General/LoginForm.php:229
@@ -963,7 +965,7 @@ msgid "Easy Digital Downloads is required to display this block."
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/render.php:34
-#: plugins/gutenberg/BlockRegistrar.php:287
+#: plugins/gutenberg/BlockRegistrar.php:319
 #: build/blocks/edd-account-dashboard/index.js:2
 msgid "Submit Ticket"
 msgstr ""
@@ -1005,7 +1007,7 @@ msgstr ""
 #: build/blocks/edd-account-dashboard/render.php:121
 #: build/blocks/login-form/render.php:23
 #: plugins/elementor/widgets/General/LoginForm.php:255
-#: plugins/gutenberg/BlockRegistrar.php:309
+#: plugins/gutenberg/BlockRegistrar.php:341
 msgid "Log In"
 msgstr ""
 
@@ -1133,6 +1135,7 @@ msgstr ""
 
 #: build/blocks/edd-checkout-progress/render.php:84
 #: build/blocks/edd-checkout-enhanced/index.js:2
+#: build/blocks/feature-grid/index.js:2
 msgid "Payment"
 msgstr ""
 
@@ -1195,25 +1198,25 @@ msgid "%d out of 5 stars"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:45
-#: plugins/gutenberg/BlockRegistrar.php:291
-#: plugins/gutenberg/BlockRegistrar.php:297
+#: plugins/gutenberg/BlockRegistrar.php:323
+#: plugins/gutenberg/BlockRegistrar.php:329
 msgid "Secure checkout"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:61
-#: plugins/gutenberg/BlockRegistrar.php:298
+#: plugins/gutenberg/BlockRegistrar.php:330
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Your payment information is encrypted and secure."
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:62
-#: plugins/gutenberg/BlockRegistrar.php:300
+#: plugins/gutenberg/BlockRegistrar.php:332
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Priority Support"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:63
-#: plugins/gutenberg/BlockRegistrar.php:301
+#: plugins/gutenberg/BlockRegistrar.php:333
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Dedicated support for all customers."
 msgstr ""
@@ -1230,8 +1233,8 @@ msgid "%d-Day Money Back"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:107
-#: plugins/gutenberg/BlockRegistrar.php:292
-#: plugins/gutenberg/BlockRegistrar.php:299
+#: plugins/gutenberg/BlockRegistrar.php:324
+#: plugins/gutenberg/BlockRegistrar.php:331
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Covered by our money-back guarantee."
 msgstr ""
@@ -1241,7 +1244,7 @@ msgid "Accepted payments"
 msgstr ""
 
 #: build/blocks/edd-order-success/render.php:29
-#: plugins/gutenberg/BlockRegistrar.php:305
+#: plugins/gutenberg/BlockRegistrar.php:337
 msgid "Thank you for your purchase!"
 msgstr ""
 
@@ -1317,24 +1320,24 @@ msgstr ""
 msgid "The forum picked for this block no longer exists, so it shows all forums. Pick another forum in the block settings."
 msgstr ""
 
-#: build/blocks/forums/render.php:101
+#: build/blocks/forums/render.php:99
 msgid "No forums yet."
 msgstr ""
 
-#: build/blocks/forums/render.php:102
+#: build/blocks/forums/render.php:100
 msgid "No topics yet."
 msgstr ""
 
-#: build/blocks/forums/render.php:103
+#: build/blocks/forums/render.php:101
 msgid "No replies yet."
 msgstr ""
 
-#: build/blocks/forums/render.php:111
+#: build/blocks/forums/render.php:109
 msgid "Start a discussion"
 msgstr ""
 
 #. translators: %s: number of topics.
-#: build/blocks/forums/render.php:125
+#: build/blocks/forums/render.php:123
 #, php-format
 msgid "%s topic"
 msgid_plural "%s topics"
@@ -1342,8 +1345,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of replies.
-#: build/blocks/forums/render.php:127
-#: build/blocks/forums/render.php:137
+#: build/blocks/forums/render.php:125
+#: build/blocks/forums/render.php:135
 #, php-format
 msgid "%s reply"
 msgid_plural "%s replies"
@@ -1351,18 +1354,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: reply author's name.
-#: build/blocks/forums/render.php:165
+#: build/blocks/forums/render.php:163
 #, php-format
 msgid "%s replied"
 msgstr ""
 
 #. translators: %s: forum name, linked.
-#: build/blocks/forums/render.php:173
+#: build/blocks/forums/render.php:171
 #, php-format
 msgid "in %s"
 msgstr ""
 
-#: build/blocks/forums/render.php:199
+#: build/blocks/forums/render.php:197
 #: build/blocks/group-carousel/render.php:183
 #: build/blocks/group-carousel/render.php:217
 #: build/blocks/group-carousel/render.php:239
@@ -1378,7 +1381,7 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: build/blocks/forums/render.php:200
+#: build/blocks/forums/render.php:198
 #: build/blocks/group-carousel/render.php:184
 #: build/blocks/group-carousel/render.php:218
 #: build/blocks/group-carousel/render.php:240
@@ -1394,7 +1397,7 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: build/blocks/forums/render.php:204
+#: build/blocks/forums/render.php:202
 msgid "Forum pages"
 msgstr ""
 
@@ -1465,7 +1468,7 @@ msgid "Groups Grid"
 msgstr ""
 
 #: build/blocks/login-form/render.php:24
-#: plugins/gutenberg/BlockRegistrar.php:310
+#: plugins/gutenberg/BlockRegistrar.php:342
 msgid "You are already logged in."
 msgstr ""
 
@@ -1547,7 +1550,7 @@ msgid "Next post"
 msgstr ""
 
 #: build/blocks/posts-ticker/render.php:37
-#: plugins/gutenberg/BlockRegistrar.php:314
+#: plugins/gutenberg/BlockRegistrar.php:346
 #: build/blocks/posts-ticker/index.js:2
 msgid "Latest News"
 msgstr ""
@@ -1644,7 +1647,7 @@ msgstr ""
 #: plugins/elementor/widgets/Buddypress/GroupGrid.php:121
 #: plugins/elementor/widgets/Buddypress/MemberCarousel.php:145
 #: plugins/elementor/widgets/Buddypress/MembersGrid.php:121
-#: plugins/gutenberg/BlockRegistrar.php:197
+#: plugins/gutenberg/BlockRegistrar.php:229
 #: build/blocks/groups-grid/index.js:2
 #: build/blocks/members-carousel/index.js:2
 #: build/blocks/members-grid/index.js:2
@@ -1707,42 +1710,42 @@ msgid "Finish profile"
 msgstr ""
 
 #. translators: %d: profile completion percentage.
-#: build/blocks/profile-completion/render.php:73
+#: build/blocks/profile-completion/render.php:72
 #, php-format
 msgid "%d%% complete"
 msgstr ""
 
 #. translators: %d: number of profile steps still to do.
-#: build/blocks/profile-completion/render.php:90
+#: build/blocks/profile-completion/render.php:89
 #, php-format
 msgid "%d step left"
 msgid_plural "%d steps left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/profile-completion/render.php:91
+#: build/blocks/profile-completion/render.php:90
 msgid "All done"
 msgstr ""
 
 #. translators: 1: completed fields, 2: total fields.
-#: build/blocks/profile-completion/render.php:120
+#: build/blocks/profile-completion/render.php:119
 #, php-format
 msgid "(%1$d of %2$d)"
 msgstr ""
 
-#: build/blocks/profile-completion/render.php:123
+#: build/blocks/profile-completion/render.php:122
 msgid "Done"
 msgstr ""
 
-#: build/blocks/profile-completion/render.php:123
+#: build/blocks/profile-completion/render.php:122
 msgid "Not done"
 msgstr ""
 
-#: build/blocks/profile-completion/render.php:127
+#: build/blocks/profile-completion/render.php:126
 msgid "Edit"
 msgstr ""
 
-#: build/blocks/profile-completion/render.php:127
+#: build/blocks/profile-completion/render.php:126
 msgid "Add"
 msgstr ""
 
@@ -1838,110 +1841,110 @@ msgstr ""
 msgid "Returns how many published posts, pages, members, groups, forum topics, products and downloads the site has, so a page only gets sections there is content for. Parts whose plugin is inactive are left out."
 msgstr ""
 
-#: includes/abilities.php:540
+#: includes/abilities.php:557
 msgid "No Wbcom Essential component has that slug. Use wbcom-essential/list-components."
 msgstr ""
 
 #. translators: %s: slot path.
-#: includes/abilities.php:592
+#: includes/abilities.php:609
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr ""
 
 #. translators: %s: attribute name.
-#: includes/abilities.php:661
+#: includes/abilities.php:678
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr ""
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:667
+#: includes/abilities.php:684
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr ""
 
-#: includes/abilities.php:716
+#: includes/abilities.php:733
 msgid "Composing Elementor pages is not supported yet. Use builder \"blocks\"."
 msgstr ""
 
-#: includes/abilities.php:734
+#: includes/abilities.php:751
 msgid "Give either component or pattern, not both."
 msgstr ""
 
-#: includes/abilities.php:736
+#: includes/abilities.php:753
 msgid "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr ""
 
-#: includes/abilities.php:741
+#: includes/abilities.php:758
 msgid "Each section needs a component or a pattern."
 msgstr ""
 
-#: includes/abilities.php:744
+#: includes/abilities.php:761
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr ""
 
-#: includes/abilities.php:745
+#: includes/abilities.php:762
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr ""
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:748
+#: includes/abilities.php:765
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr ""
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:754
+#: includes/abilities.php:771
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr ""
 
-#: includes/abilities.php:757
+#: includes/abilities.php:774
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr ""
 
-#: includes/abilities.php:762
+#: includes/abilities.php:779
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr ""
 
-#: includes/abilities.php:765
+#: includes/abilities.php:782
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr ""
 
-#: includes/abilities.php:787
+#: includes/abilities.php:804
 msgid "No section could be composed, so no page was created."
 msgstr ""
 
-#: includes/abilities.php:919
-#: includes/abilities.php:937
+#: includes/abilities.php:938
+#: includes/abilities.php:956
 msgid "No page or post has that ID."
 msgstr ""
 
 #. translators: %s: name of the person editing the page.
-#: includes/abilities.php:946
+#: includes/abilities.php:965
 #, php-format
 msgid "%s is editing this page right now. Try again when they are done."
 msgstr ""
 
 #. translators: %s: name of the person editing the page.
-#: includes/abilities.php:946
+#: includes/abilities.php:965
 #: plugins/gutenberg/includes/activity-feed.php:165
 msgid "Someone"
 msgstr ""
 
-#: includes/abilities.php:964
+#: includes/abilities.php:983
 msgid "No block at that path. Read the paths with wbcom-essential/get-page-blocks."
 msgstr ""
 
-#: includes/abilities.php:968
+#: includes/abilities.php:987
 msgid "Only dynamic Wbcom Essential blocks can be changed this way. Edit other blocks in the editor."
 msgstr ""
 
-#: includes/abilities.php:976
+#: includes/abilities.php:995
 msgid "None of the given settings could be applied, so the page was not changed."
 msgstr ""
 
-#: includes/abilities.php:1002
+#: includes/abilities.php:1021
 msgid "Revisions are turned off for this content type, so this change cannot be undone from the editor."
 msgstr ""
 
@@ -2016,44 +2019,6 @@ msgstr ""
 #: plugins/elementor/widgets/General/PostsCarousel.php:401
 #: plugins/elementor/widgets/General/PostsRevolution.php:358
 #: plugins/elementor/widgets/General/PostsTicker.php:374
-#: build/blocks/activity-feed/index.js:2
-#: build/blocks/category-grid/index.js:2
-#: build/blocks/community-bar/index.js:2
-#: build/blocks/countdown-timer/index.js:2
-#: build/blocks/cta/index.js:2
-#: build/blocks/customer-reviews/index.js:2
-#: build/blocks/edd-account-dashboard/index.js:2
-#: build/blocks/edd-checkout-enhanced/index.js:2
-#: build/blocks/edd-checkout-progress/index.js:2
-#: build/blocks/edd-checkout-recommendations/index.js:2
-#: build/blocks/edd-checkout-social/index.js:2
-#: build/blocks/edd-checkout-trust/index.js:2
-#: build/blocks/edd-order-success/index.js:2
-#: build/blocks/faq-accordion/index.js:2
-#: build/blocks/feature-grid/index.js:2
-#: build/blocks/flip-box/index.js:2
-#: build/blocks/forums/index.js:2
-#: build/blocks/group-carousel/index.js:2
-#: build/blocks/groups-grid/index.js:2
-#: build/blocks/hero/index.js:2
-#: build/blocks/login-form/index.js:2
-#: build/blocks/members-carousel/index.js:2
-#: build/blocks/members-grid/index.js:2
-#: build/blocks/portfolio-grid/index.js:2
-#: build/blocks/post-carousel/index.js:2
-#: build/blocks/posts-ticker/index.js:2
-#: build/blocks/pricing-table/index.js:2
-#: build/blocks/product-carousel/index.js:2
-#: build/blocks/product-catalog/index.js:2
-#: build/blocks/product-grid/index.js:2
-#: build/blocks/profile-completion/index.js:2
-#: build/blocks/progress-bar/index.js:2
-#: build/blocks/promo-banner/index.js:2
-#: build/blocks/stats-counter/index.js:2
-#: build/blocks/tabs/index.js:2
-#: build/blocks/testimonial-carousel/index.js:2
-#: build/blocks/text-rotator/index.js:2
-#: build/blocks/timeline/index.js:2
 msgid "Author"
 msgstr ""
 
@@ -3059,7 +3024,7 @@ msgid "Description:"
 msgstr ""
 
 #: includes/shared-admin/class-wbcom-shared-loader.php:629
-#: includes/shared-admin/class-wbcom-shared-loader.php:707
+#: includes/shared-admin/class-wbcom-shared-loader.php:698
 msgid "Get Support"
 msgstr ""
 
@@ -3075,96 +3040,96 @@ msgstr ""
 msgid "Back to Dashboard"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:682
+#: includes/shared-admin/class-wbcom-shared-loader.php:673
 msgid "Welcome to Wbcom Designs!"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:682
+#: includes/shared-admin/class-wbcom-shared-loader.php:673
 msgid "Your plugins are being loaded..."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:686
+#: includes/shared-admin/class-wbcom-shared-loader.php:677
 msgid "Installed Wbcom Plugins"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:700
+#: includes/shared-admin/class-wbcom-shared-loader.php:691
 msgid "No plugins registered yet."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:705
+#: includes/shared-admin/class-wbcom-shared-loader.php:696
 msgid "Quick Links"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:737
+#: includes/shared-admin/class-wbcom-shared-loader.php:728
 msgid "Wbcom Shared System Conflict"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:738
+#: includes/shared-admin/class-wbcom-shared-loader.php:729
 msgid "Multiple versions of the Wbcom shared system detected. Please update all Wbcom plugins to ensure compatibility."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:796
+#: includes/shared-admin/class-wbcom-shared-loader.php:787
 msgid "Error loading content."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:797
+#: includes/shared-admin/class-wbcom-shared-loader.php:788
 msgid "Settings saved successfully."
 msgstr ""
 
 #. translators: %s: post author name.
-#: includes/shared-admin/class-wbcom-shared-loader.php:799
+#: includes/shared-admin/class-wbcom-shared-loader.php:790
 #, php-format
 msgid "by %s"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:800
+#: includes/shared-admin/class-wbcom-shared-loader.php:791
 msgid "No News Available"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:801
+#: includes/shared-admin/class-wbcom-shared-loader.php:792
 msgid "Unable to load recent news at this time."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:802
+#: includes/shared-admin/class-wbcom-shared-loader.php:793
 msgid "Unable to Load News"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:803
+#: includes/shared-admin/class-wbcom-shared-loader.php:794
 msgid "Please check your internet connection and try again later."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:804
+#: includes/shared-admin/class-wbcom-shared-loader.php:795
 msgid "Stay Connected"
 msgstr ""
 
 #. translators: %s: Wbcom Designs blog URL.
-#: includes/shared-admin/class-wbcom-shared-loader.php:806
+#: includes/shared-admin/class-wbcom-shared-loader.php:797
 #, php-format
 msgid "Visit our <a href=\"%s\" target=\"_blank\">blog</a> for the latest updates"
 msgstr ""
 
 #. translators: %s: Wbcom Designs X (Twitter) profile URL.
-#: includes/shared-admin/class-wbcom-shared-loader.php:808
+#: includes/shared-admin/class-wbcom-shared-loader.php:799
 #, php-format
 msgid "Follow us on <a href=\"%s\" target=\"_blank\">X</a>"
 msgstr ""
 
 #. translators: %s: Wbcom Designs Facebook page URL.
-#: includes/shared-admin/class-wbcom-shared-loader.php:810
+#: includes/shared-admin/class-wbcom-shared-loader.php:801
 #, php-format
 msgid "Join our <a href=\"%s\" target=\"_blank\">Facebook</a> community"
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:811
+#: includes/shared-admin/class-wbcom-shared-loader.php:802
 msgid "Refreshing..."
 msgstr ""
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:812
+#: includes/shared-admin/class-wbcom-shared-loader.php:803
 msgid "Dismiss this notice."
 msgstr ""
 
 #. translators: %s: name of the dashboard section where the error happened.
-#: includes/shared-admin/class-wbcom-shared-loader.php:814
+#: includes/shared-admin/class-wbcom-shared-loader.php:805
 #, php-format
 msgid "An error occurred in %s. Check console for details."
 msgstr ""
@@ -3367,6 +3332,7 @@ msgstr ""
 #: build/blocks/edd-order-success/index.js:1
 #: build/blocks/faq-accordion/index.js:1
 #: build/blocks/feature-grid/index.js:1
+#: build/blocks/feature-grid/index.js:2
 #: build/blocks/flip-box/index.js:1
 #: build/blocks/forums/index.js:1
 #: build/blocks/group-carousel/index.js:1
@@ -3994,6 +3960,7 @@ msgstr ""
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1771
 #: build/blocks/community-bar/index.js:2
 #: build/blocks/cta/index.js:2
+#: build/blocks/feature-grid/index.js:2
 #: build/blocks/hero/index.js:2
 #: build/blocks/promo-banner/index.js:2
 #: build/blocks/tabs/index.js:2
@@ -6131,11 +6098,15 @@ msgstr ""
 #: plugins/elementor/widgets/General/TeamCarousel.php:1035
 #: plugins/elementor/widgets/General/TeamCarousel.php:1153
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:133
+#: build/blocks/activity-feed/index.js:1
 #: build/blocks/activity-feed/index.js:2
 #: build/blocks/category-grid/index.js:2
 #: build/blocks/community-bar/index.js:2
+#: build/blocks/countdown-timer/index.js:1
 #: build/blocks/countdown-timer/index.js:2
+#: build/blocks/cta/index.js:1
 #: build/blocks/cta/index.js:2
+#: build/blocks/customer-reviews/index.js:1
 #: build/blocks/customer-reviews/index.js:2
 #: build/blocks/edd-account-dashboard/index.js:2
 #: build/blocks/edd-checkout-enhanced/index.js:2
@@ -6144,30 +6115,52 @@ msgstr ""
 #: build/blocks/edd-checkout-social/index.js:2
 #: build/blocks/edd-checkout-trust/index.js:2
 #: build/blocks/edd-order-success/index.js:2
+#: build/blocks/faq-accordion/index.js:1
 #: build/blocks/faq-accordion/index.js:2
+#: build/blocks/feature-grid/index.js:1
 #: build/blocks/feature-grid/index.js:2
+#: build/blocks/flip-box/index.js:1
 #: build/blocks/flip-box/index.js:2
 #: build/blocks/forums/index.js:2
+#: build/blocks/group-carousel/index.js:1
 #: build/blocks/group-carousel/index.js:2
+#: build/blocks/groups-grid/index.js:1
 #: build/blocks/groups-grid/index.js:2
+#: build/blocks/hero/index.js:1
 #: build/blocks/hero/index.js:2
+#: build/blocks/login-form/index.js:1
 #: build/blocks/login-form/index.js:2
+#: build/blocks/members-carousel/index.js:1
 #: build/blocks/members-carousel/index.js:2
+#: build/blocks/members-grid/index.js:1
 #: build/blocks/members-grid/index.js:2
+#: build/blocks/portfolio-grid/index.js:1
 #: build/blocks/portfolio-grid/index.js:2
+#: build/blocks/post-carousel/index.js:1
 #: build/blocks/post-carousel/index.js:2
+#: build/blocks/posts-ticker/index.js:1
 #: build/blocks/posts-ticker/index.js:2
+#: build/blocks/pricing-table/index.js:1
 #: build/blocks/pricing-table/index.js:2
+#: build/blocks/product-carousel/index.js:1
 #: build/blocks/product-carousel/index.js:2
 #: build/blocks/product-catalog/index.js:2
+#: build/blocks/product-grid/index.js:1
 #: build/blocks/product-grid/index.js:2
 #: build/blocks/profile-completion/index.js:2
+#: build/blocks/progress-bar/index.js:1
 #: build/blocks/progress-bar/index.js:2
+#: build/blocks/promo-banner/index.js:1
 #: build/blocks/promo-banner/index.js:2
+#: build/blocks/stats-counter/index.js:1
 #: build/blocks/stats-counter/index.js:2
+#: build/blocks/tabs/index.js:1
 #: build/blocks/tabs/index.js:2
+#: build/blocks/testimonial-carousel/index.js:1
 #: build/blocks/testimonial-carousel/index.js:2
+#: build/blocks/text-rotator/index.js:1
 #: build/blocks/text-rotator/index.js:2
+#: build/blocks/timeline/index.js:1
 #: build/blocks/timeline/index.js:2
 msgid "Default"
 msgstr ""
@@ -7265,6 +7258,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/TeamCarousel.php:1199
 #: plugins/elementor/widgets/General/TeamCarousel.php:1208
 #: plugins/elementor/widgets/General/Timeline.php:121
+#: build/blocks/feature-grid/index.js:2
 msgid "Icon"
 msgstr ""
 
@@ -7431,6 +7425,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:1324
 #: plugins/elementor/widgets/General/Timeline.php:389
 #: build/blocks/faq-accordion/index.js:2
+#: build/blocks/feature-grid/index.js:2
 msgid "Icon Color"
 msgstr ""
 
@@ -7507,7 +7502,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Countdown.php:134
 #: plugins/elementor/widgets/General/Countdown.php:136
 #: plugins/elementor/widgets/General/Countdown.php:654
-#: plugins/gutenberg/BlockRegistrar.php:178
+#: plugins/gutenberg/BlockRegistrar.php:210
 #: build/blocks/countdown-timer/index.js:2
 msgid "Days"
 msgstr ""
@@ -7516,7 +7511,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Countdown.php:158
 #: plugins/elementor/widgets/General/Countdown.php:160
 #: plugins/elementor/widgets/General/Countdown.php:757
-#: plugins/gutenberg/BlockRegistrar.php:179
+#: plugins/gutenberg/BlockRegistrar.php:211
 #: build/blocks/countdown-timer/index.js:2
 msgid "Hours"
 msgstr ""
@@ -8624,7 +8619,6 @@ msgstr ""
 #: plugins/elementor/widgets/General/Testimonial.php:111
 #: plugins/elementor/widgets/General/Testimonial.php:947
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:1084
-#: build/blocks/category-grid/index.js:2
 msgid "Info"
 msgstr ""
 
@@ -12255,26 +12249,26 @@ msgstr ""
 msgid "Add testimonials in the Testimonial section to show them here."
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:180
+#: plugins/gutenberg/BlockRegistrar.php:212
 #: build/blocks/countdown-timer/index.js:2
 msgid "Mins"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:181
+#: plugins/gutenberg/BlockRegistrar.php:213
 #: build/blocks/countdown-timer/index.js:2
 msgid "Secs"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:223
+#: plugins/gutenberg/BlockRegistrar.php:255
 msgid "Testimonial navigation"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:224
+#: plugins/gutenberg/BlockRegistrar.php:256
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Previous testimonial"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:225
+#: plugins/gutenberg/BlockRegistrar.php:257
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Next testimonial"
 msgstr ""
@@ -12637,6 +12631,43 @@ msgstr ""
 
 #: admin/js/panel.js:159
 msgid "Select the text to copy it"
+msgstr ""
+
+#: build/blocks/activity-feed/index.js:1
+#: build/blocks/category-grid/index.js:2
+#: build/blocks/community-bar/index.js:2
+#: build/blocks/countdown-timer/index.js:1
+#: build/blocks/cta/index.js:1
+#: build/blocks/customer-reviews/index.js:1
+#: build/blocks/edd-account-dashboard/index.js:2
+#: build/blocks/edd-checkout-enhanced/index.js:2
+#: build/blocks/edd-order-success/index.js:2
+#: build/blocks/faq-accordion/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/flip-box/index.js:1
+#: build/blocks/forums/index.js:2
+#: build/blocks/group-carousel/index.js:1
+#: build/blocks/groups-grid/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/login-form/index.js:1
+#: build/blocks/members-carousel/index.js:1
+#: build/blocks/members-grid/index.js:1
+#: build/blocks/portfolio-grid/index.js:1
+#: build/blocks/post-carousel/index.js:1
+#: build/blocks/posts-ticker/index.js:1
+#: build/blocks/pricing-table/index.js:1
+#: build/blocks/product-carousel/index.js:1
+#: build/blocks/product-catalog/index.js:2
+#: build/blocks/product-grid/index.js:1
+#: build/blocks/profile-completion/index.js:2
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/promo-banner/index.js:1
+#: build/blocks/stats-counter/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/testimonial-carousel/index.js:1
+#: build/blocks/text-rotator/index.js:1
+#: build/blocks/timeline/index.js:1
+msgid "Theme"
 msgstr ""
 
 #: build/blocks/activity-feed/index.js:1
@@ -14603,51 +14634,6 @@ msgid "New Blog Post"
 msgstr ""
 
 #: build/blocks/activity-feed/index.js:2
-#: build/blocks/category-grid/index.js:2
-msgid "Primary"
-msgstr ""
-
-#: build/blocks/activity-feed/index.js:2
-msgid "Purple"
-msgstr ""
-
-#: build/blocks/activity-feed/index.js:2
-#: build/blocks/category-grid/index.js:2
-msgid "Dark"
-msgstr ""
-
-#: build/blocks/activity-feed/index.js:2
-#: build/blocks/category-grid/index.js:2
-msgid "Gray"
-msgstr ""
-
-#: build/blocks/activity-feed/index.js:2
-#: build/blocks/category-grid/index.js:2
-msgid "Light Gray"
-msgstr ""
-
-#: build/blocks/activity-feed/index.js:2
-#: build/blocks/category-grid/index.js:2
-msgid "White"
-msgstr ""
-
-#: build/blocks/activity-feed/index.js:2
-msgid "Red"
-msgstr ""
-
-#: build/blocks/activity-feed/index.js:2
-msgid "Green"
-msgstr ""
-
-#: build/blocks/activity-feed/index.js:2
-msgid "Blue BG"
-msgstr ""
-
-#: build/blocks/activity-feed/index.js:2
-msgid "Light BG"
-msgstr ""
-
-#: build/blocks/activity-feed/index.js:2
 msgid "Number of Activities"
 msgstr ""
 
@@ -14776,22 +14762,6 @@ msgstr ""
 #: build/blocks/post-carousel/index.js:2
 #: build/blocks/product-grid/index.js:2
 msgid "Hold Ctrl/Cmd to select multiple. Leave empty for all."
-msgstr ""
-
-#: build/blocks/category-grid/index.js:2
-msgid "Success"
-msgstr ""
-
-#: build/blocks/category-grid/index.js:2
-msgid "Danger"
-msgstr ""
-
-#: build/blocks/category-grid/index.js:2
-msgid "Warning"
-msgstr ""
-
-#: build/blocks/category-grid/index.js:2
-msgid "Clear"
 msgstr ""
 
 #: build/blocks/category-grid/index.js:2
@@ -15793,6 +15763,94 @@ msgid "Answer Color"
 msgstr ""
 
 #: build/blocks/feature-grid/index.js:2
+msgid "Lightning"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Shield"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Lock"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Palette"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Phone"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Wrench"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Chat"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Rocket"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Star"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Heart"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Check"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "People"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Globe"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Clock"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Chart"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Growth"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Gift"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Sparkles"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Delivery"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Idea"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Award"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Pick an icon, or None to use the emoji or text above."
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
 msgid "Feature"
 msgstr ""
 
@@ -15834,6 +15892,14 @@ msgstr ""
 
 #: build/blocks/feature-grid/index.js:2
 msgid "Flat"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Card Alignment"
+msgstr ""
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Icon Background"
 msgstr ""
 
 #: build/blocks/feature-grid/index.js:2

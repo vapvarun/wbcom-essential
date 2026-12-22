@@ -11,11 +11,11 @@ import {
 	Button,
 	RangeControl,
 	ToggleControl,
-	ColorPicker,
 	TextControl,
 	BaseControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
 	SpacingControl,
@@ -83,7 +83,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		setAttributes( {
 			bars: [
 				...bars,
-				{ label: __( 'New Skill', 'wbcom-essential' ), percentage: 70, color: '#667eea' },
+				{ label: __( 'New Skill', 'wbcom-essential' ), percentage: 70, color: '' },
 			],
 		} );
 	};
@@ -130,8 +130,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								max={ 100 }
 							/>
 							<BaseControl label={ __( 'Bar Color', 'wbcom-essential' ) } id={ `wbe-pb-color-${ index }` }>
-								<ColorPicker
-									color={ bar.color }
+								<ThemeColorPalette
+									value={ bar.color }
 									onChange={ ( val ) => updateBar( index, 'color', val ) }
 									enableAlpha
 								/>
@@ -179,22 +179,22 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				{ /* Style Panel */ }
 				<PanelBody title={ __( 'Style', 'wbcom-essential' ) } initialOpen={ false }>
 					<BaseControl label={ __( 'Track Color', 'wbcom-essential' ) } id="wbe-pb-track">
-						<ColorPicker
-							color={ trackColor }
+						<ThemeColorPalette
+							value={ trackColor }
 							onChange={ ( val ) => setAttributes( { trackColor: val } ) }
 							enableAlpha
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Label Color', 'wbcom-essential' ) } id="wbe-pb-label">
-						<ColorPicker
-							color={ labelColor }
+						<ThemeColorPalette
+							value={ labelColor }
 							onChange={ ( val ) => setAttributes( { labelColor: val } ) }
 							enableAlpha
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Percentage Color', 'wbcom-essential' ) } id="wbe-pb-percent">
-						<ColorPicker
-							color={ percentColor }
+						<ThemeColorPalette
+							value={ percentColor }
 							onChange={ ( val ) => setAttributes( { percentColor: val } ) }
 							enableAlpha
 						/>

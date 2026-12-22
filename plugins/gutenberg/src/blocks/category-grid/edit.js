@@ -22,7 +22,7 @@ import {
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 
-import ColorControl from './components/color-control';
+import ColorField from '../../shared/components/ColorField';
 import ElementStyles from '../../shared/components/ElementStyles';
 import metadata from './block.json';
 
@@ -146,16 +146,16 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 					{ ! useThemeColors && (
 						<>
-							<ColorControl label={ __( 'Card Background', 'wbcom-essential' ) }
+							<ColorField label={ __( 'Card Background', 'wbcom-essential' ) }
 								value={ cardBgColor }
 								onChange={ ( v ) => setAttributes( { cardBgColor: v } ) } />
-							<ColorControl label={ __( 'Category Name', 'wbcom-essential' ) }
+							<ColorField label={ __( 'Category Name', 'wbcom-essential' ) }
 								value={ nameColor }
 								onChange={ ( v ) => setAttributes( { nameColor: v } ) } />
-							<ColorControl label={ __( 'Post Count', 'wbcom-essential' ) }
+							<ColorField label={ __( 'Post Count', 'wbcom-essential' ) }
 								value={ countColor }
 								onChange={ ( v ) => setAttributes( { countColor: v } ) } />
-							<ColorControl label={ __( 'Overlay Color', 'wbcom-essential' ) }
+							<ColorField label={ __( 'Overlay Color', 'wbcom-essential' ) }
 								value={ overlayColor }
 								onChange={ ( v ) => setAttributes( { overlayColor: v } ) } />
 						</>

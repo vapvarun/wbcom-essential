@@ -27,3 +27,15 @@
 .wp-block-wbcom-essential-feature-grid .wbe-feature-grid__icon {
 	cursor: default;
 }
+
+/* Lucide icon picker: a wrapping row of icon buttons. */
+.wbe-feature-grid-icon-picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.wbe-feature-grid-icon-picker svg {
+	width: 20px;
+	height: 20px;
+}

@@ -11,9 +11,9 @@ import {
 	SelectControl,
 	RangeControl,
 	ToggleControl,
-	ColorPalette,
 	BaseControl,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import ServerSideRender from '@wordpress/server-side-render';
 
 import {
@@ -41,19 +41,6 @@ const ACTIVITY_TYPES = [
 	{ label: __( 'Joined Group', 'wbcom-essential' ), value: 'joined_group' },
 	{ label: __( 'Created Group', 'wbcom-essential' ), value: 'created_group' },
 	{ label: __( 'New Blog Post', 'wbcom-essential' ), value: 'new_blog_post' },
-];
-
-const COLORS = [
-	{ name: __( 'Primary', 'wbcom-essential' ), color: '#667eea' },
-	{ name: __( 'Purple', 'wbcom-essential' ), color: '#764ba2' },
-	{ name: __( 'Dark', 'wbcom-essential' ), color: '#1e1e2e' },
-	{ name: __( 'Gray', 'wbcom-essential' ), color: '#4a5568' },
-	{ name: __( 'Light Gray', 'wbcom-essential' ), color: '#a0aec0' },
-	{ name: __( 'White', 'wbcom-essential' ), color: '#ffffff' },
-	{ name: __( 'Red', 'wbcom-essential' ), color: '#e53e3e' },
-	{ name: __( 'Green', 'wbcom-essential' ), color: '#38a169' },
-	{ name: __( 'Blue BG', 'wbcom-essential' ), color: '#eef2ff' },
-	{ name: __( 'Light BG', 'wbcom-essential' ), color: '#f7fafc' },
 ];
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -208,50 +195,43 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 				<PanelBody title={ __( 'Colors', 'wbcom-essential' ) } initialOpen={ false }>
 					<BaseControl label={ __( 'Accent Color', 'wbcom-essential' ) }>
-						<ColorPalette
-							colors={ COLORS }
+						<ThemeColorPalette
 							value={ accentColor }
 							onChange={ ( v ) => setAttributes( { accentColor: v || '' } ) }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Card Background', 'wbcom-essential' ) }>
-						<ColorPalette
-							colors={ COLORS }
+						<ThemeColorPalette
 							value={ cardBg }
 							onChange={ ( v ) => setAttributes( { cardBg: v || '' } ) }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Name Color', 'wbcom-essential' ) }>
-						<ColorPalette
-							colors={ COLORS }
+						<ThemeColorPalette
 							value={ nameColor }
 							onChange={ ( v ) => setAttributes( { nameColor: v || '' } ) }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Content Color', 'wbcom-essential' ) }>
-						<ColorPalette
-							colors={ COLORS }
+						<ThemeColorPalette
 							value={ contentColor }
 							onChange={ ( v ) => setAttributes( { contentColor: v || '' } ) }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Timestamp Color', 'wbcom-essential' ) }>
-						<ColorPalette
-							colors={ COLORS }
+						<ThemeColorPalette
 							value={ timeColor }
 							onChange={ ( v ) => setAttributes( { timeColor: v || '' } ) }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Border Color', 'wbcom-essential' ) }>
-						<ColorPalette
-							colors={ COLORS }
+						<ThemeColorPalette
 							value={ borderColor }
 							onChange={ ( v ) => setAttributes( { borderColor: v || '' } ) }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Comment Bubble & Hover Background', 'wbcom-essential' ) }>
-						<ColorPalette
-							colors={ COLORS }
+						<ThemeColorPalette
 							value={ iconBg }
 							onChange={ ( v ) => setAttributes( { iconBg: v || '' } ) }
 						/>

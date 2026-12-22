@@ -32,10 +32,10 @@ $show_arrows    = ! empty( $attributes['showArrows'] );
 $show_rating    = ! empty( $attributes['showRating'] );
 $show_product   = ! empty( $attributes['showProduct'] );
 $show_avatar    = ! empty( $attributes['showAvatar'] );
-$quote_bg       = sanitize_hex_color( $attributes['quoteBg'] ?? '' ) ?: 'var(--wbcom-card-bg, #ffffff)';
-$quote_color    = sanitize_hex_color( $attributes['quoteColor'] ?? '' ) ?: 'var(--wbcom-text-color, #1e1e2e)';
-$name_color     = sanitize_hex_color( $attributes['nameColor'] ?? '' ) ?: 'var(--wbcom-heading-color, #1e1e2e)';
-$rating_color   = sanitize_hex_color( $attributes['ratingColor'] ?? '#f5a623' ) ?: '#f5a623';
+$quote_bg       = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['quoteBg'] ?? '' ) ?: 'var(--wbcom-card-bg, #ffffff)';
+$quote_color    = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['quoteColor'] ?? '' ) ?: 'var(--wbcom-text-color, #1e1e2e)';
+$name_color     = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['nameColor'] ?? '' ) ?: 'var(--wbcom-heading-color, #1e1e2e)';
+$rating_color   = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['ratingColor'] ?? '#f5a623' ) ?: '#f5a623';
 
 // Visibility classes.
 $visibility_classes = '';

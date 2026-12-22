@@ -26,7 +26,7 @@
 .wbe-tl-item-row:hover,
 .wbe-tl-item-row.is-selected {
 	background: #f0f4ff;
-	border-color: #667eea;
+	border-color: var(--wp-admin-theme-color, #3858e9);
 }
 
 .wbe-tl-item-icon {

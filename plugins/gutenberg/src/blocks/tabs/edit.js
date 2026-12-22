@@ -12,10 +12,10 @@ import {
 	SelectControl,
 	TextControl,
 	TextareaControl,
-	ColorPicker,
 	ButtonGroup,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { useState } from '@wordpress/element';
 
 import {
@@ -213,26 +213,26 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					initialOpen={ false }
 				>
 					<p><strong>{ __( 'Active Tab Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ activeColor }
+					<ThemeColorPalette
+						value={ activeColor }
 						onChange={ ( val ) => setAttributes( { activeColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Inactive Tab Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ inactiveColor }
+					<ThemeColorPalette
+						value={ inactiveColor }
 						onChange={ ( val ) => setAttributes( { inactiveColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Content Background', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ contentBg }
+					<ThemeColorPalette
+						value={ contentBg }
 						onChange={ ( val ) => setAttributes( { contentBg: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Border Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ borderColor }
+					<ThemeColorPalette
+						value={ borderColor }
 						onChange={ ( val ) => setAttributes( { borderColor: val } ) }
 						enableAlpha
 					/>

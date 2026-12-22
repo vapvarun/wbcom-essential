@@ -38,8 +38,8 @@ $show_count      = ! empty( $attributes['showMemberCount'] );
 $show_join       = ! empty( $attributes['showJoinButton'] );
 $space_between   = absint( $attributes['spaceBetween'] ?? 24 );
 $avatar_size     = absint( $attributes['avatarSize'] ?? 80 );
-$card_bg         = sanitize_hex_color( $attributes['cardBg'] ?? '' );
-$name_color      = sanitize_hex_color( $attributes['nameColor'] ?? '' );
+$card_bg         = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['cardBg'] ?? '' );
+$name_color      = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['nameColor'] ?? '' );
 
 // ── Visibility + CSS ──────────────────────────────────────────────────────────
 $vis_classes = \WBCOM_ESSENTIAL\Gutenberg\WBE_CSS::get_visibility_classes( $attributes );
