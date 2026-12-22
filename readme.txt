@@ -112,6 +112,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 = 4.8.0 - In development =
 
 * New      - Hero block: Heading Level (H1, H2 or H3) and Content Width settings. Existing heroes keep H1 and 860px.
+* New      - Translations in Arabic, Dutch, French, German (informal and formal), Italian, Portuguese (Brazil), Russian, Spanish and Turkish, for every admin screen, block and widget.
 * New      - Blog Index setting Post details on cards: choose Category, Author, Date, Comments and Reading time; every layout and card size shows the same details in the same order.
 * Improve  - Wbcom Designs > Essential is organised into Overview, Single posts and Blog page, picked from a side menu; each layout shows only its own settings, with one Save changes button at the top.
 * Improve  - Blog Index cards load every author in one query instead of one per card.
