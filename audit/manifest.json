@@ -6211,7 +6211,8 @@
       "public": true,
       "mcp.public": true
     },
-    "theme_contract": "get_theme_support('wbcom-page-layout')['apply'] names an ability called with {post_id, preset}"
+    "theme_contract": "get_theme_support('wbcom-page-layout')['apply'] names an ability called with {post_id, preset}",
+    "availability": "wbcom_essential_ai_available(): a block is available when registered AND every catalog 'requires' entry is active (buddypress, bbpress, woocommerce, edd); widgets need Elementor plus their get_elements() gates. Used by list-components (available_only) and compose-page."
   },
   "admin_post": [
     {
