@@ -1,8 +1,14 @@
 # AI Abilities
 
-On WordPress 6.9 and later, Wbcom Essential tells AI agents what it can build. An agent connected to your site can list the blocks, widgets and patterns, read how one works, and put together a draft landing page from them. It can also read the blocks of an existing page, change the settings of one live-data block on it, and add a section to it.
+On WordPress 6.9 and later, Wbcom Essential gives AI agents the whole journey of a page or blog post built in the block editor. An agent connected to your site can find pages and posts, read their blocks, create a new one from the blocks, widgets and patterns, change its title, address, status, excerpt, featured image, categories, tags and parent page, change its text, add, move or remove blocks, and move it to the Trash and back.
 
-An agent never publishes. A new page is always a draft: you open it, check it and publish it yourself. On an existing page the agent can change the settings of a dynamic Wbcom Essential block, such as how many items it shows, and add a section (a block or a pattern). It cannot edit text or remove blocks. Before each change the page is saved as a revision, and a page that someone else is editing is left alone. Both changes can be tried first as a dry run, which saves nothing.
+What an agent may do follows the WordPress role of the account it signs in as:
+
+- **Publishing** needs an account that may publish. A Contributor's agent saves drafts and sends them for review.
+- **Removing a page or post** moves it to the Trash, as **Move to Trash** does in wp-admin. `restore-post` brings it back. Deleting for good stays in wp-admin, and the homepage and blog page set in **Settings > Reading** are refused.
+- **Before every change** to an existing page the page is saved as a revision, so **Revisions** in the editor undoes it, and a page someone else is editing is left alone. Every change can be tried first as a dry run, which saves nothing.
+
+Each ability's description says what it is for, what it is not for and how to undo it, so an agent picks the right one instead of guessing. Every reply that changes a page includes its edit and view links.
 
 You do not need to set anything up. On older WordPress versions nothing changes.
 
@@ -12,12 +18,19 @@ You do not need to set anything up. On older WordPress versions nothing changes.
 |---------|----------------|--------------|
 | `wbcom-essential/list-components` | Users who can edit posts | Lists the blocks and Elementor widgets with what each one is for, the page sections it suits (hero, pricing, faq ...) and the plugins it needs. By default it lists only what works on this site. With type `pattern` it lists the registered block patterns instead. |
 | `wbcom-essential/get-component` | Users who can edit posts | Returns everything about one block or widget: settings, when to use it and when not, examples, and for the marketing blocks the ready-made designs ("variants") and the text slots each one has. |
-| `wbcom-essential/compose-page` | Users who can edit pages | Creates a new draft page from a list of sections, top to bottom, and returns its edit and preview links. A section can be a block or a registered block pattern. |
-| `wbcom-essential/list-pages` | Users who can edit posts | Lists pages (or posts) built in the block editor, newest change first, with how many Wbcom Essential blocks each one uses. It lists only what the user may edit. |
-| `wbcom-essential/get-page-blocks` | Users who can edit that page or post | Returns every block of a page in order, with its path, settings and a short text excerpt. It marks the blocks that `update-block` can change. |
+| `wbcom-essential/site-counts` | Users who can edit posts | Returns how much content each Wbcom Essential content block would show (posts, members, groups, forum topics, products, downloads), so an agent adds only sections there is content for. |
+| `wbcom-essential/list-pages` | Users who can edit posts | Lists pages (or posts) built in the block editor, newest change first, with how many Wbcom Essential blocks each one uses. It lists only what the user may edit. Status `trash` lists removed ones. |
+| `wbcom-essential/get-page-blocks` | Users who can edit that page or post | Returns every block of a page in order, with its path, settings and its text. It marks the blocks that `update-block` can change. |
+| `wbcom-essential/compose-page` | Users who can create that content type | Creates a page or blog post from a list of sections, with its title, address, excerpt, featured image, categories, tags and parent page. A draft unless `status` says otherwise. |
+| `wbcom-essential/update-post` | Users who can edit that page or post | Changes a page or post's title, address, status, date, excerpt, featured image, categories, tags or parent page, and lists each old and new value. |
+| `wbcom-essential/trash-post` | Users who can delete that page or post | Moves a page or post to the Trash. |
+| `wbcom-essential/restore-post` | Users who can delete that page or post | Brings a page or post back from the Trash with its earlier status. |
 | `wbcom-essential/update-block` | Users who can edit that page or post | Changes the settings of one dynamic Wbcom Essential block on an existing page. |
 | `wbcom-essential/insert-block` | Users who can edit that page or post | Adds one section, a block or a pattern, to an existing page: at the start, at the end, or next to a block. |
-| `wbcom-essential/site-counts` | Users who can edit posts | Returns how much content each Wbcom Essential content block would show (posts, members, groups, forum topics, products, downloads), so an agent adds only sections there is content for. |
+| `wbcom-essential/move-block` | Users who can edit that page or post | Moves one block to the start or end of the page, or before or after another block. |
+| `wbcom-essential/remove-block` | Users who can edit that page or post | Removes one block, with everything inside it. |
+| `wbcom-essential/replace-text` | Users who can edit that page or post | Replaces exact text in one block or on the whole page, never inside HTML tags or links. |
+| `wbcom-essential/list-media` | Users who can upload files | Finds images in the Media Library, for featured images and image blocks. |
 
 The **Developers and AI** card on **Wbcom Designs > Essential > Help** links to the component catalog and to the abilities endpoint.
 
@@ -35,25 +48,32 @@ Elementor pages are not composed yet: asking for `builder: elementor` returns th
 
 The abilities are listed by the WordPress REST API at `/wp-json/wp-abilities/v1/abilities?category=wbcom-essential` and run at `/wp-json/wp-abilities/v1/abilities/<name>/run`. They are marked public, so the [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter) offers them to MCP clients such as Claude without extra setup. The agent acts as the WordPress user it signs in as, so give it an account with the Editor role or lower.
 
-MCP clients pick the HTTP method for you. If you call the REST route directly, WordPress decides the method from each ability's annotations, and any other method is refused. The reads (`list-components`, `get-component`, `list-pages`, `get-page-blocks` and `site-counts`) use `GET`, with `input` as a query parameter. The writes (`compose-page`, `update-block` and `insert-block`) use `POST`, with `input` in the JSON body. No Wbcom Essential ability is marked destructive, so none uses `DELETE`.
+MCP clients pick the HTTP method for you. If you call the REST route directly, WordPress decides the method from each ability's annotations, and any other method is refused:
+
+| Method | Abilities | Input |
+|--------|-----------|-------|
+| `GET` | `list-components`, `get-component`, `site-counts`, `list-pages`, `get-page-blocks`, `list-media` | `input` as a query parameter |
+| `DELETE` | `trash-post` | `input` as a query parameter |
+| `POST` | `compose-page`, `update-post`, `restore-post`, `update-block`, `insert-block`, `move-block`, `remove-block`, `replace-text` | `input` in the JSON body |
 
 ## For developers
 
-Every ability sets all four annotations. The five reads (`list-components`, `get-component`, `list-pages`, `get-page-blocks` and `site-counts`) are read-only. No ability is destructive: `compose-page` only adds a draft, and `update-block` and `insert-block` save a revision first. `update-block` is idempotent, since the same settings give the same page; `compose-page` and `insert-block` are not, since each run adds another draft or section. None is open-world: none calls another site or an AI service. Every output schema lists its `required` keys.
-
+Every ability sets all four annotations. The six reads are read-only. `trash-post` is the one destructive ability, and it is idempotent (a page already in the Trash stays there), so WordPress runs it with `DELETE`. `update-post`, `restore-post`, `update-block` and `replace-text` are idempotent: the same input leaves the same page. `compose-page`, `insert-block`, `move-block` and `remove-block` are not, since each run adds, moves or removes again. None is open-world: none calls another site or an AI service. Every output schema lists its `required` keys.
 
 The catalog behind the component abilities is `includes/ai/component-index.json`, read once per request. A readable version is `docs/ai/COMPONENTS.md` in the plugin repository. Both are generated by `npm run build:ai-catalog`.
 
-### Compose a page
+### Create a page or post
 
 Input:
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `title` | string, required | Page title, plain text. |
+| `title` | string, required | Title, plain text. |
+| `post_type` | string | `page` (default), `post` or another content type edited in the block editor. |
 | `builder` | `blocks` or `elementor` | Default `blocks`. |
-| `layout` | `default` or `landing` | Default `landing`. Passed to the theme's layout ability as `preset`. |
-| `sections` | array, 1 to 30 items, required | Each item needs `component` (block name) or `pattern` (registered pattern slug), not both. Other fields: `variant` (design name; the first design when left out), `content` (slot path => text or number), `attributes` (live-data blocks only). A pattern is copied as it is, so `variant`, `content` and `attributes` are ignored on a pattern section. |
+| `layout` | `default` or `landing` | A page built from sections gets `landing`; anything else keeps the site default. Passed to the theme's layout ability as `preset`. |
+| `status`, `slug`, `date`, `excerpt`, `featured_image`, `categories`, `tags`, `parent` | | The same fields as `update-post`, below. |
+| `sections` | array, up to 30 items | Each item needs `component` (block name) or `pattern` (registered pattern slug), not both. Other fields: `variant` (design name; the first design when left out), `content` (slot path => text or number), `attributes` (live-data blocks only). A pattern is copied as it is, so `variant`, `content` and `attributes` are ignored on a pattern section. |
 
 Example request through the REST API, run as a logged-in editor (send a `wp_rest` nonce or an application password):
 
@@ -73,16 +93,18 @@ Reply:
 ```json
 {
   "post_id": 2054,
-  "edit_url": "https://example.com/wp-admin/post.php?post=2054&action=edit",
-  "preview_url": "https://example.com/?page_id=2054&preview=true",
+  "post_type": "page",
+  "status": "draft",
   "builder": "blocks",
   "layout_applied": false,
   "skipped": [],
-  "notes": []
+  "notes": [],
+  "edit_url": "https://example.com/wp-admin/post.php?post=2054&action=edit",
+  "view_url": "https://example.com/?page_id=2054&preview=true"
 }
 ```
 
-`skipped` lists sections that were left out, each with a `reason`. `notes` lists things that were ignored inside a section that was added, such as an unknown slot or attribute.
+`skipped` lists sections that were left out, each with a `reason`. `notes` lists things that were ignored inside a section that was added, such as an unknown slot or attribute, and things done for a field, such as a new category created. `view_url` is the page itself once it is public, and a preview link before.
 
 ### List patterns
 
@@ -97,7 +119,7 @@ Call `wbcom-essential/list-components` with `"type": "pattern"` to get the regis
 | `post_type` | string | `page` (default), `post` or another content type edited in the block editor. |
 | `essential_only` | boolean | Only content that already uses a Wbcom Essential block. Default false. |
 | `search` | string | Search term. |
-| `status` | string | `any` (default), `publish`, `draft`, `pending`, `private` or `future`. |
+| `status` | string | `any` (default), `publish`, `draft`, `pending`, `private`, `future` or `trash`. |
 | `page` | integer | Starts at 1. |
 | `per_page` | integer | 1 to 50. Default 20. |
 
@@ -113,7 +135,7 @@ It returns `total` and `pages`. Each page has `id`, `title`, `status`, `modified
 | `name` | The block name. |
 | `editable` | `true` when `update-block` can change it. |
 | `attributes` | The block's saved settings. |
-| `text` | The first 120 characters of its text. |
+| `text` | The first 120 characters of its text, as plain text. |
 
 ### Change a block
 
@@ -160,6 +182,40 @@ curl -X POST -u editor:app-password \
 | `dry_run` | boolean | Return the block markup without saving. Default false. |
 
 It returns `post_id`, `position`, `path`, `dry_run`, `markup` (the block markup added), `revision_id` and `notes`. As with `update-block`, the page is saved as a revision first and a page someone else is editing is refused with `post_locked`. A section that cannot be built is refused with `section_skipped` and the reason, such as an unknown component or a block whose plugin is not active.
+
+### Change a page or post's details
+
+`wbcom-essential/update-post` takes `post_id`, an optional `dry_run`, and only the fields to change:
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `title` | string | Plain text. |
+| `slug` | string | The web address part. |
+| `status` | string | `publish`, `draft` (unpublish), `pending` (send for review), `future` (schedule, needs a future `date`) or `private`. `publish`, `future` and `private` need an account that may publish. |
+| `date` | string | Publish date, for example `2027-01-15 09:00`, in the site's timezone. |
+| `excerpt` | string | An empty string removes it. |
+| `featured_image` | integer | An image ID from `list-media`; `0` removes it. |
+| `categories` | array | Names or IDs; replaces the current ones. A new name is created when the account may, otherwise the reply lists the categories to choose from. Posts only. |
+| `tags` | array | Names; replaces the current ones, new ones are created. An empty list removes them all. Posts only. |
+| `parent` | integer | The parent page; `0` makes it top level. Pages only. |
+
+Everything is checked before anything is saved. The reply lists `changes` (each `field` with its `old` and `new` value, so sending the old values back undoes it), `revision_id`, `notes`, `edit_url` and `view_url`. A page in the Trash is refused with `in_trash`.
+
+### Move to the Trash and back
+
+`wbcom-essential/trash-post` takes `post_id` and returns `title`, `previous_status` and `trash_url`. The homepage and blog page set in **Settings > Reading** are refused with `site_page`. `wbcom-essential/restore-post` takes `post_id` and brings it back with the status it had, or as a draft when the account may not publish. It returns `status`, `edit_url` and `view_url`; something that is not in the Trash is refused with `not_in_trash`.
+
+### Move, remove and change text
+
+All three take `post_id` and an optional `dry_run`, save a revision first, refuse a page someone else is editing with `post_locked`, and return `revision_id`, `edit_url` and `view_url`. Paths come from `get-page-blocks`; read them again after a change, because positions move.
+
+- `move-block`: `path` and `position` (`start`, `end`, `before`, `after`); `before` and `after` need a `target` path. A block cannot move into itself (`inside_itself`). Returns `moved` (the block name).
+- `remove-block`: `path`. Returns `removed` with the block's `name` and `text`.
+- `replace-text`: `find` (exact text, at least 2 characters), `replace`, and an optional `path` to change one block only. Text is replaced in the page text and in block settings, never inside HTML tags or links, and the new text is plain text. Returns `replaced` (how many places); no match is refused with `text_not_found`.
+
+### Find images
+
+`wbcom-essential/list-media` takes optional `search`, `page` and `per_page` (1 to 50, default 20) and returns `total` and `images`, newest first, each with `id`, `title`, `alt`, `url` (medium size), `width` and `height`.
 
 ### Count the site's content
 
