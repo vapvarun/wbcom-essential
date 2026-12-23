@@ -1009,7 +1009,9 @@ function wbcom_essential_ai_real_keys( $list ) {
  * @return string[]
  */
 function wbcom_essential_ai_block_post_types() {
-	if ( ! function_exists( 'use_block_editor_for_post_type' ) ) {
+	// wp_check_post_lock() and, before WordPress 7.2, use_block_editor_for_post_type() live in this admin file,
+	// which REST and MCP requests do not load. Guard on the function that is always admin-only.
+	if ( ! function_exists( 'wp_check_post_lock' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/post.php';
 	}
 	return array_values(
