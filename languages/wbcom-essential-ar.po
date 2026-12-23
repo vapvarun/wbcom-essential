@@ -18370,7 +18370,7 @@ msgstr "تواريخ"
 
 #: includes/abilities.php:180
 msgid "Blocks only: static (saved markup, filled through variants) or dynamic (rendered from attributes)."
-msgstr ""
+msgstr "للمكوّنات فقط: ثابت (ترميز محفوظ يُملأ عبر النسخ) أو ديناميكي (يُعرض من الخصائص)."
 
 #: includes/abilities.php:192
 msgid "Blocks only: attribute name => type, default and allowed values."
@@ -18386,7 +18386,7 @@ msgstr "للمكوّنات الثابتة فقط: اسم النسخة => خان�
 
 #: includes/abilities.php:406
 msgid "Position in the page: 2 is the third block, 2.0 the first block inside it."
-msgstr ""
+msgstr "الموضع في الصفحة: 2 هو المكوّن الثالث، و2.0 هو أول مكوّن داخله."
 
 #: includes/abilities.php:454
 msgid "All the block's saved settings after the change."
@@ -18394,4 +18394,4 @@ msgstr "جميع إعدادات المكوّن المحفوظة بعد التغ�
 
 #: includes/abilities.php:458
 msgid "The revision holding the page as it was before; 0 when revisions are off."
-msgstr ""
+msgstr "المراجعة التي تحفظ الصفحة كما كانت من قبل؛ 0 عند إيقاف المراجعات."

@@ -18298,7 +18298,7 @@ msgstr "date"
 
 #: includes/abilities.php:180
 msgid "Blocks only: static (saved markup, filled through variants) or dynamic (rendered from attributes)."
-msgstr ""
+msgstr "Solo blocchi: statico (markup salvato, compilato tramite varianti) o dinamico (generato dagli attributi)."
 
 #: includes/abilities.php:192
 msgid "Blocks only: attribute name => type, default and allowed values."
@@ -18314,7 +18314,7 @@ msgstr "Solo blocchi statici: nome della variante => i suoi spazi di testo, per 
 
 #: includes/abilities.php:406
 msgid "Position in the page: 2 is the third block, 2.0 the first block inside it."
-msgstr ""
+msgstr "Posizione nella pagina: 2 è il terzo blocco, 2.0 il primo blocco al suo interno."
 
 #: includes/abilities.php:454
 msgid "All the block's saved settings after the change."
@@ -18322,4 +18322,4 @@ msgstr "Tutte le impostazioni salvate del blocco dopo la modifica."
 
 #: includes/abilities.php:458
 msgid "The revision holding the page as it was before; 0 when revisions are off."
-msgstr ""
+msgstr "La revisione che conserva la pagina com’era prima; 0 se le revisioni sono disattivate."

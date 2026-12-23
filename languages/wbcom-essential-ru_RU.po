@@ -18316,7 +18316,7 @@ msgstr "даты"
 
 #: includes/abilities.php:180
 msgid "Blocks only: static (saved markup, filled through variants) or dynamic (rendered from attributes)."
-msgstr ""
+msgstr "Только блоки: статический (сохранённая разметка, заполняется через варианты) или динамический (выводится из атрибутов)."
 
 #: includes/abilities.php:192
 msgid "Blocks only: attribute name => type, default and allowed values."
@@ -18332,7 +18332,7 @@ msgstr "Только статические блоки: имя варианта 
 
 #: includes/abilities.php:406
 msgid "Position in the page: 2 is the third block, 2.0 the first block inside it."
-msgstr ""
+msgstr "Позиция на странице: 2 — третий блок, 2.0 — первый блок внутри него."
 
 #: includes/abilities.php:454
 msgid "All the block's saved settings after the change."
@@ -18340,4 +18340,4 @@ msgstr "Все сохранённые настройки блока после �
 
 #: includes/abilities.php:458
 msgid "The revision holding the page as it was before; 0 when revisions are off."
-msgstr ""
+msgstr "Редакция, хранящая страницу в прежнем виде; 0, если редакции отключены."

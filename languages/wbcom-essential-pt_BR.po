@@ -18298,7 +18298,7 @@ msgstr "datas"
 
 #: includes/abilities.php:180
 msgid "Blocks only: static (saved markup, filled through variants) or dynamic (rendered from attributes)."
-msgstr ""
+msgstr "Somente blocos: estático (marcação salva, preenchida por variantes) ou dinâmico (renderizado a partir de atributos)."
 
 #: includes/abilities.php:192
 msgid "Blocks only: attribute name => type, default and allowed values."
@@ -18314,7 +18314,7 @@ msgstr "Somente blocos estáticos: nome da variante => seus espaços de texto, p
 
 #: includes/abilities.php:406
 msgid "Position in the page: 2 is the third block, 2.0 the first block inside it."
-msgstr ""
+msgstr "Posição na página: 2 é o terceiro bloco, 2.0 o primeiro bloco dentro dele."
 
 #: includes/abilities.php:454
 msgid "All the block's saved settings after the change."
@@ -18322,4 +18322,4 @@ msgstr "Todas as configurações salvas do bloco após a alteração."
 
 #: includes/abilities.php:458
 msgid "The revision holding the page as it was before; 0 when revisions are off."
-msgstr ""
+msgstr "A revisão que guarda a página como era antes; 0 quando as revisões estão desativadas."
