@@ -46,7 +46,11 @@ Legend: **R** = read, **U** = update, **-** = no access, **(own)** = own data on
 |---|---|---|---|
 | `wbcom-essential/list-components`, `get-component` | `edit_posts` | no | Reads `includes/ai/component-index.json` |
 | `wbcom-essential/site-counts` | `edit_posts` | no | Counts of site content |
-| `wbcom-essential/list-pages` | `edit_pages` | no | Only pages the user can edit (`perm=editable`) |
+| `wbcom-essential/list-pages` | `edit_posts` | no | Only pages and posts the user can edit (`perm=editable`); status `trash` lists removed ones |
 | `wbcom-essential/get-page-blocks` | `edit_post` on that post | no | Blocks of one post |
-| `wbcom-essential/compose-page` | `edit_pages` | new draft page only | Sections may copy a registered block pattern |
+| `wbcom-essential/compose-page` | `create_posts` of the chosen type | new page or post | Draft unless `status` given; `publish`/`future`/`private` need `publish_posts` (`cannot_publish`); sections may copy a registered block pattern |
+| `wbcom-essential/update-post` | `edit_post` on that post | title, slug, status, date, excerpt, thumbnail, terms, parent | Revision saved first; new categories only with `manage_categories` |
+| `wbcom-essential/trash-post`, `restore-post` | `delete_post` on that post | post status (trash / untrash) | Homepage and blog page refused; restore drops to draft without `publish_posts` |
+| `wbcom-essential/move-block`, `remove-block`, `replace-text` | `edit_post` on that post | post content | Revision saved first; 409 `post_locked` |
+| `wbcom-essential/list-media` | `upload_files` | no | Images only, paged |
 | `wbcom-essential/update-block` | `edit_post` on that post | one dynamic block's attributes | Revision saved first; 409 `post_locked` while another user edits |

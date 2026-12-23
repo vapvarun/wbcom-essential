@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: loader.php
-#: includes/abilities.php:33
+#: includes/abilities.php:35
 #: plugins/elementor/hooks/ElementorHooks.php:119
 #: plugins/elementor/wbcom-essential-elementor.php:100
 msgid "Wbcom Essential"
@@ -283,8 +283,8 @@ msgstr "No tienes permiso para cambiar estos ajustes."
 
 #: admin/class-wbcom-essential-widget-showcase.php:66
 #: admin/class-wbcom-essential-widget-showcase.php:276
-#: wbcom-essential.php:208
-#: wbcom-essential.php:240
+#: wbcom-essential.php:209
+#: wbcom-essential.php:241
 msgid "Essential"
 msgstr "Essential"
 
@@ -1749,187 +1749,166 @@ msgstr "Editar"
 msgid "Add"
 msgstr "Añadir"
 
-#: includes/abilities.php:34
-msgid "Read the Wbcom Essential blocks and widgets catalog, compose draft pages from it, and change the settings of its blocks on existing pages."
-msgstr "Lee el catálogo de bloques y widgets de Wbcom Essential, compón borradores de páginas a partir de él y cambia los ajustes de sus bloques en páginas existentes."
-
-#: includes/abilities.php:136
+#: includes/abilities.php:102
 msgid "List Wbcom Essential components"
 msgstr "Listar componentes de Wbcom Essential"
 
-#: includes/abilities.php:137
-msgid "Lists the Wbcom Essential blocks and Elementor widgets with their purpose, the page sections they suit and the plugins they need. By default only components that work on this site are listed."
-msgstr "Lista los bloques y widgets de Elementor de Wbcom Essential con su finalidad, las secciones de página a las que se adaptan y los plugins que necesitan. De forma predeterminada solo se listan los componentes que funcionan en este sitio."
-
-#: includes/abilities.php:146
+#: includes/abilities.php:112
 msgid "Only blocks, only Elementor widgets, or the registered block patterns (theme, core and plugins) compose-page can copy in. Patterns are listed only when asked for."
 msgstr "Solo bloques, solo widgets de Elementor, o los patrones de bloques registrados (del tema, del núcleo y de plugins) que compose-page puede copiar. Los patrones solo se listan si se piden."
 
-#: includes/abilities.php:150
+#: includes/abilities.php:116
 msgid "Only components suited to this page section, for example hero, pricing or faq."
 msgstr "Solo componentes adecuados para esta sección de página, por ejemplo hero, pricing o faq."
 
-#: includes/abilities.php:155
+#: includes/abilities.php:121
 msgid "Leave out components whose plugin, theme or builder is not active. Default true."
 msgstr "Omite los componentes cuyo plugin, tema o constructor no esté activo. Por defecto, true."
 
-#: includes/abilities.php:181
+#: includes/abilities.php:147
 msgid "Get a Wbcom Essential component"
 msgstr "Obtener un componente de Wbcom Essential"
 
-#: includes/abilities.php:182
+#: includes/abilities.php:148
 msgid "Returns one catalog entry: its attributes or controls, guidance on when to use it, examples, and for static blocks the named variants with the text slots compose-page fills."
 msgstr "Devuelve una entrada del catálogo: sus atributos o controles, indicaciones sobre cuándo usarlo, ejemplos y, para los bloques estáticos, las variantes con nombre con los espacios de texto que rellena compose-page."
 
-#: includes/abilities.php:190
+#: includes/abilities.php:156
 msgid "Block name (wbcom-essential/hero) or widget name (wbcom-header-bar)."
 msgstr "Nombre del bloque (wbcom-essential/hero) o del widget (wbcom-header-bar)."
 
-#: includes/abilities.php:255
-msgid "Compose a draft page"
-msgstr "Componer una página en borrador"
-
-#: includes/abilities.php:256
-msgid "Creates a new draft page from Wbcom Essential blocks and registered block patterns, top to bottom. Static blocks take a variant and plain-text content for its slots; dynamic blocks take attributes; patterns are copied in as they are. Never publishes and never changes an existing page."
-msgstr "Crea un nuevo borrador de página a partir de bloques de Wbcom Essential y patrones de bloques registrados, de arriba abajo. Los bloques estáticos admiten una variante y texto sin formato para sus huecos; los bloques dinámicos admiten atributos; los patrones se copian tal cual. Nunca publica ni modifica una página existente."
-
-#: includes/abilities.php:274
-msgid "Page layout preset, applied when the active theme offers one."
-msgstr "Ajuste preestablecido del diseño de página, aplicado si el tema activo ofrece uno."
-
-#: includes/abilities.php:105
+#: includes/abilities-content.php:66
 msgid "A registered block pattern slug, used instead of component. Its blocks are copied in as they are."
 msgstr "Slug de un patrón de bloques registrado, que se usa en lugar de component. Sus bloques se copian tal cual."
 
-#: includes/abilities.php:110
+#: includes/abilities-content.php:71
 msgid "Slot path => plain text, from the variant's slots. Missing slots keep the variant's sample text."
 msgstr "Ruta del espacio => texto sin formato, de los espacios de la variante. Los espacios que falten conservan el texto de ejemplo de la variante."
 
-#: includes/abilities.php:115
+#: includes/abilities-content.php:76
 msgid "Dynamic blocks only: attribute values from the catalog entry."
 msgstr "Solo bloques dinámicos: valores de atributos de la entrada del catálogo."
 
-#: includes/abilities.php:320
+#: includes/abilities-content.php:167
 msgid "List pages"
 msgstr "Listar páginas"
 
-#: includes/abilities.php:398
+#: includes/abilities-content.php:245
 msgid "Read the blocks of a page"
 msgstr "Leer los bloques de una página"
 
-#: includes/abilities.php:441
+#: includes/abilities-content.php:288
 msgid "Change a block's settings"
 msgstr "Cambiar los ajustes de un bloque"
 
-#: includes/abilities.php:546
+#: includes/abilities.php:221
 msgid "Count the site's content"
 msgstr "Contar el contenido del sitio"
 
-#: includes/abilities.php:735
+#: includes/abilities.php:410
 msgid "No Wbcom Essential component has that slug. Use wbcom-essential/list-components."
 msgstr "Ningún componente de Wbcom Essential tiene ese slug. Usa wbcom-essential/list-components."
 
 #. translators: %s: slot path.
-#: includes/abilities.php:787
+#: includes/abilities.php:462
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr "El contenido \"%s\" no es un espacio de esta variante y se ha ignorado."
 
 #. translators: %s: attribute name.
-#: includes/abilities.php:856
+#: includes/abilities.php:531
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr "El atributo \"%s\" no se puede establecer en este bloque y se ha descartado."
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:862
+#: includes/abilities.php:537
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr "El atributo \"%1$s\" se ha descartado: %2$s"
 
-#: includes/abilities.php:1095
+#: includes/abilities-content.php:1132
 msgid "Composing Elementor pages is not supported yet. Use builder \"blocks\"."
 msgstr "Todavía no se pueden componer páginas de Elementor. Usa el constructor \"blocks\"."
 
-#: includes/abilities.php:920
+#: includes/abilities.php:595
 msgid "Give either component or pattern, not both."
 msgstr "Indica component o pattern, no ambos."
 
-#: includes/abilities.php:923
+#: includes/abilities.php:598
 msgid "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr "Patrón desconocido. Usa wbcom-essential/list-components con el tipo \"pattern\"."
 
-#: includes/abilities.php:928
+#: includes/abilities.php:603
 msgid "Each section needs a component or a pattern."
 msgstr "Cada sección necesita un component o un pattern."
 
-#: includes/abilities.php:933
+#: includes/abilities.php:608
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr "Es un widget de Elementor; las páginas de bloques admiten bloques."
 
-#: includes/abilities.php:934
+#: includes/abilities.php:609
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr "Componente desconocido. Usa wbcom-essential/list-components."
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:939
+#: includes/abilities.php:614
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr "No disponible en este sitio; necesita: %s."
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:946
+#: includes/abilities.php:621
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr "Variante desconocida \"%1$s\". Variantes: %2$s."
 
-#: includes/abilities.php:949
+#: includes/abilities.php:624
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr "Los atributos se ignoran en los bloques estáticos; la variante define el diseño."
 
-#: includes/abilities.php:954
+#: includes/abilities.php:629
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr "Los bloques dinámicos no tienen variantes; pasa atributos en su lugar."
 
-#: includes/abilities.php:957
+#: includes/abilities.php:632
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr "El contenido se ignora en los bloques dinámicos; muestran datos en vivo del sitio."
 
-#: includes/abilities.php:1125
-msgid "No section could be composed, so no page was created."
-msgstr "No se pudo componer ninguna sección, por lo que no se creó ninguna página."
-
-#: includes/abilities.php:991
+#: includes/abilities-content.php:1034
 msgid "No page or post has that ID."
 msgstr "Ninguna página o entrada tiene ese ID."
 
 #. translators: %s: name of the person editing the page.
-#: includes/abilities.php:1000
+#: includes/abilities-content.php:1043
 #, php-format
 msgid "%s is editing this page right now. Try again when they are done."
 msgstr "%s está editando esta página ahora mismo. Inténtalo de nuevo cuando termine."
 
 #. translators: %s: name of the person editing the page.
-#: includes/abilities.php:1000
+#: includes/abilities-content.php:1043
 #: plugins/gutenberg/includes/activity-feed.php:165
 msgid "Someone"
 msgstr "Alguien"
 
-#: includes/abilities.php:1309
-#: includes/abilities.php:1380
+#: includes/abilities-content.php:1360
+#: includes/abilities-content.php:1431
+#: includes/abilities-content.php:1596
+#: includes/abilities-content.php:1636
+#: includes/abilities-content.php:1695
 msgid "No block at that path. Read the paths with wbcom-essential/get-page-blocks."
 msgstr "No hay ningún bloque en esa ruta. Consulta las rutas con wbcom-essential/get-page-blocks."
 
-#: includes/abilities.php:1313
+#: includes/abilities-content.php:1364
 msgid "Only dynamic Wbcom Essential blocks can be changed this way. Edit other blocks in the editor."
 msgstr "Solo se pueden cambiar así los bloques dinámicos de Wbcom Essential. Edita los demás bloques en el editor."
 
-#: includes/abilities.php:1321
+#: includes/abilities-content.php:1372
 msgid "None of the given settings could be applied, so the page was not changed."
 msgstr "No se pudo aplicar ninguno de los ajustes indicados, así que la página no se ha modificado."
 
-#: includes/abilities.php:1337
-#: includes/abilities.php:1390
+#: includes/abilities-content.php:1388
+#: includes/abilities-content.php:1441
 msgid "Revisions are turned off for this content type, so this change cannot be undone from the editor."
 msgstr "Las revisiones están desactivadas para este tipo de contenido, así que este cambio no se puede deshacer desde el editor."
 
@@ -12594,7 +12573,7 @@ msgstr[1] "%d min de lectura"
 msgid "Tags:"
 msgstr "Etiquetas:"
 
-#: wbcom-essential.php:244
+#: wbcom-essential.php:245
 msgid "Blocks, Elementor widgets and blog layouts, with support for BuddyPress, bbPress, WooCommerce and Easy Digital Downloads."
 msgstr "Bloques, widgets de Elementor y estructuras de blog, con compatibilidad con BuddyPress, bbPress, WooCommerce y Easy Digital Downloads."
 
@@ -18281,80 +18260,314 @@ msgctxt "block keyword"
 msgid "dates"
 msgstr "fechas"
 
-#: includes/abilities.php:217
+#: includes/abilities.php:183
 msgid "Blocks only: static (saved markup, filled through variants) or dynamic (rendered from attributes)."
 msgstr "Solo bloques: estático (marcado guardado, rellenado mediante variantes) o dinámico (generado a partir de atributos)."
 
-#: includes/abilities.php:229
+#: includes/abilities.php:195
 msgid "Blocks only: attribute name => type, default and allowed values."
 msgstr "Solo bloques: nombre del atributo => tipo, valor predeterminado y valores permitidos."
 
-#: includes/abilities.php:234
+#: includes/abilities.php:200
 msgid "Elementor widgets only: control name => type and default."
 msgstr "Solo widgets de Elementor: nombre del control => tipo y valor predeterminado."
 
-#: includes/abilities.php:239
+#: includes/abilities.php:205
 msgid "Static blocks only: variant name => its text slots, for compose-page."
 msgstr "Solo bloques estáticos: nombre de la variante => sus huecos de texto, para compose-page."
 
-#: includes/abilities.php:419
+#: includes/abilities-content.php:266
 msgid "Position in the page: 2 is the third block, 2.0 the first block inside it."
 msgstr "Posición en la página: 2 es el tercer bloque, 2.0 el primer bloque dentro de él."
 
-#: includes/abilities.php:473
+#: includes/abilities-content.php:320
 msgid "All the block's saved settings after the change."
 msgstr "Todos los ajustes guardados del bloque después del cambio."
 
-#: includes/abilities.php:477
-#: includes/abilities.php:531
+#: includes/abilities-content.php:324
+#: includes/abilities-content.php:378
 msgid "The revision holding the page as it was before; 0 when revisions are off."
 msgstr "La revisión que guarda la página como estaba antes; 0 si las revisiones están desactivadas."
 
-#: includes/abilities.php:321
-msgid "Lists pages (or another content type built in the block editor) the user may edit, newest change first, with how many Wbcom Essential blocks each one uses, to find where get-page-blocks, update-block and insert-block can work. Paged, 20 per page by default."
-msgstr "Enumera las páginas (u otro tipo de contenido creado con el editor de bloques) que el usuario puede editar, las modificadas más recientemente primero, con cuántos bloques de Wbcom Essential usa cada una, para saber dónde pueden funcionar get-page-blocks, update-block e insert-block. Paginado, 20 por página de forma predeterminada."
-
-#: includes/abilities.php:335
+#: includes/abilities-content.php:182
 msgid "Only content that already uses a Wbcom Essential block."
 msgstr "Solo el contenido que ya usa un bloque de Wbcom Essential."
 
-#: includes/abilities.php:399
-msgid "Returns every block of a page or post built in the block editor, in order, nested blocks included, each with its path, attributes and a short text excerpt. Blocks marked editable can be changed with wbcom-essential/update-block; a path is also where wbcom-essential/insert-block adds a section."
-msgstr "Devuelve todos los bloques de una página o entrada creada con el editor de bloques, en orden, incluidos los bloques anidados, cada uno con su ruta, atributos y un breve extracto de texto. Los bloques marcados como editables se pueden cambiar con wbcom-essential/update-block; una ruta es también donde wbcom-essential/insert-block añade una sección."
-
-#: includes/abilities.php:442
-msgid "Changes settings of one dynamic Wbcom Essential block on a page or post built in the block editor (what it shows, how many, layout), found by the path from wbcom-essential/get-page-blocks. Settings not given keep their value. The page is saved as a revision first, so the change can be undone from the editor. Refused while someone else is editing it. With dry_run, nothing is saved."
-msgstr "Cambia ajustes de un bloque dinámico de Wbcom Essential en una página o entrada creada con el editor de bloques (qué muestra, cuántos, diseño), localizado por la ruta de wbcom-essential/get-page-blocks. Los ajustes no indicados conservan su valor. La página se guarda antes como revisión, de modo que el cambio se puede deshacer desde el editor. Se rechaza mientras otra persona la esté editando. Con dry_run no se guarda nada."
-
-#: includes/abilities.php:459
+#: includes/abilities-content.php:306
 msgid "Check the change and return the settings it would save, without saving."
 msgstr "Comprueba el cambio y devuelve los ajustes que guardaría, sin guardar."
 
-#: includes/abilities.php:492
+#: includes/abilities-content.php:339
 msgid "Add a section to a page"
 msgstr "Añadir una sección a una página"
 
-#: includes/abilities.php:493
-msgid "Adds one section, a Wbcom Essential block or a registered block pattern given as in compose-page, to an existing page or post built in the block editor: at the start, at the end, or before or after the block at a path from wbcom-essential/get-page-blocks. The page is saved as a revision first, so the change can be undone from the editor. Refused while someone else is editing it. With dry_run, nothing is saved and the reply shows the block markup."
-msgstr "Añade una sección, ya sea un bloque de Wbcom Essential o un patrón de bloques registrado indicado como en compose-page, a una página o entrada existente creada con el editor de bloques: al principio, al final, o antes o después del bloque en una ruta de wbcom-essential/get-page-blocks. La página se guarda antes como revisión, de modo que el cambio se puede deshacer desde el editor. Se rechaza mientras otra persona la esté editando. Con dry_run no se guarda nada y la respuesta muestra el marcado del bloque."
-
-#: includes/abilities.php:508
+#: includes/abilities-content.php:355
 msgid "Needed for before and after: the path of the block to add the section next to."
 msgstr "Necesario para before y after: la ruta del bloque junto al que se añade la sección."
 
-#: includes/abilities.php:527
+#: includes/abilities-content.php:374
 msgid "The block markup added (or, with dry_run, that would be added)."
 msgstr "El marcado del bloque añadido (o que se añadiría, con dry_run)."
 
-#: includes/abilities.php:547
+#: includes/abilities.php:222
 msgid "Returns how much content each Wbcom Essential content block would show (published posts, members, groups, forum topics, products, downloads), with the blocks that show it, so a page only gets sections there is content for. A count is left out when none of its blocks works on this site."
 msgstr "Devuelve cuánto contenido mostraría cada bloque de contenido de Wbcom Essential (entradas publicadas, miembros, grupos, temas de foro, productos, descargas), con los bloques que lo muestran, para que una página solo reciba secciones para las que hay contenido. Se omite un recuento cuando ninguno de sus bloques funciona en este sitio."
 
-#: includes/abilities.php:994
-#: includes/abilities.php:1185
+#: includes/abilities-content.php:1037
+#: includes/abilities-content.php:1135
+#: includes/abilities-content.php:1236
 msgid "This content is not edited in the block editor."
 msgstr "Este contenido no se edita con el editor de bloques."
 
-#: includes/abilities.php:1365
+#: includes/abilities-content.php:1416
 msgid "Give the path of the block to add the section next to."
 msgstr "Indica la ruta del bloque junto al que se añadirá la sección."
+
+#: includes/abilities-content.php:32
+msgid "Opens it in the editor, where Revisions undoes a change."
+msgstr "La abre en el editor, donde las revisiones deshacen un cambio."
+
+#: includes/abilities-content.php:36
+#: includes/abilities-content.php:136
+msgid "The page on the site, or a preview link while it is not public."
+msgstr "La página en el sitio, o un enlace de vista previa mientras no sea pública."
+
+#: includes/abilities-content.php:42
+msgid "A block path from wbcom-essential/get-page-blocks."
+msgstr "Una ruta de bloque de wbcom-essential/get-page-blocks."
+
+#: includes/abilities-content.php:47
+msgid "Check the change and show what it would do, without saving."
+msgstr "Comprueba el cambio y muestra qué haría, sin guardar."
+
+#: includes/abilities-content.php:51
+msgid "The revision holding the page as it was before; 0 when revisions are off or with dry_run."
+msgstr "La revisión que guarda la página tal como estaba antes; 0 cuando las revisiones están desactivadas o con dry_run."
+
+#: includes/abilities-content.php:97
+msgid "Create a page or blog post"
+msgstr "Crear una página o una entrada de blog"
+
+#: includes/abilities-content.php:98
+msgid "Creates a new page (or blog post, with post_type post) built from Wbcom Essential blocks and block patterns, top to bottom, with its title, address, excerpt, featured image, categories, tags and parent page. It is a draft unless status says otherwise; publishing needs an account that may publish. Static blocks take a variant and plain-text content for its slots; dynamic blocks take attributes; patterns are copied in as they are. Returns the edit and view links. Not for changing an existing page: use update-post for its details and insert-block, update-block, replace-text, move-block or remove-block for its content. To undo, move it to the Trash with trash-post."
+msgstr "Crea una página nueva (o una entrada de blog con post_type post) construida con bloques y patrones de bloques de Wbcom Essential, de arriba abajo, con su título, dirección, extracto, imagen destacada, categorías, etiquetas y página superior. Es un borrador salvo que status indique otra cosa; publicar requiere una cuenta que pueda publicar. Los bloques estáticos admiten una variante y texto sin formato para sus huecos; los bloques dinámicos admiten atributos; los patrones se copian tal cual. Devuelve los enlaces de edición y de vista. No sirve para cambiar una página existente: usa update-post para sus detalles e insert-block, update-block, replace-text, move-block o remove-block para su contenido. Para deshacerlo, muévela a la papelera con trash-post."
+
+#: includes/abilities-content.php:116
+msgid "Page layout preset, applied when the active theme offers one. Pages built from sections default to landing (edge to edge, no sidebar); everything else keeps the site default."
+msgstr "Ajuste predefinido del diseño de página, aplicado cuando el tema activo lo ofrece. Las páginas creadas con secciones usan landing por defecto (de borde a borde, sin barra lateral); todo lo demás conserva el predeterminado del sitio."
+
+#: includes/abilities-content.php:168
+msgid "Lists pages, or blog posts with post_type post, that this account may edit, newest change first, with their status, address and how many Wbcom Essential blocks each uses. Use search with words from the title to find the one the site owner means, and status trash to find removed ones for restore-post. Paged, 20 per page by default. Always find the page here first rather than guessing an ID."
+msgstr "Lista las páginas, o las entradas de blog con post_type post, que esta cuenta puede editar, con las más recientemente modificadas primero, con su estado, dirección y cuántos bloques de Wbcom Essential usa cada una. Usa search con palabras del título para encontrar la que quiere el propietario del sitio, y status trash para encontrar las eliminadas y restaurarlas con restore-post. Paginado, 20 por página por defecto. Busca siempre la página aquí en lugar de adivinar un ID."
+
+#: includes/abilities-content.php:246
+msgid "Returns every block of a page or post built in the block editor, in order, nested blocks included, each with its path, settings and its text. The path is how update-block, insert-block, replace-text, move-block and remove-block find a block; read it again after any change, because positions move. Blocks marked editable have live-data settings update-block can change."
+msgstr "Devuelve todos los bloques de una página o entrada creada con el editor de bloques, en orden, incluidos los bloques anidados, cada uno con su ruta, ajustes y texto. La ruta es como update-block, insert-block, replace-text, move-block y remove-block encuentran un bloque; léela de nuevo tras cualquier cambio, porque las posiciones se mueven. Los bloques marcados como editable tienen ajustes de datos en vivo que update-block puede cambiar."
+
+#: includes/abilities-content.php:289
+msgid "Changes what a live-data Wbcom Essential block shows (posts, members, groups, products and so on): how many, which ones, columns, layout. Find the block and its settings with get-page-blocks. Settings not given keep their value. The page is saved as a revision first, so Revisions in the editor undoes it. Refused while someone else is editing it. With dry_run, nothing is saved. Not for text on the page (replace-text) or the page's details (update-post)."
+msgstr "Cambia lo que muestra un bloque de Wbcom Essential con datos en vivo (entradas, miembros, grupos, productos, etc.): cuántos, cuáles, columnas, diseño. Encuentra el bloque y sus ajustes con get-page-blocks. Los ajustes no indicados conservan su valor. La página se guarda antes como revisión, así que las revisiones del editor lo deshacen. Se rechaza mientras otra persona la esté editando. Con dry_run no se guarda nada. No sirve para el texto de la página (replace-text) ni para sus detalles (update-post)."
+
+#: includes/abilities-content.php:340
+msgid "Adds one new section, a Wbcom Essential block or a block pattern (from list-components), to an existing page or post built in the block editor: at the start, at the end, or before or after the block at a path from get-page-blocks. The page is saved as a revision first, so Revisions in the editor undoes it, as does remove-block. Refused while someone else is editing it. With dry_run, nothing is saved and the reply shows the block markup."
+msgstr "Añade una sección nueva, un bloque de Wbcom Essential o un patrón de bloques (de list-components), a una página o entrada existente creada con el editor de bloques: al principio, al final, o antes o después del bloque en una ruta de get-page-blocks. La página se guarda antes como revisión, así que las revisiones del editor lo deshacen, igual que remove-block. Se rechaza mientras otra persona la esté editando. Con dry_run no se guarda nada y la respuesta muestra el marcado del bloque."
+
+#: includes/abilities-content.php:393
+msgid "Change a page or post's details"
+msgstr "Cambiar los detalles de una página o entrada"
+
+#: includes/abilities-content.php:394
+msgid "Changes the details of an existing page or blog post: title, web address (slug), status (publish, unpublish to draft, schedule, private), date, excerpt, featured image, categories, tags and parent page. Give only what to change; an empty excerpt, featured image 0 or an empty tag list removes it. Publishing needs an account that may publish. The page is saved as a revision first, and the reply lists the old and new value of each field, so a change can be undone by sending the old values back. Not for the page's content (use the block abilities) or its layout (the theme's page layout ability)."
+msgstr "Cambia los detalles de una página o entrada de blog existente: título, dirección web (slug), estado (publicar, despublicar a borrador, programar, privado), fecha, extracto, imagen destacada, categorías, etiquetas y página superior. Indica solo lo que quieras cambiar; un extracto vacío, una imagen destacada 0 o una lista de etiquetas vacía lo elimina. Publicar requiere una cuenta que pueda publicar. La página se guarda antes como revisión, y la respuesta lista el valor anterior y el nuevo de cada campo, de modo que un cambio se puede deshacer reenviando los valores anteriores. No sirve para el contenido de la página (usa las capacidades de bloques) ni para su diseño (la capacidad de diseño de página del tema)."
+
+#: includes/abilities-content.php:437
+msgid "Move a page or post to the Trash"
+msgstr "Mover una página o entrada a la papelera"
+
+#: includes/abilities-content.php:438
+msgid "Removes a page or blog post from the site by moving it to the Trash, as Move to Trash in wp-admin does. It is not deleted: wbcom-essential/restore-post brings it back, and only emptying the Trash in wp-admin deletes it. The site's homepage and blog page are refused; choose others in Settings > Reading first. Not for removing one section of a page: use remove-block."
+msgstr "Quita una página o entrada de blog del sitio moviéndola a la papelera, como hace Mover a la papelera en wp-admin. No se elimina: wbcom-essential/restore-post la recupera, y solo vaciar la papelera en wp-admin la elimina. La página de inicio y la página de entradas del sitio se rechazan; elige otras antes en Ajustes > Lectura. No sirve para quitar una sola sección de una página: usa remove-block."
+
+#: includes/abilities-content.php:454
+msgid "The Trash in wp-admin, where it can be restored or deleted for good."
+msgstr "La papelera en wp-admin, donde se puede restaurar o eliminar definitivamente."
+
+#: includes/abilities-content.php:468
+msgid "Restore a page or post from the Trash"
+msgstr "Restaurar una página o entrada de la papelera"
+
+#: includes/abilities-content.php:469
+msgid "Brings a page or blog post back from the Trash with the status it had before (a published page comes back published if this account may publish, otherwise as a draft). Find pages in the Trash with list-pages and status trash."
+msgstr "Recupera una página o entrada de blog de la papelera con el estado que tenía antes (una página publicada vuelve publicada si esta cuenta puede publicar, y si no, como borrador). Encuentra las páginas de la papelera con list-pages y status trash."
+
+#: includes/abilities-content.php:500
+msgid "Remove a block from a page"
+msgstr "Quitar un bloque de una página"
+
+#: includes/abilities-content.php:501
+msgid "Removes one block (a section, heading, paragraph, image and so on, with everything inside it) from a page or post built in the block editor, found by its path from get-page-blocks. The page is saved as a revision first, so Revisions in the editor undoes it. Refused while someone else is editing the page. Not for removing the whole page: use trash-post."
+msgstr "Quita un bloque (una sección, un encabezado, un párrafo, una imagen, etc., con todo lo que contiene) de una página o entrada creada con el editor de bloques, localizado por su ruta de get-page-blocks. La página se guarda antes como revisión, así que las revisiones del editor lo deshacen. Se rechaza mientras otra persona esté editando la página. No sirve para quitar la página entera: usa trash-post."
+
+#: includes/abilities-content.php:536
+msgid "Move a block on a page"
+msgstr "Mover un bloque en una página"
+
+#: includes/abilities-content.php:537
+msgid "Moves one block, with everything inside it, to the start or end of the page, or before or after another block, on a page or post built in the block editor. Paths come from get-page-blocks; read them again after a move, because positions change. The page is saved as a revision first, so Revisions in the editor undoes it."
+msgstr "Mueve un bloque, con todo lo que contiene, al principio o al final de la página, o antes o después de otro bloque, en una página o entrada creada con el editor de bloques. Las rutas provienen de get-page-blocks; léelas de nuevo tras un movimiento, porque las posiciones cambian. La página se guarda antes como revisión, así que las revisiones del editor lo deshacen."
+
+#: includes/abilities-content.php:551
+msgid "Needed for before and after: the path of the block to move next to."
+msgstr "Necesario para before y after: la ruta del bloque junto al que mover."
+
+#: includes/abilities-content.php:574
+msgid "Change text on a page"
+msgstr "Cambiar el texto de una página"
+
+#: includes/abilities-content.php:575
+msgid "Replaces words on a page or post built in the block editor: every place the exact text appears, in one block (with path) or the whole page. Works for headings, paragraphs, buttons and Wbcom Essential blocks alike, and never touches HTML tags or links. Use get-page-blocks to see the current text. The page is saved as a revision first, so Revisions in the editor undoes it; with dry_run, nothing is saved and the reply says how many places would change. Not for the page title (update-post) or settings of a live-data block (update-block)."
+msgstr "Reemplaza palabras en una página o entrada creada con el editor de bloques: en cada lugar donde aparece el texto exacto, en un bloque (con path) o en toda la página. Funciona igual con encabezados, párrafos, botones y bloques de Wbcom Essential, y nunca toca las etiquetas HTML ni los enlaces. Usa get-page-blocks para ver el texto actual. La página se guarda antes como revisión, así que las revisiones del editor lo deshacen; con dry_run no se guarda nada y la respuesta indica en cuántos lugares cambiaría. No sirve para el título de la página (update-post) ni los ajustes de un bloque de datos en vivo (update-block)."
+
+#: includes/abilities-content.php:612
+msgid "Find images in the Media Library"
+msgstr "Encontrar imágenes en la biblioteca de medios"
+
+#: includes/abilities-content.php:613
+msgid "Lists images in the Media Library, newest first, with their ID, title, alt text and size, optionally searched by words in the title, caption or alt text. Use an ID as a featured image (compose-page, update-post) or in an image block. Paged, 20 per page by default."
+msgstr "Lista las imágenes de la biblioteca de medios, las más recientes primero, con su ID, título, texto alternativo y tamaño, con búsqueda opcional por palabras del título, la leyenda o el texto alternativo. Usa un ID como imagen destacada (compose-page, update-post) o en un bloque de imagen. Paginado, 20 por página por defecto."
+
+#: includes/abilities-content.php:679
+msgid "The last part of its web address. Empty makes one from the title."
+msgstr "La última parte de su dirección web. Si se deja vacío, se genera a partir del título."
+
+#: includes/abilities-content.php:684
+msgid "draft (not public), pending (waiting for review), publish (public now), future (public at date) or private (only logged-in editors). publish, future and private need an account that may publish."
+msgstr "draft (no pública), pending (pendiente de revisión), publish (pública ahora), future (pública en la fecha) o private (solo para editores con sesión iniciada). publish, future y private requieren una cuenta que pueda publicar."
+
+#: includes/abilities-content.php:688
+msgid "Publish date and time in the site timezone, for example 2027-01-15 09:00. Needed for status future."
+msgstr "Fecha y hora de publicación en la zona horaria del sitio, por ejemplo 2027-01-15 09:00. Necesario para status future."
+
+#: includes/abilities-content.php:693
+msgid "Short summary shown in blog lists and search results. Empty removes it."
+msgstr "Resumen corto que se muestra en las listas del blog y en los resultados de búsqueda. Si se deja vacío, se elimina."
+
+#: includes/abilities-content.php:698
+msgid "Image ID from wbcom-essential/list-media. 0 removes it."
+msgstr "ID de imagen de wbcom-essential/list-media. 0 la quita."
+
+#: includes/abilities-content.php:704
+msgid "Blog posts: category names or IDs; this list replaces the current one. An empty list puts the post in the default category."
+msgstr "Entradas de blog: nombres o ID de categorías; esta lista sustituye a la actual. Una lista vacía pone la entrada en la categoría predeterminada."
+
+#: includes/abilities-content.php:710
+msgid "Blog posts: tag names; new ones are created. This list replaces the current one; an empty list removes all tags."
+msgstr "Entradas de blog: nombres de etiquetas; las nuevas se crean. Esta lista sustituye a la actual; una lista vacía elimina todas las etiquetas."
+
+#: includes/abilities-content.php:715
+msgid "Pages: the page this one sits under. 0 makes it a top-level page."
+msgstr "Páginas: la página de la que depende esta. 0 la convierte en una página de nivel superior."
+
+#: includes/abilities-content.php:763
+msgid "This account may only save drafts or send them for review (status pending). Ask an editor or administrator to publish."
+msgstr "Esta cuenta solo puede guardar borradores o enviarlos a revisión (status pending). Pide a un editor o administrador que publique."
+
+#: includes/abilities-content.php:770
+msgid "Use a date like 2027-01-15 09:00."
+msgstr "Usa una fecha como 2027-01-15 09:00."
+
+#: includes/abilities-content.php:777
+msgid "Give a date in the future to schedule it, or use status publish to publish now."
+msgstr "Indica una fecha futura para programarla, o usa status publish para publicar ahora."
+
+#: includes/abilities-content.php:782
+msgid "This content type has no featured image."
+msgstr "Este tipo de contenido no tiene imagen destacada."
+
+#: includes/abilities-content.php:785
+msgid "That ID is not an image in the Media Library. Find images with wbcom-essential/list-media."
+msgstr "Ese ID no es una imagen de la biblioteca de medios. Encuentra imágenes con wbcom-essential/list-media."
+
+#: includes/abilities-content.php:791
+msgid "Only pages can sit under another page."
+msgstr "Solo las páginas pueden depender de otra página."
+
+#: includes/abilities-content.php:794
+msgid "The parent must be another page of the same type."
+msgstr "La página superior debe ser otra página del mismo tipo."
+
+#: includes/abilities-content.php:802
+msgid "This content type has no categories."
+msgstr "Este tipo de contenido no tiene categorías."
+
+#. translators: %s: comma-separated category names.
+#: includes/abilities-content.php:820
+#, php-format
+msgid "These categories do not exist and this account may not create them: %s. Pick from the existing ones."
+msgstr "Estas categorías no existen y esta cuenta no puede crearlas: %s. Elige entre las existentes."
+
+#: includes/abilities-content.php:837
+msgid "This content type has no tags."
+msgstr "Este tipo de contenido no tiene etiquetas."
+
+#: includes/abilities-content.php:843
+msgid "This account may not change categories or tags."
+msgstr "Esta cuenta no puede cambiar categorías ni etiquetas."
+
+#: includes/abilities-content.php:847
+msgid "This content type does not show an excerpt, but it was saved."
+msgstr "Este tipo de contenido no muestra un extracto, pero se ha guardado."
+
+#. translators: %s: category name.
+#: includes/abilities-content.php:879
+#, php-format
+msgid "Created the category \"%s\"."
+msgstr "Se ha creado la categoría \"%s\"."
+
+#: includes/abilities-content.php:1164
+msgid "No section could be composed, so nothing was created."
+msgstr "No se pudo componer ninguna sección, así que no se creó nada."
+
+#: includes/abilities-content.php:1467
+msgid "This is in the Trash. Bring it back with wbcom-essential/restore-post first."
+msgstr "Esto está en la papelera. Recupéralo primero con wbcom-essential/restore-post."
+
+#: includes/abilities-content.php:1522
+msgid "This is the site's homepage or blog page. Choose another one in Settings > Reading before removing it."
+msgstr "Esta es la página de inicio o la página de entradas del sitio. Elige otra en Ajustes > Lectura antes de quitarla."
+
+#: includes/abilities-content.php:1526
+msgid "WordPress could not move it to the Trash."
+msgstr "WordPress no pudo moverla a la papelera."
+
+#: includes/abilities-content.php:1545
+msgid "Nothing with that ID is in the Trash. List the Trash with list-pages and status trash."
+msgstr "No hay nada con ese ID en la papelera. Lista la papelera con list-pages y status trash."
+
+#: includes/abilities-content.php:1553
+msgid "WordPress could not restore it."
+msgstr "WordPress no pudo restaurarla."
+
+#: includes/abilities-content.php:1629
+msgid "Give the path of the block to move it next to."
+msgstr "Indica la ruta del bloque junto al que moverla."
+
+#: includes/abilities-content.php:1632
+msgid "A block cannot move next to itself or into its own inner blocks."
+msgstr "Un bloque no puede moverse junto a sí mismo ni dentro de sus propios bloques internos."
+
+#: includes/abilities-content.php:1648
+msgid "No block at the target path. Read the paths with wbcom-essential/get-page-blocks."
+msgstr "No hay ningún bloque en la ruta de destino. Lee las rutas con wbcom-essential/get-page-blocks."
+
+#: includes/abilities-content.php:1701
+msgid "That exact text is not on the page. Read the current text with wbcom-essential/get-page-blocks."
+msgstr "Ese texto exacto no está en la página. Lee el texto actual con wbcom-essential/get-page-blocks."
+
+#: includes/abilities.php:36
+msgid "Create, change and remove pages and blog posts and the blocks on them, using the Wbcom Essential blocks and widgets catalog."
+msgstr "Crea, cambia y quita páginas y entradas de blog y los bloques que contienen, usando el catálogo de bloques y widgets de Wbcom Essential."
+
+#: includes/abilities.php:103
+msgid "Lists the Wbcom Essential blocks and Elementor widgets with their purpose, the page sections they suit (hero, pricing, faq, testimonials, team, members and so on) and the plugins they need. Start here when the site owner asks for a new section in their own words, then read the chosen one with get-component. By default only components that work on this site are listed; with type pattern it lists block patterns."
+msgstr "Lista los bloques de Wbcom Essential y los widgets de Elementor con su finalidad, las secciones de página para las que sirven (portada, precios, preguntas frecuentes, testimonios, equipo, miembros, etc.) y los plugins que necesitan. Empieza aquí cuando el propietario del sitio pida una sección nueva con sus propias palabras, y luego lee la elegida con get-component. Por defecto solo se listan los componentes que funcionan en este sitio; con type pattern lista patrones de bloques."

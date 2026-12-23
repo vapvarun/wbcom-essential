@@ -77,7 +77,7 @@ fi
 
 section "Q4 - PHPStan"
 if [ -x vendor/bin/phpstan ]; then
-	php -n -d memory_limit=2G vendor/bin/phpstan analyse --no-progress || { echo "FAIL: PHPStan"; FAIL=1; }
+	php -n -d memory_limit=3G vendor/bin/phpstan analyse --no-progress || { echo "FAIL: PHPStan"; FAIL=1; }
 else
 	echo "SKIPPED: run composer install"; SKIPPED="$SKIPPED Q4"
 fi
