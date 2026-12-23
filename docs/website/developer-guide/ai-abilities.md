@@ -35,6 +35,8 @@ Elementor pages are not composed yet: asking for `builder: elementor` returns th
 
 The abilities are listed by the WordPress REST API at `/wp-json/wp-abilities/v1/abilities?category=wbcom-essential` and run at `/wp-json/wp-abilities/v1/abilities/<name>/run`. They are marked public, so the [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter) offers them to MCP clients such as Claude without extra setup. The agent acts as the WordPress user it signs in as, so give it an account with the Editor role or lower.
 
+MCP clients pick the HTTP method for you. If you call the REST route directly, WordPress decides the method from each ability's annotations, and any other method is refused. The reads (`list-components`, `get-component`, `list-pages`, `get-page-blocks` and `site-counts`) use `GET`, with `input` as a query parameter. The writes (`compose-page`, `update-block` and `insert-block`) use `POST`, with `input` in the JSON body. No Wbcom Essential ability is marked destructive, so none uses `DELETE`.
+
 ## For developers
 
 Every ability sets all four annotations. The five reads (`list-components`, `get-component`, `list-pages`, `get-page-blocks` and `site-counts`) are read-only. No ability is destructive: `compose-page` only adds a draft, and `update-block` and `insert-block` save a revision first. `update-block` is idempotent, since the same settings give the same page; `compose-page` and `insert-block` are not, since each run adds another draft or section. None is open-world: none calls another site or an AI service. Every output schema lists its `required` keys.
