@@ -154,6 +154,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Blog Index card pictures fill their box on themes that size post thumbnails inline, such as Twenty Twenty-One.
 * Dev      - Filters wbcom_essential_integrations and wbcom_essential_settings_sections add a supported plugin or a settings screen to the panel without editing Essential.
 * Dev      - Filter wbcom_essential_profile_progress replaces wbcom_essential_user_progress_formatted; it receives the full progress (percent, steps, edit link) and the user ID.
+* Dev      - Every AI ability states all four annotations (read-only, destructive, idempotent, open-world) and has a full output schema with its required keys.
 * Dev      - REST route POST /wbcom-essential/v1/ai-draft writes block text through the WordPress AI client; there are no plugin API keys.
 * Compat   - Requires PHP 8.1 or newer, the same as the Reign theme.
 

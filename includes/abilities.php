@@ -37,13 +37,16 @@ function wbcom_essential_register_ability_category() {
 }
 
 /**
- * Meta shared by the three abilities: visible in REST and to MCP clients (WordPress MCP Adapter reads meta.mcp.public
- * or meta.public).
+ * Meta shared by the abilities: visible in REST and to MCP clients (WordPress MCP Adapter reads meta.mcp.public or
+ * meta.public), with all four annotations set (Wbcom Abilities Standard). No ability calls the network or an LLM, so
+ * open_world is always false, and none overwrites without an undo: update-block saves a revision first and
+ * compose-page only adds a draft.
  *
- * @param bool $read_only Whether the ability only reads.
+ * @param bool $read_only  Whether the ability only reads.
+ * @param bool $idempotent Whether the same input always leaves the same state (reads always do).
  * @return array<string, mixed>
  */
-function wbcom_essential_ability_meta( $read_only ) {
+function wbcom_essential_ability_meta( $read_only, $idempotent = true ) {
 	return array(
 		'show_in_rest' => true,
 		'public'       => true,
@@ -51,7 +54,8 @@ function wbcom_essential_ability_meta( $read_only ) {
 		'annotations'  => array(
 			'readonly'    => $read_only,
 			'destructive' => false,
-			'idempotent'  => $read_only,
+			'idempotent'  => $read_only || $idempotent,
+			'open_world'  => false,
 		),
 	);
 }
@@ -82,6 +86,11 @@ function wbcom_essential_register_abilities() {
 			),
 			'available'    => array( 'type' => 'boolean' ),
 		),
+		'required'   => array( 'slug', 'type', 'title', 'purpose', 'sections', 'dependencies', 'available' ),
+	);
+	$strings = array(
+		'type'  => 'array',
+		'items' => array( 'type' => 'string' ),
 	);
 
 	wp_register_ability(
@@ -119,6 +128,7 @@ function wbcom_essential_register_abilities() {
 						'items' => $component,
 					),
 				),
+				'required'   => array( 'components' ),
 			),
 			'execute_callback'    => 'wbcom_essential_ability_list_components',
 			'permission_callback' => static function () {
@@ -150,7 +160,50 @@ function wbcom_essential_register_abilities() {
 				'required'             => array( 'slug' ),
 				'additionalProperties' => false,
 			),
-			'output_schema'       => array( 'type' => 'object' ),
+			'output_schema'       => array(
+				'type'       => 'object',
+				'properties' => array(
+					'slug'           => array( 'type' => 'string' ),
+					'type'           => array(
+						'type' => 'string',
+						'enum' => array( 'block', 'widget' ),
+					),
+					'title'          => array( 'type' => 'string' ),
+					'description'    => array( 'type' => 'string' ),
+					'purpose'        => array( 'type' => 'string' ),
+					'available'      => array( 'type' => 'boolean' ),
+					'dependencies'   => $strings,
+					'requires'       => $strings,
+					'requires_theme' => array( 'type' => 'string' ),
+					'render'         => array(
+						'type'        => 'string',
+						'description' => __( 'Blocks only: static (saved markup, filled through variants) or dynamic (rendered from attributes).', 'wbcom-essential' ),
+					),
+					'category'       => array( 'type' => 'string' ),
+					'categories'     => $strings,
+					'keywords'       => $strings,
+					'use_when'       => $strings,
+					'avoid_when'     => $strings,
+					'sections'       => $strings,
+					'pairs_with'     => $strings,
+					'limits'         => $strings,
+					'attributes'     => array(
+						'type'        => 'object',
+						'description' => __( 'Blocks only: attribute name => type, default and allowed values.', 'wbcom-essential' ),
+					),
+					'supports'       => array( 'type' => 'object' ),
+					'controls'       => array(
+						'type'        => 'object',
+						'description' => __( 'Elementor widgets only: control name => type and default.', 'wbcom-essential' ),
+					),
+					'examples'       => array( 'type' => 'object' ),
+					'variants'       => array(
+						'type'        => 'object',
+						'description' => __( 'Static blocks only: variant name => its text slots, for compose-page.', 'wbcom-essential' ),
+					),
+				),
+				'required'   => array( 'slug', 'type', 'title', 'purpose', 'available', 'dependencies', 'requires', 'use_when', 'avoid_when', 'sections', 'pairs_with', 'limits', 'examples' ),
+			),
 			'execute_callback'    => 'wbcom_essential_ability_get_component',
 			'permission_callback' => static function () {
 				return current_user_can( 'edit_posts' );
@@ -233,6 +286,7 @@ function wbcom_essential_register_abilities() {
 								'component' => array( 'type' => 'string' ),
 								'reason'    => array( 'type' => 'string' ),
 							),
+							'required'   => array( 'component', 'reason' ),
 						),
 					),
 					'notes'          => array(
@@ -243,15 +297,17 @@ function wbcom_essential_register_abilities() {
 								'component' => array( 'type' => 'string' ),
 								'note'      => array( 'type' => 'string' ),
 							),
+							'required'   => array( 'component', 'note' ),
 						),
 					),
 				),
+				'required'   => array( 'post_id', 'edit_url', 'preview_url', 'builder', 'layout_applied', 'skipped', 'notes' ),
 			),
 			'execute_callback'    => 'wbcom_essential_ability_compose_page',
 			'permission_callback' => static function () {
 				return current_user_can( 'edit_pages' );
 			},
-			'meta'                => wbcom_essential_ability_meta( false ),
+			'meta'                => wbcom_essential_ability_meta( false, false ), // Each run adds another draft.
 		)
 	);
 
@@ -301,9 +357,11 @@ function wbcom_essential_register_abilities() {
 								'url'              => array( 'type' => 'string' ),
 								'essential_blocks' => array( 'type' => 'integer' ),
 							),
+							'required'   => array( 'id', 'title', 'status', 'modified', 'url', 'essential_blocks' ),
 						),
 					),
 				),
+				'required'   => array( 'total', 'pages' ),
 			),
 			'execute_callback'    => 'wbcom_essential_ability_list_pages',
 			'permission_callback' => static function () {
@@ -333,7 +391,31 @@ function wbcom_essential_register_abilities() {
 				'required'             => array( 'post_id' ),
 				'additionalProperties' => false,
 			),
-			'output_schema'       => array( 'type' => 'object' ),
+			'output_schema'       => array(
+				'type'       => 'object',
+				'properties' => array(
+					'post_id' => array( 'type' => 'integer' ),
+					'title'   => array( 'type' => 'string' ),
+					'blocks'  => array(
+						'type'  => 'array',
+						'items' => array(
+							'type'       => 'object',
+							'properties' => array(
+								'path'       => array(
+									'type'        => 'string',
+									'description' => __( 'Position in the page: 2 is the third block, 2.0 the first block inside it.', 'wbcom-essential' ),
+								),
+								'name'       => array( 'type' => 'string' ),
+								'editable'   => array( 'type' => 'boolean' ),
+								'attributes' => array( 'type' => 'object' ),
+								'text'       => array( 'type' => 'string' ),
+							),
+							'required'   => array( 'path', 'name', 'editable', 'attributes', 'text' ),
+						),
+					),
+				),
+				'required'   => array( 'post_id', 'title', 'blocks' ),
+			),
 			'execute_callback'    => 'wbcom_essential_ability_get_page_blocks',
 			'permission_callback' => $can_edit,
 			'meta'                => wbcom_essential_ability_meta( true ),
@@ -362,10 +444,26 @@ function wbcom_essential_register_abilities() {
 				'required'             => array( 'post_id', 'path', 'attributes' ),
 				'additionalProperties' => false,
 			),
-			'output_schema'       => array( 'type' => 'object' ),
+			'output_schema'       => array(
+				'type'       => 'object',
+				'properties' => array(
+					'post_id'     => array( 'type' => 'integer' ),
+					'path'        => array( 'type' => 'string' ),
+					'attributes'  => array(
+						'type'        => 'object',
+						'description' => __( 'All the block\'s saved settings after the change.', 'wbcom-essential' ),
+					),
+					'revision_id' => array(
+						'type'        => 'integer',
+						'description' => __( 'The revision holding the page as it was before; 0 when revisions are off.', 'wbcom-essential' ),
+					),
+					'notes'       => $strings,
+				),
+				'required'   => array( 'post_id', 'path', 'attributes', 'revision_id', 'notes' ),
+			),
 			'execute_callback'    => 'wbcom_essential_ability_update_block',
 			'permission_callback' => $can_edit,
-			'meta'                => wbcom_essential_ability_meta( false ),
+			'meta'                => wbcom_essential_ability_meta( false ), // The same settings give the same page.
 		)
 	);
 
@@ -384,6 +482,7 @@ function wbcom_essential_register_abilities() {
 			'output_schema'       => array(
 				'type'                 => 'object',
 				'additionalProperties' => array( 'type' => 'integer' ),
+				'required'             => array( 'posts', 'pages', 'members' ),
 			),
 			'execute_callback'    => 'wbcom_essential_ability_site_counts',
 			'permission_callback' => static function () {
