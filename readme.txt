@@ -126,7 +126,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * New      - Members grid and Groups grid blocks: choose a Grid or List layout.
 * New      - Blocks: per-part text and hover controls (colour, size, weight) for headings, buttons, names and other parts of each block.
 * New      - Buttons in blocks can open their link in a new tab, and blocks take an HTML anchor so menus can link to them.
-* New      - AI abilities: agents can list your pages, read a page's blocks, change the settings of a Wbcom Essential block on an existing page (a revision is saved first) and count site content; draft pages can use your block patterns.
+* New      - AI abilities: agents can list your pages, read a page's blocks, change the settings of a Wbcom Essential block or add a section (a block or a pattern) on an existing page, each with a dry run first and a revision saved before any change, and see how much content each block would show; draft pages can use your block patterns.
 * New      - Feature Grid: choose centred or left-aligned cards, pick one of 24 Lucide line icons for each card, and set the icon tile and icon colours.
 * Improve  - Block colour settings show your theme's palette; a palette colour follows later palette changes and dark mode, and a custom colour stays as picked.
 * Improve  - Feature Grid, Timeline, Flip Box and Customer Reviews card text is body size (16px) instead of 14-15px, unless you set a text size.
@@ -154,6 +154,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Blog Index card pictures fill their box on themes that size post thumbnails inline, such as Twenty Twenty-One.
 * Dev      - Filters wbcom_essential_integrations and wbcom_essential_settings_sections add a supported plugin or a settings screen to the panel without editing Essential.
 * Dev      - Filter wbcom_essential_profile_progress replaces wbcom_essential_user_progress_formatted; it receives the full progress (percent, steps, edit link) and the user ID.
+* Dev      - Every AI ability states all four annotations (read-only, destructive, idempotent, open-world) and has a full output schema with its required keys.
 * Dev      - REST route POST /wbcom-essential/v1/ai-draft writes block text through the WordPress AI client; there are no plugin API keys.
 * Compat   - Requires PHP 8.1 or newer, the same as the Reign theme.
 

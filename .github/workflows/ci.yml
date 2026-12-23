@@ -121,7 +121,7 @@ jobs:
       # Blocking. phpstan-baseline.neon grandfathers the 323 errors that existed
       # when the gate was introduced; anything new fails the build.
       - name: Run PHPStan
-        run: vendor/bin/phpstan analyse --no-progress --memory-limit=2G --error-format=github
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=3G --error-format=github
 
   npm-audit:
     name: npm security audit

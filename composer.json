@@ -33,7 +33,7 @@
         "lint": "@php ./vendor/bin/parallel-lint --exclude .git --exclude vendor --exclude node_modules --exclude .phpstan-stubs .",
         "phpcs": "@php ./vendor/bin/phpcs",
         "phpcbf": "@php ./vendor/bin/phpcbf",
-        "phpstan": "@php ./vendor/bin/phpstan analyse --memory-limit=2G",
+        "phpstan": "@php ./vendor/bin/phpstan analyse --memory-limit=3G",
         "phpstan:deps": "bash bin/phpstan-fetch-deps.sh",
         "audit:sec": "@composer audit",
         "qa": [
