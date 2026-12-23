@@ -11,10 +11,10 @@ import {
 	TextControl,
 	ToggleControl,
 	SelectControl,
-	ColorPalette,
 	BaseControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import ServerSideRender from '@wordpress/server-side-render';
 
 import {
@@ -132,7 +132,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						{ __( 'Colours left empty follow your theme, in light and dark mode.', 'wbcom-essential' ) }
 					</p>
 					<BaseControl label={ __( 'Form Background', 'wbcom-essential' ) } id="wbe-lf-form-bg">
-						<ColorPalette
+						<ThemeColorPalette
 							value={ formBg }
 							onChange={ ( value ) => setAttributes( { formBg: value || '' } ) }
 							enableAlpha
@@ -140,7 +140,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Label Color', 'wbcom-essential' ) } id="wbe-lf-label-color">
-						<ColorPalette
+						<ThemeColorPalette
 							value={ labelColor }
 							onChange={ ( value ) => setAttributes( { labelColor: value || '' } ) }
 							enableAlpha
@@ -148,7 +148,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Button Background', 'wbcom-essential' ) } id="wbe-lf-btn-bg">
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonBg }
 							onChange={ ( value ) => setAttributes( { buttonBg: value || '' } ) }
 							enableAlpha
@@ -156,7 +156,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Button Text Color', 'wbcom-essential' ) } id="wbe-lf-btn-color">
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonColor }
 							onChange={ ( value ) => setAttributes( { buttonColor: value || '' } ) }
 							enableAlpha
@@ -164,7 +164,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Link Color', 'wbcom-essential' ) } id="wbe-lf-link-color">
-						<ColorPalette
+						<ThemeColorPalette
 							value={ linkColor }
 							onChange={ ( value ) => setAttributes( { linkColor: value || '' } ) }
 							enableAlpha

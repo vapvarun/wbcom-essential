@@ -36,10 +36,10 @@ $show_date       = ! empty( $attributes['showDate'] );
 $show_category   = ! empty( $attributes['showCategory'] );
 $label           = sanitize_text_field( $attributes['label'] ?? __( 'Latest News', 'wbcom-essential' ) );
 $label_bg        = sanitize_text_field( $attributes['labelBg'] ?? '' ) ?: 'var(--wbcom-button-bg, var(--wbe-color-accent, #667eea))';
-$label_color     = sanitize_hex_color( $attributes['labelColor'] ?? '' ) ?: 'var(--wbcom-button-color, #ffffff)';
+$label_color     = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['labelColor'] ?? '' ) ?: 'var(--wbcom-button-color, #ffffff)';
 $ticker_bg       = sanitize_text_field( $attributes['tickerBg'] ?? '' ) ?: 'var(--wbe-color-surface-alt, #f8f9fa)';
-$text_color      = sanitize_hex_color( $attributes['textColor'] ?? '' ) ?: 'var(--wbcom-text-color, #1e1e2e)';
-$link_color      = sanitize_hex_color( $attributes['linkColor'] ?? '' ) ?: 'var(--wbe-color-accent, #667eea)';
+$text_color      = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['textColor'] ?? '' ) ?: 'var(--wbcom-text-color, #1e1e2e)';
+$link_color      = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['linkColor'] ?? '' ) ?: 'var(--wbe-color-accent, #667eea)';
 $separator       = sanitize_key( $attributes['separatorStyle'] ?? 'dot' );
 $height          = max( 32, absint( $attributes['height'] ?? 44 ) );
 
@@ -136,7 +136,7 @@ if ( $unique_id ) {
 	// Owner-picked colours keep the exact look they had: the link colour on the category chip, the text
 	// colour at 55% on the date (style.css, .wbe-posts-ticker--text-picked; core strips color-mix() from
 	// a style attribute).
-	if ( sanitize_hex_color( $attributes['linkColor'] ?? '' ) ) {
+	if ( \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['linkColor'] ?? '' ) ) {
 		$token_style .= ' --wbe-tk-cat-color: ' . esc_attr( $link_color ) . ';';
 	}
 }
@@ -145,7 +145,7 @@ if ( $unique_id ) {
 $wrapper_class = trim( implode( ' ', array_filter( array(
 	'wbe-posts-ticker',
 	'wbe-posts-ticker--dir-' . $direction,
-	$unique_id && sanitize_hex_color( $attributes['textColor'] ?? '' ) ? 'wbe-posts-ticker--text-picked' : '',
+	$unique_id && \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['textColor'] ?? '' ) ? 'wbe-posts-ticker--text-picked' : '',
 	$pause_on_hover ? 'wbe-posts-ticker--pause-hover' : '',
 	$unique_id ? 'wbe-block-' . $unique_id : '',
 	$vis_classes,

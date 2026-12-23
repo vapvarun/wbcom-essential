@@ -41,11 +41,11 @@ $show_price       = ! empty( $attributes['showPrice'] );
 $show_rating      = ! empty( $attributes['showRating'] );
 $show_atc         = ! empty( $attributes['showAddToCart'] );
 $space_between    = absint( $attributes['spaceBetween'] ?? 24 );
-$card_bg          = sanitize_hex_color( $attributes['cardBg'] ?? '' ) ?: 'var(--wbcom-card-bg, #ffffff)';
-$title_color      = sanitize_hex_color( $attributes['titleColor'] ?? '' ) ?: 'var(--wbcom-heading-color, #1e1e2e)';
-$price_color      = sanitize_hex_color( $attributes['priceColor'] ?? '' ) ?: 'var(--wbe-color-accent, #667eea)';
-$atc_bg           = sanitize_hex_color( $attributes['atcBg'] ?? '' ) ?: 'var(--wbcom-button-bg, var(--wbe-color-accent, #667eea))';
-$atc_color        = sanitize_hex_color( $attributes['atcColor'] ?? '' ) ?: 'var(--wbcom-button-color, #ffffff)';
+$card_bg          = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['cardBg'] ?? '' ) ?: 'var(--wbcom-card-bg, #ffffff)';
+$title_color      = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['titleColor'] ?? '' ) ?: 'var(--wbcom-heading-color, #1e1e2e)';
+$price_color      = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['priceColor'] ?? '' ) ?: 'var(--wbe-color-accent, #667eea)';
+$atc_bg           = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['atcBg'] ?? '' ) ?: 'var(--wbcom-button-bg, var(--wbe-color-accent, #667eea))';
+$atc_color        = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['atcColor'] ?? '' ) ?: 'var(--wbcom-button-color, #ffffff)';
 
 // Visibility classes.
 $visibility_classes = '';

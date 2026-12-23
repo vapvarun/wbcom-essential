@@ -71,6 +71,8 @@
 /* ---- Fill ---- */
 .wbe-progress-bar__fill {
 	height: 100%;
+	/* A bar without its own colour follows the theme accent. */
+	background: var( --wbe-color-accent, #0073aa );
 	border-radius: var( --wbe-pb-radius );
 	transition: var( --wbe-pb-transition );
 	will-change: width;

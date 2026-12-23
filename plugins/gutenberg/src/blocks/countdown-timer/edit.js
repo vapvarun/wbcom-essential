@@ -12,9 +12,9 @@ import {
 	ToggleControl,
 	SelectControl,
 	TextControl,
-	ColorPalette,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { DateTimePicker } from '@wordpress/components';
 import { getSettings } from '@wordpress/date';
 
@@ -210,14 +210,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						{ __( 'Colours left empty follow your theme, in light and dark mode.', 'wbcom-essential' ) }
 					</p>
 					<p><strong>{ __( 'Number Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPalette
+					<ThemeColorPalette
 						value={ numberColor }
 						onChange={ ( val ) => setAttributes( { numberColor: val || '' } ) }
 						enableAlpha
 						clearable
 					/>
 					<p><strong>{ __( 'Label Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPalette
+					<ThemeColorPalette
 						value={ labelColor }
 						onChange={ ( val ) => setAttributes( { labelColor: val || '' } ) }
 						enableAlpha
@@ -226,14 +226,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					{ 'boxes' === layout && (
 						<>
 							<p><strong>{ __( 'Box Background', 'wbcom-essential' ) }</strong></p>
-							<ColorPalette
+							<ThemeColorPalette
 								value={ boxBg }
 								onChange={ ( val ) => setAttributes( { boxBg: val || '' } ) }
 								enableAlpha
 								clearable
 							/>
 							<p><strong>{ __( 'Box Border Color', 'wbcom-essential' ) }</strong></p>
-							<ColorPalette
+							<ThemeColorPalette
 								value={ boxBorderColor }
 								onChange={ ( val ) => setAttributes( { boxBorderColor: val || '' } ) }
 								enableAlpha

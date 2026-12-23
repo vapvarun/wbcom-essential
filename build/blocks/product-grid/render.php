@@ -38,13 +38,13 @@ $show_atc       = ! empty( $attributes['showAddToCart'] );
 $show_sale      = ! empty( $attributes['showSaleBadge'] );
 $image_ratio    = sanitize_text_field( $attributes['imageRatio'] ?? '1/1' );
 $gap            = absint( $attributes['gap'] ?? 24 );
-$card_bg        = sanitize_hex_color( $attributes['cardBg'] ?? '' ) ?: 'var(--wbcom-card-bg, #ffffff)';
-$title_color    = sanitize_hex_color( $attributes['titleColor'] ?? '' ) ?: 'var(--wbcom-heading-color, #1e1e2e)';
-$price_color    = sanitize_hex_color( $attributes['priceColor'] ?? '' ) ?: 'var(--wbe-color-accent, #667eea)';
-$atc_bg         = sanitize_hex_color( $attributes['atcBg'] ?? '' ) ?: 'var(--wbcom-button-bg, var(--wbe-color-accent, #667eea))';
-$atc_color      = sanitize_hex_color( $attributes['atcColor'] ?? '' ) ?: 'var(--wbcom-button-color, #ffffff)';
+$card_bg        = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['cardBg'] ?? '' ) ?: 'var(--wbcom-card-bg, #ffffff)';
+$title_color    = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['titleColor'] ?? '' ) ?: 'var(--wbcom-heading-color, #1e1e2e)';
+$price_color    = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['priceColor'] ?? '' ) ?: 'var(--wbe-color-accent, #667eea)';
+$atc_bg         = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['atcBg'] ?? '' ) ?: 'var(--wbcom-button-bg, var(--wbe-color-accent, #667eea))';
+$atc_color      = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['atcColor'] ?? '' ) ?: 'var(--wbcom-button-color, #ffffff)';
 // Unset: the danger colour darkened so the white label holds 4.5:1 (the old #e74c3c gave 3.82:1).
-$sale_color     = sanitize_hex_color( $attributes['saleBadgeColor'] ?? '' ) ?: 'color-mix(in srgb, var(--wbe-color-danger) 80%, black)';
+$sale_color     = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['saleBadgeColor'] ?? '' ) ?: 'color-mix(in srgb, var(--wbe-color-danger) 80%, black)';
 
 // Visibility classes.
 $visibility_classes = '';

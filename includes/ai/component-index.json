@@ -2975,7 +2975,7 @@
             "category": "essential-marketing",
             "requires": [],
             "render": "static",
-            "purpose": "Shows product or service features as a grid of cards, each with an icon or emoji, a title and a short description.",
+            "purpose": "Shows product or service features as a grid of cards, each with a line icon or emoji, a title and a short description, centred or left-aligned.",
             "use_when": [
                 "Explaining what a product does right after the hero",
                 "Listing three to six benefits that are equally important"
@@ -2994,7 +2994,7 @@
             ],
             "limits": [
                 "One to four columns",
-                "The icon is a text character or emoji, not an uploaded image"
+                "The icon is one of 24 Lucide line icons, or a text character or emoji; not an uploaded image"
             ],
             "variants": {
                 "three-cards": {
@@ -3344,6 +3344,22 @@
                 "iconSize": {
                     "type": "number",
                     "default": 48
+                },
+                "iconBg": {
+                    "type": "string",
+                    "default": ""
+                },
+                "iconColor": {
+                    "type": "string",
+                    "default": ""
+                },
+                "contentAlign": {
+                    "type": "string",
+                    "enum": [
+                        "center",
+                        "left"
+                    ],
+                    "default": "center"
                 },
                 "padding": {
                     "type": "object",

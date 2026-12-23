@@ -32,9 +32,9 @@ $cols_tab    = absint( $attributes['columnsTablet'] ?? 2 );
 $cols_mob    = absint( $attributes['columnsMobile'] ?? 1 );
 $gap         = absint( $attributes['gap'] ?? 24 );
 $avatar_size = absint( $attributes['avatarSize'] ?? 80 );
-$card_bg     = sanitize_hex_color( $attributes['cardBg'] ?? '' );
-$name_color  = sanitize_hex_color( $attributes['nameColor'] ?? '' );
-$desc_color  = sanitize_hex_color( $attributes['descColor'] ?? '' );
+$card_bg     = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['cardBg'] ?? '' );
+$name_color  = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['nameColor'] ?? '' );
+$desc_color  = \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['descColor'] ?? '' );
 $card_radius = absint( $attributes['cardBorderRadius'] ?? 12 );
 
 $wrapper = get_block_wrapper_attributes(

@@ -1,11 +1,11 @@
 import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import {
-	ColorPalette,
 	ButtonGroup,
 	Button,
 	BaseControl,
 } from '@wordpress/components';
+import ThemeColorPalette from './ThemeColorPalette';
 
 export default function ColorHoverControl( {
 	label,
@@ -36,13 +36,13 @@ export default function ColorHoverControl( {
 			</ButtonGroup>
 			<div className="wbe-color-hover-control__picker">
 				{ tab === 'normal' ? (
-					<ColorPalette
+					<ThemeColorPalette
 						value={ color }
 						onChange={ onChangeColor }
 						clearable
 					/>
 				) : (
-					<ColorPalette
+					<ThemeColorPalette
 						value={ hoverColor }
 						onChange={ onChangeHoverColor }
 						clearable

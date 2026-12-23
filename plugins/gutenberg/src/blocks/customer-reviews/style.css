@@ -91,7 +91,7 @@
 	margin: 0;
 	padding: 0;
 	border: none;
-	font-size: 0.9375rem;
+	font-size: var(--wbe-font-md, 16px);
 	line-height: 1.7;
 	color: var(--wbe-cr-quote-color);
 	flex: 1;
@@ -250,7 +250,7 @@
 	}
 
 	.wbe-customer-reviews__text {
-		font-size: 0.875rem;
+		font-size: var(--wbe-font-md, 16px);
 	}
 
 	.wbe-customer-reviews__quote-mark {

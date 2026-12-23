@@ -50,7 +50,7 @@
 }
 
 .wbe-feature-grid__card--bordered:hover {
-	border-color: #667eea;
+	border-color: var(--wbe-color-accent, #0073aa);
 }
 
 /* ---- Style: Flat ---- */
@@ -69,9 +69,32 @@
 	height: 80px;
 	margin: 0 auto var(--wbe-space-lg, 24px);
 	border-radius: var(--wbe-radius-xl, 16px);
-	background-color: rgba(102, 126, 234, 0.08);
+	/* A tint of the theme accent (light and dark); the first line is for browsers without color-mix(). */
+	background-color: rgba(0, 115, 170, 0.08);
+	background-color: color-mix(in srgb, var(--wbe-color-accent, #0073aa) 10%, transparent);
 	line-height: 1;
 	font-style: normal;
+}
+
+/* A Lucide icon takes the theme accent (an emoji or text icon keeps its own look); a picked colour wins. */
+.wbe-feature-grid__icon[data-wbe-icon] {
+	color: var(--wbe-color-accent, #0073aa);
+}
+
+/* Lucide icon: three quarters of the icon size, so it sits in the tile like an emoji does. */
+.wbe-feature-grid__icon svg {
+	width: 0.75em;
+	height: 0.75em;
+}
+
+/* ---- Alignment: left (start, so it mirrors in RTL) ---- */
+.wbe-feature-grid--align-left .wbe-feature-grid__card {
+	align-items: flex-start;
+	text-align: start;
+}
+
+.wbe-feature-grid--align-left .wbe-feature-grid__icon {
+	margin-inline: 0;
 }
 
 /* ---- Title ---- */
@@ -88,7 +111,8 @@
 /* ---- Description ---- */
 .wbe-feature-grid__description {
 	margin: 0;
-	font-size: var(--wbe-font-sm, 14px);
+	/* Card body text is body size, the same in every Essential card block. */
+	font-size: var(--wbe-font-md, 16px);
 	line-height: var(--wbe-leading-relaxed, 1.75);
 	color: var(--wbe-text-muted, #6c757d);
 	overflow-wrap: anywhere;

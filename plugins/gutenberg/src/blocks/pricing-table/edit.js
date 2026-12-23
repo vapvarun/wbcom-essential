@@ -12,10 +12,10 @@ import {
 	TextControl,
 	ToggleControl,
 	Button,
-	ColorPalette,
 	BaseControl,
 	__experimentalDivider as Divider,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
 	SpacingControl,
@@ -256,27 +256,27 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				{ /* Style Panel */ }
 				<PanelBody title={ __( 'Style', 'wbcom-essential' ) } initialOpen={ false }>
 					<BaseControl label={ __( 'Card Background', 'wbcom-essential' ) }>
-						<ColorPalette value={ cardBg } onChange={ ( v ) => setAttributes( { cardBg: v || '' } ) } />
+						<ThemeColorPalette value={ cardBg } onChange={ ( v ) => setAttributes( { cardBg: v || '' } ) } />
 					</BaseControl>
 					<BaseControl label={ __( 'Featured Card Background', 'wbcom-essential' ) }>
-						<ColorPalette value={ featuredBg } onChange={ ( v ) => setAttributes( { featuredBg: v || '' } ) } />
+						<ThemeColorPalette value={ featuredBg } onChange={ ( v ) => setAttributes( { featuredBg: v || '' } ) } />
 					</BaseControl>
 					<BaseControl label={ __( 'Featured Card Text Color', 'wbcom-essential' ) }>
-						<ColorPalette value={ featuredColor } onChange={ ( v ) => setAttributes( { featuredColor: v || '' } ) } />
+						<ThemeColorPalette value={ featuredColor } onChange={ ( v ) => setAttributes( { featuredColor: v || '' } ) } />
 					</BaseControl>
 					<Divider />
 					<BaseControl label={ __( 'Price Color', 'wbcom-essential' ) }>
-						<ColorPalette value={ priceColor } onChange={ ( v ) => setAttributes( { priceColor: v || '' } ) } />
+						<ThemeColorPalette value={ priceColor } onChange={ ( v ) => setAttributes( { priceColor: v || '' } ) } />
 					</BaseControl>
 					<BaseControl label={ __( 'Feature Text Color', 'wbcom-essential' ) }>
-						<ColorPalette value={ featureColor } onChange={ ( v ) => setAttributes( { featureColor: v || '' } ) } />
+						<ThemeColorPalette value={ featureColor } onChange={ ( v ) => setAttributes( { featureColor: v || '' } ) } />
 					</BaseControl>
 					<Divider />
 					<BaseControl label={ __( 'Button Background', 'wbcom-essential' ) }>
-						<ColorPalette value={ buttonBg } onChange={ ( v ) => setAttributes( { buttonBg: v || '' } ) } />
+						<ThemeColorPalette value={ buttonBg } onChange={ ( v ) => setAttributes( { buttonBg: v || '' } ) } />
 					</BaseControl>
 					<BaseControl label={ __( 'Button Text Color', 'wbcom-essential' ) }>
-						<ColorPalette value={ buttonColor } onChange={ ( v ) => setAttributes( { buttonColor: v || '' } ) } />
+						<ThemeColorPalette value={ buttonColor } onChange={ ( v ) => setAttributes( { buttonColor: v || '' } ) } />
 					</BaseControl>
 				</PanelBody>
 

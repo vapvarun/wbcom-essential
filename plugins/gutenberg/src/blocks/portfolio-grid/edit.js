@@ -13,9 +13,9 @@ import {
 	ToggleControl,
 	SelectControl,
 	RangeControl,
-	ColorPicker,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import ServerSideRender from '@wordpress/server-side-render';
 import { useSelect, dispatch } from '@wordpress/data';
 import { useEffect } from '@wordpress/element';
@@ -232,20 +232,20 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						onChange={ ( on ) => setAttributes( on ? { followTheme: true, overlayColor: '', titleColor: '', filterActiveColor: '' } : { followTheme: false } ) }
 					/>
 					<p><strong>{ __( 'Overlay Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ overlayColor || ( followTheme ? undefined : 'rgba(102, 126, 234, 0.85)' ) }
+					<ThemeColorPalette
+						value={ overlayColor || ( followTheme ? undefined : 'rgba(102, 126, 234, 0.85)' ) }
 						onChange={ ( val ) => setAttributes( { overlayColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Title Color (on hover)', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ titleColor || ( followTheme ? undefined : '#ffffff' ) }
+					<ThemeColorPalette
+						value={ titleColor || ( followTheme ? undefined : '#ffffff' ) }
 						onChange={ ( val ) => setAttributes( { titleColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Filter Active Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ filterActiveColor || ( followTheme ? undefined : '#5265bb' ) }
+					<ThemeColorPalette
+						value={ filterActiveColor || ( followTheme ? undefined : '#5265bb' ) }
 						onChange={ ( val ) => setAttributes( { filterActiveColor: val } ) }
 						enableAlpha
 					/>

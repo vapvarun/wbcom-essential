@@ -15,10 +15,10 @@ import {
 	SelectControl,
 	TextControl,
 	ToggleControl,
-	ColorPalette,
 	BaseControl,
 	__experimentalDivider as Divider,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
 	SpacingControl,
@@ -125,7 +125,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				{ /* Style Panel */ }
 				<PanelBody title={ __( 'Style', 'wbcom-essential' ) } initialOpen={ false }>
 					<BaseControl label={ __( 'Background Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ backgroundColor }
 							onChange={ ( value ) => setAttributes( { backgroundColor: value || '' } ) }
 							clearable={ false }
@@ -133,14 +133,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					</BaseControl>
 					<Divider />
 					<BaseControl label={ __( 'Heading Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ headingColor }
 							onChange={ ( value ) => setAttributes( { headingColor: value || '' } ) }
 							clearable={ false }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Description Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ descriptionColor }
 							onChange={ ( value ) => setAttributes( { descriptionColor: value || '' } ) }
 							clearable={ false }
@@ -148,21 +148,21 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					</BaseControl>
 					<Divider />
 					<BaseControl label={ __( 'Button Background', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonBg }
 							onChange={ ( value ) => setAttributes( { buttonBg: value || '' } ) }
 							clearable={ false }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Button Text Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonColor }
 							onChange={ ( value ) => setAttributes( { buttonColor: value || '' } ) }
 							clearable={ false }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Button Hover Background', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ buttonBgHover }
 							onChange={ ( value ) => setAttributes( { buttonBgHover: value || '' } ) }
 							clearable={ false }

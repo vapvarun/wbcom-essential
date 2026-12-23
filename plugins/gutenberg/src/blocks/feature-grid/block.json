@@ -88,6 +88,19 @@
 			"type": "number",
 			"default": 48
 		},
+		"iconBg": {
+			"type": "string",
+			"default": ""
+		},
+		"iconColor": {
+			"type": "string",
+			"default": ""
+		},
+		"contentAlign": {
+			"type": "string",
+			"default": "center",
+			"enum": [ "center", "left" ]
+		},
 		"padding": {
 			"type": "object",
 			"default": {

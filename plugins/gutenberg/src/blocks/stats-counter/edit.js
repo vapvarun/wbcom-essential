@@ -10,11 +10,11 @@ import {
 	PanelBody,
 	Button,
 	RangeControl,
-	ColorPicker,
 	TextControl,
 	__experimentalNumberControl as NumberControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
 	SpacingControl,
@@ -177,20 +177,20 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					initialOpen={ false }
 				>
 					<p><strong>{ __( 'Number Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ numberColor }
+					<ThemeColorPalette
+						value={ numberColor }
 						onChange={ ( val ) => setAttributes( { numberColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Label Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ labelColor }
+					<ThemeColorPalette
+						value={ labelColor }
 						onChange={ ( val ) => setAttributes( { labelColor: val } ) }
 						enableAlpha
 					/>
 					<p><strong>{ __( 'Separator Color', 'wbcom-essential' ) }</strong></p>
-					<ColorPicker
-						color={ separatorColor }
+					<ThemeColorPalette
+						value={ separatorColor }
 						onChange={ ( val ) => setAttributes( { separatorColor: val } ) }
 						enableAlpha
 					/>

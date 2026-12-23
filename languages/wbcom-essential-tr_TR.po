@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wbcom Essential 4.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wbcom-essential\n"
-"POT-Creation-Date: 2026-12-22T11:10:19+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:10:25+00:00\n"
 "PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: Wbcom Designs <support@wbcomdesigns.com>\n"
 "Language-Team: tr_TR\n"
@@ -256,7 +256,7 @@ msgstr "Kılavuzlar, destek ve geliştirici kaynakları."
 
 #: admin/class-wbcom-essential-settings.php:233
 #: includes/shared-admin/class-wbcom-shared-loader.php:622
-#: includes/shared-admin/class-wbcom-shared-loader.php:708
+#: includes/shared-admin/class-wbcom-shared-loader.php:699
 msgid "Documentation"
 msgstr "Belgeler"
 
@@ -376,7 +376,7 @@ msgstr "Bir bölüm seçin ve sıfırlamak için kutuyu işaretleyin. Hiçbir ş
 #. translators: %s: version number.
 #: admin/class-wbcom-essential-widget-showcase.php:400
 #: admin/class-wbcom-essential-widget-showcase.php:499
-#: includes/shared-admin/class-wbcom-shared-loader.php:694
+#: includes/shared-admin/class-wbcom-shared-loader.php:685
 #: plugins/elementor/widgets/Buddypress/GroupCarousel.php:131
 #: plugins/elementor/widgets/Buddypress/GroupGrid.php:107
 #: plugins/elementor/widgets/Buddypress/MemberCarousel.php:131
@@ -384,6 +384,7 @@ msgstr "Bir bölüm seçin ve sıfırlamak için kutuyu işaretleyin. Hiçbir ş
 #: plugins/elementor/widgets/General/Accordion.php:227
 #: plugins/elementor/widgets/General/TextRotator.php:154
 #: build/blocks/edd-account-dashboard/index.js:2
+#: build/blocks/feature-grid/index.js:2
 msgid "Settings"
 msgstr "Ayarlar"
 
@@ -678,6 +679,7 @@ msgid "Open"
 msgstr "Açık"
 
 #: admin/class-wbcom-essential-widget-showcase.php:701
+#: build/blocks/feature-grid/index.js:2
 msgid "Support"
 msgstr "Destek"
 
@@ -742,7 +744,7 @@ msgstr "Daha fazla yükle"
 
 #: build/blocks/activity-feed/render.php:89
 #: build/blocks/product-catalog/render.php:63
-#: includes/shared-admin/class-wbcom-shared-loader.php:795
+#: includes/shared-admin/class-wbcom-shared-loader.php:786
 msgid "Loading..."
 msgstr "Yükleniyor..."
 
@@ -873,12 +875,12 @@ msgstr "Profili görüntüle"
 msgid "Account menu for %s"
 msgstr "%s için hesap menüsü"
 
-#: build/blocks/community-bar/render.php:224
+#: build/blocks/community-bar/render.php:226
 #: plugins/elementor/widgets/Buddypress/header-bar/templates/header-aside.php:164
 msgid "Sign in"
 msgstr "Oturum aç"
 
-#: build/blocks/community-bar/render.php:227
+#: build/blocks/community-bar/render.php:229
 #: build/blocks/login-form/render.php:136
 #: plugins/elementor/widgets/General/LoginForm.php:227
 #: plugins/elementor/widgets/General/LoginForm.php:229
@@ -932,7 +934,7 @@ msgid "Easy Digital Downloads is required to display this block."
 msgstr "Bu bloğu görüntülemek için Easy Digital Downloads gereklidir."
 
 #: build/blocks/edd-account-dashboard/render.php:34
-#: plugins/gutenberg/BlockRegistrar.php:287
+#: plugins/gutenberg/BlockRegistrar.php:319
 #: build/blocks/edd-account-dashboard/index.js:2
 msgid "Submit Ticket"
 msgstr "Destek talebi gönder"
@@ -974,7 +976,7 @@ msgstr "Beni hatırla"
 #: build/blocks/edd-account-dashboard/render.php:121
 #: build/blocks/login-form/render.php:23
 #: plugins/elementor/widgets/General/LoginForm.php:255
-#: plugins/gutenberg/BlockRegistrar.php:309
+#: plugins/gutenberg/BlockRegistrar.php:341
 msgid "Log In"
 msgstr "Oturum aç"
 
@@ -1090,6 +1092,7 @@ msgstr "Ayrıntılar"
 
 #: build/blocks/edd-checkout-progress/render.php:84
 #: build/blocks/edd-checkout-enhanced/index.js:2
+#: build/blocks/feature-grid/index.js:2
 msgid "Payment"
 msgstr "Ödeme"
 
@@ -1152,25 +1155,25 @@ msgid "%d out of 5 stars"
 msgstr "5 üzerinden %d yıldız"
 
 #: build/blocks/edd-checkout-trust/render.php:45
-#: plugins/gutenberg/BlockRegistrar.php:291
-#: plugins/gutenberg/BlockRegistrar.php:297
+#: plugins/gutenberg/BlockRegistrar.php:323
+#: plugins/gutenberg/BlockRegistrar.php:329
 msgid "Secure checkout"
 msgstr "Güvenli ödeme"
 
 #: build/blocks/edd-checkout-trust/render.php:61
-#: plugins/gutenberg/BlockRegistrar.php:298
+#: plugins/gutenberg/BlockRegistrar.php:330
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Your payment information is encrypted and secure."
 msgstr "Ödeme bilgileriniz şifrelenir ve güvendedir."
 
 #: build/blocks/edd-checkout-trust/render.php:62
-#: plugins/gutenberg/BlockRegistrar.php:300
+#: plugins/gutenberg/BlockRegistrar.php:332
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Priority Support"
 msgstr "Öncelikli destek"
 
 #: build/blocks/edd-checkout-trust/render.php:63
-#: plugins/gutenberg/BlockRegistrar.php:301
+#: plugins/gutenberg/BlockRegistrar.php:333
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Dedicated support for all customers."
 msgstr "Tüm müşteriler için özel destek."
@@ -1187,8 +1190,8 @@ msgid "%d-Day Money Back"
 msgstr "%d günde para iadesi"
 
 #: build/blocks/edd-checkout-trust/render.php:107
-#: plugins/gutenberg/BlockRegistrar.php:292
-#: plugins/gutenberg/BlockRegistrar.php:299
+#: plugins/gutenberg/BlockRegistrar.php:324
+#: plugins/gutenberg/BlockRegistrar.php:331
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Covered by our money-back guarantee."
 msgstr "Para iade garantimiz kapsamında."
@@ -1198,7 +1201,7 @@ msgid "Accepted payments"
 msgstr "Kabul edilen ödemeler"
 
 #: build/blocks/edd-order-success/render.php:29
-#: plugins/gutenberg/BlockRegistrar.php:305
+#: plugins/gutenberg/BlockRegistrar.php:337
 msgid "Thank you for your purchase!"
 msgstr "Satın aldığınız için teşekkür ederiz!"
 
@@ -1274,24 +1277,24 @@ msgstr "Bu blok bbPress gerektirir. Kullanmak için bbPress'i etkinleştirin."
 msgid "The forum picked for this block no longer exists, so it shows all forums. Pick another forum in the block settings."
 msgstr "Bu blok için seçilen forum artık yok, bu yüzden tüm forumlar gösteriliyor. Blok ayarlarından başka bir forum seçin."
 
-#: build/blocks/forums/render.php:101
+#: build/blocks/forums/render.php:99
 msgid "No forums yet."
 msgstr "Henüz forum yok."
 
-#: build/blocks/forums/render.php:102
+#: build/blocks/forums/render.php:100
 msgid "No topics yet."
 msgstr "Henüz konu yok."
 
-#: build/blocks/forums/render.php:103
+#: build/blocks/forums/render.php:101
 msgid "No replies yet."
 msgstr "Henüz yanıt yok."
 
-#: build/blocks/forums/render.php:111
+#: build/blocks/forums/render.php:109
 msgid "Start a discussion"
 msgstr "Tartışma başlat"
 
 #. translators: %s: number of topics.
-#: build/blocks/forums/render.php:125
+#: build/blocks/forums/render.php:123
 #, php-format
 msgid "%s topic"
 msgid_plural "%s topics"
@@ -1299,7 +1302,7 @@ msgstr[0] "%s konu"
 msgstr[1] "%s konu"
 
 #. translators: %s: number of replies.
-#: build/blocks/forums/render.php:127 build/blocks/forums/render.php:137
+#: build/blocks/forums/render.php:125 build/blocks/forums/render.php:135
 #, php-format
 msgid "%s reply"
 msgid_plural "%s replies"
@@ -1307,18 +1310,18 @@ msgstr[0] "%s yanıt"
 msgstr[1] "%s yanıt"
 
 #. translators: %s: reply author's name.
-#: build/blocks/forums/render.php:165
+#: build/blocks/forums/render.php:163
 #, php-format
 msgid "%s replied"
 msgstr "%s yanıtladı"
 
 #. translators: %s: forum name, linked.
-#: build/blocks/forums/render.php:173
+#: build/blocks/forums/render.php:171
 #, php-format
 msgid "in %s"
 msgstr "%s içinde"
 
-#: build/blocks/forums/render.php:199
+#: build/blocks/forums/render.php:197
 #: build/blocks/group-carousel/render.php:183
 #: build/blocks/group-carousel/render.php:217
 #: build/blocks/group-carousel/render.php:239
@@ -1334,7 +1337,7 @@ msgstr "%s içinde"
 msgid "Previous"
 msgstr "Önceki"
 
-#: build/blocks/forums/render.php:200
+#: build/blocks/forums/render.php:198
 #: build/blocks/group-carousel/render.php:184
 #: build/blocks/group-carousel/render.php:218
 #: build/blocks/group-carousel/render.php:240
@@ -1350,7 +1353,7 @@ msgstr "Önceki"
 msgid "Next"
 msgstr "Sonraki"
 
-#: build/blocks/forums/render.php:204
+#: build/blocks/forums/render.php:202
 msgid "Forum pages"
 msgstr "Forum sayfaları"
 
@@ -1401,8 +1404,7 @@ msgstr "Talep gönderildi"
 msgid "Could not send your request. Please try again."
 msgstr "İsteğiniz gönderilemedi. Lütfen yeniden deneyin."
 
-#. translators: %s: how long ago the member or group was last active, e.g. "2
-#. hours ago".
+#. translators: %s: how long ago the member or group was last active, e.g. "2 hours ago".
 #: build/blocks/groups-grid/render.php:130
 #: build/blocks/groups-grid/render.php:181
 #: build/blocks/members-grid/render.php:155
@@ -1422,7 +1424,7 @@ msgid "Groups Grid"
 msgstr "Gruplar ızgarası"
 
 #: build/blocks/login-form/render.php:24
-#: plugins/gutenberg/BlockRegistrar.php:310
+#: plugins/gutenberg/BlockRegistrar.php:342
 msgid "You are already logged in."
 msgstr "Zaten giriş yapmışsınız."
 
@@ -1504,7 +1506,7 @@ msgid "Next post"
 msgstr "Sonraki yazı"
 
 #: build/blocks/posts-ticker/render.php:37
-#: plugins/gutenberg/BlockRegistrar.php:314
+#: plugins/gutenberg/BlockRegistrar.php:346
 #: build/blocks/posts-ticker/index.js:2
 msgid "Latest News"
 msgstr "Son haberler"
@@ -1601,7 +1603,7 @@ msgstr "Fiyat: Yüksekten düşüğe"
 #: plugins/elementor/widgets/Buddypress/GroupGrid.php:121
 #: plugins/elementor/widgets/Buddypress/MemberCarousel.php:145
 #: plugins/elementor/widgets/Buddypress/MembersGrid.php:121
-#: plugins/gutenberg/BlockRegistrar.php:197 build/blocks/groups-grid/index.js:2
+#: plugins/gutenberg/BlockRegistrar.php:229 build/blocks/groups-grid/index.js:2
 #: build/blocks/members-carousel/index.js:2
 #: build/blocks/members-grid/index.js:2 build/blocks/pricing-table/index.js:3
 #: build/blocks/product-catalog/index.js:2
@@ -1662,42 +1664,42 @@ msgid "Finish profile"
 msgstr "Profili tamamla"
 
 #. translators: %d: profile completion percentage.
-#: build/blocks/profile-completion/render.php:73
+#: build/blocks/profile-completion/render.php:72
 #, php-format
 msgid "%d%% complete"
 msgstr "%%%d tamamlandı"
 
 #. translators: %d: number of profile steps still to do.
-#: build/blocks/profile-completion/render.php:90
+#: build/blocks/profile-completion/render.php:89
 #, php-format
 msgid "%d step left"
 msgid_plural "%d steps left"
 msgstr[0] "%d adım kaldı"
 msgstr[1] "%d adım kaldı"
 
-#: build/blocks/profile-completion/render.php:91
+#: build/blocks/profile-completion/render.php:90
 msgid "All done"
 msgstr "Hepsi tamam"
 
 #. translators: 1: completed fields, 2: total fields.
-#: build/blocks/profile-completion/render.php:120
+#: build/blocks/profile-completion/render.php:119
 #, php-format
 msgid "(%1$d of %2$d)"
 msgstr "(%1$d / %2$d)"
 
-#: build/blocks/profile-completion/render.php:123
+#: build/blocks/profile-completion/render.php:122
 msgid "Done"
 msgstr "Bitti"
 
-#: build/blocks/profile-completion/render.php:123
+#: build/blocks/profile-completion/render.php:122
 msgid "Not done"
 msgstr "Yapılmadı"
 
-#: build/blocks/profile-completion/render.php:127
+#: build/blocks/profile-completion/render.php:126
 msgid "Edit"
 msgstr "Düzenle"
 
-#: build/blocks/profile-completion/render.php:127
+#: build/blocks/profile-completion/render.php:126
 msgid "Add"
 msgstr "Ekle"
 
@@ -1793,108 +1795,108 @@ msgstr "Sitenin içeriğini say"
 msgid "Returns how many published posts, pages, members, groups, forum topics, products and downloads the site has, so a page only gets sections there is content for. Parts whose plugin is inactive are left out."
 msgstr "Sitedeki yayımlanmış yazı, sayfa, üye, grup, forum konusu, ürün ve indirme sayısını döndürür; böylece bir sayfaya yalnızca içeriği olan bölümler eklenir. Eklentisi etkin olmayan bölümler dışarıda bırakılır."
 
-#: includes/abilities.php:540
+#: includes/abilities.php:557
 msgid "No Wbcom Essential component has that slug. Use wbcom-essential/list-components."
 msgstr "Bu kısa adı taşıyan bir Wbcom Essential bileşeni yok. wbcom-essential/list-components kullanın."
 
 #. translators: %s: slot path.
-#: includes/abilities.php:592
+#: includes/abilities.php:609
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr "\"%s\" içeriği bu varyantın bir alanı değil ve yok sayıldı."
 
 #. translators: %s: attribute name.
-#: includes/abilities.php:661
+#: includes/abilities.php:678
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr "\"%s\" özniteliği bu blokta ayarlanamaz ve çıkarıldı."
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:667
+#: includes/abilities.php:684
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr "\"%1$s\" özniteliği çıkarıldı: %2$s"
 
-#: includes/abilities.php:716
+#: includes/abilities.php:733
 msgid "Composing Elementor pages is not supported yet. Use builder \"blocks\"."
 msgstr "Elementor sayfaları oluşturma henüz desteklenmiyor. \"blocks\" oluşturucusunu kullanın."
 
-#: includes/abilities.php:734
+#: includes/abilities.php:751
 msgid "Give either component or pattern, not both."
 msgstr "component veya pattern verin, ikisini birden değil."
 
-#: includes/abilities.php:736
+#: includes/abilities.php:753
 msgid "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr "Bilinmeyen kalıp. wbcom-essential/list-components'i \"pattern\" türüyle kullanın."
 
-#: includes/abilities.php:741
+#: includes/abilities.php:758
 msgid "Each section needs a component or a pattern."
 msgstr "Her bölüm için bir component veya pattern gerekir."
 
-#: includes/abilities.php:744
+#: includes/abilities.php:761
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr "Bu bir Elementor bileşenidir; blok sayfaları blok alır."
 
-#: includes/abilities.php:745
+#: includes/abilities.php:762
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr "Bilinmeyen bileşen. wbcom-essential/list-components kullanın."
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:748
+#: includes/abilities.php:765
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr "Bu sitede kullanılamaz; gerekenler: %s."
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:754
+#: includes/abilities.php:771
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr "Bilinmeyen varyant \"%1$s\". Varyantlar: %2$s."
 
-#: includes/abilities.php:757
+#: includes/abilities.php:774
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr "Öznitelikler statik bloklarda yok sayılır; tasarımı varyant belirler."
 
-#: includes/abilities.php:762
+#: includes/abilities.php:779
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr "Dinamik blokların varyantı yoktur; bunun yerine öznitelik geçin."
 
-#: includes/abilities.php:765
+#: includes/abilities.php:782
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr "İçerik dinamik bloklarda yok sayılır; bunlar canlı site verilerini gösterir."
 
-#: includes/abilities.php:787
+#: includes/abilities.php:804
 msgid "No section could be composed, so no page was created."
 msgstr "Hiçbir bölüm oluşturulamadı, bu yüzden sayfa oluşturulmadı."
 
-#: includes/abilities.php:919 includes/abilities.php:937
+#: includes/abilities.php:938 includes/abilities.php:956
 msgid "No page or post has that ID."
 msgstr "Bu kimliğe sahip bir sayfa veya yazı yok."
 
 #. translators: %s: name of the person editing the page.
-#: includes/abilities.php:946
+#: includes/abilities.php:965
 #, php-format
 msgid "%s is editing this page right now. Try again when they are done."
 msgstr "%s şu anda bu sayfayı düzenliyor. İşi bitince tekrar deneyin."
 
 #. translators: %s: name of the person editing the page.
-#: includes/abilities.php:946 plugins/gutenberg/includes/activity-feed.php:165
+#: includes/abilities.php:965 plugins/gutenberg/includes/activity-feed.php:165
 msgid "Someone"
 msgstr "Birisi"
 
-#: includes/abilities.php:964
+#: includes/abilities.php:983
 msgid "No block at that path. Read the paths with wbcom-essential/get-page-blocks."
 msgstr "Bu yolda blok yok. Yolları wbcom-essential/get-page-blocks ile okuyun."
 
-#: includes/abilities.php:968
+#: includes/abilities.php:987
 msgid "Only dynamic Wbcom Essential blocks can be changed this way. Edit other blocks in the editor."
 msgstr "Bu yolla yalnızca dinamik Wbcom Essential blokları değiştirilebilir. Diğer blokları düzenleyicide düzenleyin."
 
-#: includes/abilities.php:976
+#: includes/abilities.php:995
 msgid "None of the given settings could be applied, so the page was not changed."
 msgstr "Verilen ayarların hiçbiri uygulanamadı, bu yüzden sayfa değişmedi."
 
-#: includes/abilities.php:1002
+#: includes/abilities.php:1021
 msgid "Revisions are turned off for this content type, so this change cannot be undone from the editor."
 msgstr "Bu içerik türü için revizyonlar kapalı, bu yüzden bu değişiklik düzenleyiciden geri alınamaz."
 
@@ -1969,32 +1971,6 @@ msgstr "Kategori"
 #: plugins/elementor/widgets/General/PostsCarousel.php:401
 #: plugins/elementor/widgets/General/PostsRevolution.php:358
 #: plugins/elementor/widgets/General/PostsTicker.php:374
-#: build/blocks/activity-feed/index.js:2 build/blocks/category-grid/index.js:2
-#: build/blocks/community-bar/index.js:2
-#: build/blocks/countdown-timer/index.js:2 build/blocks/cta/index.js:2
-#: build/blocks/customer-reviews/index.js:2
-#: build/blocks/edd-account-dashboard/index.js:2
-#: build/blocks/edd-checkout-enhanced/index.js:2
-#: build/blocks/edd-checkout-progress/index.js:2
-#: build/blocks/edd-checkout-recommendations/index.js:2
-#: build/blocks/edd-checkout-social/index.js:2
-#: build/blocks/edd-checkout-trust/index.js:2
-#: build/blocks/edd-order-success/index.js:2
-#: build/blocks/faq-accordion/index.js:2 build/blocks/feature-grid/index.js:2
-#: build/blocks/flip-box/index.js:2 build/blocks/forums/index.js:2
-#: build/blocks/group-carousel/index.js:2 build/blocks/groups-grid/index.js:2
-#: build/blocks/hero/index.js:2 build/blocks/login-form/index.js:2
-#: build/blocks/members-carousel/index.js:2
-#: build/blocks/members-grid/index.js:2 build/blocks/portfolio-grid/index.js:2
-#: build/blocks/post-carousel/index.js:2 build/blocks/posts-ticker/index.js:2
-#: build/blocks/pricing-table/index.js:2
-#: build/blocks/product-carousel/index.js:2
-#: build/blocks/product-catalog/index.js:2 build/blocks/product-grid/index.js:2
-#: build/blocks/profile-completion/index.js:2
-#: build/blocks/progress-bar/index.js:2 build/blocks/promo-banner/index.js:2
-#: build/blocks/stats-counter/index.js:2 build/blocks/tabs/index.js:2
-#: build/blocks/testimonial-carousel/index.js:2
-#: build/blocks/text-rotator/index.js:2 build/blocks/timeline/index.js:2
 msgid "Author"
 msgstr "Yazar"
 
@@ -2975,7 +2951,7 @@ msgid "Description:"
 msgstr "Açıklama:"
 
 #: includes/shared-admin/class-wbcom-shared-loader.php:629
-#: includes/shared-admin/class-wbcom-shared-loader.php:707
+#: includes/shared-admin/class-wbcom-shared-loader.php:698
 msgid "Get Support"
 msgstr "Destek al"
 
@@ -2991,96 +2967,96 @@ msgstr "İstenen eklenti sayfası bulunamadı veya doğru kaydedilmemiş."
 msgid "Back to Dashboard"
 msgstr "Panoya dön"
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:682
+#: includes/shared-admin/class-wbcom-shared-loader.php:673
 msgid "Welcome to Wbcom Designs!"
 msgstr "Wbcom Designs'a hoş geldiniz!"
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:682
+#: includes/shared-admin/class-wbcom-shared-loader.php:673
 msgid "Your plugins are being loaded..."
 msgstr "Eklentileriniz yükleniyor..."
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:686
+#: includes/shared-admin/class-wbcom-shared-loader.php:677
 msgid "Installed Wbcom Plugins"
 msgstr "Yüklü Wbcom eklentileri"
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:700
+#: includes/shared-admin/class-wbcom-shared-loader.php:691
 msgid "No plugins registered yet."
 msgstr "Henüz kayıtlı eklenti yok."
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:705
+#: includes/shared-admin/class-wbcom-shared-loader.php:696
 msgid "Quick Links"
 msgstr "Hızlı bağlantılar"
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:737
+#: includes/shared-admin/class-wbcom-shared-loader.php:728
 msgid "Wbcom Shared System Conflict"
 msgstr "Wbcom paylaşılan sistem çakışması"
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:738
+#: includes/shared-admin/class-wbcom-shared-loader.php:729
 msgid "Multiple versions of the Wbcom shared system detected. Please update all Wbcom plugins to ensure compatibility."
 msgstr "Wbcom paylaşılan sisteminin birden çok sürümü algılandı. Uyumluluğu sağlamak için lütfen tüm Wbcom eklentilerini güncelleyin."
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:796
+#: includes/shared-admin/class-wbcom-shared-loader.php:787
 msgid "Error loading content."
 msgstr "İçerik yüklenirken hata oluştu."
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:797
+#: includes/shared-admin/class-wbcom-shared-loader.php:788
 msgid "Settings saved successfully."
 msgstr "Ayarlar başarıyla kaydedildi."
 
 #. translators: %s: post author name.
-#: includes/shared-admin/class-wbcom-shared-loader.php:799
+#: includes/shared-admin/class-wbcom-shared-loader.php:790
 #, php-format
 msgid "by %s"
 msgstr "%s tarafından"
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:800
+#: includes/shared-admin/class-wbcom-shared-loader.php:791
 msgid "No News Available"
 msgstr "Haber yok"
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:801
+#: includes/shared-admin/class-wbcom-shared-loader.php:792
 msgid "Unable to load recent news at this time."
 msgstr "Son haberler şu anda yüklenemiyor."
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:802
+#: includes/shared-admin/class-wbcom-shared-loader.php:793
 msgid "Unable to Load News"
 msgstr "Haberler yüklenemiyor"
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:803
+#: includes/shared-admin/class-wbcom-shared-loader.php:794
 msgid "Please check your internet connection and try again later."
 msgstr "Lütfen internet bağlantınızı kontrol edin ve daha sonra yeniden deneyin."
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:804
+#: includes/shared-admin/class-wbcom-shared-loader.php:795
 msgid "Stay Connected"
 msgstr "Bağlantıda kalın"
 
 #. translators: %s: Wbcom Designs blog URL.
-#: includes/shared-admin/class-wbcom-shared-loader.php:806
+#: includes/shared-admin/class-wbcom-shared-loader.php:797
 #, php-format
 msgid "Visit our <a href=\"%s\" target=\"_blank\">blog</a> for the latest updates"
 msgstr "En son güncellemeler için <a href=\"%s\" target=\"_blank\">blogumuzu</a> ziyaret edin"
 
 #. translators: %s: Wbcom Designs X (Twitter) profile URL.
-#: includes/shared-admin/class-wbcom-shared-loader.php:808
+#: includes/shared-admin/class-wbcom-shared-loader.php:799
 #, php-format
 msgid "Follow us on <a href=\"%s\" target=\"_blank\">X</a>"
 msgstr "<a href=\"%s\" target=\"_blank\">X</a> üzerinden bizi takip edin"
 
 #. translators: %s: Wbcom Designs Facebook page URL.
-#: includes/shared-admin/class-wbcom-shared-loader.php:810
+#: includes/shared-admin/class-wbcom-shared-loader.php:801
 #, php-format
 msgid "Join our <a href=\"%s\" target=\"_blank\">Facebook</a> community"
 msgstr "<a href=\"%s\" target=\"_blank\">Facebook</a> topluluğumuza katılın"
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:811
+#: includes/shared-admin/class-wbcom-shared-loader.php:802
 msgid "Refreshing..."
 msgstr "Yenileniyor..."
 
-#: includes/shared-admin/class-wbcom-shared-loader.php:812
+#: includes/shared-admin/class-wbcom-shared-loader.php:803
 msgid "Dismiss this notice."
 msgstr "Bu bildirimi gizle."
 
 #. translators: %s: name of the dashboard section where the error happened.
-#: includes/shared-admin/class-wbcom-shared-loader.php:814
+#: includes/shared-admin/class-wbcom-shared-loader.php:805
 #, php-format
 msgid "An error occurred in %s. Check console for details."
 msgstr "%s içinde bir hata oluştu. Ayrıntılar için konsolu kontrol edin."
@@ -3267,10 +3243,11 @@ msgstr "Üst"
 #: build/blocks/edd-checkout-trust/index.js:1
 #: build/blocks/edd-order-success/index.js:1
 #: build/blocks/faq-accordion/index.js:1 build/blocks/feature-grid/index.js:1
-#: build/blocks/flip-box/index.js:1 build/blocks/forums/index.js:1
-#: build/blocks/group-carousel/index.js:1 build/blocks/groups-grid/index.js:1
-#: build/blocks/hero/index.js:1 build/blocks/hero/index.js:2
-#: build/blocks/login-form/index.js:1 build/blocks/members-carousel/index.js:1
+#: build/blocks/feature-grid/index.js:2 build/blocks/flip-box/index.js:1
+#: build/blocks/forums/index.js:1 build/blocks/group-carousel/index.js:1
+#: build/blocks/groups-grid/index.js:1 build/blocks/hero/index.js:1
+#: build/blocks/hero/index.js:2 build/blocks/login-form/index.js:1
+#: build/blocks/members-carousel/index.js:1
 #: build/blocks/members-grid/index.js:1 build/blocks/portfolio-grid/index.js:1
 #: build/blocks/post-carousel/index.js:1 build/blocks/posts-ticker/index.js:1
 #: build/blocks/pricing-table/index.js:1
@@ -3841,8 +3818,9 @@ msgstr "Hizalama"
 #: plugins/elementor/widgets/WooCommerce/ProductTab.php:1139
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:1771
 #: build/blocks/community-bar/index.js:2 build/blocks/cta/index.js:2
-#: build/blocks/hero/index.js:2 build/blocks/promo-banner/index.js:2
-#: build/blocks/tabs/index.js:2 build/blocks/text-rotator/index.js:2
+#: build/blocks/feature-grid/index.js:2 build/blocks/hero/index.js:2
+#: build/blocks/promo-banner/index.js:2 build/blocks/tabs/index.js:2
+#: build/blocks/text-rotator/index.js:2
 msgid "Center"
 msgstr "Merkez"
 
@@ -4926,8 +4904,7 @@ msgstr "Gutenberg blokları kullanıma hazır! Daha fazla seçenek ister misiniz
 msgid "View All Widgets & Blocks"
 msgstr "Tüm bileşenleri ve blokları görüntüle"
 
-#. translators: %1$s: Plugin name, %2$s: Required plugin name, %3$s: Required
-#. version
+#. translators: %1$s: Plugin name, %2$s: Required plugin name, %3$s: Required version
 #: plugins/elementor/wbcom-essential-elementor.php:151
 #, php-format
 msgid "%1$s requires %2$s version %3$s or higher. Please update to continue using all features."
@@ -5875,9 +5852,11 @@ msgstr "Gösterilecek grup"
 #: plugins/elementor/widgets/General/TeamCarousel.php:1035
 #: plugins/elementor/widgets/General/TeamCarousel.php:1153
 #: plugins/elementor/widgets/WooCommerce/UniversalProduct.php:133
-#: build/blocks/activity-feed/index.js:2 build/blocks/category-grid/index.js:2
-#: build/blocks/community-bar/index.js:2
-#: build/blocks/countdown-timer/index.js:2 build/blocks/cta/index.js:2
+#: build/blocks/activity-feed/index.js:1 build/blocks/activity-feed/index.js:2
+#: build/blocks/category-grid/index.js:2 build/blocks/community-bar/index.js:2
+#: build/blocks/countdown-timer/index.js:1
+#: build/blocks/countdown-timer/index.js:2 build/blocks/cta/index.js:1
+#: build/blocks/cta/index.js:2 build/blocks/customer-reviews/index.js:1
 #: build/blocks/customer-reviews/index.js:2
 #: build/blocks/edd-account-dashboard/index.js:2
 #: build/blocks/edd-checkout-enhanced/index.js:2
@@ -5886,21 +5865,34 @@ msgstr "Gösterilecek grup"
 #: build/blocks/edd-checkout-social/index.js:2
 #: build/blocks/edd-checkout-trust/index.js:2
 #: build/blocks/edd-order-success/index.js:2
-#: build/blocks/faq-accordion/index.js:2 build/blocks/feature-grid/index.js:2
-#: build/blocks/flip-box/index.js:2 build/blocks/forums/index.js:2
-#: build/blocks/group-carousel/index.js:2 build/blocks/groups-grid/index.js:2
-#: build/blocks/hero/index.js:2 build/blocks/login-form/index.js:2
+#: build/blocks/faq-accordion/index.js:1 build/blocks/faq-accordion/index.js:2
+#: build/blocks/feature-grid/index.js:1 build/blocks/feature-grid/index.js:2
+#: build/blocks/flip-box/index.js:1 build/blocks/flip-box/index.js:2
+#: build/blocks/forums/index.js:2 build/blocks/group-carousel/index.js:1
+#: build/blocks/group-carousel/index.js:2 build/blocks/groups-grid/index.js:1
+#: build/blocks/groups-grid/index.js:2 build/blocks/hero/index.js:1
+#: build/blocks/hero/index.js:2 build/blocks/login-form/index.js:1
+#: build/blocks/login-form/index.js:2 build/blocks/members-carousel/index.js:1
 #: build/blocks/members-carousel/index.js:2
-#: build/blocks/members-grid/index.js:2 build/blocks/portfolio-grid/index.js:2
-#: build/blocks/post-carousel/index.js:2 build/blocks/posts-ticker/index.js:2
+#: build/blocks/members-grid/index.js:1 build/blocks/members-grid/index.js:2
+#: build/blocks/portfolio-grid/index.js:1
+#: build/blocks/portfolio-grid/index.js:2 build/blocks/post-carousel/index.js:1
+#: build/blocks/post-carousel/index.js:2 build/blocks/posts-ticker/index.js:1
+#: build/blocks/posts-ticker/index.js:2 build/blocks/pricing-table/index.js:1
 #: build/blocks/pricing-table/index.js:2
+#: build/blocks/product-carousel/index.js:1
 #: build/blocks/product-carousel/index.js:2
-#: build/blocks/product-catalog/index.js:2 build/blocks/product-grid/index.js:2
+#: build/blocks/product-catalog/index.js:2 build/blocks/product-grid/index.js:1
+#: build/blocks/product-grid/index.js:2
 #: build/blocks/profile-completion/index.js:2
-#: build/blocks/progress-bar/index.js:2 build/blocks/promo-banner/index.js:2
-#: build/blocks/stats-counter/index.js:2 build/blocks/tabs/index.js:2
+#: build/blocks/progress-bar/index.js:1 build/blocks/progress-bar/index.js:2
+#: build/blocks/promo-banner/index.js:1 build/blocks/promo-banner/index.js:2
+#: build/blocks/stats-counter/index.js:1 build/blocks/stats-counter/index.js:2
+#: build/blocks/tabs/index.js:1 build/blocks/tabs/index.js:2
+#: build/blocks/testimonial-carousel/index.js:1
 #: build/blocks/testimonial-carousel/index.js:2
-#: build/blocks/text-rotator/index.js:2 build/blocks/timeline/index.js:2
+#: build/blocks/text-rotator/index.js:1 build/blocks/text-rotator/index.js:2
+#: build/blocks/timeline/index.js:1 build/blocks/timeline/index.js:2
 msgid "Default"
 msgstr "Varsayılan"
 
@@ -6161,8 +6153,7 @@ msgstr "en yeni"
 msgid "created %s"
 msgstr "oluşturuldu: %s"
 
-#. translators: %s: how long ago the group was last active, e.g. "2 hours
-#. ago".
+#. translators: %s: how long ago the group was last active, e.g. "2 hours ago".
 #: plugins/elementor/widgets/Buddypress/GroupsLists.php:680
 #: templates/buddyx/buddypress/groups/groups-loop.php:66
 #: templates/reign/buddypress/nouveau/groups/groups-loop.php:107
@@ -6957,6 +6948,7 @@ msgstr "Önek"
 #: plugins/elementor/widgets/General/TeamCarousel.php:1199
 #: plugins/elementor/widgets/General/TeamCarousel.php:1208
 #: plugins/elementor/widgets/General/Timeline.php:121
+#: build/blocks/feature-grid/index.js:2
 msgid "Icon"
 msgstr "Simge"
 
@@ -7110,7 +7102,7 @@ msgstr "Kapsayıcı yüksekliği"
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:1289
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:1324
 #: plugins/elementor/widgets/General/Timeline.php:389
-#: build/blocks/faq-accordion/index.js:2
+#: build/blocks/faq-accordion/index.js:2 build/blocks/feature-grid/index.js:2
 msgid "Icon Color"
 msgstr "İkon Rengi"
 
@@ -7187,7 +7179,7 @@ msgstr "Bu tarih ve saate site saat diliminde (%s) geri sayar. Ayarlar > Genel b
 #: plugins/elementor/widgets/General/Countdown.php:134
 #: plugins/elementor/widgets/General/Countdown.php:136
 #: plugins/elementor/widgets/General/Countdown.php:654
-#: plugins/gutenberg/BlockRegistrar.php:178
+#: plugins/gutenberg/BlockRegistrar.php:210
 #: build/blocks/countdown-timer/index.js:2
 msgid "Days"
 msgstr "Gün"
@@ -7196,7 +7188,7 @@ msgstr "Gün"
 #: plugins/elementor/widgets/General/Countdown.php:158
 #: plugins/elementor/widgets/General/Countdown.php:160
 #: plugins/elementor/widgets/General/Countdown.php:757
-#: plugins/gutenberg/BlockRegistrar.php:179
+#: plugins/gutenberg/BlockRegistrar.php:211
 #: build/blocks/countdown-timer/index.js:2
 msgid "Hours"
 msgstr "Saat"
@@ -8268,7 +8260,6 @@ msgstr "Izgara öğeleri"
 #: plugins/elementor/widgets/General/Testimonial.php:111
 #: plugins/elementor/widgets/General/Testimonial.php:947
 #: plugins/elementor/widgets/General/TestimonialCarousel.php:1084
-#: build/blocks/category-grid/index.js:2
 msgid "Info"
 msgstr "Bilgiler"
 
@@ -11809,26 +11800,26 @@ msgstr "Görsel alanı kenarlık rengi"
 msgid "Add testimonials in the Testimonial section to show them here."
 msgstr "Burada görmek için Görüş bölümüne görüşler ekleyin."
 
-#: plugins/gutenberg/BlockRegistrar.php:180
+#: plugins/gutenberg/BlockRegistrar.php:212
 #: build/blocks/countdown-timer/index.js:2
 msgid "Mins"
 msgstr "Dk"
 
-#: plugins/gutenberg/BlockRegistrar.php:181
+#: plugins/gutenberg/BlockRegistrar.php:213
 #: build/blocks/countdown-timer/index.js:2
 msgid "Secs"
 msgstr "Sn"
 
-#: plugins/gutenberg/BlockRegistrar.php:223
+#: plugins/gutenberg/BlockRegistrar.php:255
 msgid "Testimonial navigation"
 msgstr "Görüş gezintisi"
 
-#: plugins/gutenberg/BlockRegistrar.php:224
+#: plugins/gutenberg/BlockRegistrar.php:256
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Previous testimonial"
 msgstr "Önceki görüş"
 
-#: plugins/gutenberg/BlockRegistrar.php:225
+#: plugins/gutenberg/BlockRegistrar.php:257
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Next testimonial"
 msgstr "Sonraki görüş"
@@ -12191,6 +12182,31 @@ msgstr "Kopyalandı"
 #: admin/js/panel.js:159
 msgid "Select the text to copy it"
 msgstr "Kopyalamak için metni seçin"
+
+#: build/blocks/activity-feed/index.js:1 build/blocks/category-grid/index.js:2
+#: build/blocks/community-bar/index.js:2
+#: build/blocks/countdown-timer/index.js:1 build/blocks/cta/index.js:1
+#: build/blocks/customer-reviews/index.js:1
+#: build/blocks/edd-account-dashboard/index.js:2
+#: build/blocks/edd-checkout-enhanced/index.js:2
+#: build/blocks/edd-order-success/index.js:2
+#: build/blocks/faq-accordion/index.js:1 build/blocks/feature-grid/index.js:1
+#: build/blocks/flip-box/index.js:1 build/blocks/forums/index.js:2
+#: build/blocks/group-carousel/index.js:1 build/blocks/groups-grid/index.js:1
+#: build/blocks/hero/index.js:1 build/blocks/login-form/index.js:1
+#: build/blocks/members-carousel/index.js:1
+#: build/blocks/members-grid/index.js:1 build/blocks/portfolio-grid/index.js:1
+#: build/blocks/post-carousel/index.js:1 build/blocks/posts-ticker/index.js:1
+#: build/blocks/pricing-table/index.js:1
+#: build/blocks/product-carousel/index.js:1
+#: build/blocks/product-catalog/index.js:2 build/blocks/product-grid/index.js:1
+#: build/blocks/profile-completion/index.js:2
+#: build/blocks/progress-bar/index.js:1 build/blocks/promo-banner/index.js:1
+#: build/blocks/stats-counter/index.js:1 build/blocks/tabs/index.js:1
+#: build/blocks/testimonial-carousel/index.js:1
+#: build/blocks/text-rotator/index.js:1 build/blocks/timeline/index.js:1
+msgid "Theme"
+msgstr "Tema"
 
 #: build/blocks/activity-feed/index.js:1 build/blocks/category-grid/index.js:1
 #: build/blocks/community-bar/index.js:1
@@ -13578,46 +13594,6 @@ msgstr "Grup oluşturdu"
 msgid "New Blog Post"
 msgstr "Yeni blog yazısı"
 
-#: build/blocks/activity-feed/index.js:2 build/blocks/category-grid/index.js:2
-msgid "Primary"
-msgstr "Birincil"
-
-#: build/blocks/activity-feed/index.js:2
-msgid "Purple"
-msgstr "Mor"
-
-#: build/blocks/activity-feed/index.js:2 build/blocks/category-grid/index.js:2
-msgid "Dark"
-msgstr "Koyu"
-
-#: build/blocks/activity-feed/index.js:2 build/blocks/category-grid/index.js:2
-msgid "Gray"
-msgstr "Gri"
-
-#: build/blocks/activity-feed/index.js:2 build/blocks/category-grid/index.js:2
-msgid "Light Gray"
-msgstr "Açık gri"
-
-#: build/blocks/activity-feed/index.js:2 build/blocks/category-grid/index.js:2
-msgid "White"
-msgstr "Beyaz"
-
-#: build/blocks/activity-feed/index.js:2
-msgid "Red"
-msgstr "Kırmızı"
-
-#: build/blocks/activity-feed/index.js:2
-msgid "Green"
-msgstr "Yeşil"
-
-#: build/blocks/activity-feed/index.js:2
-msgid "Blue BG"
-msgstr "Mavi arka plan"
-
-#: build/blocks/activity-feed/index.js:2
-msgid "Light BG"
-msgstr "Açık arka plan"
-
 #: build/blocks/activity-feed/index.js:2
 msgid "Number of Activities"
 msgstr "Etkinlik sayısı"
@@ -13734,22 +13710,6 @@ msgstr "Kategorileri seçin"
 #: build/blocks/product-grid/index.js:2
 msgid "Hold Ctrl/Cmd to select multiple. Leave empty for all."
 msgstr "Birden çok seçim için Ctrl/Cmd tuşunu basılı tutun. Tümü için boş bırakın."
-
-#: build/blocks/category-grid/index.js:2
-msgid "Success"
-msgstr "Başarılı"
-
-#: build/blocks/category-grid/index.js:2
-msgid "Danger"
-msgstr "Tehlike"
-
-#: build/blocks/category-grid/index.js:2
-msgid "Warning"
-msgstr "Uyarı"
-
-#: build/blocks/category-grid/index.js:2
-msgid "Clear"
-msgstr "Temizle"
 
 #: build/blocks/category-grid/index.js:2
 msgid "Square (1:1)"
@@ -14190,8 +14150,7 @@ msgstr "Bu ilk slayt"
 msgid "This is the last slide"
 msgstr "Bu son slayt"
 
-#. translators: {{index}} is replaced by Swiper with the slide number. Keep
-#. {{index}} unchanged.
+#. translators: {{index}} is replaced by Swiper with the slide number. Keep {{index}} unchanged.
 #: build/blocks/customer-reviews/view.js:3
 #: build/blocks/group-carousel/view.js:3
 #: build/blocks/members-carousel/view.js:3 build/blocks/post-carousel/view.js:3
@@ -14704,6 +14663,94 @@ msgid "Answer Color"
 msgstr "Yanıt rengi"
 
 #: build/blocks/feature-grid/index.js:2
+msgid "Lightning"
+msgstr "Şimşek"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Shield"
+msgstr "Kalkan"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Lock"
+msgstr "Kilit"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Palette"
+msgstr "Palet"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Phone"
+msgstr "Telefon"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Wrench"
+msgstr "İngiliz anahtarı"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Chat"
+msgstr "Sohbet"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Rocket"
+msgstr "Roket"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Star"
+msgstr "Yıldız"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Heart"
+msgstr "Kalp"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Check"
+msgstr "Onay işareti"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "People"
+msgstr "Kişiler"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Globe"
+msgstr "Küre"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Clock"
+msgstr "Saat"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Chart"
+msgstr "Grafik"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Growth"
+msgstr "Büyüme"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Gift"
+msgstr "Hediye"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Sparkles"
+msgstr "Parıltı"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Delivery"
+msgstr "Teslimat"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Idea"
+msgstr "Fikir"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Award"
+msgstr "Ödül"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Pick an icon, or None to use the emoji or text above."
+msgstr "Bir simge seçin ya da yukarıdaki emoji veya metni kullanmak için Hiçbiri’ni seçin."
+
+#: build/blocks/feature-grid/index.js:2
 msgid "Feature"
 msgstr "Özellik"
 
@@ -14743,6 +14790,14 @@ msgstr "Kenarlıklı"
 #: build/blocks/feature-grid/index.js:2
 msgid "Flat"
 msgstr "Düz"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Card Alignment"
+msgstr "Kart hizalaması"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Icon Background"
+msgstr "Simge arka planı"
 
 #: build/blocks/feature-grid/index.js:2
 msgid "Feature title"
@@ -17070,6 +17125,48 @@ msgstr "etkinlikler"
 msgctxt "block keyword"
 msgid "dates"
 msgstr "tarihler"
+
+#~ msgid "Primary"
+#~ msgstr "Birincil"
+
+#~ msgid "Purple"
+#~ msgstr "Mor"
+
+#~ msgid "Dark"
+#~ msgstr "Koyu"
+
+#~ msgid "Gray"
+#~ msgstr "Gri"
+
+#~ msgid "Light Gray"
+#~ msgstr "Açık gri"
+
+#~ msgid "White"
+#~ msgstr "Beyaz"
+
+#~ msgid "Red"
+#~ msgstr "Kırmızı"
+
+#~ msgid "Green"
+#~ msgstr "Yeşil"
+
+#~ msgid "Blue BG"
+#~ msgstr "Mavi arka plan"
+
+#~ msgid "Light BG"
+#~ msgstr "Açık arka plan"
+
+#~ msgid "Success"
+#~ msgstr "Başarılı"
+
+#~ msgid "Danger"
+#~ msgstr "Tehlike"
+
+#~ msgid "Warning"
+#~ msgstr "Uyarı"
+
+#~ msgid "Clear"
+#~ msgstr "Temizle"
 
 #~ msgid "Read the Wbcom Essential blocks and widgets catalog and compose draft pages from it."
 #~ msgstr "Wbcom Essential blokları ve bileşenleri kataloğunu okuyun ve bu kataloğa göre taslak sayfalar oluşturun."

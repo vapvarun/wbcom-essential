@@ -7,3 +7,4 @@ export { default as ColorHoverControl } from './ColorHoverControl';
 export { default as DeviceVisibility } from './DeviceVisibility';
 export { default as TermSelect } from './TermSelect';
 export { default as ElementStyles } from './ElementStyles';
+export { default as ThemeColorPalette } from './ThemeColorPalette';

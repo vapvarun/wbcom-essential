@@ -16,10 +16,10 @@ import {
 	SelectControl,
 	TextControl,
 	Button,
-	ColorPalette,
 	BaseControl,
 	__experimentalDivider as Divider,
 } from '@wordpress/components';
+import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
 	SpacingControl,
@@ -33,6 +33,8 @@ import '../../../assets/shared/design-tokens.css';
 import '../../../assets/shared/base.css';
 import ElementStyles from '../../shared/components/ElementStyles';
 import metadata from './block.json';
+import { iconStyle } from './save';
+import { IconPicker, LucideIcon } from './icons';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
@@ -44,6 +46,9 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		titleColor,
 		descriptionColor,
 		iconSize,
+		iconBg,
+		iconColor,
+		contentAlign,
 		padding,
 		paddingUnit,
 		paddingTablet,
@@ -70,7 +75,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	const blockCSS = generateBlockCSS( uniqueId, attributes );
 
 	const blockProps = useBlockProps( {
-		className: `wbe-block-${ uniqueId } wbe-feature-grid`,
+		className: `wbe-block-${ uniqueId } wbe-feature-grid${ 'left' === contentAlign ? ' wbe-feature-grid--align-left' : '' }`,
 	} );
 
 	/** Update a single feature field */
@@ -110,6 +115,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								label={ __( 'Icon / Emoji', 'wbcom-essential' ) }
 								value={ feat.icon }
 								onChange={ ( value ) => updateFeature( index, 'icon', value ) }
+							/>
+							<IconPicker
+								value={ feat.lucide || '' }
+								onChange={ ( value ) => updateFeature( index, 'lucide', value || undefined ) }
 							/>
 							<TextControl
 								label={ __( 'Title', 'wbcom-essential' ) }
@@ -161,6 +170,15 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						] }
 						onChange={ ( value ) => setAttributes( { cardStyle: value } ) }
 					/>
+					<SelectControl
+						label={ __( 'Card Alignment', 'wbcom-essential' ) }
+						value={ contentAlign }
+						options={ [
+							{ label: __( 'Center', 'wbcom-essential' ), value: 'center' },
+							{ label: __( 'Left', 'wbcom-essential' ), value: 'left' },
+						] }
+						onChange={ ( value ) => setAttributes( { contentAlign: value } ) }
+					/>
 				</PanelBody>
 
 				{ /* Style Panel */ }
@@ -172,22 +190,34 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						min={ 24 }
 						max={ 96 }
 					/>
+					<BaseControl label={ __( 'Icon Background', 'wbcom-essential' ) }>
+						<ThemeColorPalette
+							value={ iconBg }
+							onChange={ ( value ) => setAttributes( { iconBg: value || '' } ) }
+						/>
+					</BaseControl>
+					<BaseControl label={ __( 'Icon Color', 'wbcom-essential' ) }>
+						<ThemeColorPalette
+							value={ iconColor }
+							onChange={ ( value ) => setAttributes( { iconColor: value || '' } ) }
+						/>
+					</BaseControl>
 					<BaseControl label={ __( 'Card Background', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ cardBg }
 							onChange={ ( value ) => setAttributes( { cardBg: value || '' } ) }
 							clearable={ false }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Title Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ titleColor }
 							onChange={ ( value ) => setAttributes( { titleColor: value || '' } ) }
 							clearable={ false }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Description Color', 'wbcom-essential' ) }>
-						<ColorPalette
+						<ThemeColorPalette
 							value={ descriptionColor }
 							onChange={ ( value ) => setAttributes( { descriptionColor: value || '' } ) }
 							clearable={ false }
@@ -259,10 +289,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						>
 							<div
 								className="wbe-feature-grid__icon"
-								style={ { fontSize: iconSize } }
+								style={ iconStyle( iconSize, iconBg, iconColor ) }
 								aria-hidden="true"
+								data-wbe-icon={ feat.lucide || undefined }
 							>
-								{ feat.icon }
+								{ feat.lucide ? <LucideIcon name={ feat.lucide } /> : feat.icon }
 							</div>
 							<RichText
 								tagName="h3"

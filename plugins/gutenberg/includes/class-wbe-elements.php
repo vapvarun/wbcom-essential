@@ -214,6 +214,24 @@ class WBE_Elements {
 	}
 
 	/**
+	 * A server-rendered block's colour attribute ready for a style attribute: a 3 or 6 digit hex colour (what
+	 * sanitize_hex_color() kept before 4.8.0) or a palette preset variable; otherwise the fallback.
+	 *
+	 * Use this for every colour attribute in a render.php, never sanitize_hex_color(), which drops palette picks.
+	 * Other values (alpha hex, rgb(), transparent) stay dropped as before, so a saved page never changes look.
+	 *
+	 * @param mixed  $value    Attribute value.
+	 * @param string $fallback Returned when the value is empty or not accepted.
+	 * @return string
+	 */
+	public static function sanitize_color( $value, $fallback = '' ) {
+		if ( is_string( $value ) && ( sanitize_hex_color( $value ) || 1 === preg_match( '/^var\(--wp--preset--color--[a-z0-9-]+\)$/', $value ) ) ) {
+			return $value;
+		}
+		return $fallback;
+	}
+
+	/**
 	 * CSS custom properties for a block's colour settings, keeping only valid colours.
 	 *
 	 * @param array<string, mixed>  $attributes Block attributes.

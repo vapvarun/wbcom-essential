@@ -172,7 +172,7 @@
 /* ---- Description ---- */
 .wbe-timeline__description {
 	margin: 0;
-	font-size: 0.9rem;
+	font-size: var(--wbe-font-md, 16px);
 	line-height: 1.65;
 	color: var( --wbe-tl-desc-color );
 	overflow-wrap: anywhere;

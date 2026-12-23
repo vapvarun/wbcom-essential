@@ -32,10 +32,10 @@ $use_latest_image    = ! empty( $attributes['useLatestPostImage'] );
 $image_ratio         = isset( $attributes['imageRatio'] ) ? sanitize_text_field( $attributes['imageRatio'] ) : '0.75';
 $gap                 = isset( $attributes['gap'] ) ? absint( $attributes['gap'] ) : 24;
 $card_border_radius  = isset( $attributes['cardBorderRadius'] ) ? absint( $attributes['cardBorderRadius'] ) : 12;
-$card_bg_color       = isset( $attributes['cardBgColor'] ) ? sanitize_hex_color( $attributes['cardBgColor'] ) : '';
-$name_color          = isset( $attributes['nameColor'] ) ? sanitize_hex_color( $attributes['nameColor'] ) : '';
-$count_color         = isset( $attributes['countColor'] ) ? sanitize_hex_color( $attributes['countColor'] ) : '';
-$overlay_color       = isset( $attributes['overlayColor'] ) ? sanitize_hex_color( $attributes['overlayColor'] ) : '';
+$card_bg_color       = isset( $attributes['cardBgColor'] ) ? \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['cardBgColor'] ) : '';
+$name_color          = isset( $attributes['nameColor'] ) ? \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['nameColor'] ) : '';
+$count_color         = isset( $attributes['countColor'] ) ? \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['countColor'] ) : '';
+$overlay_color       = isset( $attributes['overlayColor'] ) ? \WBCOM_ESSENTIAL\Gutenberg\WBE_Elements::sanitize_color( $attributes['overlayColor'] ) : '';
 $order_by            = isset( $attributes['orderBy'] ) ? sanitize_text_field( $attributes['orderBy'] ) : 'name';
 $sort_order          = isset( $attributes['order'] ) ? sanitize_text_field( $attributes['order'] ) : 'ASC';
 
