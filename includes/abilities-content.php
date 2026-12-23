@@ -91,7 +91,7 @@ function wbcom_essential_register_content_abilities() {
 	);
 	$block_types    = wbcom_essential_ai_block_post_types();
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/compose-page',
 		array(
 			'label'               => __( 'Create a page or blog post', 'wbcom-essential' ),
@@ -161,7 +161,7 @@ function wbcom_essential_register_content_abilities() {
 		)
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/list-pages',
 		array(
 			'label'               => __( 'List pages', 'wbcom-essential' ),
@@ -239,7 +239,7 @@ function wbcom_essential_register_content_abilities() {
 		return current_user_can( 'edit_post', (int) ( $input['post_id'] ?? 0 ) );
 	};
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/get-page-blocks',
 		array(
 			'label'               => __( 'Read the blocks of a page', 'wbcom-essential' ),
@@ -282,7 +282,7 @@ function wbcom_essential_register_content_abilities() {
 		)
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/update-block',
 		array(
 			'label'               => __( 'Change a block\'s settings', 'wbcom-essential' ),
@@ -333,7 +333,7 @@ function wbcom_essential_register_content_abilities() {
 		)
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/insert-block',
 		array(
 			'label'               => __( 'Add a section to a page', 'wbcom-essential' ),
@@ -387,7 +387,7 @@ function wbcom_essential_register_content_abilities() {
 		)
 	);
 
-		wp_register_ability(
+		wbcom_essential_register_ability(
 		'wbcom-essential/update-post',
 		array(
 			'label'               => __( 'Change a page or post\'s details', 'wbcom-essential' ),
@@ -431,7 +431,7 @@ function wbcom_essential_register_content_abilities() {
 		)
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/trash-post',
 		array(
 			'label'               => __( 'Move a page or post to the Trash', 'wbcom-essential' ),
@@ -462,7 +462,7 @@ function wbcom_essential_register_content_abilities() {
 		)
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/restore-post',
 		array(
 			'label'               => __( 'Restore a page or post from the Trash', 'wbcom-essential' ),
@@ -494,7 +494,7 @@ function wbcom_essential_register_content_abilities() {
 		'revision_id' => $revision_out,
 	) + $links;
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/remove-block',
 		array(
 			'label'               => __( 'Remove a block from a page', 'wbcom-essential' ),
@@ -530,7 +530,7 @@ function wbcom_essential_register_content_abilities() {
 		)
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/move-block',
 		array(
 			'label'               => __( 'Move a block on a page', 'wbcom-essential' ),
@@ -568,7 +568,7 @@ function wbcom_essential_register_content_abilities() {
 		)
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/replace-text',
 		array(
 			'label'               => __( 'Change text on a page', 'wbcom-essential' ),
@@ -606,7 +606,7 @@ function wbcom_essential_register_content_abilities() {
 		)
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/list-media',
 		array(
 			'label'               => __( 'Find images in the Media Library', 'wbcom-essential' ),
@@ -995,11 +995,11 @@ function wbcom_essential_ai_replace_in_block( $block, $find, $replace ) {
 /**
  * Array keys of the real blocks in a parsed list, skipping the blank freeform entries between them.
  *
- * @param array<int, array<string, mixed>> $list Parsed blocks.
+ * @param array<int, array<string, mixed>> $blocks Parsed blocks.
  * @return int[]
  */
-function wbcom_essential_ai_real_keys( $list ) {
-	return array_keys( array_filter( $list, static fn( $b ) => ! empty( $b['blockName'] ) ) );
+function wbcom_essential_ai_real_keys( $blocks ) {
+	return array_keys( array_filter( $blocks, static fn( $b ) => ! empty( $b['blockName'] ) ) );
 }
 
 /**
