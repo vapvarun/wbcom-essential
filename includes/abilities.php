@@ -242,7 +242,7 @@ function wbcom_essential_register_abilities() {
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'default'              => array(),
-				'properties'           => array(),
+				'properties'           => new \stdClass(), // An object in JSON: AI providers refuse an empty list here.
 				'additionalProperties' => false,
 			),
 			'output_schema'       => array(

@@ -139,6 +139,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Blog Index layouts and single post templates keep the theme's header, menu, footer and comments styling on block themes such as Twenty Twenty-Five.
 * Fix      - Community Header Bar: Sign in brings the visitor back to the page they were on (profiles, groups, forums, archives, search), not the home page.
 * Fix      - The list-pages ability now returns the last-modified time of new drafts.
+* Fix      - AI services accept the Count the site's content ability: its empty input is sent as an object, which Anthropic requires.
 * Fix      - The AI abilities no longer offer or place BuddyPress, bbPress, WooCommerce or EDD blocks on a site where that plugin, the BuddyPress component the block reads, or the EDD Recommended Products add-on is not active.
 * Fix      - The category label on the Modern and Magazine single post templates takes the theme's button colours, so it stays readable in dark mode.
 * Fix      - Category Grid tiles without an image use deeper colours and the post count is full white, so the name and count are readable on every tile.
