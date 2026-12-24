@@ -126,7 +126,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * New      - Members grid and Groups grid blocks: choose a Grid or List layout.
 * New      - Blocks: per-part text and hover controls (colour, size, weight) for headings, buttons, names and other parts of each block.
 * New      - Buttons in blocks can open their link in a new tab, and blocks take an HTML anchor so menus can link to them.
-* New      - AI abilities: agents can find, create and change your pages and blog posts (title, address, status, excerpt, featured image, categories, tags, parent page), change their text, add, move or remove blocks, change a Wbcom Essential block's settings, find images, and move a page to the Trash and back, with a dry run first and a revision saved before any change.
+* New      - AI abilities: agents can find, create and change your pages and blog posts (title, address, status, excerpt, featured image, categories, tags, parent page), change their text, add, move or remove blocks, change a Wbcom Essential block's settings, find images, and move a page to the Trash and back, with a dry run first and a revision saved before any change. Only site administrators (manage_options) can use them.
 * New      - Feature Grid: choose centred or left-aligned cards, pick one of 24 Lucide line icons for each card, and set the icon tile and icon colours.
 * Improve  - Block colour settings show your theme's palette; a palette colour follows later palette changes and dark mode, and a custom colour stays as picked.
 * Improve  - Feature Grid, Timeline, Flip Box and Customer Reviews card text is body size (16px) instead of 14-15px, unless you set a text size.

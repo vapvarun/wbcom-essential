@@ -2,9 +2,8 @@
 
 On WordPress 6.9 and later, Wbcom Essential gives AI agents the whole journey of a page or blog post built in the block editor. An agent connected to your site can find pages and posts, read their blocks, create a new one from the blocks, widgets and patterns, change its title, address, status, excerpt, featured image, categories, tags and parent page, change its text, add, move or remove blocks, and move it to the Trash and back.
 
-What an agent may do follows the WordPress role of the account it signs in as:
+Only site administrators can use these abilities: every one needs the Manage options capability (`manage_options`), the same as the Wbcom Essential settings. Editors, Authors, Contributors and Subscribers are refused.
 
-- **Publishing** needs an account that may publish. A Contributor's agent saves drafts and sends them for review.
 - **Removing a page or post** moves it to the Trash, as **Move to Trash** does in wp-admin. `restore-post` brings it back. Deleting for good stays in wp-admin, and the homepage and blog page set in **Settings > Reading** are refused.
 - **Before every change** to an existing page the page is saved as a revision, so **Revisions** in the editor undoes it, and a page someone else is editing is left alone. Every change can be tried first as a dry run, which saves nothing.
 
@@ -16,21 +15,21 @@ You do not need to set anything up. On older WordPress versions nothing changes.
 
 | Ability | Who can use it | What it does |
 |---------|----------------|--------------|
-| `wbcom-essential/list-components` | Users who can edit posts | Lists the blocks and Elementor widgets with what each one is for, the page sections it suits (hero, pricing, faq ...) and the plugins it needs. By default it lists only what works on this site. With type `pattern` it lists the registered block patterns instead. |
-| `wbcom-essential/get-component` | Users who can edit posts | Returns everything about one block or widget: settings, when to use it and when not, examples, and for the marketing blocks the ready-made designs ("variants") and the text slots each one has. |
-| `wbcom-essential/site-counts` | Users who can edit posts | Returns how much content each Wbcom Essential content block would show (posts, members, groups, forum topics, products, downloads), so an agent adds only sections there is content for. |
-| `wbcom-essential/list-pages` | Users who can edit posts | Lists pages (or posts) built in the block editor, newest change first, with how many Wbcom Essential blocks each one uses. It lists only what the user may edit. Status `trash` lists removed ones. |
-| `wbcom-essential/get-page-blocks` | Users who can edit that page or post | Returns every block of a page in order, with its path, settings and its text. It marks the blocks that `update-block` can change. |
-| `wbcom-essential/compose-page` | Users who can create that content type | Creates a page or blog post from a list of sections, with its title, address, excerpt, featured image, categories, tags and parent page. A draft unless `status` says otherwise. |
-| `wbcom-essential/update-post` | Users who can edit that page or post | Changes a page or post's title, address, status, date, excerpt, featured image, categories, tags or parent page, and lists each old and new value. |
-| `wbcom-essential/trash-post` | Users who can delete that page or post | Moves a page or post to the Trash. |
-| `wbcom-essential/restore-post` | Users who can delete that page or post | Brings a page or post back from the Trash with its earlier status. |
-| `wbcom-essential/update-block` | Users who can edit that page or post | Changes the settings of one dynamic Wbcom Essential block on an existing page. |
-| `wbcom-essential/insert-block` | Users who can edit that page or post | Adds one section, a block or a pattern, to an existing page: at the start, at the end, or next to a block. |
-| `wbcom-essential/move-block` | Users who can edit that page or post | Moves one block to the start or end of the page, or before or after another block. |
-| `wbcom-essential/remove-block` | Users who can edit that page or post | Removes one block, with everything inside it. |
-| `wbcom-essential/replace-text` | Users who can edit that page or post | Replaces exact text in one block or on the whole page, never inside HTML tags or links. |
-| `wbcom-essential/list-media` | Users who can upload files | Finds images in the Media Library, for featured images and image blocks. |
+| `wbcom-essential/list-components` | Administrators | Lists the blocks and Elementor widgets with what each one is for, the page sections it suits (hero, pricing, faq ...) and the plugins it needs. By default it lists only what works on this site. With type `pattern` it lists the registered block patterns instead. |
+| `wbcom-essential/get-component` | Administrators | Returns everything about one block or widget: settings, when to use it and when not, examples, and for the marketing blocks the ready-made designs ("variants") and the text slots each one has. |
+| `wbcom-essential/site-counts` | Administrators | Returns how much content each Wbcom Essential content block would show (posts, members, groups, forum topics, products, downloads), so an agent adds only sections there is content for. |
+| `wbcom-essential/list-pages` | Administrators | Lists pages (or posts) built in the block editor, newest change first, with how many Wbcom Essential blocks each one uses. Status `trash` lists removed ones. |
+| `wbcom-essential/get-page-blocks` | Administrators | Returns every block of a page in order, with its path, settings and its text. It marks the blocks that `update-block` can change. |
+| `wbcom-essential/compose-page` | Administrators | Creates a page or blog post from a list of sections, with its title, address, excerpt, featured image, categories, tags and parent page. A draft unless `status` says otherwise. |
+| `wbcom-essential/update-post` | Administrators | Changes a page or post's title, address, status, date, excerpt, featured image, categories, tags or parent page, and lists each old and new value. |
+| `wbcom-essential/trash-post` | Administrators | Moves a page or post to the Trash. |
+| `wbcom-essential/restore-post` | Administrators | Brings a page or post back from the Trash with its earlier status. |
+| `wbcom-essential/update-block` | Administrators | Changes the settings of one dynamic Wbcom Essential block on an existing page. |
+| `wbcom-essential/insert-block` | Administrators | Adds one section, a block or a pattern, to an existing page: at the start, at the end, or next to a block. |
+| `wbcom-essential/move-block` | Administrators | Moves one block to the start or end of the page, or before or after another block. |
+| `wbcom-essential/remove-block` | Administrators | Removes one block, with everything inside it. |
+| `wbcom-essential/replace-text` | Administrators | Replaces exact text in one block or on the whole page, never inside HTML tags or links. |
+| `wbcom-essential/list-media` | Administrators | Finds images in the Media Library, for featured images and image blocks. |
 
 The **Developers and AI** card on **Wbcom Designs > Essential > Help** links to the component catalog and to the abilities endpoint.
 
@@ -46,7 +45,7 @@ Elementor pages are not composed yet: asking for `builder: elementor` returns th
 
 ## Connecting an agent
 
-The abilities are listed by the WordPress REST API at `/wp-json/wp-abilities/v1/abilities?category=wbcom-essential` and run at `/wp-json/wp-abilities/v1/abilities/<name>/run`. They are marked public, so the [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter) offers them to MCP clients such as Claude without extra setup. The agent acts as the WordPress user it signs in as, so give it an account with the Editor role or lower.
+The abilities are listed by the WordPress REST API at `/wp-json/wp-abilities/v1/abilities?category=wbcom-essential` and run at `/wp-json/wp-abilities/v1/abilities/<name>/run`. They are marked public, so the [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter) offers them to MCP clients such as Claude without extra setup. The agent acts as the WordPress user it signs in as, and that account must be an administrator.
 
 MCP clients pick the HTTP method for you. If you call the REST route directly, WordPress decides the method from each ability's annotations, and any other method is refused:
 
