@@ -64,6 +64,24 @@ function wbcom_essential_ability_meta( $read_only, $idempotent = true, $destruct
 }
 
 /**
+ * Register one Wbcom Essential ability, admin only (Wbcom Abilities Standard rule 20, owner 2026-12-23): abilities
+ * are the site owner's setup and page-building surface, so every one needs manage_options, the capability of the
+ * Essential settings panel. The ability's own check (the page it edits, uploads) runs after it. In the permission
+ * callback, not required_capabilities, because WordPress before 7.2 ignores that key.
+ *
+ * @param string               $name Ability name.
+ * @param array<string, mixed> $args wp_register_ability() args.
+ * @return void
+ */
+function wbcom_essential_register_ability( $name, $args ) {
+	$own                         = $args['permission_callback'] ?? '__return_true';
+	$args['permission_callback'] = static function ( $input = null ) use ( $own ) {
+		return current_user_can( 'manage_options' ) && call_user_func( $own, $input );
+	};
+	wp_register_ability( $name, $args );
+}
+
+/**
  * Register the abilities.
  *
  * @return void
@@ -96,7 +114,7 @@ function wbcom_essential_register_abilities() {
 		'items' => array( 'type' => 'string' ),
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/list-components',
 		array(
 			'label'               => __( 'List Wbcom Essential components', 'wbcom-essential' ),
@@ -141,7 +159,7 @@ function wbcom_essential_register_abilities() {
 		)
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/get-component',
 		array(
 			'label'               => __( 'Get a Wbcom Essential component', 'wbcom-essential' ),
@@ -215,7 +233,7 @@ function wbcom_essential_register_abilities() {
 		)
 	);
 
-	wp_register_ability(
+	wbcom_essential_register_ability(
 		'wbcom-essential/site-counts',
 		array(
 			'label'               => __( 'Count the site\'s content', 'wbcom-essential' ),
@@ -224,7 +242,7 @@ function wbcom_essential_register_abilities() {
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'default'              => array(),
-				'properties'           => array(),
+				'properties'           => new \stdClass(), // An object in JSON: AI providers refuse an empty list here.
 				'additionalProperties' => false,
 			),
 			'output_schema'       => array(
