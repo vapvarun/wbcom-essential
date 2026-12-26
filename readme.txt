@@ -116,6 +116,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * New      - Switch off blocks and Elementor widgets the site does not use; each one shows how many pages use it and warns before you turn off one that is in use.
 * New      - Integrations screen lists the supported plugins, whether each is active and the blocks and widgets it adds.
 * New      - Tools: export settings to a file, import them on another site, reset one section, and copy system info for a support ticket.
+* New      - Help shows the Wbcom Collection, our complete set of Pro plugins and community themes, on a site that does not have it yet.
 * New      - Hero block: Heading Level (H1, H2 or H3) and Content Width settings. Existing heroes keep H1 and 860px.
 * New      - Translations in Arabic, Dutch, French, German (informal and formal), Italian, Portuguese (Brazil), Russian, Spanish and Turkish, for every admin screen, block and widget.
 * New      - Blog Index setting Post details on cards: choose Category, Author, Date, Comments and Reading time; every layout and card size shows the same details in the same order.
@@ -135,6 +136,8 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Improve  - Blog Index cards load every author in one query instead of one per card.
 * Improve  - Blocks no longer show two panels called Advanced: the block's own panel is now Visibility, or Spacing, Border & Visibility, and Advanced is the WordPress panel (HTML anchor, CSS classes).
 * Improve  - Elementor Profile Completion widget lists one row per profile field group, and shares its progress count with the new block.
+* Improve  - On phones the settings menu opens on the current section, and every settings card fits the screen.
+* Improve  - Home counts only the blocks this site can use, and says how many wait for another plugin.
 * Fix      - Feature Grid icon tiles and the bordered-card hover border take the theme accent instead of a fixed purple, unless you picked a colour.
 * Fix      - Blog Index layouts and single post templates keep the theme's header, menu, footer and comments styling on block themes such as Twenty Twenty-Five.
 * Fix      - Community Header Bar: Sign in brings the visitor back to the page they were on (profiles, groups, forums, archives, search), not the home page.
