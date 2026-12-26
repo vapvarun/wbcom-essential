@@ -16,7 +16,7 @@ All of Wbcom Essential's settings live on one page: **Wbcom Designs > Essential*
 | **Integrations** | The plugins Essential works with (BuddyPress, bbPress, WooCommerce, Easy Digital Downloads, Elementor), whether each one is active, and what Essential adds for it. |
 | **Blog page** and **Single posts** | The blog and post layouts. See [Blog page and post layouts](blog-and-post-templates.md). |
 | **Tools** | Export, import and reset settings, and system info for support. |
-| **Help** | Links to these guides and to support. |
+| **Help** | Links to these guides and to support, and the Wbcom Collection, our complete set of Pro plugins and community themes, on a site that does not have it yet. |
 
 Use the search box at the top to jump to any setting, block or widget by name.
 
@@ -36,6 +36,12 @@ Each block shows how many pages use it. **Keep a block on while a page uses it.*
 Blocks for a plugin that is not active show **Needs** and the plugin name, for example **Needs WooCommerce**. They come back on their own when you activate that plugin.
 
 **Elementor widgets** work the same way, under **Wbcom Designs > Essential > Elementor widgets**.
+
+## See which plugins Essential works with
+
+Go to **Wbcom Designs > Essential > Integrations**. The screen lists BuddyPress, bbPress, WooCommerce, Easy Digital Downloads and Elementor. For each one you see whether it is active on your site and which blocks and widgets it adds.
+
+There is nothing to connect. Activate the plugin and its blocks appear. Deactivate it and they are hidden until you turn it on again.
 
 ## Move settings to another site
 

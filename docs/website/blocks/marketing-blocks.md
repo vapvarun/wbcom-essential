@@ -85,12 +85,16 @@ Feature cards in a responsive grid, each with an icon or emoji, a title and a de
 
 | Panel | Setting | What it does | Default |
 |-------|---------|--------------|---------|
-| Content | Icon / Emoji | Character shown on a feature card. | Per feature |
+| Content | Icon | One of 24 line icons for the card. It takes the icon color you choose. | None |
+| Content | Icon / Emoji | Or type an emoji or character to show instead. | Per feature |
 | Content | Title | Feature heading. | Per feature |
 | Content | Description | Feature text. | Per feature |
 | Layout | Columns | Number of columns, 1 to 4. | 3 |
 | Layout | Card Style | Elevated (Shadow), Bordered or Flat. | Elevated |
+| Layout | Card Alignment | Center or Left. | Center |
 | Style | Icon Size (px) | Size of the icon, 24 to 96. | 48 |
+| Style | Icon Background | Color of the tile behind the icon. | Theme accent |
+| Style | Icon Color | Color of a line icon. | Theme accent |
 | Style | Card Background | Card background. | Theme surface |
 | Style | Title Color | Color of the titles. | Theme text |
 | Style | Description Color | Color of the descriptions. | Theme muted text |
