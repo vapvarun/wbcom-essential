@@ -364,14 +364,15 @@ class Wbcom_Essential_Widget_Showcase {
 	 * @param string $title Title.
 	 * @param string $desc  Description.
 	 * @param string $aside Trusted HTML for the right side of the head.
+	 * @param bool   $body  Whether rows follow the head.
 	 */
-	private static function card_open( $title, $desc = '', $aside = '' ) {
+	private static function card_open( $title, $desc = '', $aside = '', $body = true ) {
 		$id = 'wbe-card-' . sanitize_title( $title );
-		echo '<section class="wbe-card" aria-labelledby="' . esc_attr( $id ) . '"><div class="wbe-card__head"><div><h3 class="wbe-card__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h3>';
+		echo '<section class="wbe-card' . ( $body ? '' : ' wbe-card--head-only' ) . '" aria-labelledby="' . esc_attr( $id ) . '"><div class="wbe-card__head"><div><h3 class="wbe-card__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h3>';
 		if ( $desc ) {
 			echo '<p class="wbe-card__desc">' . esc_html( $desc ) . '</p>';
 		}
-		echo '</div>' . $aside . '</div><div class="wbe-card__body">'; // phpcs:ignore WordPress.Security.EscapeOutput -- $aside is built from escaped parts by callers.
+		echo '</div>' . $aside . '</div>' . ( $body ? '<div class="wbe-card__body">' : '' ); // phpcs:ignore WordPress.Security.EscapeOutput -- $aside is built from escaped parts by callers.
 	}
 
 	/**
@@ -447,7 +448,10 @@ class Wbcom_Essential_Widget_Showcase {
 		$templates = \Wbcom_Single_Post_Settings::templates();
 		$template  = (string) get_option( 'wbcom_essential_single_post_template', '' );
 		$blocks    = Wbcom_Essential_Settings::blocks();
-		$b_off     = count( array_intersect( array_keys( $blocks ), Wbcom_Essential_Settings::disabled( 'blocks' ) ) );
+		$int       = Wbcom_Essential_Settings::integrations();
+		$ready     = array_filter( $blocks, static fn( $b ) => '' === $b['integration'] || ! empty( $int[ $b['integration'] ]['active'] ) );
+		$waiting   = count( $blocks ) - count( $ready );
+		$b_off     = count( array_intersect( array_keys( $ready ), Wbcom_Essential_Settings::disabled( 'blocks' ) ) );
 		$active    = wp_list_pluck( array_filter( Wbcom_Essential_Settings::integrations(), static fn( $i ) => $i['active'] ), 'label' );
 
 		self::card_open( __( 'Your setup', 'wbcom-essential' ), __( 'Each line opens the setting it describes.', 'wbcom-essential' ) );
@@ -474,8 +478,11 @@ class Wbcom_Essential_Widget_Showcase {
 		self::row(
 			true,
 			__( 'Blocks', 'wbcom-essential' ),
-			/* translators: 1: blocks switched on, 2: all blocks. */
-			sprintf( __( '%1$d of %2$d switched on', 'wbcom-essential' ), count( $blocks ) - $b_off, count( $blocks ) ),
+			$waiting
+				/* translators: 1: blocks switched on, 2: blocks that can be used now, 3: blocks that need another plugin. */
+				? sprintf( __( '%1$d of %2$d switched on. Waiting for another plugin: %3$d.', 'wbcom-essential' ), count( $ready ) - $b_off, count( $ready ), $waiting )
+				/* translators: 1: blocks switched on, 2: all blocks. */
+				: sprintf( __( '%1$d of %2$d switched on', 'wbcom-essential' ), count( $ready ) - $b_off, count( $ready ) ),
 			self::url( 'blocks' ),
 			__( 'Manage', 'wbcom-essential' )
 		);
@@ -669,7 +676,7 @@ class Wbcom_Essential_Widget_Showcase {
 		$lines  = array(
 			'Wbcom Essential ' . WBCOM_ESSENTIAL_VERSION,
 			'WordPress ' . get_bloginfo( 'version' ) . ( is_multisite() ? ' (multisite)' : '' ) . ', ' . get_locale(),
-			'PHP ' . PHP_VERSION . ', MySQL ' . $wpdb->db_version() . ', memory limit ' . WP_MEMORY_LIMIT,
+			'PHP ' . PHP_VERSION . ', ' . ( str_contains( $wpdb->db_server_info(), 'MariaDB' ) ? 'MariaDB ' : 'MySQL ' ) . $wpdb->db_version() . ', memory limit ' . WP_MEMORY_LIMIT,
 			'Theme: ' . $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ) . ( $parent ? ' (child of ' . $parent->get( 'Name' ) . ' ' . $parent->get( 'Version' ) . ')' : '' ),
 			'Integrations active: ' . ( $active ? implode( ', ', $active ) : 'none' ),
 			'Blocks on: ' . ( count( $blocks ) - count( array_intersect( array_keys( $blocks ), Wbcom_Essential_Settings::disabled( 'blocks' ) ) ) ) . ' of ' . count( $blocks ),
@@ -686,6 +693,8 @@ class Wbcom_Essential_Widget_Showcase {
 	 * Help.
 	 */
 	public static function screen_help() {
+		$offered = Wbcom_Essential_Collection_Offer::render_card();
+
 		$guides = array(
 			array( __( 'Getting started', 'wbcom-essential' ), __( 'Install, then set up the blog page and posts.', 'wbcom-essential' ), 'intro/getting-started/' ),
 			array( __( 'Blocks', 'wbcom-essential' ), __( 'What each block does and its settings.', 'wbcom-essential' ), 'blocks/blocks-overview/' ),
@@ -698,8 +707,8 @@ class Wbcom_Essential_Widget_Showcase {
 		}
 		echo '</div></section>';
 
-		self::card_open( __( 'Support', 'wbcom-essential' ), __( 'Open a ticket and paste the System info from Tools, so we can help faster.', 'wbcom-essential' ), '<a class="wbe-btn wbe-btn--outline wbe-btn--sm" href="https://wbcomdesigns.com/support/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Contact support', 'wbcom-essential' ) . '</a>' );
-		echo '</div></section>';
+		self::card_open( __( 'Support', 'wbcom-essential' ), __( 'Open a ticket and paste the System info from Tools, so we can help faster.', 'wbcom-essential' ), '<a class="wbe-btn wbe-btn--outline wbe-btn--sm" href="https://wbcomdesigns.com/support/#submit-ticket-section" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Contact support', 'wbcom-essential' ) . '</a>', false );
+		echo '</section>';
 
 		if ( function_exists( 'wp_register_ability' ) ) {
 			$abilities = add_query_arg(
@@ -714,7 +723,11 @@ class Wbcom_Essential_Widget_Showcase {
 			echo '<div class="wbe-row">' . self::icon( 'link' ) . '<div class="wbe-row__text"><strong>' . esc_html__( 'Abilities endpoint', 'wbcom-essential' ) . '</strong><span>REST</span></div><a class="wbe-btn wbe-btn--outline wbe-btn--sm" href="' . esc_url( $abilities ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open', 'wbcom-essential' ) . '</a></div></div></section>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG.
 		}
 
-		self::card_open( __( 'Need a hand with your site?', 'wbcom-essential' ), __( 'Wbcom Designs builds, extends and looks after community and store sites.', 'wbcom-essential' ), '<a class="wbe-btn wbe-btn--ghost wbe-btn--sm" href="https://wbcomdesigns.com/start-a-project/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Wbcom services', 'wbcom-essential' ) . '</a>' );
-		echo '</div></section>';
+		// One offer at a time: the services card shows only where the Collection card does not.
+		if ( $offered ) {
+			return;
+		}
+		self::card_open( __( 'Need a hand with your site?', 'wbcom-essential' ), __( 'Wbcom Designs builds, extends and looks after community and store sites.', 'wbcom-essential' ), '<a class="wbe-btn wbe-btn--ghost wbe-btn--sm" href="https://wbcomdesigns.com/start-a-project/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Wbcom services', 'wbcom-essential' ) . '</a>', false );
+		echo '</section>';
 	}
 }

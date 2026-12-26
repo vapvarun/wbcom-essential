@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T08:54:26+00:00\n"
+"POT-Creation-Date: 2026-12-26T10:05:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wbcom-essential\n"
@@ -46,6 +46,32 @@ msgstr ""
 msgid "https://wbcomdesigns.com/"
 msgstr ""
 
+#: admin/class-wbcom-essential-collection-offer.php:81
+msgid "Limited time: 25% off"
+msgstr ""
+
+#: admin/class-wbcom-essential-collection-offer.php:83
+msgid "The whole Wbcom Collection. One lifetime license."
+msgstr ""
+
+#. translators: %s: list of product names, e.g. BuddyNext Pro and Jetonomy Pro.
+#: admin/class-wbcom-essential-collection-offer.php:88
+#, php-format
+msgid "You already have %s. The Collection adds every other Pro plugin and our community themes. Pay once."
+msgstr ""
+
+#: admin/class-wbcom-essential-collection-offer.php:90
+msgid "BuddyNext Pro, forums, media, courses, events, listings, jobs and our community themes. Pay once."
+msgstr ""
+
+#: admin/class-wbcom-essential-collection-offer.php:101
+msgid "See the Wbcom Collection"
+msgstr ""
+
+#: admin/class-wbcom-essential-collection-offer.php:103
+msgid "Code"
+msgstr ""
+
 #: admin/class-wbcom-essential-settings.php:71
 msgid "Adds the Essential widgets to the Elementor editor."
 msgstr ""
@@ -76,8 +102,8 @@ msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:176
 #: admin/class-wbcom-essential-widget-showcase.php:244
-#: admin/class-wbcom-essential-widget-showcase.php:476
-#: admin/class-wbcom-essential-widget-showcase.php:691
+#: admin/class-wbcom-essential-widget-showcase.php:480
+#: admin/class-wbcom-essential-widget-showcase.php:700
 msgid "Blocks"
 msgstr ""
 
@@ -95,7 +121,7 @@ msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:185
 #: admin/class-wbcom-essential-widget-showcase.php:248
-#: admin/class-wbcom-essential-widget-showcase.php:692
+#: admin/class-wbcom-essential-widget-showcase.php:701
 msgid "Elementor widgets"
 msgstr ""
 
@@ -105,7 +131,7 @@ msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:194
 #: admin/class-wbcom-essential-widget-showcase.php:266
-#: admin/class-wbcom-essential-widget-showcase.php:484
+#: admin/class-wbcom-essential-widget-showcase.php:491
 msgid "Integrations"
 msgstr ""
 
@@ -114,7 +140,7 @@ msgid "The plugins Essential works with, and what each one adds."
 msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:202
-#: admin/class-wbcom-essential-widget-showcase.php:462
+#: admin/class-wbcom-essential-widget-showcase.php:466
 msgid "Blog page"
 msgstr ""
 
@@ -200,7 +226,7 @@ msgid "List"
 msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:211
-#: admin/class-wbcom-essential-widget-showcase.php:469
+#: admin/class-wbcom-essential-widget-showcase.php:473
 msgid "Single posts"
 msgstr ""
 
@@ -238,22 +264,22 @@ msgid "Move settings between sites, reset a section, and copy system info for su
 msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:225
-#: admin/class-wbcom-essential-widget-showcase.php:633
+#: admin/class-wbcom-essential-widget-showcase.php:640
 msgid "Export"
 msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:225
-#: admin/class-wbcom-essential-widget-showcase.php:637
+#: admin/class-wbcom-essential-widget-showcase.php:644
 msgid "Import"
 msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:225
-#: admin/class-wbcom-essential-widget-showcase.php:645
+#: admin/class-wbcom-essential-widget-showcase.php:652
 msgid "Reset"
 msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:225
-#: admin/class-wbcom-essential-widget-showcase.php:649
+#: admin/class-wbcom-essential-widget-showcase.php:656
 msgid "System info"
 msgstr ""
 
@@ -283,8 +309,8 @@ msgstr ""
 
 #: admin/class-wbcom-essential-widget-showcase.php:66
 #: admin/class-wbcom-essential-widget-showcase.php:276
-#: wbcom-essential.php:209
-#: wbcom-essential.php:241
+#: wbcom-essential.php:210
+#: wbcom-essential.php:242
 msgid "Essential"
 msgstr ""
 
@@ -355,7 +381,7 @@ msgid "Search settings..."
 msgstr ""
 
 #: admin/class-wbcom-essential-widget-showcase.php:284
-#: admin/class-wbcom-essential-widget-showcase.php:712
+#: admin/class-wbcom-essential-widget-showcase.php:721
 #: includes/blog-index/class-wbcom-blog-index-settings.php:282
 #: includes/single-post/class-wbcom-single-post-settings.php:90
 #: wbcom-essential.php:112
@@ -392,8 +418,8 @@ msgid "Choose a section and tick the box to reset it. Nothing was changed."
 msgstr ""
 
 #. translators: %s: version number.
-#: admin/class-wbcom-essential-widget-showcase.php:400
-#: admin/class-wbcom-essential-widget-showcase.php:499
+#: admin/class-wbcom-essential-widget-showcase.php:401
+#: admin/class-wbcom-essential-widget-showcase.php:506
 #: includes/shared-admin/class-wbcom-shared-loader.php:685
 #: plugins/elementor/widgets/Buddypress/GroupCarousel.php:131
 #: plugins/elementor/widgets/Buddypress/GroupGrid.php:107
@@ -406,102 +432,108 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:453
+#: admin/class-wbcom-essential-widget-showcase.php:457
 msgid "Your setup"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:453
+#: admin/class-wbcom-essential-widget-showcase.php:457
 msgid "Each line opens the setting it describes."
 msgstr ""
 
 #. translators: %s: theme name.
-#: admin/class-wbcom-essential-widget-showcase.php:457
+#: admin/class-wbcom-essential-widget-showcase.php:461
 #, php-format
 msgid "Theme: %s"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:458
+#: admin/class-wbcom-essential-widget-showcase.php:462
 msgid "Built-in support: the blog page and posts use its layout, sidebar and colours."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:458
+#: admin/class-wbcom-essential-widget-showcase.php:462
 msgid "The blog page and posts show your theme's sidebar."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:463
+#: admin/class-wbcom-essential-widget-showcase.php:467
 msgid "Your theme's own blog page. Pick a layout to use an Essential one."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:465
-#: admin/class-wbcom-essential-widget-showcase.php:472
+#: admin/class-wbcom-essential-widget-showcase.php:469
+#: admin/class-wbcom-essential-widget-showcase.php:476
 msgid "Change"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:470
+#: admin/class-wbcom-essential-widget-showcase.php:474
 msgid "Your theme's own post template."
 msgstr ""
 
+#. translators: 1: blocks switched on, 2: blocks that can be used now, 3: blocks that need another plugin.
+#: admin/class-wbcom-essential-widget-showcase.php:483
+#, php-format
+msgid "%1$d of %2$d switched on. Waiting for another plugin: %3$d."
+msgstr ""
+
 #. translators: 1: blocks switched on, 2: all blocks.
-#: admin/class-wbcom-essential-widget-showcase.php:478
+#: admin/class-wbcom-essential-widget-showcase.php:485
 #, php-format
 msgid "%1$d of %2$d switched on"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:480
+#: admin/class-wbcom-essential-widget-showcase.php:487
 msgid "Manage"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:485
+#: admin/class-wbcom-essential-widget-showcase.php:492
 msgid "None of the supported plugins is active. Essential's general blocks work on their own."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:487
+#: admin/class-wbcom-essential-widget-showcase.php:494
 msgid "View"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:496
+#: admin/class-wbcom-essential-widget-showcase.php:503
 msgid "Your Wbcom plugins"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:496
+#: admin/class-wbcom-essential-widget-showcase.php:503
 msgid "Other Wbcom Designs plugins on this site."
 msgstr ""
 
 #. translators: %s: version number.
-#: admin/class-wbcom-essential-widget-showcase.php:499
+#: admin/class-wbcom-essential-widget-showcase.php:506
 #, php-format
 msgid "Version %s"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:539
+#: admin/class-wbcom-essential-widget-showcase.php:546
 msgid "Block library"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:539
+#: admin/class-wbcom-essential-widget-showcase.php:546
 msgid "Widget library"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:540
+#: admin/class-wbcom-essential-widget-showcase.php:547
 msgid "A block that is used on a page should stay on: switched off, it shows nothing there."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:540
+#: admin/class-wbcom-essential-widget-showcase.php:547
 msgid "A widget that is used on a page should stay on: switched off, Elementor cannot show it there."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:543
+#: admin/class-wbcom-essential-widget-showcase.php:550
 msgid "Search the list"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:543
+#: admin/class-wbcom-essential-widget-showcase.php:550
 msgid "Search..."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:544
+#: admin/class-wbcom-essential-widget-showcase.php:551
 msgid "Filter by plugin"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:544
+#: admin/class-wbcom-essential-widget-showcase.php:551
 #: build/blocks/portfolio-grid/render.php:114
 #: includes/edd-account-dashboard-functions.php:1945
 #: includes/edd-account-dashboard-functions.php:2155
@@ -546,13 +578,13 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:546
+#: admin/class-wbcom-essential-widget-showcase.php:553
 #: plugins/elementor/widgets/General/TextRotator.php:232
 msgid "General"
 msgstr ""
 
 #. translators: %d: number of pages.
-#: admin/class-wbcom-essential-widget-showcase.php:558
+#: admin/class-wbcom-essential-widget-showcase.php:565
 #, php-format
 msgid "Used on %d page"
 msgid_plural "Used on %d pages"
@@ -560,34 +592,34 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of pages.
-#: admin/class-wbcom-essential-widget-showcase.php:558
+#: admin/class-wbcom-essential-widget-showcase.php:565
 msgid "Not used yet"
 msgstr ""
 
 #. translators: %s: plugin name.
-#: admin/class-wbcom-essential-widget-showcase.php:560
+#: admin/class-wbcom-essential-widget-showcase.php:567
 #, php-format
 msgid "Needs %s"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:570
+#: admin/class-wbcom-essential-widget-showcase.php:577
 msgid "Switched off, the pages using it lose it."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:582
+#: admin/class-wbcom-essential-widget-showcase.php:589
 msgid "Nothing matches that search."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:594
+#: admin/class-wbcom-essential-widget-showcase.php:601
 msgid "Supported plugins"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:594
+#: admin/class-wbcom-essential-widget-showcase.php:601
 msgid "Essential adds blocks and widgets for these plugins while they are active."
 msgstr ""
 
 #. translators: %d: number of blocks.
-#: admin/class-wbcom-essential-widget-showcase.php:600
+#: admin/class-wbcom-essential-widget-showcase.php:607
 #, php-format
 msgid "%d block"
 msgid_plural "%d blocks"
@@ -595,14 +627,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of widgets.
-#: admin/class-wbcom-essential-widget-showcase.php:604
+#: admin/class-wbcom-essential-widget-showcase.php:611
 #, php-format
 msgid "%d Elementor widget"
 msgid_plural "%d Elementor widgets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:607
+#: admin/class-wbcom-essential-widget-showcase.php:614
 #: includes/edd-account-dashboard-functions.php:2156
 #: includes/shared-admin/class-wbcom-shared-loader.php:609
 #: plugins/elementor/widgets/Buddypress/GroupsLists.php:116
@@ -616,136 +648,136 @@ msgstr[1] ""
 msgid "Active"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:607
+#: admin/class-wbcom-essential-widget-showcase.php:614
 msgid "Not active"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:613
+#: admin/class-wbcom-essential-widget-showcase.php:620
 msgid "See its blocks"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:615
+#: admin/class-wbcom-essential-widget-showcase.php:622
 msgid "About this plugin"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:629
+#: admin/class-wbcom-essential-widget-showcase.php:636
 msgid "Move settings"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:629
+#: admin/class-wbcom-essential-widget-showcase.php:636
 msgid "Copy every Essential setting to another site, or start a section again."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:633
+#: admin/class-wbcom-essential-widget-showcase.php:640
 msgid "Downloads a JSON file with every section's settings."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:637
+#: admin/class-wbcom-essential-widget-showcase.php:644
 msgid "A file exported from Essential. Each value is checked before it is saved."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:641
+#: admin/class-wbcom-essential-widget-showcase.php:648
 msgid "Reset a section"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:641
+#: admin/class-wbcom-essential-widget-showcase.php:648
 msgid "Puts one section back to its defaults. This cannot be undone; export first to keep a copy."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:641
+#: admin/class-wbcom-essential-widget-showcase.php:648
 msgid "Choose a section"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:645
+#: admin/class-wbcom-essential-widget-showcase.php:652
 msgid "Yes, reset it"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:650
+#: admin/class-wbcom-essential-widget-showcase.php:657
 msgid "Paste this into a support ticket."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:651
+#: admin/class-wbcom-essential-widget-showcase.php:658
 #: includes/edd-account-dashboard-functions.php:2272
 #: build/blocks/edd-account-dashboard/view.js:1
 msgid "Copy"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:690
+#: admin/class-wbcom-essential-widget-showcase.php:699
 msgid "Getting started"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:690
+#: admin/class-wbcom-essential-widget-showcase.php:699
 msgid "Install, then set up the blog page and posts."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:691
+#: admin/class-wbcom-essential-widget-showcase.php:700
 msgid "What each block does and its settings."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:692
+#: admin/class-wbcom-essential-widget-showcase.php:701
 msgid "Every widget and where to find it."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:693
+#: admin/class-wbcom-essential-widget-showcase.php:702
 msgid "Troubleshooting"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:693
+#: admin/class-wbcom-essential-widget-showcase.php:702
 msgid "A layout looks wrong, a block is missing, an update does not show."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:695
+#: admin/class-wbcom-essential-widget-showcase.php:704
 msgid "Guides"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:695
+#: admin/class-wbcom-essential-widget-showcase.php:704
 msgid "Step-by-step help in the documentation."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:697
-#: admin/class-wbcom-essential-widget-showcase.php:713
-#: admin/class-wbcom-essential-widget-showcase.php:714
+#: admin/class-wbcom-essential-widget-showcase.php:706
+#: admin/class-wbcom-essential-widget-showcase.php:722
+#: admin/class-wbcom-essential-widget-showcase.php:723
 msgid "Open"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:701
+#: admin/class-wbcom-essential-widget-showcase.php:710
 #: build/blocks/feature-grid/index.js:2
 msgid "Support"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:701
+#: admin/class-wbcom-essential-widget-showcase.php:710
 msgid "Open a ticket and paste the System info from Tools, so we can help faster."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:701
+#: admin/class-wbcom-essential-widget-showcase.php:710
 msgid "Contact support"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:712
+#: admin/class-wbcom-essential-widget-showcase.php:721
 msgid "Developers and AI"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:712
+#: admin/class-wbcom-essential-widget-showcase.php:721
 msgid "For AI agents and tools that build pages with these blocks."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:713
+#: admin/class-wbcom-essential-widget-showcase.php:722
 msgid "Component catalog"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:714
+#: admin/class-wbcom-essential-widget-showcase.php:723
 msgid "Abilities endpoint"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:717
+#: admin/class-wbcom-essential-widget-showcase.php:730
 msgid "Need a hand with your site?"
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:717
+#: admin/class-wbcom-essential-widget-showcase.php:730
 msgid "Wbcom Designs builds, extends and looks after community and store sites."
 msgstr ""
 
-#: admin/class-wbcom-essential-widget-showcase.php:717
+#: admin/class-wbcom-essential-widget-showcase.php:730
 msgid "Wbcom services"
 msgstr ""
 
@@ -2007,94 +2039,94 @@ msgstr ""
 msgid "Created the category \"%s\"."
 msgstr ""
 
-#: includes/abilities-content.php:1034
+#: includes/abilities-content.php:1036
 msgid "No page or post has that ID."
 msgstr ""
 
-#: includes/abilities-content.php:1037
-#: includes/abilities-content.php:1135
-#: includes/abilities-content.php:1236
+#: includes/abilities-content.php:1039
+#: includes/abilities-content.php:1137
+#: includes/abilities-content.php:1238
 msgid "This content is not edited in the block editor."
 msgstr ""
 
 #. translators: %s: name of the person editing the page.
-#: includes/abilities-content.php:1043
+#: includes/abilities-content.php:1045
 #, php-format
 msgid "%s is editing this page right now. Try again when they are done."
 msgstr ""
 
 #. translators: %s: name of the person editing the page.
-#: includes/abilities-content.php:1043
+#: includes/abilities-content.php:1045
 #: plugins/gutenberg/includes/activity-feed.php:165
 msgid "Someone"
 msgstr ""
 
-#: includes/abilities-content.php:1132
+#: includes/abilities-content.php:1134
 msgid "Composing Elementor pages is not supported yet. Use builder \"blocks\"."
 msgstr ""
 
-#: includes/abilities-content.php:1164
+#: includes/abilities-content.php:1166
 msgid "No section could be composed, so nothing was created."
 msgstr ""
 
-#: includes/abilities-content.php:1360
-#: includes/abilities-content.php:1431
-#: includes/abilities-content.php:1596
-#: includes/abilities-content.php:1636
-#: includes/abilities-content.php:1695
+#: includes/abilities-content.php:1362
+#: includes/abilities-content.php:1433
+#: includes/abilities-content.php:1598
+#: includes/abilities-content.php:1638
+#: includes/abilities-content.php:1697
 msgid "No block at that path. Read the paths with wbcom-essential/get-page-blocks."
 msgstr ""
 
-#: includes/abilities-content.php:1364
+#: includes/abilities-content.php:1366
 msgid "Only dynamic Wbcom Essential blocks can be changed this way. Edit other blocks in the editor."
 msgstr ""
 
-#: includes/abilities-content.php:1372
+#: includes/abilities-content.php:1374
 msgid "None of the given settings could be applied, so the page was not changed."
 msgstr ""
 
-#: includes/abilities-content.php:1388
-#: includes/abilities-content.php:1441
+#: includes/abilities-content.php:1390
+#: includes/abilities-content.php:1443
 msgid "Revisions are turned off for this content type, so this change cannot be undone from the editor."
 msgstr ""
 
-#: includes/abilities-content.php:1416
+#: includes/abilities-content.php:1418
 msgid "Give the path of the block to add the section next to."
 msgstr ""
 
-#: includes/abilities-content.php:1467
+#: includes/abilities-content.php:1469
 msgid "This is in the Trash. Bring it back with wbcom-essential/restore-post first."
 msgstr ""
 
-#: includes/abilities-content.php:1522
+#: includes/abilities-content.php:1524
 msgid "This is the site's homepage or blog page. Choose another one in Settings > Reading before removing it."
 msgstr ""
 
-#: includes/abilities-content.php:1526
+#: includes/abilities-content.php:1528
 msgid "WordPress could not move it to the Trash."
 msgstr ""
 
-#: includes/abilities-content.php:1545
+#: includes/abilities-content.php:1547
 msgid "Nothing with that ID is in the Trash. List the Trash with list-pages and status trash."
 msgstr ""
 
-#: includes/abilities-content.php:1553
+#: includes/abilities-content.php:1555
 msgid "WordPress could not restore it."
 msgstr ""
 
-#: includes/abilities-content.php:1629
+#: includes/abilities-content.php:1631
 msgid "Give the path of the block to move it next to."
 msgstr ""
 
-#: includes/abilities-content.php:1632
+#: includes/abilities-content.php:1634
 msgid "A block cannot move next to itself or into its own inner blocks."
 msgstr ""
 
-#: includes/abilities-content.php:1648
+#: includes/abilities-content.php:1650
 msgid "No block at the target path. Read the paths with wbcom-essential/get-page-blocks."
 msgstr ""
 
-#: includes/abilities-content.php:1701
+#: includes/abilities-content.php:1703
 msgid "That exact text is not on the page. Read the current text with wbcom-essential/get-page-blocks."
 msgstr ""
 
@@ -2102,125 +2134,125 @@ msgstr ""
 msgid "Create, change and remove pages and blog posts and the blocks on them, using the Wbcom Essential blocks and widgets catalog."
 msgstr ""
 
-#: includes/abilities.php:102
+#: includes/abilities.php:120
 msgid "List Wbcom Essential components"
 msgstr ""
 
-#: includes/abilities.php:103
+#: includes/abilities.php:121
 msgid "Lists the Wbcom Essential blocks and Elementor widgets with their purpose, the page sections they suit (hero, pricing, faq, testimonials, team, members and so on) and the plugins they need. Start here when the site owner asks for a new section in their own words, then read the chosen one with get-component. By default only components that work on this site are listed; with type pattern it lists block patterns."
 msgstr ""
 
-#: includes/abilities.php:112
+#: includes/abilities.php:130
 msgid "Only blocks, only Elementor widgets, or the registered block patterns (theme, core and plugins) compose-page can copy in. Patterns are listed only when asked for."
 msgstr ""
 
-#: includes/abilities.php:116
+#: includes/abilities.php:134
 msgid "Only components suited to this page section, for example hero, pricing or faq."
 msgstr ""
 
-#: includes/abilities.php:121
+#: includes/abilities.php:139
 msgid "Leave out components whose plugin, theme or builder is not active. Default true."
 msgstr ""
 
-#: includes/abilities.php:147
+#: includes/abilities.php:165
 msgid "Get a Wbcom Essential component"
 msgstr ""
 
-#: includes/abilities.php:148
+#: includes/abilities.php:166
 msgid "Returns one catalog entry: its attributes or controls, guidance on when to use it, examples, and for static blocks the named variants with the text slots compose-page fills."
 msgstr ""
 
-#: includes/abilities.php:156
+#: includes/abilities.php:174
 msgid "Block name (wbcom-essential/hero) or widget name (wbcom-header-bar)."
 msgstr ""
 
-#: includes/abilities.php:183
+#: includes/abilities.php:201
 msgid "Blocks only: static (saved markup, filled through variants) or dynamic (rendered from attributes)."
 msgstr ""
 
-#: includes/abilities.php:195
+#: includes/abilities.php:213
 msgid "Blocks only: attribute name => type, default and allowed values."
 msgstr ""
 
-#: includes/abilities.php:200
+#: includes/abilities.php:218
 msgid "Elementor widgets only: control name => type and default."
 msgstr ""
 
-#: includes/abilities.php:205
+#: includes/abilities.php:223
 msgid "Static blocks only: variant name => its text slots, for compose-page."
 msgstr ""
 
-#: includes/abilities.php:221
+#: includes/abilities.php:239
 msgid "Count the site's content"
 msgstr ""
 
-#: includes/abilities.php:222
+#: includes/abilities.php:240
 msgid "Returns how much content each Wbcom Essential content block would show (published posts, members, groups, forum topics, products, downloads), with the blocks that show it, so a page only gets sections there is content for. A count is left out when none of its blocks works on this site."
 msgstr ""
 
-#: includes/abilities.php:410
+#: includes/abilities.php:428
 msgid "No Wbcom Essential component has that slug. Use wbcom-essential/list-components."
 msgstr ""
 
 #. translators: %s: slot path.
-#: includes/abilities.php:462
+#: includes/abilities.php:480
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr ""
 
 #. translators: %s: attribute name.
-#: includes/abilities.php:531
+#: includes/abilities.php:549
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr ""
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:537
+#: includes/abilities.php:555
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr ""
 
-#: includes/abilities.php:595
+#: includes/abilities.php:613
 msgid "Give either component or pattern, not both."
 msgstr ""
 
-#: includes/abilities.php:598
+#: includes/abilities.php:616
 msgid "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr ""
 
-#: includes/abilities.php:603
+#: includes/abilities.php:621
 msgid "Each section needs a component or a pattern."
 msgstr ""
 
-#: includes/abilities.php:608
+#: includes/abilities.php:626
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr ""
 
-#: includes/abilities.php:609
+#: includes/abilities.php:627
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr ""
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:614
+#: includes/abilities.php:632
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr ""
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:621
+#: includes/abilities.php:639
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr ""
 
-#: includes/abilities.php:624
+#: includes/abilities.php:642
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr ""
 
-#: includes/abilities.php:629
+#: includes/abilities.php:647
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr ""
 
-#: includes/abilities.php:632
+#: includes/abilities.php:650
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr ""
 
@@ -12885,27 +12917,27 @@ msgstr[1] ""
 msgid "Tags:"
 msgstr ""
 
-#: wbcom-essential.php:245
+#: wbcom-essential.php:246
 msgid "Blocks, Elementor widgets and blog layouts, with support for BuddyPress, bbPress, WooCommerce and Easy Digital Downloads."
 msgstr ""
 
-#: admin/js/panel.js:36
+#: admin/js/panel.js:43
 msgid "No setting matches."
 msgstr ""
 
 #. translators: 1: items shown, 2: of those, switched on.
-#: admin/js/panel.js:120
+#: admin/js/panel.js:127
 #, js-format
 msgid "%1$d shown, %2$d on"
 msgid_plural "%1$d shown, %2$d on"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/js/panel.js:156
+#: admin/js/panel.js:163
 msgid "Copied"
 msgstr ""
 
-#: admin/js/panel.js:159
+#: admin/js/panel.js:166
 msgid "Select the text to copy it"
 msgstr ""
 

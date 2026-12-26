@@ -5,6 +5,13 @@
 ( function () {
 	const { __, _n, sprintf } = wp.i18n;
 
+	/* Phones and tablets: the menu is one scrolling row, so bring the open section into view. */
+	const nav = document.querySelector( '.wbe-nav' );
+	const open = nav?.querySelector( '[aria-current="page"]' );
+	if ( open && nav.scrollWidth > nav.clientWidth ) {
+		open.scrollIntoView( { block: 'nearest', inline: 'center' } );
+	}
+
 	/* Header search over every section, setting, block and widget. */
 	const input = document.getElementById( 'wbe-search' );
 	const box = document.getElementById( 'wbe-search-results' );
