@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wbcom Essential 4.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wbcom-essential\n"
-"POT-Creation-Date: 2026-12-28T11:25:26+00:00\n"
+"POT-Creation-Date: 2026-12-28T11:43:11+00:00\n"
 "PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: Wbcom Designs <support@wbcomdesigns.com>\n"
 "Language-Team: pt_BR\n"
@@ -1209,7 +1209,11 @@ msgstr ""
 msgid "Customers Also Purchased"
 msgstr "Clientes também compraram"
 
-#: build/blocks/edd-checkout-recommendations/render.php:142
+#: build/blocks/edd-checkout-recommendations/render.php:140
+msgid "Choose an option"
+msgstr "Escolha uma opção"
+
+#: build/blocks/edd-checkout-recommendations/render.php:148
 msgid "Add to Cart"
 msgstr "Comprar"
 
