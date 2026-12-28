@@ -150,6 +150,25 @@ function wbcom_essential_ai_draft_pick( $value, $schema ) {
 }
 
 /**
+ * The schema as AI providers accept it. Claude refuses an object that does not forbid extra keys, and a list
+ * with a number of items; those limits go in the instructions, and the answer is checked against the full schema.
+ *
+ * @param array<string, mixed> $schema Schema, or part of it.
+ * @return array<string, mixed>
+ */
+function wbcom_essential_ai_draft_provider_schema( $schema ) {
+	unset( $schema['minItems'], $schema['maxItems'] );
+	if ( isset( $schema['items'] ) ) {
+		$schema['items'] = wbcom_essential_ai_draft_provider_schema( $schema['items'] );
+	}
+	if ( 'object' === $schema['type'] ) {
+		$schema['properties']           = array_map( 'wbcom_essential_ai_draft_provider_schema', $schema['properties'] );
+		$schema['additionalProperties'] = false;
+	}
+	return $schema;
+}
+
+/**
  * Turn the model's answer into block attributes: plain text only, pricing merged into the existing plans.
  *
  * @param string               $block   Block key.
@@ -190,7 +209,7 @@ function wbcom_essential_ai_draft( WP_REST_Request $request ) {
 
 	$system = 'You write copy for website sections. Write plain text: no markdown, no HTML, no emoji, no quotation marks around the text. '
 		. 'Write in the language of the brief. Keep the tone of the site. Never invent facts, prices, numbers or claims the brief does not give. '
-		. 'Answer only with JSON matching the schema.';
+		. 'Answer only with JSON matching this schema, including its limits: ' . wp_json_encode( $spec['schema'] );
 	$prompt = $spec['task'] . "\n\n"
 		. 'Site: ' . get_bloginfo( 'name' ) . ' - ' . get_bloginfo( 'description' ) . "\n"
 		. 'Brief from the site owner: ' . sanitize_textarea_field( (string) $request['brief'] ) . "\n"
@@ -200,7 +219,7 @@ function wbcom_essential_ai_draft( WP_REST_Request $request ) {
 	try {
 		$text = wp_ai_client_prompt( $prompt )
 			->using_system_instruction( $system )
-			->as_json_response( $spec['schema'] )
+			->as_json_response( wbcom_essential_ai_draft_provider_schema( $spec['schema'] ) )
 			->generate_text();
 	} catch ( Throwable $e ) {
 		return new WP_Error( 'ai_failed', __( 'The AI provider did not answer. Try again in a moment.', 'wbcom-essential' ), array( 'status' => 502 ) );
