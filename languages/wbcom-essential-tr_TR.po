@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wbcom Essential 4.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wbcom-essential\n"
-"POT-Creation-Date: 2026-12-28T06:54:09+00:00\n"
+"POT-Creation-Date: 2026-12-28T10:15:25+00:00\n"
 "PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: Wbcom Designs <support@wbcomdesigns.com>\n"
 "Language-Team: tr_TR\n"
@@ -199,7 +199,7 @@ msgstr "Yazılar sayfasının ve yazı arşivlerinin görünümü."
 msgid "Layout"
 msgstr "Yerleşim"
 
-#: admin/class-wbcom-essential-settings.php:208
+#: admin/class-wbcom-essential-settings.php:208 includes/abilities.php:949
 #: includes/blog-index/class-wbcom-blog-index-settings.php:315
 #: includes/blog-index/class-wbcom-blog-index-settings.php:318
 msgid "Posts per page"
@@ -2533,7 +2533,45 @@ msgstr ""
 "olan bölümler eklenir. Bir sayıya ait hiçbir blok bu sitede çalışmıyorsa o "
 "sayı dışarıda bırakılır."
 
-#: includes/abilities.php:428
+#: includes/abilities.php:279
+msgid "Get blog design settings"
+msgstr "Blog tasarım ayarlarını al"
+
+#: includes/abilities.php:280
+msgid ""
+"The design settings of the blog page and single posts, with their value, "
+"default and choices. Search by a word such as \"layout\". An empty layout or "
+"template means the theme decides. The sections of the magazine and newspaper "
+"layouts are set on the settings screen only."
+msgstr ""
+"Blog sayfası ve tekil yazıların tasarım ayarları; değerleri, varsayılanları "
+"ve seçenekleriyle birlikte. \"düzen\" gibi bir kelimeyle arama yapabilirsin. "
+"Düzen veya şablon boş bırakılırsa tema karar verir. Dergi ve gazete "
+"düzenlerinin bölümleri yalnızca ayarlar ekranından ayarlanır."
+
+#: includes/abilities.php:331
+msgid "Change blog design settings"
+msgstr "Blog tasarım ayarlarını değiştir"
+
+#: includes/abilities.php:332
+msgid ""
+"Changes the design of the blog page and single posts by setting ID. When one "
+"value is wrong, nothing is changed. The answer has the old values, so a "
+"change can be put back."
+msgstr ""
+"Ayar ID'sine göre blog sayfası ve tekil yazıların tasarımını değiştirir. Bir "
+"değer hatalıysa hiçbir şey değiştirilmez. Yanıt eski değerleri içerir, "
+"böylece bir değişiklik geri alınabilir."
+
+#: includes/abilities.php:339
+msgid "Setting ID => new value, with the IDs from get-settings."
+msgstr "Ayar ID'si => yeni değer; ID'ler get-settings üzerinden alınır."
+
+#: includes/abilities.php:346
+msgid "Check the values and return what would change, without saving."
+msgstr "Değerleri kontrol et ve kaydetmeden neyin değişeceğini döndür."
+
+#: includes/abilities.php:537
 msgid ""
 "No Wbcom Essential component has that slug. Use wbcom-essential/list-"
 "components."
@@ -2542,75 +2580,75 @@ msgstr ""
 "components kullanın."
 
 #. translators: %s: slot path.
-#: includes/abilities.php:483 includes/abilities.php:525
+#: includes/abilities.php:592 includes/abilities.php:634
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr "\"%s\" içeriği bu varyantın bir alanı değil ve yok sayıldı."
 
 #. translators: 1: list item, 2: number slot.
-#: includes/abilities.php:513
+#: includes/abilities.php:622
 #, php-format
 msgid "Item \"%1$s\" was left out: it needs a number in \"%2$s\"."
 msgstr "\"%1$s\" öğesi atlandı: \"%2$s\" alanında bir sayı gerekiyor."
 
 #. translators: %s: comma-separated slot paths.
-#: includes/abilities.php:585
+#: includes/abilities.php:694
 #, php-format
 msgid "Left empty, because no content was given: %s."
 msgstr "İçerik verilmediği için boş bırakıldı: %s."
 
 #. translators: %s: attribute name.
-#: includes/abilities.php:655
+#: includes/abilities.php:764
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr "\"%s\" özniteliği bu blokta ayarlanamaz ve çıkarıldı."
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:661
+#: includes/abilities.php:770
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr "\"%1$s\" özniteliği çıkarıldı: %2$s"
 
-#: includes/abilities.php:719
+#: includes/abilities.php:828
 msgid "Give either component or pattern, not both."
 msgstr "component veya pattern verin, ikisini birden değil."
 
-#: includes/abilities.php:722
+#: includes/abilities.php:831
 msgid ""
 "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr ""
 "Bilinmeyen kalıp. wbcom-essential/list-components'i \"pattern\" türüyle "
 "kullanın."
 
-#: includes/abilities.php:727
+#: includes/abilities.php:836
 msgid "Each section needs a component or a pattern."
 msgstr "Her bölüm için bir component veya pattern gerekir."
 
-#: includes/abilities.php:732
+#: includes/abilities.php:841
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr "Bu bir Elementor bileşenidir; blok sayfaları blok alır."
 
-#: includes/abilities.php:733
+#: includes/abilities.php:842
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr "Bilinmeyen bileşen. wbcom-essential/list-components kullanın."
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:738
+#: includes/abilities.php:847
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr "Bu sitede kullanılamaz; gerekenler: %s."
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:745
+#: includes/abilities.php:854
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr "Bilinmeyen varyant \"%1$s\". Varyantlar: %2$s."
 
-#: includes/abilities.php:748
+#: includes/abilities.php:857
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr "Öznitelikler statik bloklarda yok sayılır; tasarımı varyant belirler."
 
-#: includes/abilities.php:751
+#: includes/abilities.php:860
 msgid ""
 "No content was given for this block, and its sample text is never published. "
 "Fill its slots; wbcom-essential/get-component lists them."
@@ -2618,19 +2656,57 @@ msgstr ""
 "Bu blok için içerik verilmedi ve örnek metni hiçbir zaman yayımlanmaz. "
 "Alanlarını doldurun; wbcom-essential/get-component bunları listeler."
 
-#: includes/abilities.php:754
+#: includes/abilities.php:863
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr "Dinamik blokların varyantı yoktur; bunun yerine öznitelik geçin."
 
-#: includes/abilities.php:757
+#: includes/abilities.php:866
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr ""
 "İçerik dinamik bloklarda yok sayılır; bunlar canlı site verilerini gösterir."
 
+#: includes/abilities.php:933
+#: includes/blog-index/class-wbcom-blog-index-settings.php:296
+msgid "Blog layout"
+msgstr "Blog yerleşimi"
+
+#: includes/abilities.php:935
+#: includes/blog-index/class-wbcom-blog-index-settings.php:305
+#: includes/blog-index/class-wbcom-blog-index-settings.php:307
+msgid "Post details on cards"
+msgstr "Kartlardaki yazı ayrıntıları"
+
+#: includes/abilities.php:959
+#: includes/blog-index/class-wbcom-blog-index-settings.php:332
+msgid "Category bar"
+msgstr "Kategori çubuğu"
+
+#: includes/abilities.php:960
+#: includes/blog-index/class-wbcom-blog-index-settings.php:337
+msgid "Breaking news ticker"
+msgstr "Son dakika haber bandı"
+
+#: includes/abilities.php:961
+#: includes/blog-index/class-wbcom-blog-index-settings.php:338
+msgid "Hero slider"
+msgstr "Hero kaydırıcı"
+
+#: includes/abilities.php:963
+#: includes/single-post/class-wbcom-single-post-settings.php:87
+msgid "Default post template"
+msgstr "Varsayılan yazı şablonu"
+
+#: includes/abilities.php:965
 #: includes/blog-index/class-wbcom-blog-index-settings.php:52
 #: includes/single-post/class-wbcom-single-post-settings.php:79
 msgid "Theme default"
 msgstr "Tema varsayılanı"
+
+#. translators: %s: setting ID.
+#: includes/abilities.php:1030
+#, php-format
+msgid "There is no setting \"%s\". Read the IDs with get-settings."
+msgstr "\"%s\" adlı bir ayar yok. ID'leri get-settings ile öğren."
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:53
 #: includes/single-post/class-wbcom-single-post-settings.php:80
@@ -2754,10 +2830,6 @@ msgstr "Yorumlar"
 msgid "Reading time"
 msgstr "Okuma süresi"
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:296
-msgid "Blog layout"
-msgstr "Blog yerleşimi"
-
 #: includes/blog-index/class-wbcom-blog-index-settings.php:297
 msgid ""
 "The blog page and category, tag, author and date archives. Your theme's "
@@ -2772,11 +2844,6 @@ msgid ""
 msgstr ""
 "Blogu şu an temanız gösteriyor. Essential ile biçimlendirmek için bir "
 "yerleşim seçin."
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:305
-#: includes/blog-index/class-wbcom-blog-index-settings.php:307
-msgid "Post details on cards"
-msgstr "Kartlardaki yazı ayrıntıları"
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:305
 msgid ""
@@ -2801,21 +2868,9 @@ msgstr "Dergi sayfa bölümleri"
 msgid "Shown above the sections."
 msgstr "Bölümlerin üstünde gösterilir."
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:332
-msgid "Category bar"
-msgstr "Kategori çubuğu"
-
 #: includes/blog-index/class-wbcom-blog-index-settings.php:335
 msgid "Newspaper page parts"
 msgstr "Gazete sayfa bölümleri"
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:337
-msgid "Breaking news ticker"
-msgstr "Son dakika haber bandı"
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:338
-msgid "Hero slider"
-msgstr "Hero kaydırıcı"
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:341
 msgid "Sections"
@@ -3867,10 +3922,6 @@ msgstr "Ortalanmış, sade tipografi"
 #: includes/single-post/class-wbcom-single-post-settings.php:52
 msgid "Progress bar, ToC sidebar, share bar"
 msgstr "İlerleme çubuğu, içindekiler kenar çubuğu, paylaşım çubuğu"
-
-#: includes/single-post/class-wbcom-single-post-settings.php:87
-msgid "Default post template"
-msgstr "Varsayılan yazı şablonu"
 
 #: includes/single-post/class-wbcom-single-post-settings.php:88
 msgid "Used for every post. A post can pick another in its edit screen."

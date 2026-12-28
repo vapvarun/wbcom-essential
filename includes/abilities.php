@@ -263,6 +263,115 @@ function wbcom_essential_register_abilities() {
 			'meta'                => wbcom_essential_ability_meta( true ),
 		)
 	);
+
+	$value = array(
+		'anyOf' => array(
+			array( 'type' => 'string' ),
+			array( 'type' => 'integer' ),
+			array( 'type' => 'boolean' ),
+			$strings,
+		),
+	);
+
+	wbcom_essential_register_ability(
+		'wbcom-essential/get-settings',
+		array(
+			'label'               => __( 'Get blog design settings', 'wbcom-essential' ),
+			'description'         => __( 'The design settings of the blog page and single posts, with their value, default and choices. Search by a word such as "layout". An empty layout or template means the theme decides. The sections of the magazine and newspaper layouts are set on the settings screen only.', 'wbcom-essential' ),
+			'category'            => 'wbcom-essential',
+			'input_schema'        => array(
+				'type'                 => 'object',
+				'default'              => array(),
+				'properties'           => array(
+					'search' => array( 'type' => 'string' ),
+				),
+				'additionalProperties' => false,
+			),
+			'output_schema'       => array(
+				'type'       => 'object',
+				'properties' => array(
+					'settings' => array(
+						'type'  => 'array',
+						'items' => array(
+							'type'       => 'object',
+							'properties' => array(
+								'id'      => array( 'type' => 'string' ),
+								'label'   => array( 'type' => 'string' ),
+								'where'   => array( 'type' => 'string' ),
+								'link'    => array( 'type' => 'string' ),
+								'type'    => array( 'type' => 'string' ),
+								'value'   => $value,
+								'default' => $value,
+								'choices' => array(
+									'type'  => 'array',
+									'items' => array(
+										'type'       => 'object',
+										'properties' => array(
+											'value' => array( 'type' => 'string' ),
+											'label' => array( 'type' => 'string' ),
+										),
+									),
+								),
+							),
+							'required'   => array( 'id', 'label', 'where', 'link', 'type', 'value', 'default', 'choices' ),
+						),
+					),
+				),
+				'required'   => array( 'settings' ),
+			),
+			'execute_callback'    => 'wbcom_essential_ability_get_settings',
+			'permission_callback' => '__return_true',
+			'meta'                => wbcom_essential_ability_meta( true ),
+		)
+	);
+
+	wbcom_essential_register_ability(
+		'wbcom-essential/update-settings',
+		array(
+			'label'               => __( 'Change blog design settings', 'wbcom-essential' ),
+			'description'         => __( 'Changes the design of the blog page and single posts by setting ID. When one value is wrong, nothing is changed. The answer has the old values, so a change can be put back.', 'wbcom-essential' ),
+			'category'            => 'wbcom-essential',
+			'input_schema'        => array(
+				'type'                 => 'object',
+				'properties'           => array(
+					'settings' => array(
+						'type'                 => 'object',
+						'description'          => __( 'Setting ID => new value, with the IDs from get-settings.', 'wbcom-essential' ),
+						'minProperties'        => 1,
+						'additionalProperties' => $value,
+					),
+					'dry_run'  => array(
+						'type'        => 'boolean',
+						'default'     => false,
+						'description' => __( 'Check the values and return what would change, without saving.', 'wbcom-essential' ),
+					),
+				),
+				'required'             => array( 'settings' ),
+				'additionalProperties' => false,
+			),
+			'output_schema'       => array(
+				'type'       => 'object',
+				'properties' => array(
+					'changed' => array(
+						'type'  => 'array',
+						'items' => array(
+							'type'       => 'object',
+							'properties' => array(
+								'id'  => array( 'type' => 'string' ),
+								'old' => $value,
+								'new' => $value,
+							),
+							'required'   => array( 'id', 'old', 'new' ),
+						),
+					),
+				),
+				'required'   => array( 'changed' ),
+			),
+			'execute_callback'    => 'wbcom_essential_ability_update_settings',
+			'permission_callback' => '__return_true',
+			'meta'                => wbcom_essential_ability_meta( false ),
+		)
+	);
 }
 
 /**
@@ -792,4 +901,154 @@ function wbcom_essential_ability_site_counts() {
 		}
 	}
 	return $counts;
+}
+
+/**
+ * The design settings of the blog page and single posts, as on Wbcom Designs > Essential.
+ *
+ * @return array<string, array<string, mixed>> Option name => label, screen, JSON schema of the value, default, choices.
+ */
+function wbcom_essential_ai_settings() {
+	$blog   = \Wbcom_Blog_Index_Settings::class;
+	$names  = static fn( $items ) => array_map( static fn( $item ) => $item['label'], $items );
+	$choice = static fn( $label, $screen, $choices ) => array(
+		'label'   => $label,
+		'screen'  => $screen,
+		'schema'  => array(
+			'type' => 'string',
+			'enum' => array_map( 'strval', array_keys( $choices ) ),
+		),
+		'default' => '',
+		'choices' => $choices,
+	);
+	$toggle = static fn( $label ) => array(
+		'label'   => $label,
+		'screen'  => 'blog',
+		'schema'  => array( 'type' => 'boolean' ),
+		'default' => true,
+		'choices' => array(),
+	);
+
+	return array(
+		'wbcom_essential_blog_index_layout'      => $choice( __( 'Blog layout', 'wbcom-essential' ), 'blog', $names( $blog::layout_choices() ) ),
+		'wbcom_essential_blog_post_meta'         => array(
+			'label'   => __( 'Post details on cards', 'wbcom-essential' ),
+			'screen'  => 'blog',
+			'schema'  => array(
+				'type'        => 'array',
+				'uniqueItems' => true,
+				'items'       => array(
+					'type' => 'string',
+					'enum' => array_keys( $blog::post_meta_choices() ),
+				),
+			),
+			'default' => $blog::POST_META_DEFAULT,
+			'choices' => $blog::post_meta_choices(),
+		),
+		'wbcom_essential_blog_posts_per_page'    => array(
+			'label'   => __( 'Posts per page', 'wbcom-essential' ),
+			'screen'  => 'blog',
+			'schema'  => array(
+				'type'    => 'integer',
+				'minimum' => 0,
+				'maximum' => 50,
+			),
+			'default' => 0,
+			'choices' => array(),
+		),
+		'wbcom_essential_blog_show_category_nav' => $toggle( __( 'Category bar', 'wbcom-essential' ) ),
+		'wbcom_essential_blog_show_ticker'       => $toggle( __( 'Breaking news ticker', 'wbcom-essential' ) ),
+		'wbcom_essential_blog_show_slider'       => $toggle( __( 'Hero slider', 'wbcom-essential' ) ),
+		'wbcom_essential_single_post_template'   => $choice(
+			__( 'Default post template', 'wbcom-essential' ),
+			'single',
+			array( '' => __( 'Theme default', 'wbcom-essential' ) ) + $names( \Wbcom_Single_Post_Settings::templates() )
+		),
+	);
+}
+
+/**
+ * A setting's saved value in the type its schema names.
+ *
+ * @param string               $id      Option name.
+ * @param array<string, mixed> $setting Entry of wbcom_essential_ai_settings().
+ * @return mixed
+ */
+function wbcom_essential_ai_setting_value( $id, $setting ) {
+	$value = rest_sanitize_value_from_schema( get_option( $id, $setting['default'] ), $setting['schema'], $id );
+	return is_wp_error( $value ) ? $setting['default'] : $value;
+}
+
+/**
+ * Execute wbcom-essential/get-settings.
+ *
+ * @param array<string, mixed> $input Ability input.
+ * @return array{settings: array<int, array<string, mixed>>}
+ */
+function wbcom_essential_ability_get_settings( $input = array() ) {
+	$search  = trim( (string) ( $input['search'] ?? '' ) );
+	$screens = \WBCOM_ESSENTIAL\Wbcom_Essential_Settings::sections();
+	$out     = array();
+	foreach ( wbcom_essential_ai_settings() as $id => $setting ) {
+		$place = $screens[ $setting['screen'] ]['label'];
+		if ( '' !== $search && false === stripos( "$id {$setting['label']} $place", $search ) ) {
+			continue;
+		}
+		$choices = array();
+		foreach ( $setting['choices'] as $value => $label ) {
+			$choices[] = array(
+				'value' => (string) $value,
+				'label' => $label,
+			);
+		}
+		$out[] = array(
+			'id'      => $id,
+			'label'   => $setting['label'],
+			'where'   => 'Wbcom Designs > Essential > ' . $place,
+			'link'    => admin_url( 'admin.php?page=wbcom-essential&tab=' . $setting['screen'] ),
+			'type'    => $setting['schema']['type'],
+			'value'   => wbcom_essential_ai_setting_value( $id, $setting ),
+			'default' => $setting['default'],
+			'choices' => $choices,
+		);
+	}
+	return array( 'settings' => $out );
+}
+
+/**
+ * Execute wbcom-essential/update-settings. Every value is checked before the first one is saved.
+ *
+ * @param array<string, mixed> $input Ability input.
+ * @return array{changed: array<int, array<string, mixed>>}|WP_Error
+ */
+function wbcom_essential_ability_update_settings( $input ) {
+	$known   = wbcom_essential_ai_settings();
+	$changed = array();
+	foreach ( (array) $input['settings'] as $id => $new ) {
+		if ( ! isset( $known[ $id ] ) ) {
+			/* translators: %s: setting ID. */
+			return new WP_Error( 'wbcom_essential_unknown_setting', sprintf( __( 'There is no setting "%s". Read the IDs with get-settings.', 'wbcom-essential' ), $id ), array( 'status' => 400 ) );
+		}
+		$valid = rest_validate_value_from_schema( $new, $known[ $id ]['schema'], $id );
+		if ( is_wp_error( $valid ) ) {
+			$valid->add_data( array( 'status' => 400 ) );
+			return $valid;
+		}
+		$old = wbcom_essential_ai_setting_value( $id, $known[ $id ] );
+		$new = rest_sanitize_value_from_schema( $new, $known[ $id ]['schema'], $id );
+		if ( $old !== $new ) {
+			$changed[] = array(
+				'id'  => $id,
+				'old' => $old,
+				'new' => $new,
+			);
+		}
+	}
+	if ( empty( $input['dry_run'] ) ) {
+		foreach ( $changed as $row ) {
+			// WordPress skips saving false for an option that was never stored, so off is saved as 0.
+			update_option( $row['id'], is_bool( $row['new'] ) ? (int) $row['new'] : $row['new'] );
+		}
+	}
+	return array( 'changed' => $changed );
 }

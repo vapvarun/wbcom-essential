@@ -6204,6 +6204,19 @@
         "permission": "edit_posts",
         "readonly": true,
         "callback": "wbcom_essential_ability_site_counts"
+      },
+      {
+        "name": "wbcom-essential/get-settings",
+        "permission": "manage_options",
+        "readonly": true,
+        "callback": "wbcom_essential_ability_get_settings"
+      },
+      {
+        "name": "wbcom-essential/update-settings",
+        "permission": "manage_options",
+        "readonly": false,
+        "callback": "wbcom_essential_ability_update_settings",
+        "writes": "seven existing blog page and single post design options; dry_run"
       }
     ],
     "meta": {

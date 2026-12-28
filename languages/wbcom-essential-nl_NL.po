@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wbcom Essential 4.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wbcom-essential\n"
-"POT-Creation-Date: 2026-12-28T06:54:09+00:00\n"
+"POT-Creation-Date: 2026-12-28T10:15:25+00:00\n"
 "PO-Revision-Date: 2025-07-29 02:15+0530\n"
 "Last-Translator: Wbcom Designs <support@wbcomdesigns.com>\n"
 "Language-Team: nl_NL\n"
@@ -208,7 +208,7 @@ msgstr "Hoe de berichtenpagina en berichtarchieven eruitzien."
 msgid "Layout"
 msgstr "Lay-out"
 
-#: admin/class-wbcom-essential-settings.php:208
+#: admin/class-wbcom-essential-settings.php:208 includes/abilities.php:949
 #: includes/blog-index/class-wbcom-blog-index-settings.php:315
 #: includes/blog-index/class-wbcom-blog-index-settings.php:318
 msgid "Posts per page"
@@ -2570,7 +2570,49 @@ msgstr ""
 "krijgt waarvoor inhoud is. Een aantal wordt weggelaten als geen van de "
 "bijbehorende blokken op deze site werkt."
 
-#: includes/abilities.php:428
+#: includes/abilities.php:279
+msgid "Get blog design settings"
+msgstr "Blogontwerpinstellingen ophalen"
+
+#: includes/abilities.php:280
+msgid ""
+"The design settings of the blog page and single posts, with their value, "
+"default and choices. Search by a word such as \"layout\". An empty layout or "
+"template means the theme decides. The sections of the magazine and newspaper "
+"layouts are set on the settings screen only."
+msgstr ""
+"De ontwerpinstellingen van de blogpagina en de losse berichten, met hun "
+"waarde, standaardwaarde en keuzes. Zoek op een woord zoals \"layout\". Is de "
+"layout of het sjabloon leeg, dan bepaalt het thema de weergave. De secties "
+"van de tijdschrift- en krantlayouts stel je alleen in via het "
+"instellingenscherm."
+
+#: includes/abilities.php:331
+msgid "Change blog design settings"
+msgstr "Blogontwerpinstellingen wijzigen"
+
+#: includes/abilities.php:332
+msgid ""
+"Changes the design of the blog page and single posts by setting ID. When one "
+"value is wrong, nothing is changed. The answer has the old values, so a "
+"change can be put back."
+msgstr ""
+"Wijzigt het ontwerp van de blogpagina en de losse berichten via de "
+"instelling-ID. Is één waarde onjuist, dan wordt er niets gewijzigd. Het "
+"antwoord bevat de oude waarden, zodat een wijziging ongedaan kan worden "
+"gemaakt."
+
+#: includes/abilities.php:339
+msgid "Setting ID => new value, with the IDs from get-settings."
+msgstr "Instelling-ID => nieuwe waarde, met de ID's uit get-settings."
+
+#: includes/abilities.php:346
+msgid "Check the values and return what would change, without saving."
+msgstr ""
+"Controleer de waarden en geef terug wat er zou veranderen, zonder op te "
+"slaan."
+
+#: includes/abilities.php:537
 msgid ""
 "No Wbcom Essential component has that slug. Use wbcom-essential/list-"
 "components."
@@ -2579,78 +2621,78 @@ msgstr ""
 "list-components."
 
 #. translators: %s: slot path.
-#: includes/abilities.php:483 includes/abilities.php:525
+#: includes/abilities.php:592 includes/abilities.php:634
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr "Inhoud \"%s\" is geen tekstveld van deze variant en is genegeerd."
 
 #. translators: 1: list item, 2: number slot.
-#: includes/abilities.php:513
+#: includes/abilities.php:622
 #, php-format
 msgid "Item \"%1$s\" was left out: it needs a number in \"%2$s\"."
 msgstr "Item \"%1$s\" is weggelaten: het heeft een getal nodig in \"%2$s\"."
 
 #. translators: %s: comma-separated slot paths.
-#: includes/abilities.php:585
+#: includes/abilities.php:694
 #, php-format
 msgid "Left empty, because no content was given: %s."
 msgstr "Leeg gelaten, omdat er geen inhoud is opgegeven: %s."
 
 #. translators: %s: attribute name.
-#: includes/abilities.php:655
+#: includes/abilities.php:764
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr ""
 "Attribuut \"%s\" kan niet worden ingesteld op dit blok en is weggelaten."
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:661
+#: includes/abilities.php:770
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr "Attribuut \"%1$s\" is weggelaten: %2$s"
 
-#: includes/abilities.php:719
+#: includes/abilities.php:828
 msgid "Give either component or pattern, not both."
 msgstr "Geef component of pattern op, niet allebei."
 
-#: includes/abilities.php:722
+#: includes/abilities.php:831
 msgid ""
 "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr ""
 "Onbekend patroon. Gebruik wbcom-essential/list-components met het type "
 "\"pattern\"."
 
-#: includes/abilities.php:727
+#: includes/abilities.php:836
 msgid "Each section needs a component or a pattern."
 msgstr "Elke sectie heeft een component of een pattern nodig."
 
-#: includes/abilities.php:732
+#: includes/abilities.php:841
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr "Dit is een Elementor-widget; blokpagina's gebruiken blokken."
 
-#: includes/abilities.php:733
+#: includes/abilities.php:842
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr "Onbekend component. Gebruik wbcom-essential/list-components."
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:738
+#: includes/abilities.php:847
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr "Niet beschikbaar op deze site; vereist: %s."
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:745
+#: includes/abilities.php:854
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr "Onbekende variant \"%1$s\". Varianten: %2$s."
 
-#: includes/abilities.php:748
+#: includes/abilities.php:857
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr ""
 "Attributen worden genegeerd bij statische blokken; de variant bepaalt het "
 "ontwerp."
 
-#: includes/abilities.php:751
+#: includes/abilities.php:860
 msgid ""
 "No content was given for this block, and its sample text is never published. "
 "Fill its slots; wbcom-essential/get-component lists them."
@@ -2658,21 +2700,59 @@ msgstr ""
 "Er is geen inhoud opgegeven voor dit blok en de voorbeeldtekst wordt nooit "
 "gepubliceerd. Vul de velden in; wbcom-essential/get-component toont ze."
 
-#: includes/abilities.php:754
+#: includes/abilities.php:863
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr ""
 "Dynamische blokken hebben geen varianten; geef in plaats daarvan attributen "
 "mee."
 
-#: includes/abilities.php:757
+#: includes/abilities.php:866
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr ""
 "Inhoud wordt genegeerd bij dynamische blokken; ze tonen actuele sitegegevens."
 
+#: includes/abilities.php:933
+#: includes/blog-index/class-wbcom-blog-index-settings.php:296
+msgid "Blog layout"
+msgstr "Bloglay-out"
+
+#: includes/abilities.php:935
+#: includes/blog-index/class-wbcom-blog-index-settings.php:305
+#: includes/blog-index/class-wbcom-blog-index-settings.php:307
+msgid "Post details on cards"
+msgstr "Berichtdetails op kaarten"
+
+#: includes/abilities.php:959
+#: includes/blog-index/class-wbcom-blog-index-settings.php:332
+msgid "Category bar"
+msgstr "Categoriebalk"
+
+#: includes/abilities.php:960
+#: includes/blog-index/class-wbcom-blog-index-settings.php:337
+msgid "Breaking news ticker"
+msgstr "Ticker met laatste nieuws"
+
+#: includes/abilities.php:961
+#: includes/blog-index/class-wbcom-blog-index-settings.php:338
+msgid "Hero slider"
+msgstr "Hero-slider"
+
+#: includes/abilities.php:963
+#: includes/single-post/class-wbcom-single-post-settings.php:87
+msgid "Default post template"
+msgstr "Standaardtemplate voor berichten"
+
+#: includes/abilities.php:965
 #: includes/blog-index/class-wbcom-blog-index-settings.php:52
 #: includes/single-post/class-wbcom-single-post-settings.php:79
 msgid "Theme default"
 msgstr "Themastandaard"
+
+#. translators: %s: setting ID.
+#: includes/abilities.php:1030
+#, php-format
+msgid "There is no setting \"%s\". Read the IDs with get-settings."
+msgstr "Er is geen instelling \"%s\". Lees de ID's uit met get-settings."
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:53
 #: includes/single-post/class-wbcom-single-post-settings.php:80
@@ -2796,10 +2876,6 @@ msgstr "Reacties"
 msgid "Reading time"
 msgstr "Leestijd"
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:296
-msgid "Blog layout"
-msgstr "Bloglay-out"
-
 #: includes/blog-index/class-wbcom-blog-index-settings.php:297
 msgid ""
 "The blog page and category, tag, author and date archives. Your theme's "
@@ -2814,11 +2890,6 @@ msgid ""
 msgstr ""
 "Je thema toont nu de blog. Kies een lay-out om die met Essential vorm te "
 "geven."
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:305
-#: includes/blog-index/class-wbcom-blog-index-settings.php:307
-msgid "Post details on cards"
-msgstr "Berichtdetails op kaarten"
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:305
 msgid ""
@@ -2844,21 +2915,9 @@ msgstr "Onderdelen van de magazinepagina"
 msgid "Shown above the sections."
 msgstr "Getoond boven de secties."
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:332
-msgid "Category bar"
-msgstr "Categoriebalk"
-
 #: includes/blog-index/class-wbcom-blog-index-settings.php:335
 msgid "Newspaper page parts"
 msgstr "Onderdelen van de krantenpagina"
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:337
-msgid "Breaking news ticker"
-msgstr "Ticker met laatste nieuws"
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:338
-msgid "Hero slider"
-msgstr "Hero-slider"
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:341
 msgid "Sections"
@@ -3910,10 +3969,6 @@ msgstr "Gecentreerde, strakke typografie"
 #: includes/single-post/class-wbcom-single-post-settings.php:52
 msgid "Progress bar, ToC sidebar, share bar"
 msgstr "Voortgangsbalk, zijbalk met inhoudsopgave, deelbalk"
-
-#: includes/single-post/class-wbcom-single-post-settings.php:87
-msgid "Default post template"
-msgstr "Standaardtemplate voor berichten"
 
 #: includes/single-post/class-wbcom-single-post-settings.php:88
 msgid "Used for every post. A post can pick another in its edit screen."

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wbcom Essential 4.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wbcom-essential\n"
-"POT-Creation-Date: 2026-12-28T06:54:09+00:00\n"
+"POT-Creation-Date: 2026-12-28T10:15:25+00:00\n"
 "PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: Wbcom Designs <support@wbcomdesigns.com>\n"
 "Language-Team: de_DE\n"
@@ -200,7 +200,7 @@ msgstr "So sehen die Beitragsseite und die Beitragsarchive aus."
 msgid "Layout"
 msgstr "Layout"
 
-#: admin/class-wbcom-essential-settings.php:208
+#: admin/class-wbcom-essential-settings.php:208 includes/abilities.php:949
 #: includes/blog-index/class-wbcom-blog-index-settings.php:315
 #: includes/blog-index/class-wbcom-blog-index-settings.php:318
 msgid "Posts per page"
@@ -2573,7 +2573,48 @@ msgstr ""
 "Abschnitte erhält, für die es Inhalt gibt. Eine Anzahl entfällt, wenn keiner "
 "ihrer Blöcke auf dieser Website funktioniert."
 
-#: includes/abilities.php:428
+#: includes/abilities.php:279
+msgid "Get blog design settings"
+msgstr "Blog-Gestaltungseinstellungen abrufen"
+
+#: includes/abilities.php:280
+msgid ""
+"The design settings of the blog page and single posts, with their value, "
+"default and choices. Search by a word such as \"layout\". An empty layout or "
+"template means the theme decides. The sections of the magazine and newspaper "
+"layouts are set on the settings screen only."
+msgstr ""
+"Die Gestaltungseinstellungen der Blogseite und einzelner Beiträge mit ihrem "
+"Wert, Standardwert und den Auswahlmöglichkeiten. Suche nach einem Begriff "
+"wie \"layout\". Ist das Layout oder die Vorlage leer, entscheidet das Theme. "
+"Die Abschnitte der Magazin- und Zeitungslayouts werden nur im "
+"Einstellungsbildschirm festgelegt."
+
+#: includes/abilities.php:331
+msgid "Change blog design settings"
+msgstr "Blog-Gestaltungseinstellungen ändern"
+
+#: includes/abilities.php:332
+msgid ""
+"Changes the design of the blog page and single posts by setting ID. When one "
+"value is wrong, nothing is changed. The answer has the old values, so a "
+"change can be put back."
+msgstr ""
+"Ändert die Gestaltung der Blogseite und einzelner Beiträge über die "
+"Einstellungs-ID. Ist ein Wert falsch, wird nichts geändert. Die Antwort "
+"enthält die alten Werte, damit eine Änderung rückgängig gemacht werden kann."
+
+#: includes/abilities.php:339
+msgid "Setting ID => new value, with the IDs from get-settings."
+msgstr "Einstellungs-ID => neuer Wert, mit den IDs aus get-settings."
+
+#: includes/abilities.php:346
+msgid "Check the values and return what would change, without saving."
+msgstr ""
+"Prüft die Werte und gibt zurück, was sich ändern würde, ohne etwas zu "
+"speichern."
+
+#: includes/abilities.php:537
 msgid ""
 "No Wbcom Essential component has that slug. Use wbcom-essential/list-"
 "components."
@@ -2582,25 +2623,25 @@ msgstr ""
 "list-components."
 
 #. translators: %s: slot path.
-#: includes/abilities.php:483 includes/abilities.php:525
+#: includes/abilities.php:592 includes/abilities.php:634
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr "Der Inhalt „%s“ ist kein Textfeld dieser Variante und wurde ignoriert."
 
 #. translators: 1: list item, 2: number slot.
-#: includes/abilities.php:513
+#: includes/abilities.php:622
 #, php-format
 msgid "Item \"%1$s\" was left out: it needs a number in \"%2$s\"."
 msgstr "Eintrag „%1$s“ wurde weggelassen: Er braucht eine Zahl in „%2$s“."
 
 #. translators: %s: comma-separated slot paths.
-#: includes/abilities.php:585
+#: includes/abilities.php:694
 #, php-format
 msgid "Left empty, because no content was given: %s."
 msgstr "Leer gelassen, weil kein Inhalt angegeben wurde: %s."
 
 #. translators: %s: attribute name.
-#: includes/abilities.php:655
+#: includes/abilities.php:764
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr ""
@@ -2608,53 +2649,53 @@ msgstr ""
 "verworfen."
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:661
+#: includes/abilities.php:770
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr "Das Attribut „%1$s“ wurde verworfen: %2$s"
 
-#: includes/abilities.php:719
+#: includes/abilities.php:828
 msgid "Give either component or pattern, not both."
 msgstr "Gib entweder component oder pattern an, nicht beides."
 
-#: includes/abilities.php:722
+#: includes/abilities.php:831
 msgid ""
 "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr ""
 "Unbekanntes Pattern. Verwende wbcom-essential/list-components mit dem Typ "
 "„pattern“."
 
-#: includes/abilities.php:727
+#: includes/abilities.php:836
 msgid "Each section needs a component or a pattern."
 msgstr "Jeder Abschnitt benötigt eine component oder ein pattern."
 
-#: includes/abilities.php:732
+#: includes/abilities.php:841
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr "Dies ist ein Elementor-Widget; Blockseiten verwenden Blöcke."
 
-#: includes/abilities.php:733
+#: includes/abilities.php:842
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr "Unbekannte Komponente. Verwende wbcom-essential/list-components."
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:738
+#: includes/abilities.php:847
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr "Auf dieser Website nicht verfügbar; erforderlich: %s."
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:745
+#: includes/abilities.php:854
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr "Unbekannte Variante „%1$s“. Varianten: %2$s."
 
-#: includes/abilities.php:748
+#: includes/abilities.php:857
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr ""
 "Attribute werden bei statischen Blöcken ignoriert; die Variante legt das "
 "Design fest."
 
-#: includes/abilities.php:751
+#: includes/abilities.php:860
 msgid ""
 "No content was given for this block, and its sample text is never published. "
 "Fill its slots; wbcom-essential/get-component lists them."
@@ -2663,21 +2704,59 @@ msgstr ""
 "veröffentlicht. Fülle seine Felder aus; wbcom-essential/get-component listet "
 "sie auf."
 
-#: includes/abilities.php:754
+#: includes/abilities.php:863
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr ""
 "Dynamische Blöcke haben keine Varianten; übergib stattdessen Attribute."
 
-#: includes/abilities.php:757
+#: includes/abilities.php:866
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr ""
 "Inhalt wird bei dynamischen Blöcken ignoriert; sie zeigen Live-Daten der "
 "Website."
 
+#: includes/abilities.php:933
+#: includes/blog-index/class-wbcom-blog-index-settings.php:296
+msgid "Blog layout"
+msgstr "Blog-Layout"
+
+#: includes/abilities.php:935
+#: includes/blog-index/class-wbcom-blog-index-settings.php:305
+#: includes/blog-index/class-wbcom-blog-index-settings.php:307
+msgid "Post details on cards"
+msgstr "Beitragsdetails auf Karten"
+
+#: includes/abilities.php:959
+#: includes/blog-index/class-wbcom-blog-index-settings.php:332
+msgid "Category bar"
+msgstr "Kategorieleiste"
+
+#: includes/abilities.php:960
+#: includes/blog-index/class-wbcom-blog-index-settings.php:337
+msgid "Breaking news ticker"
+msgstr "Eilmeldungs-Ticker"
+
+#: includes/abilities.php:961
+#: includes/blog-index/class-wbcom-blog-index-settings.php:338
+msgid "Hero slider"
+msgstr "Hero-Slider"
+
+#: includes/abilities.php:963
+#: includes/single-post/class-wbcom-single-post-settings.php:87
+msgid "Default post template"
+msgstr "Standard-Beitragstemplate"
+
+#: includes/abilities.php:965
 #: includes/blog-index/class-wbcom-blog-index-settings.php:52
 #: includes/single-post/class-wbcom-single-post-settings.php:79
 msgid "Theme default"
 msgstr "Theme-Standard"
+
+#. translators: %s: setting ID.
+#: includes/abilities.php:1030
+#, php-format
+msgid "There is no setting \"%s\". Read the IDs with get-settings."
+msgstr "Es gibt keine Einstellung \"%s\". Lies die IDs mit get-settings aus."
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:53
 #: includes/single-post/class-wbcom-single-post-settings.php:80
@@ -2801,10 +2880,6 @@ msgstr "Kommentare"
 msgid "Reading time"
 msgstr "Lesezeit"
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:296
-msgid "Blog layout"
-msgstr "Blog-Layout"
-
 #: includes/blog-index/class-wbcom-blog-index-settings.php:297
 msgid ""
 "The blog page and category, tag, author and date archives. Your theme's "
@@ -2819,11 +2894,6 @@ msgid ""
 msgstr ""
 "Dein Theme zeigt jetzt den Blog an. Wähle ein Layout, um ihn mit Essential "
 "zu gestalten."
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:305
-#: includes/blog-index/class-wbcom-blog-index-settings.php:307
-msgid "Post details on cards"
-msgstr "Beitragsdetails auf Karten"
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:305
 msgid ""
@@ -2849,21 +2919,9 @@ msgstr "Bestandteile der Magazinseite"
 msgid "Shown above the sections."
 msgstr "Wird über den Abschnitten angezeigt."
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:332
-msgid "Category bar"
-msgstr "Kategorieleiste"
-
 #: includes/blog-index/class-wbcom-blog-index-settings.php:335
 msgid "Newspaper page parts"
 msgstr "Bestandteile der Zeitungsseite"
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:337
-msgid "Breaking news ticker"
-msgstr "Eilmeldungs-Ticker"
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:338
-msgid "Hero slider"
-msgstr "Hero-Slider"
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:341
 msgid "Sections"
@@ -3921,10 +3979,6 @@ msgstr "Zentriert, klare Typografie"
 msgid "Progress bar, ToC sidebar, share bar"
 msgstr ""
 "Fortschrittsbalken, Inhaltsverzeichnis in der Seitenleiste, Teilen-Leiste"
-
-#: includes/single-post/class-wbcom-single-post-settings.php:87
-msgid "Default post template"
-msgstr "Standard-Beitragstemplate"
 
 #: includes/single-post/class-wbcom-single-post-settings.php:88
 msgid "Used for every post. A post can pick another in its edit screen."

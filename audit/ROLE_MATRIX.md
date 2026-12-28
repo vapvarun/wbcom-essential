@@ -46,6 +46,8 @@ Legend: **R** = read, **U** = update, **-** = no access, **(own)** = own data on
 |---|---|---|---|
 | `wbcom-essential/list-components`, `get-component` | `edit_posts` | no | Reads `includes/ai/component-index.json` |
 | `wbcom-essential/site-counts` | `edit_posts` | no | Counts of site content |
+| `wbcom-essential/get-settings` | `manage_options` | no | Blog page and single post design settings |
+| `wbcom-essential/update-settings` | `manage_options` | seven existing design options | Every value checked before the first save; `dry_run` |
 | `wbcom-essential/list-pages` | `edit_posts` | no | Only pages and posts the user can edit (`perm=editable`); status `trash` lists removed ones |
 | `wbcom-essential/get-page-blocks` | `edit_post` on that post | no | Blocks of one post |
 | `wbcom-essential/compose-page` | `create_posts` of the chosen type | new page or post | Draft unless `status` given; `publish`/`future`/`private` need `publish_posts` (`cannot_publish`); sections may copy a registered block pattern |
