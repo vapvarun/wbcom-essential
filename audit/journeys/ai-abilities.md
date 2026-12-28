@@ -38,7 +38,7 @@ The abilities let an agent build pages on a live site, so a wrong escape is a br
 
 ### 4. Bad input is reported, not built
 - **Action**: unknown slug, unknown variant, Elementor widget slug, unknown attribute on a dynamic block, `javascript:` button URL, FAQ text with `<`
-- **Expect**: first three and the FAQ section in `skipped` with a reason; the attribute in `notes`; the URL falls back to the variant's `#`
+- **Expect**: first three and the FAQ section in `skipped` with a reason; the attribute in `notes`; the URL falls back to the variant's `#`; slots left out print nothing (no `CEO, TechCorp`, no `+`), list items without content are gone, and a section with no content is in `skipped`
 - **On fail**: wbcom_essential_ability_compose_page()
 
 ### 5. Permissions

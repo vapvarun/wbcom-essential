@@ -169,3 +169,10 @@
 		font-size: min( var( --wbe-sc-number-size ), calc( ( 100cqi / var( --wbe-sc-cols-now ) - 48px ) / 3.3 ) );
 	}
 }
+
+/* ---- An empty field prints nothing. save() writes its empty element, so blocks saved earlier are covered too. ---- */
+.wbe-stats-counter__label:empty,
+.wbe-stats-counter__item[data-target=""] .wbe-stats-counter__number-wrap,
+.wbe-stats-counter__item[data-target=""]:has( .wbe-stats-counter__label:empty ) {
+	display: none;
+}

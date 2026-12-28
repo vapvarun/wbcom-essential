@@ -100,3 +100,10 @@
 		transition: none;
 	}
 }
+
+/* ---- An empty field prints nothing. save() writes its empty element, so blocks saved earlier are covered too. ---- */
+.wbe-progress-bar__label:empty,
+.wbe-progress-bar__item:has( [data-percentage=""] ) :is( .wbe-progress-bar__percent, .wbe-progress-bar__track ),
+.wbe-progress-bar__item:has( [data-percentage=""] ):not( :has( .wbe-progress-bar__label:not( :empty ) ) ) {
+	display: none;
+}

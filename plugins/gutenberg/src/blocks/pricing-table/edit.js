@@ -29,6 +29,7 @@ import '../../../assets/shared/design-tokens.css';
 import '../../../assets/shared/base.css';
 import ElementStyles from '../../shared/components/ElementStyles';
 import AiDraftPanel from '../../shared/components/AiDraftPanel';
+import Hint from '../../shared/components/Hint';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -96,7 +97,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	const addFeature = ( planIndex ) => {
 		const updatedPlans = plans.map( ( plan, i ) => {
 			if ( i !== planIndex ) return plan;
-			return { ...plan, features: [ ...plan.features, __( 'New feature', 'wbcom-essential' ) ] };
+			return { ...plan, features: [ ...plan.features, '' ] };
 		} );
 		setAttributes( { plans: updatedPlans } );
 	};
@@ -109,21 +110,24 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		setAttributes( { plans: updatedPlans } );
 	};
 
+	const planHint = ( index ) =>
+		sprintf(
+			/* translators: %d: plan number. */
+			__( 'Plan %d', 'wbcom-essential' ),
+			index + 1
+		);
+
 	const addPlan = () => {
 		if ( plans.length >= 4 ) return;
 		setAttributes( {
 			plans: [
 				...plans,
 				{
-					name: sprintf(
-						/* translators: %d: plan number. */
-						__( 'Plan %d', 'wbcom-essential' ),
-						plans.length + 1
-					),
-					price: '0',
-					period: __( '/mo', 'wbcom-essential' ),
-					features: [ __( 'Feature 1', 'wbcom-essential' ) ],
-					buttonText: __( 'Get Started', 'wbcom-essential' ),
+					name: '',
+					price: '',
+					period: '',
+					features: [ '' ],
+					buttonText: '',
 					buttonUrl: '#',
 					featured: false,
 				},
@@ -157,21 +161,25 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							<TextControl
 								label={ __( 'Plan Name', 'wbcom-essential' ) }
 								value={ plan.name }
+								placeholder={ planHint( planIndex ) }
 								onChange={ ( value ) => updatePlan( planIndex, 'name', value ) }
 							/>
 							<TextControl
 								label={ __( 'Price', 'wbcom-essential' ) }
 								value={ plan.price }
+								placeholder="0"
 								onChange={ ( value ) => updatePlan( planIndex, 'price', value ) }
 							/>
 							<TextControl
 								label={ __( 'Period (e.g. /mo)', 'wbcom-essential' ) }
 								value={ plan.period }
+								placeholder={ __( '/mo', 'wbcom-essential' ) }
 								onChange={ ( value ) => updatePlan( planIndex, 'period', value ) }
 							/>
 							<TextControl
 								label={ __( 'Button Text', 'wbcom-essential' ) }
 								value={ plan.buttonText }
+								placeholder={ __( 'Get Started', 'wbcom-essential' ) }
 								onChange={ ( value ) => updatePlan( planIndex, 'buttonText', value ) }
 							/>
 							<TextControl
@@ -198,6 +206,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									>
 										<TextControl
 											value={ feat }
+											placeholder={ __( 'New feature', 'wbcom-essential' ) }
 											onChange={ ( value ) => updateFeature( planIndex, featIndex, value ) }
 											style={ { flex: 1, margin: 0 } }
 											__nextHasNoMarginBottom
@@ -351,13 +360,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								</div>
 							) }
 							<div className="wbe-pricing-cards__header">
-								<div className="wbe-pricing-cards__name">{ plan.name }</div>
+								<div className="wbe-pricing-cards__name"><Hint value={ plan.name }>{ planHint( index ) }</Hint></div>
 								<div
 									className="wbe-pricing-cards__price"
 									style={ { color: plan.featured ? featuredColor : priceColor } }
 								>
 									<span className="wbe-pricing-cards__currency">{ currency }</span>
-									<span className="wbe-pricing-cards__amount">{ plan.price }</span>
+									<span className="wbe-pricing-cards__amount"><Hint value={ plan.price }>0</Hint></span>
 									<span className="wbe-pricing-cards__period">{ plan.period }</span>
 								</div>
 							</div>
@@ -369,7 +378,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 										style={ { color: plan.featured ? featuredColor : featureColor } }
 									>
 										<span className="wbe-pricing-cards__feature-check" aria-hidden="true">&#10003;</span>
-										{ feat }
+										<Hint value={ feat }>{ __( 'New feature', 'wbcom-essential' ) }</Hint>
 									</li>
 								) ) }
 							</ul>
@@ -382,7 +391,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 										color: plan.featured ? featuredBg : buttonColor,
 									} }
 								>
-									{ plan.buttonText }
+									<Hint value={ plan.buttonText }>{ __( 'Get Started', 'wbcom-essential' ) }</Hint>
 								</a>
 							</div>
 						</div>

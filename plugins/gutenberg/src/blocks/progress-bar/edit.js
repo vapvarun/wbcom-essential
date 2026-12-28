@@ -26,6 +26,7 @@ import {
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 import ElementStyles from '../../shared/components/ElementStyles';
+import Hint from '../../shared/components/Hint';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -83,7 +84,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		setAttributes( {
 			bars: [
 				...bars,
-				{ label: __( 'New Skill', 'wbcom-essential' ), percentage: 70, color: '' },
+				{ label: '', percentage: '', color: '' },
 			],
 		} );
 	};
@@ -120,11 +121,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							<TextControl
 								label={ __( 'Label', 'wbcom-essential' ) }
 								value={ bar.label }
+								placeholder={ __( 'New Skill', 'wbcom-essential' ) }
 								onChange={ ( val ) => updateBar( index, 'label', val ) }
 							/>
 							<RangeControl
 								label={ __( 'Percentage', 'wbcom-essential' ) }
-								value={ bar.percentage }
+								value={ '' === bar.percentage ? undefined : bar.percentage }
 								onChange={ ( val ) => updateBar( index, 'percentage', val ) }
 								min={ 0 }
 								max={ 100 }
@@ -260,12 +262,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								<div className="wbe-progress-bar__meta">
 									{ showLabel && (
 										<span className="wbe-progress-bar__label">
-											{ bar.label }
+											<Hint value={ bar.label }>{ __( 'New Skill', 'wbcom-essential' ) }</Hint>
 										</span>
 									) }
 									{ showPercentage && (
 										<span className="wbe-progress-bar__percent">
-											{ bar.percentage }%
+											<Hint value={ '' === bar.percentage ? '' : `${ bar.percentage }%` }>70%</Hint>
 										</span>
 									) }
 								</div>
@@ -281,7 +283,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								<div
 									className="wbe-progress-bar__fill"
 									style={ {
-										width: `${ bar.percentage }%`,
+										width: `${ '' === bar.percentage ? 70 : bar.percentage }%`,
 										background: bar.color,
 									} }
 								/>

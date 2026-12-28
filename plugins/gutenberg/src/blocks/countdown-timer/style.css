@@ -130,3 +130,8 @@
 		display: none;
 	}
 }
+
+/* ---- An empty field prints nothing. save() writes its empty element, so blocks saved earlier are covered too. ---- */
+.wbe-countdown-timer[data-target-date=""] .wbe-countdown-timer__units {
+	display: none;
+}

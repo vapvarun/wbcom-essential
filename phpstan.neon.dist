@@ -22,8 +22,9 @@ parameters:
 			- build
 			- dist (?)
 			- assets/vendor
-			# Standalone CLI check that stands in for a few WordPress functions; analysing it would shadow the real ones.
+			# Standalone CLI checks that stand in for a few WordPress functions; analysing them would shadow the real ones.
 			- scripts/check-login-security-ip.php
+			- plugins/gutenberg/tests
 
 	# Analysis-only sources. Elementor has no stubs package on Packagist, so the
 	# real plugin is downloaded (never committed - see .gitignore) and scanned

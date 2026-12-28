@@ -25,6 +25,7 @@ import {
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 import ElementStyles from '../../shared/components/ElementStyles';
+import Hint from '../../shared/components/Hint';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -78,7 +79,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		setAttributes( {
 			stats: [
 				...stats,
-				{ number: 100, prefix: '', suffix: '', label: __( 'New Stat', 'wbcom-essential' ) },
+				{ number: '', prefix: '', suffix: '', label: '' },
 			],
 		} );
 	};
@@ -119,9 +120,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								label={ __( 'Number', 'wbcom-essential' ) }
 								value={ stat.number }
 								onChange={ ( val ) =>
-									updateStat( index, 'number', Number( val ) )
+									updateStat( index, 'number', '' === val ? '' : Number( val ) )
 								}
 								min={ 0 }
+								placeholder="100"
 							/>
 							<TextControl
 								label={ __( 'Prefix', 'wbcom-essential' ) }
@@ -138,6 +140,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							<TextControl
 								label={ __( 'Label', 'wbcom-essential' ) }
 								value={ stat.label }
+								placeholder={ __( 'New Stat', 'wbcom-essential' ) }
 								onChange={ ( val ) => updateStat( index, 'label', val ) }
 							/>
 						</div>
@@ -265,11 +268,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							<div className="wbe-stats-counter__number-wrap">
 								<span className="wbe-stats-counter__prefix">{ stat.prefix }</span>
 								<span className="wbe-stats-counter__number">
-									{ stat.number.toLocaleString() }
+									<Hint value={ '' === stat.number ? '' : stat.number.toLocaleString() }>100</Hint>
 								</span>
 								<span className="wbe-stats-counter__suffix">{ stat.suffix }</span>
 							</div>
-							<div className="wbe-stats-counter__label">{ stat.label }</div>
+							<div className="wbe-stats-counter__label"><Hint value={ stat.label }>{ __( 'New Stat', 'wbcom-essential' ) }</Hint></div>
 						</div>
 					) ) }
 				</div>

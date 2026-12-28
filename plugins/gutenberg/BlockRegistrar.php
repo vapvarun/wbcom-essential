@@ -64,6 +64,8 @@ final class BlockRegistrar {
 		add_filter( 'render_block_wbcom-essential/testimonial-carousel', array( $this, 'translate_saved_markup' ), 10, 2 );
 		add_filter( 'render_block_wbcom-essential/hero', array( $this, 'translate_saved_markup' ), 10, 2 );
 		add_filter( 'render_block_wbcom-essential/feature-grid', array( $this, 'feature_grid_icons' ) );
+		add_filter( 'render_block_wbcom-essential/pricing-table', array( $this, 'drop_empty_items' ) );
+		add_filter( 'render_block_wbcom-essential/faq-accordion', array( $this, 'drop_empty_items' ) );
 		add_filter( 'render_block', array( $this, 'drop_zero_margin' ), 10, 2 );
 		add_filter( 'render_block', array( $this, 'scope_blocks_without_id' ), 10, 2 );
 	}
@@ -160,6 +162,32 @@ final class BlockRegistrar {
 					return $m[0];
 				}
 				return $m[1] . '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $icons[ $m[2] ] . '</svg>' . $m[3];
+			},
+			$block_content
+		);
+	}
+
+	/**
+	 * Leave out list entries nobody filled in, where CSS alone cannot: a pricing feature (its check mark would stand
+	 * alone) and a question in the FAQ search data. Other empty fields are hidden by each block's style.css.
+	 *
+	 * @param string $block_content Rendered block HTML.
+	 * @return string
+	 */
+	public function drop_empty_items( $block_content ) {
+		$block_content = (string) preg_replace( '~<li class="wbe-pricing-cards__feature"[^>]*><span class="wbe-pricing-cards__feature-check"[^>]*>[^<]*</span>\s*</li>~', '', $block_content );
+		if ( false === strpos( $block_content, '"name":""' ) && false === strpos( $block_content, '"text":""' ) ) {
+			return $block_content;
+		}
+		return (string) preg_replace_callback(
+			'~<script type="application/ld\+json">(.*?)</script>~s',
+			static function ( $m ) {
+				$schema = json_decode( $m[1], true );
+				if ( ! is_array( $schema ) || ! is_array( $schema['mainEntity'] ?? null ) ) {
+					return $m[0];
+				}
+				$schema['mainEntity'] = array_values( array_filter( $schema['mainEntity'], static fn( $q ) => '' !== ( $q['name'] ?? '' ) && '' !== ( $q['acceptedAnswer']['text'] ?? '' ) ) );
+				return $schema['mainEntity'] ? '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>' : '';
 			},
 			$block_content
 		);

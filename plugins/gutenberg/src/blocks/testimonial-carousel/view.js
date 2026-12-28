@@ -34,6 +34,13 @@ import guardLoop from '../../shared/utils/swiper-loop';
 				return;
 			}
 
+			// A testimonial nobody filled in is not a slide.
+			el.querySelectorAll( '.swiper-slide' ).forEach( ( slide ) => {
+				if ( ! slide.querySelector( '.wbe-testimonial-carousel__quote p:not( :empty ), .wbe-testimonial-carousel__name:not( :empty )' ) ) {
+					slide.remove();
+				}
+			} );
+
 			const autoplayEnabled = el.dataset.autoplay === 'true';
 			const delay            = parseInt( el.dataset.delay, 10 ) || 5000;
 			const loop             = el.dataset.loop === 'true';

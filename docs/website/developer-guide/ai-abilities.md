@@ -35,7 +35,7 @@ The **Developers and AI** card on **Wbcom Designs > Essential > Help** links to 
 
 ## How a draft page is built
 
-- **Marketing and content blocks** (Hero, Call to Action, Feature Grid, Pricing Table, FAQ Accordion, Testimonials, Tabs, Timeline and the other blocks that save their own HTML) come in one to three ready designs. The agent picks a design and fills its text slots, for example `heading`, `buttonOneUrl` or `faqs.0.question`. Text is always written as plain text: anything that looks like HTML shows up as typed. Links go through WordPress's URL check, so `javascript:` links are refused. Any slot left out keeps the design's sample text.
+- **Marketing and content blocks** (Hero, Call to Action, Feature Grid, Pricing Table, FAQ Accordion, Testimonials, Tabs, Timeline and the other blocks that save their own HTML) come in one to three ready designs. The agent picks a design and fills its text slots, for example `heading`, `buttonOneUrl` or `faqs.0.question`. Text is always written as plain text: anything that looks like HTML shows up as typed. Links go through WordPress's URL check, so `javascript:` links are refused. A slot left out stays empty and prints nothing, a list item without content is left out, and sample text is never published. The reply names the slots that were left empty.
 - **Live-data blocks** (Post Carousel, Members Grid, Product Grid ...) take their normal settings. Settings the block does not have, or values of the wrong type, are dropped and reported back.
 - **Block patterns** (from your theme, WordPress or a plugin) are copied into the page as they are. The page stays editable if you switch themes later.
 - Sections the agent asks for that do not exist, that need a plugin you have not activated, or that name an unknown design or pattern are skipped and listed in the reply, so the agent can fix its request.
@@ -103,7 +103,7 @@ Reply:
 }
 ```
 
-`skipped` lists sections that were left out, each with a `reason`. `notes` lists things that were ignored inside a section that was added, such as an unknown slot or attribute, and things done for a field, such as a new category created. `view_url` is the page itself once it is public, and a preview link before.
+`skipped` lists sections that were left out, each with a `reason`. `notes` lists things that were ignored inside a section that was added, such as an unknown slot or attribute, slots left empty because no content was given, and things done for a field, such as a new category created. `view_url` is the page itself once it is public, and a preview link before.
 
 ### List patterns
 
@@ -224,6 +224,7 @@ All three take `post_id` and an optional `dry_run`, save a revision first, refus
 
 - A variant's markup is generated from the block's own `save()`, and the test `plugins/gutenberg/tests/ai-catalog.test.js` proves that filling its slots gives the same HTML `save()` would write, including `& < > " '`. Drafts therefore open in the block editor with no "unexpected or invalid content" warnings.
 - FAQ text is also written into the page's FAQ structured data, so a FAQ slot that contains `<` is refused and the section is skipped.
+- Each slot carries a `sample` that shows the kind of text it takes. It is never written to the page. A section with no content at all is skipped.
 - Number slots (Stats Counter numbers, Progress Bar percentages) take numbers only.
 - The draft is created with `wp_insert_post()` as the current user, so a user without the `unfiltered_html` capability gets WordPress's usual content filtering.
 

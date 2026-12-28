@@ -27,6 +27,7 @@ import {
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 import ElementStyles from '../../shared/components/ElementStyles';
+import Hint from '../../shared/components/Hint';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -98,10 +99,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		const newItems = [
 			...items,
 			{
-				date: String( new Date().getFullYear() ),
-				title: __( 'New Milestone', 'wbcom-essential' ),
-				description: __( 'Describe what happened.', 'wbcom-essential' ),
-				icon: '⭐',
+				date: '',
+				title: '',
+				description: '',
+				icon: '',
 			},
 		];
 		setAttributes( { items: newItems } );
@@ -177,21 +178,25 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						<TextControl
 							label={ __( 'Date / Year', 'wbcom-essential' ) }
 							value={ items[ selectedIndex ].date }
+							placeholder={ String( new Date().getFullYear() ) }
 							onChange={ ( val ) => updateItem( selectedIndex, 'date', val ) }
 						/>
 						<TextControl
 							label={ __( 'Icon / Emoji', 'wbcom-essential' ) }
 							value={ items[ selectedIndex ].icon }
+							placeholder="⭐"
 							onChange={ ( val ) => updateItem( selectedIndex, 'icon', val ) }
 						/>
 						<TextControl
 							label={ __( 'Title', 'wbcom-essential' ) }
 							value={ items[ selectedIndex ].title }
+							placeholder={ __( 'New Milestone', 'wbcom-essential' ) }
 							onChange={ ( val ) => updateItem( selectedIndex, 'title', val ) }
 						/>
 						<TextareaControl
 							label={ __( 'Description', 'wbcom-essential' ) }
 							value={ items[ selectedIndex ].description }
+							placeholder={ __( 'Describe what happened.', 'wbcom-essential' ) }
 							onChange={ ( val ) => updateItem( selectedIndex, 'description', val ) }
 							rows={ 3 }
 						/>
@@ -340,13 +345,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							</div>
 							<div className="wbe-timeline__card">
 								<time className="wbe-timeline__date">
-									{ item.date }
+									<Hint value={ item.date }>{ new Date().getFullYear() }</Hint>
 								</time>
 								<h3 className="wbe-timeline__title">
-									{ item.title }
+									<Hint value={ item.title }>{ __( 'New Milestone', 'wbcom-essential' ) }</Hint>
 								</h3>
 								<p className="wbe-timeline__description">
-									{ item.description }
+									<Hint value={ item.description }>{ __( 'Describe what happened.', 'wbcom-essential' ) }</Hint>
 								</p>
 							</div>
 						</div>

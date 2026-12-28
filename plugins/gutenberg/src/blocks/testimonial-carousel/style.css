@@ -253,3 +253,11 @@
 		color: oklch( from var( --wbe-tc-accent ) clamp( 0, ( 0.6 - l ) * 999, 1 ) 0 0 );
 	}
 }
+
+/* ---- An empty field prints nothing. save() writes its empty element, so blocks saved earlier are covered too. ---- */
+.wbe-testimonial-carousel__quote p:empty,
+.wbe-testimonial-carousel__name:empty,
+.wbe-testimonial-carousel__role:empty,
+.wbe-testimonial-carousel__author:has( .wbe-testimonial-carousel__name:empty ) .wbe-testimonial-carousel__avatar-placeholder {
+	display: none;
+}
