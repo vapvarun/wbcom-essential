@@ -24,7 +24,7 @@ function wbcom_essential_ai_draft_available() {
 	return function_exists( 'wp_ai_client_prompt' )
 		&& function_exists( 'wp_supports_ai' )
 		&& wp_supports_ai()
-		&& wp_ai_client_prompt( '' )->is_supported_for_text_generation();
+		&& wp_ai_client_prompt()->is_supported_for_text_generation();
 }
 
 /**
