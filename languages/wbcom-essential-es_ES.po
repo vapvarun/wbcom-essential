@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Wbcom Essential 4.8.0\n"
+"Project-Id-Version: Wbcom Essential 4.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wbcom-essential\n"
-"POT-Creation-Date: 2026-12-26T10:05:43+00:00\n"
+"POT-Creation-Date: 2026-12-28T06:54:09+00:00\n"
 "PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: Wbcom Designs <support@wbcomdesigns.com>\n"
 "Language-Team: es_ES\n"
@@ -373,7 +373,7 @@ msgstr "Crear"
 #: build/blocks/feature-grid/index.js:2 build/blocks/forums/index.js:2
 #: build/blocks/group-carousel/index.js:2 build/blocks/groups-grid/index.js:2
 #: build/blocks/hero/index.js:2 build/blocks/members-carousel/index.js:2
-#: build/blocks/members-grid/index.js:2 build/blocks/pricing-table/index.js:2
+#: build/blocks/members-grid/index.js:2 build/blocks/pricing-table/index.js:3
 #: build/blocks/profile-completion/index.js:2
 #: build/blocks/promo-banner/index.js:2 build/blocks/text-rotator/index.js:2
 msgid "Content"
@@ -1030,7 +1030,7 @@ msgid "Easy Digital Downloads is required to display this block."
 msgstr "Se requiere Easy Digital Downloads para mostrar este bloque."
 
 #: build/blocks/edd-account-dashboard/render.php:34
-#: plugins/gutenberg/BlockRegistrar.php:319
+#: plugins/gutenberg/BlockRegistrar.php:347
 #: build/blocks/edd-account-dashboard/index.js:2
 msgid "Submit Ticket"
 msgstr "Enviar ticket"
@@ -1074,7 +1074,7 @@ msgstr "Recuérdame"
 #: build/blocks/edd-account-dashboard/render.php:121
 #: build/blocks/login-form/render.php:23
 #: plugins/elementor/widgets/General/LoginForm.php:255
-#: plugins/gutenberg/BlockRegistrar.php:341
+#: plugins/gutenberg/BlockRegistrar.php:369
 msgid "Log In"
 msgstr "Acceder"
 
@@ -1263,25 +1263,25 @@ msgid "%d out of 5 stars"
 msgstr "%d de 5 estrellas"
 
 #: build/blocks/edd-checkout-trust/render.php:45
-#: plugins/gutenberg/BlockRegistrar.php:323
-#: plugins/gutenberg/BlockRegistrar.php:329
+#: plugins/gutenberg/BlockRegistrar.php:351
+#: plugins/gutenberg/BlockRegistrar.php:357
 msgid "Secure checkout"
 msgstr "Pago seguro"
 
 #: build/blocks/edd-checkout-trust/render.php:61
-#: plugins/gutenberg/BlockRegistrar.php:330
+#: plugins/gutenberg/BlockRegistrar.php:358
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Your payment information is encrypted and secure."
 msgstr "Tu información de pago está cifrada y segura."
 
 #: build/blocks/edd-checkout-trust/render.php:62
-#: plugins/gutenberg/BlockRegistrar.php:332
+#: plugins/gutenberg/BlockRegistrar.php:360
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Priority Support"
 msgstr "Soporte prioritario"
 
 #: build/blocks/edd-checkout-trust/render.php:63
-#: plugins/gutenberg/BlockRegistrar.php:333
+#: plugins/gutenberg/BlockRegistrar.php:361
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Dedicated support for all customers."
 msgstr "Soporte dedicado para todos los clientes."
@@ -1298,8 +1298,8 @@ msgid "%d-Day Money Back"
 msgstr "Devolución del dinero en %d días"
 
 #: build/blocks/edd-checkout-trust/render.php:107
-#: plugins/gutenberg/BlockRegistrar.php:324
-#: plugins/gutenberg/BlockRegistrar.php:331
+#: plugins/gutenberg/BlockRegistrar.php:352
+#: plugins/gutenberg/BlockRegistrar.php:359
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Covered by our money-back guarantee."
 msgstr "Cubierto por nuestra garantía de devolución del dinero."
@@ -1309,7 +1309,7 @@ msgid "Accepted payments"
 msgstr "Pagos aceptados"
 
 #: build/blocks/edd-order-success/render.php:29
-#: plugins/gutenberg/BlockRegistrar.php:337
+#: plugins/gutenberg/BlockRegistrar.php:365
 msgid "Thank you for your purchase!"
 msgstr "¡Gracias por tu compra!"
 
@@ -1543,7 +1543,7 @@ msgid "Groups Grid"
 msgstr "Cuadrícula de grupos"
 
 #: build/blocks/login-form/render.php:24
-#: plugins/gutenberg/BlockRegistrar.php:342
+#: plugins/gutenberg/BlockRegistrar.php:370
 msgid "You are already logged in."
 msgstr "Ya estás conectado."
 
@@ -1625,7 +1625,7 @@ msgid "Next post"
 msgstr "Entrada siguiente"
 
 #: build/blocks/posts-ticker/render.php:37
-#: plugins/gutenberg/BlockRegistrar.php:346
+#: plugins/gutenberg/BlockRegistrar.php:374
 #: build/blocks/posts-ticker/index.js:2
 msgid "Latest News"
 msgstr "Últimas noticias"
@@ -1722,7 +1722,7 @@ msgstr "Precio: mayor → menor"
 #: plugins/elementor/widgets/Buddypress/GroupGrid.php:121
 #: plugins/elementor/widgets/Buddypress/MemberCarousel.php:145
 #: plugins/elementor/widgets/Buddypress/MembersGrid.php:121
-#: plugins/gutenberg/BlockRegistrar.php:229 build/blocks/groups-grid/index.js:2
+#: plugins/gutenberg/BlockRegistrar.php:257 build/blocks/groups-grid/index.js:2
 #: build/blocks/members-carousel/index.js:2
 #: build/blocks/members-grid/index.js:2 build/blocks/pricing-table/index.js:3
 #: build/blocks/product-catalog/index.js:2
@@ -1861,11 +1861,13 @@ msgstr ""
 
 #: includes/abilities-content.php:71
 msgid ""
-"Slot path => plain text, from the variant's slots. Missing slots keep the "
-"variant's sample text."
+"Slot path => plain text, from the variant's slots. Leave out what you do not "
+"know: an empty slot prints nothing, a list item without content is left out, "
+"and sample text is never used."
 msgstr ""
-"Ruta del espacio => texto sin formato, de los espacios de la variante. Los "
-"espacios que falten conservan el texto de ejemplo de la variante."
+"Ruta del campo => texto plano, de los campos de la variante. Omite lo que no "
+"sepas: un campo vacío no muestra nada, un elemento de lista sin contenido se "
+"omite y el texto de ejemplo nunca se usa."
 
 #: includes/abilities-content.php:76
 msgid "Dynamic blocks only: attribute values from the catalog entry."
@@ -2530,10 +2532,12 @@ msgstr ""
 "Solo widgets de Elementor: nombre del control => tipo y valor predeterminado."
 
 #: includes/abilities.php:223
-msgid "Static blocks only: variant name => its text slots, for compose-page."
+msgid ""
+"Static blocks only: variant name => its slots, for compose-page. A sample "
+"shows what belongs in a slot; it is never published."
 msgstr ""
-"Solo bloques estáticos: nombre de la variante => sus huecos de texto, para "
-"compose-page."
+"Solo bloques estáticos: nombre de la variante => sus campos, para compose-"
+"page. El ejemplo muestra qué va en cada campo; nunca se publica."
 
 #: includes/abilities.php:239
 msgid "Count the site's content"
@@ -2561,71 +2565,91 @@ msgstr ""
 "list-components."
 
 #. translators: %s: slot path.
-#: includes/abilities.php:480
+#: includes/abilities.php:483 includes/abilities.php:525
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr ""
 "El contenido \"%s\" no es un espacio de esta variante y se ha ignorado."
 
+#. translators: 1: list item, 2: number slot.
+#: includes/abilities.php:513
+#, php-format
+msgid "Item \"%1$s\" was left out: it needs a number in \"%2$s\"."
+msgstr "Se omitió el elemento «%1$s»: necesita un número en «%2$s»."
+
+#. translators: %s: comma-separated slot paths.
+#: includes/abilities.php:585
+#, php-format
+msgid "Left empty, because no content was given: %s."
+msgstr "Se dejó vacío porque no se indicó contenido: %s."
+
 #. translators: %s: attribute name.
-#: includes/abilities.php:549
+#: includes/abilities.php:655
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr ""
 "El atributo \"%s\" no se puede establecer en este bloque y se ha descartado."
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:555
+#: includes/abilities.php:661
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr "El atributo \"%1$s\" se ha descartado: %2$s"
 
-#: includes/abilities.php:613
+#: includes/abilities.php:719
 msgid "Give either component or pattern, not both."
 msgstr "Indica component o pattern, no ambos."
 
-#: includes/abilities.php:616
+#: includes/abilities.php:722
 msgid ""
 "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr ""
 "Patrón desconocido. Usa wbcom-essential/list-components con el tipo "
 "\"pattern\"."
 
-#: includes/abilities.php:621
+#: includes/abilities.php:727
 msgid "Each section needs a component or a pattern."
 msgstr "Cada sección necesita un component o un pattern."
 
-#: includes/abilities.php:626
+#: includes/abilities.php:732
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr "Es un widget de Elementor; las páginas de bloques admiten bloques."
 
-#: includes/abilities.php:627
+#: includes/abilities.php:733
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr "Componente desconocido. Usa wbcom-essential/list-components."
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:632
+#: includes/abilities.php:738
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr "No disponible en este sitio; necesita: %s."
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:639
+#: includes/abilities.php:745
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr "Variante desconocida \"%1$s\". Variantes: %2$s."
 
-#: includes/abilities.php:642
+#: includes/abilities.php:748
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr ""
 "Los atributos se ignoran en los bloques estáticos; la variante define el "
 "diseño."
 
-#: includes/abilities.php:647
+#: includes/abilities.php:751
+msgid ""
+"No content was given for this block, and its sample text is never published. "
+"Fill its slots; wbcom-essential/get-component lists them."
+msgstr ""
+"No se indicó contenido para este bloque y su texto de ejemplo nunca se "
+"publica. Rellena sus campos; wbcom-essential/get-component los enumera."
+
+#: includes/abilities.php:754
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr "Los bloques dinámicos no tienen variantes; pasa atributos en su lugar."
 
-#: includes/abilities.php:650
+#: includes/abilities.php:757
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr ""
 "El contenido se ignora en los bloques dinámicos; muestran datos en vivo del "
@@ -6493,7 +6517,7 @@ msgstr "Mostrar enlace"
 #: plugins/elementor/widgets/General/PricingTable.php:404
 #: plugins/elementor/widgets/WooCommerce/AddBanner.php:179
 #: build/blocks/flip-box/index.js:2 build/blocks/login-form/index.js:2
-#: build/blocks/pricing-table/index.js:2
+#: build/blocks/pricing-table/index.js:3
 msgid "Button Text"
 msgstr "Texto del botón"
 
@@ -8013,7 +8037,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Countdown.php:134
 #: plugins/elementor/widgets/General/Countdown.php:136
 #: plugins/elementor/widgets/General/Countdown.php:654
-#: plugins/gutenberg/BlockRegistrar.php:210
+#: plugins/gutenberg/BlockRegistrar.php:238
 #: build/blocks/countdown-timer/index.js:2
 msgid "Days"
 msgstr "Días"
@@ -8022,7 +8046,7 @@ msgstr "Días"
 #: plugins/elementor/widgets/General/Countdown.php:158
 #: plugins/elementor/widgets/General/Countdown.php:160
 #: plugins/elementor/widgets/General/Countdown.php:757
-#: plugins/gutenberg/BlockRegistrar.php:211
+#: plugins/gutenberg/BlockRegistrar.php:239
 #: build/blocks/countdown-timer/index.js:2
 msgid "Hours"
 msgstr "Horas"
@@ -11045,7 +11069,7 @@ msgstr "$"
 #: build/blocks/members-carousel/index.js:2
 #: build/blocks/members-grid/index.js:2 build/blocks/portfolio-grid/index.js:2
 #: build/blocks/post-carousel/index.js:2 build/blocks/posts-ticker/index.js:2
-#: build/blocks/pricing-table/index.js:2
+#: build/blocks/pricing-table/index.js:2 build/blocks/pricing-table/index.js:3
 #: build/blocks/product-carousel/index.js:2
 #: build/blocks/product-catalog/index.js:2 build/blocks/product-grid/index.js:2
 #: build/blocks/profile-completion/index.js:2
@@ -11081,7 +11105,7 @@ msgstr "Período"
 
 #: plugins/elementor/widgets/General/PricingTable.php:335
 #: plugins/elementor/widgets/General/PricingTable.php:1552
-#: build/blocks/pricing-table/index.js:2
+#: build/blocks/pricing-table/index.js:3
 msgid "Features"
 msgstr "Características"
 
@@ -12661,26 +12685,26 @@ msgstr "Color del borde del área de imagen"
 msgid "Add testimonials in the Testimonial section to show them here."
 msgstr "Añade testimonios en la sección Testimonios para mostrarlos aquí."
 
-#: plugins/gutenberg/BlockRegistrar.php:212
+#: plugins/gutenberg/BlockRegistrar.php:240
 #: build/blocks/countdown-timer/index.js:2
 msgid "Mins"
 msgstr "Mins"
 
-#: plugins/gutenberg/BlockRegistrar.php:213
+#: plugins/gutenberg/BlockRegistrar.php:241
 #: build/blocks/countdown-timer/index.js:2
 msgid "Secs"
 msgstr "Segs"
 
-#: plugins/gutenberg/BlockRegistrar.php:255
+#: plugins/gutenberg/BlockRegistrar.php:283
 msgid "Testimonial navigation"
 msgstr "Navegación de testimonios"
 
-#: plugins/gutenberg/BlockRegistrar.php:256
+#: plugins/gutenberg/BlockRegistrar.php:284
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Previous testimonial"
 msgstr "Testimonio anterior"
 
-#: plugins/gutenberg/BlockRegistrar.php:257
+#: plugins/gutenberg/BlockRegistrar.php:285
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Next testimonial"
 msgstr "Testimonio siguiente"
@@ -14908,12 +14932,12 @@ msgid "Write the text"
 msgstr "Escribir el texto"
 
 #: build/blocks/cta/index.js:2 build/blocks/flip-box/index.js:2
-#: build/blocks/pricing-table/index.js:2 build/blocks/promo-banner/index.js:2
+#: build/blocks/pricing-table/index.js:3 build/blocks/promo-banner/index.js:2
 msgid "Button URL"
 msgstr "URL del botón"
 
 #: build/blocks/cta/index.js:2 build/blocks/flip-box/index.js:2
-#: build/blocks/hero/index.js:2 build/blocks/pricing-table/index.js:2
+#: build/blocks/hero/index.js:2 build/blocks/pricing-table/index.js:3
 #: build/blocks/promo-banner/index.js:2
 msgid "Open in new tab"
 msgstr "Abrir en una pestaña nueva"
@@ -15568,20 +15592,20 @@ msgid "Untitled"
 msgstr "Sin título"
 
 #: build/blocks/faq-accordion/index.js:2
-msgid "New Question?"
-msgstr "¿Nueva pregunta?"
-
-#: build/blocks/faq-accordion/index.js:2
-msgid "Your answer goes here."
-msgstr "Tu respuesta va aquí."
-
-#: build/blocks/faq-accordion/index.js:2
 msgid "+ Add FAQ Item"
 msgstr "+ Añadir elemento de FAQ"
 
 #: build/blocks/faq-accordion/index.js:2
 msgid "Edit Selected FAQ"
 msgstr "Editar FAQ seleccionada"
+
+#: build/blocks/faq-accordion/index.js:2
+msgid "New Question?"
+msgstr "¿Nueva pregunta?"
+
+#: build/blocks/faq-accordion/index.js:2
+msgid "Your answer goes here."
+msgstr "Tu respuesta va aquí."
 
 #: build/blocks/faq-accordion/index.js:2
 msgid "Icon Style"
@@ -15732,19 +15756,19 @@ msgstr "Característica"
 msgid "Icon / Emoji"
 msgstr "Icono / emoji"
 
-#: build/blocks/feature-grid/index.js:2 build/blocks/pricing-table/index.js:2
+#: build/blocks/feature-grid/index.js:2
+msgid "Feature title"
+msgstr "Título de la característica"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Feature description"
+msgstr "Descripción de la característica"
+
+#: build/blocks/feature-grid/index.js:2 build/blocks/pricing-table/index.js:3
 msgid "Remove feature"
 msgstr "Eliminar característica"
 
-#: build/blocks/feature-grid/index.js:2
-msgid "New Feature"
-msgstr "Nueva característica"
-
-#: build/blocks/feature-grid/index.js:2
-msgid "Describe your feature here."
-msgstr "Describe tu característica aquí."
-
-#: build/blocks/feature-grid/index.js:2 build/blocks/pricing-table/index.js:2
+#: build/blocks/feature-grid/index.js:2 build/blocks/pricing-table/index.js:3
 msgid "+ Add Feature"
 msgstr "+ Añadir característica"
 
@@ -15771,14 +15795,6 @@ msgstr "Alineación de la tarjeta"
 #: build/blocks/feature-grid/index.js:2
 msgid "Icon Background"
 msgstr "Fondo del icono"
-
-#: build/blocks/feature-grid/index.js:2
-msgid "Feature title"
-msgstr "Título de la característica"
-
-#: build/blocks/feature-grid/index.js:2
-msgid "Feature description"
-msgstr "Descripción de la característica"
 
 #: build/blocks/flip-box/index.js:2
 msgid "Front Face"
@@ -16333,50 +16349,46 @@ msgstr ""
 "No se pudo cargar la vista previa del ticker. El bloque se mostrará "
 "correctamente en el sitio web."
 
-#: build/blocks/pricing-table/index.js:2
-msgid "Currency Symbol"
-msgstr "Símbolo de moneda"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "Plan"
-msgstr "Plan"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "Plan Name"
-msgstr "Nombre del plan"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "Period (e.g. /mo)"
-msgstr "Periodo (p. ej. /mes)"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "Featured Plan"
-msgstr "Plan destacado"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "New feature"
-msgstr "Nueva característica"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "Remove this plan"
-msgstr "Eliminar este plan"
-
 #. translators: %d: plan number.
 #: build/blocks/pricing-table/index.js:3
 msgid "Plan %d"
 msgstr "Plan %d"
 
 #: build/blocks/pricing-table/index.js:3
+msgid "Currency Symbol"
+msgstr "Símbolo de moneda"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "Plan"
+msgstr "Plan"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "Plan Name"
+msgstr "Nombre del plan"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "Period (e.g. /mo)"
+msgstr "Periodo (p. ej. /mes)"
+
+#: build/blocks/pricing-table/index.js:3
 msgid "/mo"
 msgstr "/mes"
 
 #: build/blocks/pricing-table/index.js:3
-msgid "Feature 1"
-msgstr "Característica 1"
-
-#: build/blocks/pricing-table/index.js:3
 msgid "Get Started"
 msgstr "Comienza"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "Featured Plan"
+msgstr "Plan destacado"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "New feature"
+msgstr "Nueva característica"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "Remove this plan"
+msgstr "Eliminar este plan"
 
 #: build/blocks/pricing-table/index.js:3
 msgid "+ Add Plan"
@@ -16667,10 +16679,6 @@ msgid "Remove tab"
 msgstr "Eliminar pestaña"
 
 #: build/blocks/tabs/index.js:2
-msgid "Add your content here."
-msgstr "Añade tu contenido aquí."
-
-#: build/blocks/tabs/index.js:2
 msgid "+ Add Tab"
 msgstr "+ Añadir pestaña"
 
@@ -16685,6 +16693,10 @@ msgstr "Titulo de la pestaña"
 #: build/blocks/tabs/index.js:2
 msgid "Tab Content"
 msgstr "Contenido de la pestaña"
+
+#: build/blocks/tabs/index.js:2
+msgid "Add your content here."
+msgstr "Añade tu contenido aquí."
 
 #: build/blocks/tabs/index.js:2
 msgid "Tab Style"
@@ -16719,18 +16731,6 @@ msgid "Unnamed"
 msgstr "Sin nombre"
 
 #: build/blocks/testimonial-carousel/index.js:2
-msgid "Add your testimonial quote here."
-msgstr "Añade aquí tu recomendación."
-
-#: build/blocks/testimonial-carousel/index.js:2
-msgid "Customer Name"
-msgstr "Nombre del cliente"
-
-#: build/blocks/testimonial-carousel/index.js:2
-msgid "Job Title, Company"
-msgstr "Cargo, empresa"
-
-#: build/blocks/testimonial-carousel/index.js:2
 msgid "+ Add Testimonial"
 msgstr "+ Añadir recomendación"
 
@@ -16739,8 +16739,20 @@ msgid "Edit Selected Testimonial"
 msgstr "Editar la recomendación seleccionada"
 
 #: build/blocks/testimonial-carousel/index.js:2
+msgid "Add your testimonial quote here."
+msgstr "Añade aquí tu recomendación."
+
+#: build/blocks/testimonial-carousel/index.js:2
+msgid "Customer Name"
+msgstr "Nombre del cliente"
+
+#: build/blocks/testimonial-carousel/index.js:2
 msgid "Role / Company"
 msgstr "Cargo / empresa"
+
+#: build/blocks/testimonial-carousel/index.js:2
+msgid "Job Title, Company"
+msgstr "Cargo, empresa"
 
 #: build/blocks/testimonial-carousel/index.js:2
 msgid "Avatar URL"
@@ -16783,12 +16795,12 @@ msgid "Each entry rotates in sequence."
 msgstr "Cada entrada rota en secuencia."
 
 #: build/blocks/text-rotator/index.js:2
-msgid "Remove text"
-msgstr "Eliminar texto"
-
-#: build/blocks/text-rotator/index.js:2
 msgid "New Text"
 msgstr "Nuevo texto"
+
+#: build/blocks/text-rotator/index.js:2
+msgid "Remove text"
+msgstr "Eliminar texto"
 
 #: build/blocks/text-rotator/index.js:2
 msgid "+ Add Text"
@@ -16835,14 +16847,6 @@ msgid "Remove item"
 msgstr "Eliminar artículo"
 
 #: build/blocks/timeline/index.js:2
-msgid "New Milestone"
-msgstr "Nuevo hito"
-
-#: build/blocks/timeline/index.js:2
-msgid "Describe what happened."
-msgstr "Describe lo que ocurrió."
-
-#: build/blocks/timeline/index.js:2
 msgid "+ Add Timeline Item"
 msgstr "+ Añadir elemento de la cronología"
 
@@ -16853,6 +16857,14 @@ msgstr "Editar el elemento seleccionado"
 #: build/blocks/timeline/index.js:2
 msgid "Date / Year"
 msgstr "Fecha / año"
+
+#: build/blocks/timeline/index.js:2
+msgid "New Milestone"
+msgstr "Nuevo hito"
+
+#: build/blocks/timeline/index.js:2
+msgid "Describe what happened."
+msgstr "Describe lo que ocurrió."
 
 #: build/blocks/timeline/index.js:2
 msgid "Timeline Layout"

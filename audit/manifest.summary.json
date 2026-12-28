@@ -1,7 +1,7 @@
 {
   "slug": "wbcom-essential",
-  "version": "4.8.0",
-  "branch": "4.8.0",
+  "version": "4.8.1",
+  "branch": "4.8.1",
   "generated_at": "2026-12-22",
   "generator": "wp-plugin-qa-mcp write-manifest.mjs (stub packs excluded)",
   "counts": {
