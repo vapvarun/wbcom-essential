@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T10:15:25+00:00\n"
+"POT-Creation-Date: 2026-12-28T11:25:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wbcom-essential\n"
@@ -12755,16 +12755,20 @@ msgstr ""
 msgid "Profile"
 msgstr ""
 
-#: plugins/gutenberg/includes/ai-draft.php:184
+#: plugins/gutenberg/includes/ai-draft.php:242
 msgid "Writing with AI needs WordPress 7.0 and an AI provider connected in Settings > Connectors."
 msgstr ""
 
-#: plugins/gutenberg/includes/ai-draft.php:206
-#: plugins/gutenberg/includes/ai-draft.php:209
+#: plugins/gutenberg/includes/ai-draft.php:245
+msgid "You have asked a lot in a short time. Try again later."
+msgstr ""
+
+#: plugins/gutenberg/includes/ai-draft.php:267
+#: plugins/gutenberg/includes/ai-draft.php:270
 msgid "The AI provider did not answer. Try again in a moment."
 msgstr ""
 
-#: plugins/gutenberg/includes/ai-draft.php:215
+#: plugins/gutenberg/includes/ai-draft.php:276
 msgid "The AI answer did not fit this block. Try again, or reword the brief."
 msgstr ""
 

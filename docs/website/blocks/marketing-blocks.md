@@ -259,7 +259,9 @@ Hero Section, CTA Section, Pricing Table and FAQ Accordion (see [Content Blocks]
 
 - You need WordPress 7.0 or later.
 - Connect an AI provider in **Settings > Connectors**. Wbcom Essential has no keys or accounts of its own.
-- Without both, the panel does not appear.
+- You need to be able to edit pages, as Editors and Administrators can. Authors and Contributors do not see the panel, because every request is billed to the site owner's AI account.
+- Without all three, the panel does not appear.
+- Each person can use it 20 times an hour.
 
 ### Write the text
 

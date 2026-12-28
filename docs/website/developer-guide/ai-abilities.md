@@ -244,6 +244,6 @@ When one value is wrong, nothing is saved. An empty layout or template gives the
 
 ## Write with AI in the editor
 
-This is separate from the abilities above. On WordPress 7.0 and later, Hero Section, CTA Section, FAQ Accordion and Pricing Table have a **Write with AI** panel. It calls the WordPress AI client with the provider the owner connected in **Settings > Connectors**. Wbcom Essential stores no keys and has no providers of its own. Where WordPress cannot write text, the panel is hidden.
+This is separate from the abilities above. On WordPress 7.0 and later, Hero Section, CTA Section, FAQ Accordion and Pricing Table have a **Write with AI** panel. It calls the WordPress AI client with the provider the owner connected in **Settings > Connectors**. Wbcom Essential stores no keys and has no providers of its own. Where WordPress cannot write text, or for people who cannot edit pages, the panel is hidden.
 
 The panel changes text only, and applying it is one Undo step. Pricing Table keeps its prices, periods, links and featured plan. The editor talks to the REST route `POST /wbcom-essential/v1/ai-draft`, described in [REST API, AJAX and Shortcode](rest-api-and-ajax.md#write-with-ai). The owner's steps are in [Marketing Blocks](../blocks/marketing-blocks.md#write-with-ai).

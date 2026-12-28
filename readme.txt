@@ -119,6 +119,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - An empty role, number ending, label, button or description in a block prints nothing on the live page, on pages you already built too.
 * Fix      - Newspaper blog layout: the headline ticker stays on one line for visitors who turn on reduced motion.
 * Fix      - Checkout Recommendations: the add to cart button on each Easy Digital Downloads card matches the plugin's other buttons.
+* Security - Write with AI is for people who can edit pages, and each person can use it 20 times an hour. Members who may only write blog posts could use it without a limit, at the site owner's cost.
 
 = 4.8.0 - December 2026 =
 

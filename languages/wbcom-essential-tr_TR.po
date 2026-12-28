@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wbcom Essential 4.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wbcom-essential\n"
-"POT-Creation-Date: 2026-12-28T10:15:25+00:00\n"
+"POT-Creation-Date: 2026-12-28T11:25:26+00:00\n"
 "PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: Wbcom Designs <support@wbcomdesigns.com>\n"
 "Language-Team: tr_TR\n"
@@ -12841,7 +12841,7 @@ msgstr "Blog yazısı"
 msgid "Profile"
 msgstr "Profil"
 
-#: plugins/gutenberg/includes/ai-draft.php:184
+#: plugins/gutenberg/includes/ai-draft.php:242
 msgid ""
 "Writing with AI needs WordPress 7.0 and an AI provider connected in Settings "
 "> Connectors."
@@ -12849,12 +12849,17 @@ msgstr ""
 "Yapay zekâ ile yazmak için WordPress 7.0 ve Ayarlar > Bağlayıcılar bölümünde "
 "bağlı bir yapay zekâ sağlayıcısı gerekir."
 
-#: plugins/gutenberg/includes/ai-draft.php:206
-#: plugins/gutenberg/includes/ai-draft.php:209
+#: plugins/gutenberg/includes/ai-draft.php:245
+msgid "You have asked a lot in a short time. Try again later."
+msgstr ""
+"Kısa sürede çok fazla istekte bulundun. Lütfen biraz sonra tekrar dene."
+
+#: plugins/gutenberg/includes/ai-draft.php:267
+#: plugins/gutenberg/includes/ai-draft.php:270
 msgid "The AI provider did not answer. Try again in a moment."
 msgstr "Yapay zekâ sağlayıcısı yanıt vermedi. Biraz sonra tekrar deneyin."
 
-#: plugins/gutenberg/includes/ai-draft.php:215
+#: plugins/gutenberg/includes/ai-draft.php:276
 msgid "The AI answer did not fit this block. Try again, or reword the brief."
 msgstr ""
 "Yapay zekânın yanıtı bu bloğa uymadı. Tekrar deneyin veya isteği yeniden "

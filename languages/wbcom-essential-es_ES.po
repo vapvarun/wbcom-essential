@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wbcom Essential 4.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wbcom-essential\n"
-"POT-Creation-Date: 2026-12-28T10:15:25+00:00\n"
+"POT-Creation-Date: 2026-12-28T11:25:26+00:00\n"
 "PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: Wbcom Designs <support@wbcomdesigns.com>\n"
 "Language-Team: es_ES\n"
@@ -12884,7 +12884,7 @@ msgstr "Entrada del blog"
 msgid "Profile"
 msgstr "Perfil"
 
-#: plugins/gutenberg/includes/ai-draft.php:184
+#: plugins/gutenberg/includes/ai-draft.php:242
 msgid ""
 "Writing with AI needs WordPress 7.0 and an AI provider connected in Settings "
 "> Connectors."
@@ -12892,12 +12892,17 @@ msgstr ""
 "Escribir con IA requiere WordPress 7.0 y un proveedor de IA conectado en "
 "Ajustes > Conectores."
 
-#: plugins/gutenberg/includes/ai-draft.php:206
-#: plugins/gutenberg/includes/ai-draft.php:209
+#: plugins/gutenberg/includes/ai-draft.php:245
+msgid "You have asked a lot in a short time. Try again later."
+msgstr ""
+"Has hecho muchas peticiones en poco tiempo. Inténtalo de nuevo más tarde."
+
+#: plugins/gutenberg/includes/ai-draft.php:267
+#: plugins/gutenberg/includes/ai-draft.php:270
 msgid "The AI provider did not answer. Try again in a moment."
 msgstr "El proveedor de IA no ha respondido. Inténtalo de nuevo en un momento."
 
-#: plugins/gutenberg/includes/ai-draft.php:215
+#: plugins/gutenberg/includes/ai-draft.php:276
 msgid "The AI answer did not fit this block. Try again, or reword the brief."
 msgstr ""
 "La respuesta de la IA no encajaba en este bloque. Inténtalo de nuevo o "

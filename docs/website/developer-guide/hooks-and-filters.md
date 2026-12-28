@@ -75,6 +75,13 @@ add_filter( 'wbcom_essential_product_catalog_public_permission', function () {
 } );
 ```
 
+## Write with AI
+
+| Hook | Type | What it does |
+|------|------|--------------|
+| `wbcom_essential_ai_draft_capability` | Filter | The capability needed to use Write with AI in the editor. Default `edit_pages`. Since 4.8.1. |
+| `wbcom_essential_ai_draft_hourly_limit` | Filter | How many times one person can use it in an hour. Default `20`. Since 4.8.1. |
+
 ## Templates and theme detection
 
 | Hook | Type | Purpose |

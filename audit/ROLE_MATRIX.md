@@ -24,7 +24,7 @@ Legend: **R** = read, **U** = update, **-** = no access, **(own)** = own data on
 |---|---|---|---|---|---|
 | `GET /wbcom-essential/v1/xprofile-groups` | R | R | - | - | `edit_posts`; feeds the Profile completion block picker |
 | `GET /wbcom-essential/v1/forums` | R | R | - | - | `edit_posts`; feeds the Forums block forum picker |
-| `POST /wbcom-essential/v1/ai-draft` | U | U | - | - | `edit_posts`; Write with AI on Hero, CTA, FAQ accordion, Pricing table; 503 `ai_unavailable` unless WordPress 7.0 AI client has a text provider |
+| `POST /wbcom-essential/v1/ai-draft` | U | U (Editor only) | - | - | `edit_pages` (filter `wbcom_essential_ai_draft_capability`), 20 an hour per person; Write with AI on Hero, CTA, FAQ accordion, Pricing table; 503 `ai_unavailable` unless WordPress 7.0 AI client has a text provider |
 | `GET /wbcom-essential/v1/activity-feed` | R | R | R | R | Public; BuddyPress checks visibility per item |
 | `GET /wbcom/v1/products`, `/wbcom/v1/product-categories` | R | R | R | R | Public catalog of published EDD downloads; filter `wbcom_essential_product_catalog_public_permission` can close it |
 | `/wbcom/v1/edd-account/(?P<tab>)` | R (own) | R (own) | R (own) | - | Logged in; returns the current user's EDD account tab |

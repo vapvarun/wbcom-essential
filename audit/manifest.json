@@ -1611,7 +1611,7 @@
         "methods": [
           "POST"
         ],
-        "permissionCallback": "edit_posts",
+        "permissionCallback": "edit_pages",
         "file": "plugins/gutenberg/includes/ai-draft.php",
         "line": 224,
         "requestArgs": []
@@ -5280,7 +5280,7 @@
         "methods": [
           "POST"
         ],
-        "permission": "edit_posts",
+        "permission": "edit_pages",
         "gated_by": "WordPress AI client: 503 ai_unavailable unless wp_supports_ai() and a text provider is connected",
         "file": "plugins/gutenberg/includes/ai-draft.php:224"
       }
