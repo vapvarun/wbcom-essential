@@ -121,6 +121,8 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Checkout Recommendations: the add to cart button on each Easy Digital Downloads card matches the plugin's other buttons.
 * Fix      - Checkout Recommendations: a product with price options shows Choose an option, which leads to its page. Its button only said to select an option, and there was none to select.
 * Fix      - Category Grid no longer stops the page with an error on servers without PHP's mbstring extension.
+* Fix      - AI abilities: a page with a testimonial from someone whose name starts with a letter such as É is saved on those servers too.
+* Fix      - Elementor post widgets: a shortened excerpt never ends in half a letter on those servers.
 * Fix      - Dark mode: the letter in the Testimonial circle and the text or number in a Timeline dot are white on a deep colour.
 * Security - Write with AI is for people who can edit pages, and each person can use it 20 times an hour. Members who may only write blog posts could use it without a limit, at the site owner's cost.
 

@@ -565,7 +565,7 @@ function wbcom_essential_ai_escape( $context, $value ) {
 		case 'jsonattr':
 			return $attr( $json( $value ) );
 		case 'initial':
-			return str_replace( '<', '&lt;', $amp( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( mb_substr( $value, 0, 1 ) ) : strtoupper( substr( $value, 0, 1 ) ) ) );
+			return str_replace( '<', '&lt;', $amp( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( mb_substr( $value, 0, 1, 'UTF-8' ), 'UTF-8' ) : strtoupper( mb_substr( $value, 0, 1, 'UTF-8' ) ) ) ); // WordPress brings mb_substr() where PHP lacks it.
 		default: // raw (stored HTML, already escaped) and num.
 			return $value;
 	}
