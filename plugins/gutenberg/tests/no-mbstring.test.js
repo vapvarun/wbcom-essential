@@ -8,13 +8,13 @@ const run = ( ...flags ) => JSON.parse( execFileSync( 'php', [ '-n', ...flags, p
 const CUTS = [ 'a', 'a', 'aé', 'aé', 'aé', 'aé日', 'aé日', 'aé日', 'aé日', 'aé日😀', 'aé日😀' ];
 
 test( 'letters stay whole without mbstring', () => {
-	const out = run( '-d', 'disable_functions=mb_strtoupper,mb_strcut' );
+	const out = run( '-d', 'disable_functions=mb_strtoupper,mb_strcut,mb_substr' );
 	expect( out.mbstring ).toBe( false );
 	expect( out.initials ).toEqual( [ 'É', '日', 'A' ] );
 	expect( out.cuts ).toEqual( CUTS );
 } );
 
-test( 'and with it', () => {
+test( 'and with whatever this PHP has', () => {
 	const out = run();
 	expect( out.initials ).toEqual( [ 'É', '日', 'A' ] );
 	expect( out.cuts ).toEqual( CUTS );

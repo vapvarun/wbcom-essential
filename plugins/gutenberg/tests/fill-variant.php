@@ -18,6 +18,7 @@ function wp_generate_uuid4() { return 'a1b2c3d4-0000-4000-8000-000000000000'; }
 function wp_json_encode( $v, $flags = 0 ) { return json_encode( $v, $flags ); }
 function serialize_block( $block ) { return json_encode( array( 'attrs' => (object) $block['attrs'], 'markup' => $block['innerHTML'] ), JSON_THROW_ON_ERROR ); }
 
+require __DIR__ . '/mb-substr.php';
 require dirname( __DIR__, 3 ) . '/includes/abilities.php';
 
 $in  = json_decode( stream_get_contents( STDIN ), true, 512, JSON_THROW_ON_ERROR );

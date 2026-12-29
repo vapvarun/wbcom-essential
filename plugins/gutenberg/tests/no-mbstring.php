@@ -13,6 +13,7 @@ function add_filter() {}
 function absint( $n ) { return abs( (int) $n ); }
 function get_the_excerpt() { return 'aé日😀'; }
 
+require __DIR__ . '/mb-substr.php';
 require dirname( __DIR__, 3 ) . '/includes/abilities.php';
 require dirname( __DIR__, 3 ) . '/includes/wbcom-essential-function.php';
 
