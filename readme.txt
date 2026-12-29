@@ -112,8 +112,8 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 
 = 4.8.1 - December 2026 =
 
-* Improve  - Items you add in the editor (testimonials, stats, bars, plans, questions, features, tabs, timeline items) start empty and show the sample only as a grey hint.
 * New      - AI abilities: agents can read and change the blog page layout, the post details on cards and the single post template.
+* Improve  - Items you add in the editor (testimonials, stats, bars, plans, questions, features, tabs, timeline items) start empty and show the sample only as a grey hint.
 * Improve  - AI abilities: a page built by an agent leaves out what it was not given, lists it in the reply, and never publishes sample text.
 * Fix      - Write with AI works when Claude (Anthropic) is the connected AI service; every request was refused. The panel also shows again when an AI service is connected; it stayed hidden.
 * Fix      - An empty role, number ending, label, button or description in a block prints nothing on the live page, on pages you already built too.
