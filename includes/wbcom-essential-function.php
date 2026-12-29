@@ -635,7 +635,11 @@ function wbcom_essential_posts_revolution_elementor_excerpt( $excerpt ) {
 		$length = 50;
 	}
 	$text = get_the_excerpt();
-	return function_exists( 'mb_strcut' ) ? mb_strcut( $text, 0, $length ) : substr( $text, 0, $length );
+	if ( function_exists( 'mb_strcut' ) ) {
+		return mb_strcut( $text, 0, $length, 'UTF-8' );
+	}
+	// Drop a character whose last bytes were cut off.
+	return (string) preg_replace( '/(?:[\xC0-\xDF]|[\xE0-\xEF][\x80-\xBF]?|[\xF0-\xF7][\x80-\xBF]{0,2})$/D', '', substr( $text, 0, $length ) );
 }
 
 function wbcom_essential_posts_revolution_elementor_category( $wbcom_query_source, $wbcom_query_posts_type ) {

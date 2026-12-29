@@ -68,7 +68,7 @@ function wbcom_essential_register_content_abilities() {
 			'variant'    => array( 'type' => 'string' ),
 			'content'    => array(
 				'type'                 => 'object',
-				'description'          => __( 'Slot path => plain text, from the variant\'s slots. Missing slots keep the variant\'s sample text.', 'wbcom-essential' ),
+				'description'          => __( 'Slot path => plain text, from the variant\'s slots. Leave out what you do not know: an empty slot prints nothing, a list item without content is left out, and sample text is never used.', 'wbcom-essential' ),
 				'additionalProperties' => array( 'type' => array( 'string', 'number' ) ),
 			),
 			'attributes' => array(

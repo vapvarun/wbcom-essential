@@ -4,7 +4,7 @@
  * Controls the CSS animation for the ticker track.
  * - Pause on hover (if enabled via data attribute)
  * - Supports left and right direction
- * - Respects prefers-reduced-motion: collapses to a static list
+ * - Respects prefers-reduced-motion: one still line that scrolls sideways
  *
  * Animation strategy: CSS @keyframes ticker-scroll-left / ticker-scroll-right
  * are defined in style.css. The duration token (--wbe-tk-duration) is output
@@ -33,7 +33,7 @@
 			return;
 		}
 
-		// ── Reduced-motion: disable animation, show as static overflow list ──
+		// ── Reduced-motion: disable animation, one still line to scroll sideways ──
 		if ( REDUCED_MOTION ) {
 			wrapper.classList.add( 'wbe-posts-ticker--static' );
 			// Remove the duplicate set of items (second half of the track).

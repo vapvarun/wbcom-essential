@@ -255,3 +255,12 @@
 		padding: var(--wbe-space-xl, 32px) var(--wbe-space-lg, 24px);
 	}
 }
+
+/* ---- An empty field prints nothing. save() writes its empty element, so blocks saved earlier are covered too. ---- */
+.wbe-pricing-cards__name:empty,
+.wbe-pricing-cards__price:has( .wbe-pricing-cards__amount:empty ),
+.wbe-pricing-cards__features:empty,
+.wbe-pricing-cards__btn:empty,
+.wbe-pricing-cards__card:has( .wbe-pricing-cards__name:empty ):has( .wbe-pricing-cards__amount:empty ):has( .wbe-pricing-cards__features:empty ):has( .wbe-pricing-cards__btn:empty ) {
+	display: none;
+}

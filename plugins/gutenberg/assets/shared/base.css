@@ -92,3 +92,8 @@
 	font-size: 14px;
 	text-align: center;
 }
+
+/* Editor: the message under "Write the text". */
+.wbe-ai-draft__notice.components-notice {
+	margin-block-start: 12px;
+}

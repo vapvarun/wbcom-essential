@@ -140,13 +140,13 @@ add_action(
 	'enqueue_block_editor_assets',
 	function () {
 		// eddActive: an EDD block's editor skips REST routes that only exist while EDD is active.
-		// aiDraft: the "Write with AI" panel shows only where WordPress AI can write text.
+		// aiDraft: the "Write with AI" panel shows only to people who may use it, where WordPress AI can write text.
 		wp_add_inline_script(
 			'wp-blocks',
 			'window.wbeEditor = ' . wp_json_encode(
 				array(
 					'eddActive' => class_exists( 'Easy_Digital_Downloads' ),
-					'aiDraft'   => current_user_can( 'edit_posts' ) && wbcom_essential_ai_draft_available(),
+					'aiDraft'   => wbcom_essential_ai_draft_allowed() && wbcom_essential_ai_draft_available(),
 				)
 			) . ';',
 			'before'

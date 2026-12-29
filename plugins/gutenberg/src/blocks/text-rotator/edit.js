@@ -26,6 +26,7 @@ import {
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 import ElementStyles from '../../shared/components/ElementStyles';
+import Hint from '../../shared/components/Hint';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -84,7 +85,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	} );
 
 	const addText = () => {
-		setAttributes( { rotatingTexts: [ ...rotatingTexts, __( 'New Text', 'wbcom-essential' ) ] } );
+		setAttributes( { rotatingTexts: [ ...rotatingTexts, '' ] } );
 	};
 
 	const removeText = ( index ) => {
@@ -116,6 +117,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								<TextControl
 									label={ `${ __( 'Text', 'wbcom-essential' ) } ${ index + 1 }` }
 									value={ text }
+									placeholder={ __( 'New Text', 'wbcom-essential' ) }
 									onChange={ ( val ) => updateText( index, val ) }
 									hideLabelFromVision={ rotatingTexts.length > 1 }
 								/>
@@ -269,7 +271,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						<span className="wbe-text-rotator__before">{ beforeText } </span>
 					) }
 					<span className="wbe-text-rotator__rotating wbe-text-rotator__rotating--preview">
-						{ rotatingTexts[ 0 ] }
+						<Hint value={ rotatingTexts[ 0 ] }>{ __( 'New Text', 'wbcom-essential' ) }</Hint>
 					</span>
 					{ afterText && (
 						<span className="wbe-text-rotator__after"> { afterText }</span>

@@ -156,7 +156,12 @@
 			return;
 		}
 
-		if ( ! Array.isArray( texts ) || texts.length < 2 ) {
+		// An entry nobody filled in would rotate to a gap.
+		texts = Array.isArray( texts ) ? texts.filter( Boolean ) : [];
+		if ( texts.length && ! el.textContent ) {
+			el.textContent = texts[ 0 ];
+		}
+		if ( texts.length < 2 ) {
 			return;
 		}
 

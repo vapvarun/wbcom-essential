@@ -127,7 +127,7 @@ $wrapper_attributes = get_block_wrapper_attributes(
 
 			// Generate a consistent hue from category ID for placeholder.
 			$placeholder_hue = ( $category->term_id * 137 ) % 360;
-			$first_letter    = mb_strtoupper( mb_substr( $category->name, 0, 1, 'UTF-8' ), 'UTF-8' );
+			$first_letter    = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( mb_substr( $category->name, 0, 1, 'UTF-8' ), 'UTF-8' ) : mb_substr( $category->name, 0, 1, 'UTF-8' );
 			?>
 			<a href="<?php echo $cat_link; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Already escaped. ?>"
 				class="wbcom-essential-category-grid__card<?php echo esc_attr( $has_image ? ' has-image' : ( $show_image ? ' has-placeholder' : ' is-text' ) ); ?>"

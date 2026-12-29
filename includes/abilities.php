@@ -220,7 +220,7 @@ function wbcom_essential_register_abilities() {
 					'examples'       => array( 'type' => 'object' ),
 					'variants'       => array(
 						'type'        => 'object',
-						'description' => __( 'Static blocks only: variant name => its text slots, for compose-page.', 'wbcom-essential' ),
+						'description' => __( 'Static blocks only: variant name => its slots, for compose-page. A sample shows what belongs in a slot; it is never published.', 'wbcom-essential' ),
 					),
 				),
 				'required'   => array( 'slug', 'type', 'title', 'purpose', 'available', 'dependencies', 'requires', 'use_when', 'avoid_when', 'sections', 'pairs_with', 'limits', 'examples' ),
@@ -242,7 +242,7 @@ function wbcom_essential_register_abilities() {
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'default'              => array(),
-				'properties'           => new \stdClass(), // An object in JSON: AI providers refuse an empty list here.
+				'properties'           => new \ArrayObject(), // An object in JSON: AI providers refuse an empty list here.
 				'additionalProperties' => false,
 			),
 			'output_schema'       => array(
@@ -261,6 +261,115 @@ function wbcom_essential_register_abilities() {
 				return current_user_can( 'edit_posts' );
 			},
 			'meta'                => wbcom_essential_ability_meta( true ),
+		)
+	);
+
+	$value = array(
+		'anyOf' => array(
+			array( 'type' => 'string' ),
+			array( 'type' => 'integer' ),
+			array( 'type' => 'boolean' ),
+			$strings,
+		),
+	);
+
+	wbcom_essential_register_ability(
+		'wbcom-essential/get-settings',
+		array(
+			'label'               => __( 'Get blog design settings', 'wbcom-essential' ),
+			'description'         => __( 'The design settings of the blog page and single posts, with their value, default and choices. Search by a word such as "layout". An empty layout or template means the theme decides. The sections of the magazine and newspaper layouts are set on the settings screen only.', 'wbcom-essential' ),
+			'category'            => 'wbcom-essential',
+			'input_schema'        => array(
+				'type'                 => 'object',
+				'default'              => array(),
+				'properties'           => array(
+					'search' => array( 'type' => 'string' ),
+				),
+				'additionalProperties' => false,
+			),
+			'output_schema'       => array(
+				'type'       => 'object',
+				'properties' => array(
+					'settings' => array(
+						'type'  => 'array',
+						'items' => array(
+							'type'       => 'object',
+							'properties' => array(
+								'id'      => array( 'type' => 'string' ),
+								'label'   => array( 'type' => 'string' ),
+								'where'   => array( 'type' => 'string' ),
+								'link'    => array( 'type' => 'string' ),
+								'type'    => array( 'type' => 'string' ),
+								'value'   => $value,
+								'default' => $value,
+								'choices' => array(
+									'type'  => 'array',
+									'items' => array(
+										'type'       => 'object',
+										'properties' => array(
+											'value' => array( 'type' => 'string' ),
+											'label' => array( 'type' => 'string' ),
+										),
+									),
+								),
+							),
+							'required'   => array( 'id', 'label', 'where', 'link', 'type', 'value', 'default', 'choices' ),
+						),
+					),
+				),
+				'required'   => array( 'settings' ),
+			),
+			'execute_callback'    => 'wbcom_essential_ability_get_settings',
+			'permission_callback' => '__return_true',
+			'meta'                => wbcom_essential_ability_meta( true ),
+		)
+	);
+
+	wbcom_essential_register_ability(
+		'wbcom-essential/update-settings',
+		array(
+			'label'               => __( 'Change blog design settings', 'wbcom-essential' ),
+			'description'         => __( 'Changes the design of the blog page and single posts by setting ID. When one value is wrong, nothing is changed. The answer has the old values, so a change can be put back.', 'wbcom-essential' ),
+			'category'            => 'wbcom-essential',
+			'input_schema'        => array(
+				'type'                 => 'object',
+				'properties'           => array(
+					'settings' => array(
+						'type'                 => 'object',
+						'description'          => __( 'Setting ID => new value, with the IDs from get-settings.', 'wbcom-essential' ),
+						'minProperties'        => 1,
+						'additionalProperties' => $value,
+					),
+					'dry_run'  => array(
+						'type'        => 'boolean',
+						'default'     => false,
+						'description' => __( 'Check the values and return what would change, without saving.', 'wbcom-essential' ),
+					),
+				),
+				'required'             => array( 'settings' ),
+				'additionalProperties' => false,
+			),
+			'output_schema'       => array(
+				'type'       => 'object',
+				'properties' => array(
+					'changed' => array(
+						'type'  => 'array',
+						'items' => array(
+							'type'       => 'object',
+							'properties' => array(
+								'id'  => array( 'type' => 'string' ),
+								'old' => $value,
+								'new' => $value,
+							),
+							'required'   => array( 'id', 'old', 'new' ),
+						),
+					),
+				),
+				'required'   => array( 'changed' ),
+			),
+			'execute_callback'    => 'wbcom_essential_ability_update_settings',
+			'permission_callback' => '__return_true',
+			'meta'                => wbcom_essential_ability_meta( false ),
 		)
 	);
 }
@@ -456,46 +565,151 @@ function wbcom_essential_ai_escape( $context, $value ) {
 		case 'jsonattr':
 			return $attr( $json( $value ) );
 		case 'initial':
-			return str_replace( '<', '&lt;', $amp( mb_strtoupper( mb_substr( $value, 0, 1 ) ) ) );
+			return str_replace( '<', '&lt;', $amp( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( mb_substr( $value, 0, 1, 'UTF-8' ), 'UTF-8' ) : strtoupper( mb_substr( $value, 0, 1, 'UTF-8' ) ) ) ); // WordPress brings mb_substr() where PHP lacks it.
 		default: // raw (stored HTML, already escaped) and num.
 			return $value;
 	}
 }
 
 /**
- * Fill a static block variant's slots and serialize the block.
+ * Keep the content that fills a variant's slots, and leave out the list items nobody gave content for.
+ *
+ * An item stays when it has a text or a number and every number it needs. Items after a left-out one move up, so
+ * the kept items are always the first ones.
+ *
+ * @param array<string, mixed> $variant Variant from the catalog.
+ * @param array<string, mixed> $content Slot path => plain text.
+ * @param array<int, string>   $notes   Notes for the caller, appended to.
+ * @return array{0: array<string, string|int|float>, 1: array<string, int>} Slot path => value given, and list path => items kept.
+ */
+function wbcom_essential_ai_given_content( $variant, $content, &$notes ) {
+	$slots  = (array) $variant['slots'];
+	$given  = array();
+	$counts = array();
+	foreach ( $content as $path => $value ) {
+		if ( ! isset( $slots[ $path ] ) ) {
+			/* translators: %s: slot path. */
+			$notes[] = sprintf( __( 'Content "%s" is not a slot of this variant and was ignored.', 'wbcom-essential' ), $path );
+			continue;
+		}
+		$value = is_scalar( $value ) ? trim( wp_check_invalid_utf8( (string) $value, true ) ) : '';
+		if ( 'number' === $slots[ $path ]['kind'] ) {
+			$value = is_numeric( $value ) ? $value + 0 : '';
+		} elseif ( 'url' === $slots[ $path ]['kind'] ) {
+			$value = esc_url_raw( $value );
+		}
+		if ( '' !== $value ) {
+			$given[ $path ] = $value;
+		}
+	}
+
+	// Inner lists first (a plan's features before the plans), so their items move along with them.
+	foreach ( array_reverse( array_keys( (array) ( $variant['lists'] ?? array() ) ) ) as $list ) {
+		$kept  = 0;
+		$items = array();
+		foreach ( $slots as $path => $slot ) {
+			if ( preg_match( '/^' . preg_quote( $list, '/' ) . '\.(\d+)(?:\.|$)/', (string) $path, $m ) ) {
+				$items[ $m[1] ][ $path ] = $slot['kind'];
+			}
+		}
+		foreach ( $items as $index => $kinds ) {
+			$found   = array_intersect_key( $given, $kinds );
+			$numbers = array_keys( $kinds, 'number', true );
+			$text    = array_diff_key( $found, array_flip( array_keys( $kinds, 'url', true ) ) );
+			$given   = array_diff_key( $given, $kinds );
+			if ( $text && array_diff( $numbers, array_keys( $found ) ) ) {
+				/* translators: 1: list item, 2: number slot. */
+				$notes[] = sprintf( __( 'Item "%1$s" was left out: it needs a number in "%2$s".', 'wbcom-essential' ), $list . '.' . $index, implode( ', ', array_diff( $numbers, array_keys( $found ) ) ) );
+				continue;
+			}
+			if ( ! $text ) {
+				continue;
+			}
+			foreach ( $found as $path => $value ) {
+				$moved = $list . '.' . $kept . substr( (string) $path, strlen( $list . '.' . $index ) );
+				if ( isset( $slots[ $moved ] ) ) {
+					$given[ $moved ] = $value;
+				} else {
+					/* translators: %s: slot path. */
+					$notes[] = sprintf( __( 'Content "%s" is not a slot of this variant and was ignored.', 'wbcom-essential' ), $path );
+				}
+			}
+			++$kept;
+		}
+	}
+	foreach ( array_keys( (array) ( $variant['lists'] ?? array() ) ) as $list ) {
+		$counts[ $list ] = 0;
+		while ( preg_grep( '/^' . preg_quote( $list . '.' . $counts[ $list ], '/' ) . '(\.|$)/', array_keys( $given ) ) ) {
+			++$counts[ $list ];
+		}
+	}
+	return array( $given, $counts );
+}
+
+/**
+ * Fill a static block variant's slots and serialize the block. A slot without content stays empty: the variant's
+ * sample text never reaches the page.
  *
  * @param string               $name    Block name.
  * @param array<string, mixed> $variant Variant from the catalog.
  * @param array<string, mixed> $content Slot path => plain text.
  * @param array<int, string>   $notes   Notes for the caller, appended to.
- * @return string Serialized block.
+ * @return string Serialized block, or an empty string when there is no content for it.
  */
 function wbcom_essential_ai_fill_variant( $name, $variant, $content, &$notes ) {
-	$markup = (string) $variant['markup'];
-	$stored = array();
-
-	foreach ( array_diff( array_keys( $content ), array_keys( (array) $variant['slots'] ) ) as $unknown ) {
-		/* translators: %s: slot path. */
-		$notes[] = sprintf( __( 'Content "%s" is not a slot of this variant and was ignored.', 'wbcom-essential' ), $unknown );
+	list( $given, $counts ) = wbcom_essential_ai_given_content( $variant, $content, $notes );
+	if ( ! array_filter( array_keys( $given ), static fn( $path ) => 'url' !== $variant['slots'][ $path ]['kind'] ) ) {
+		return '';
 	}
 
+	$attrs  = (array) $variant['attributes'];
+	$stored = array();
+	$shown  = array(); // Slots with content and items kept: the conditions of the template's optional parts.
+	$empty  = array(); // Named in a note, so the agent can fill them.
+	foreach ( $counts as $list => $count ) {
+		$items = &$attrs;
+		foreach ( explode( '.', (string) $list ) as $key ) {
+			if ( ! isset( $items[ $key ] ) ) {
+				continue 2; // Inside an item that was left out.
+			}
+			$items = &$items[ $key ];
+		}
+		$items = array_slice( $items, 0, max( $count, (int) $variant['lists'][ $list ] ) );
+		for ( $i = 0; $i < $count; $i++ ) {
+			$shown[ $list . '.' . $i ] = true;
+		}
+		unset( $items );
+	}
 	foreach ( (array) $variant['slots'] as $path => $slot ) {
-		$value = $content[ $path ] ?? '';
-		$value = is_scalar( $value ) ? trim( wp_check_invalid_utf8( (string) $value, true ) ) : '';
-		if ( 'number' === $slot['kind'] ) {
-			$value = is_numeric( $value ) ? $value + 0 : $slot['default'];
-		} elseif ( 'url' === $slot['kind'] ) {
-			$value = '' === $value ? '' : esc_url_raw( $value );
-			$value = '' === $value ? $slot['default'] : $value;
-		} elseif ( '' === $value ) {
-			$value = $slot['default']; // An empty slot would change the markup save() writes (buttons disappear).
+		$value = $given[ $path ] ?? $slot['default'] ?? '';
+		if ( '' !== $value ) {
+			$shown[ $path ] = true;
+		} elseif ( ! preg_match( '/\.\d+$/', (string) $path ) && ( ! preg_match( '/^(.+\.\d+)\./', (string) $path, $m ) || isset( $shown[ $m[1] ] ) ) ) {
+			$empty[] = $path;
 		}
 		$stored[ $path ] = empty( $slot['html'] ) ? $value : wbcom_essential_ai_escape( 'text', $value );
 	}
+	if ( $empty ) {
+		/* translators: %s: comma-separated slot paths. */
+		$notes[] = sprintf( __( 'Left empty, because no content was given: %s.', 'wbcom-essential' ), implode( ', ', $empty ) );
+	}
+	if ( isset( $variant['fit'] ) ) {
+		$stored[ $variant['fit']['attribute'] ] = max( 1, min( $variant['fit']['max'], $counts[ $variant['fit']['list'] ] ) );
+	}
 
-	$uid   = substr( str_replace( '-', '', wp_generate_uuid4() ), 0, 8 );
-	$attrs = (array) $variant['attributes'];
+	// Drop the optional parts nothing was given for, innermost first.
+	$markup = (string) $variant['markup'];
+	do {
+		$markup = (string) preg_replace_callback(
+			'/\{\{#([\w.|]+)\}\}([^{]*+(?:\{(?!\{[#\/])[^{]*+)*+)\{\{\/\}\}/',
+			static fn( $m ) => array_intersect_key( $shown, array_flip( explode( '|', $m[1] ) ) ) ? $m[2] : '',
+			$markup,
+			-1,
+			$parts
+		);
+	} while ( $parts );
+
+	$uid = substr( str_replace( '-', '', wp_generate_uuid4() ), 0, 8 );
 	array_walk_recursive(
 		$attrs,
 		static function ( &$leaf ) use ( $stored, $uid ) {
@@ -510,9 +724,10 @@ function wbcom_essential_ai_fill_variant( $name, $variant, $content, &$notes ) {
 		}
 	);
 	$markup = (string) preg_replace_callback(
-		'/\{\{([\w.]+)\|(\w+)\}\}/',
+		'/\{\{([\w.]+)\|(\w+)(?:\|([^}]*))?\}\}/',
 		static function ( $m ) use ( $stored ) {
-			return wbcom_essential_ai_escape( $m[2], $stored[ $m[1] ] ?? '' );
+			$value = $stored[ $m[1] ] ?? '';
+			return '' === $value ? $m[3] ?? '' : wbcom_essential_ai_escape( $m[2], $value );
 		},
 		str_replace( WBCOM_ESSENTIAL_AI_UID, $uid, $markup )
 	);
@@ -641,7 +856,8 @@ function wbcom_essential_ai_section_markup( $section, &$notes ) {
 		if ( ! empty( $section['attributes'] ) ) {
 			$notes[] = __( 'Attributes are ignored on static blocks; the variant sets the design.', 'wbcom-essential' );
 		}
-		return wbcom_essential_ai_fill_variant( $name, $variants[ $variant ], (array) ( $section['content'] ?? array() ), $notes );
+		$markup = wbcom_essential_ai_fill_variant( $name, $variants[ $variant ], (array) ( $section['content'] ?? array() ), $notes );
+		return '' === $markup ? $skip( __( 'No content was given for this block, and its sample text is never published. Fill its slots; wbcom-essential/get-component lists them.', 'wbcom-essential' ) ) : $markup;
 	}
 	if ( isset( $section['variant'] ) ) {
 		return $skip( __( 'Dynamic blocks have no variants; pass attributes instead.', 'wbcom-essential' ) );
@@ -685,4 +901,154 @@ function wbcom_essential_ability_site_counts() {
 		}
 	}
 	return $counts;
+}
+
+/**
+ * The design settings of the blog page and single posts, as on Wbcom Designs > Essential.
+ *
+ * @return array<string, array<string, mixed>> Option name => label, screen, JSON schema of the value, default, choices.
+ */
+function wbcom_essential_ai_settings() {
+	$blog   = \Wbcom_Blog_Index_Settings::class;
+	$names  = static fn( $items ) => array_map( static fn( $item ) => $item['label'], $items );
+	$choice = static fn( $label, $screen, $choices ) => array(
+		'label'   => $label,
+		'screen'  => $screen,
+		'schema'  => array(
+			'type' => 'string',
+			'enum' => array_map( 'strval', array_keys( $choices ) ),
+		),
+		'default' => '',
+		'choices' => $choices,
+	);
+	$toggle = static fn( $label ) => array(
+		'label'   => $label,
+		'screen'  => 'blog',
+		'schema'  => array( 'type' => 'boolean' ),
+		'default' => true,
+		'choices' => array(),
+	);
+
+	return array(
+		'wbcom_essential_blog_index_layout'      => $choice( __( 'Blog layout', 'wbcom-essential' ), 'blog', $names( $blog::layout_choices() ) ),
+		'wbcom_essential_blog_post_meta'         => array(
+			'label'   => __( 'Post details on cards', 'wbcom-essential' ),
+			'screen'  => 'blog',
+			'schema'  => array(
+				'type'        => 'array',
+				'uniqueItems' => true,
+				'items'       => array(
+					'type' => 'string',
+					'enum' => array_keys( $blog::post_meta_choices() ),
+				),
+			),
+			'default' => $blog::POST_META_DEFAULT,
+			'choices' => $blog::post_meta_choices(),
+		),
+		'wbcom_essential_blog_posts_per_page'    => array(
+			'label'   => __( 'Posts per page', 'wbcom-essential' ),
+			'screen'  => 'blog',
+			'schema'  => array(
+				'type'    => 'integer',
+				'minimum' => 0,
+				'maximum' => 50,
+			),
+			'default' => 0,
+			'choices' => array(),
+		),
+		'wbcom_essential_blog_show_category_nav' => $toggle( __( 'Category bar', 'wbcom-essential' ) ),
+		'wbcom_essential_blog_show_ticker'       => $toggle( __( 'Breaking news ticker', 'wbcom-essential' ) ),
+		'wbcom_essential_blog_show_slider'       => $toggle( __( 'Hero slider', 'wbcom-essential' ) ),
+		'wbcom_essential_single_post_template'   => $choice(
+			__( 'Default post template', 'wbcom-essential' ),
+			'single',
+			array( '' => __( 'Theme default', 'wbcom-essential' ) ) + $names( \Wbcom_Single_Post_Settings::templates() )
+		),
+	);
+}
+
+/**
+ * A setting's saved value in the type its schema names.
+ *
+ * @param string               $id      Option name.
+ * @param array<string, mixed> $setting Entry of wbcom_essential_ai_settings().
+ * @return mixed
+ */
+function wbcom_essential_ai_setting_value( $id, $setting ) {
+	$value = rest_sanitize_value_from_schema( get_option( $id, $setting['default'] ), $setting['schema'], $id );
+	return is_wp_error( $value ) ? $setting['default'] : $value;
+}
+
+/**
+ * Execute wbcom-essential/get-settings.
+ *
+ * @param array<string, mixed> $input Ability input.
+ * @return array{settings: array<int, array<string, mixed>>}
+ */
+function wbcom_essential_ability_get_settings( $input = array() ) {
+	$search  = trim( (string) ( $input['search'] ?? '' ) );
+	$screens = \WBCOM_ESSENTIAL\Wbcom_Essential_Settings::sections();
+	$out     = array();
+	foreach ( wbcom_essential_ai_settings() as $id => $setting ) {
+		$place = $screens[ $setting['screen'] ]['label'];
+		if ( '' !== $search && false === stripos( "$id {$setting['label']} $place", $search ) ) {
+			continue;
+		}
+		$choices = array();
+		foreach ( $setting['choices'] as $value => $label ) {
+			$choices[] = array(
+				'value' => (string) $value,
+				'label' => $label,
+			);
+		}
+		$out[] = array(
+			'id'      => $id,
+			'label'   => $setting['label'],
+			'where'   => 'Wbcom Designs > Essential > ' . $place,
+			'link'    => admin_url( 'admin.php?page=wbcom-essential&tab=' . $setting['screen'] ),
+			'type'    => $setting['schema']['type'],
+			'value'   => wbcom_essential_ai_setting_value( $id, $setting ),
+			'default' => $setting['default'],
+			'choices' => $choices,
+		);
+	}
+	return array( 'settings' => $out );
+}
+
+/**
+ * Execute wbcom-essential/update-settings. Every value is checked before the first one is saved.
+ *
+ * @param array<string, mixed> $input Ability input.
+ * @return array{changed: array<int, array<string, mixed>>}|WP_Error
+ */
+function wbcom_essential_ability_update_settings( $input ) {
+	$known   = wbcom_essential_ai_settings();
+	$changed = array();
+	foreach ( (array) $input['settings'] as $id => $new ) {
+		if ( ! isset( $known[ $id ] ) ) {
+			/* translators: %s: setting ID. */
+			return new WP_Error( 'wbcom_essential_unknown_setting', sprintf( __( 'There is no setting "%s". Read the IDs with get-settings.', 'wbcom-essential' ), $id ), array( 'status' => 400 ) );
+		}
+		$valid = rest_validate_value_from_schema( $new, $known[ $id ]['schema'], $id );
+		if ( is_wp_error( $valid ) ) {
+			$valid->add_data( array( 'status' => 400 ) );
+			return $valid;
+		}
+		$old = wbcom_essential_ai_setting_value( $id, $known[ $id ] );
+		$new = rest_sanitize_value_from_schema( $new, $known[ $id ]['schema'], $id );
+		if ( $old !== $new ) {
+			$changed[] = array(
+				'id'  => $id,
+				'old' => $old,
+				'new' => $new,
+			);
+		}
+	}
+	if ( empty( $input['dry_run'] ) ) {
+		foreach ( $changed as $row ) {
+			// WordPress skips saving false for an option that was never stored, so off is saved as 0.
+			update_option( $row['id'], is_bool( $row['new'] ) ? (int) $row['new'] : $row['new'] );
+		}
+	}
+	return array( 'changed' => $changed );
 }

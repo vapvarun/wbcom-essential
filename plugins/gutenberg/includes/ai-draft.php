@@ -16,6 +16,45 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Whether the current person may use "Write with AI". The site owner pays for every request, so it is for people who
+ * build pages: edit_posts also covers members who only write blog posts.
+ *
+ * @return bool
+ */
+function wbcom_essential_ai_draft_allowed() {
+	/**
+	 * Filter the capability needed to use "Write with AI".
+	 *
+	 * @since 4.8.1
+	 * @param string $capability Default 'edit_pages'.
+	 */
+	return current_user_can( (string) apply_filters( 'wbcom_essential_ai_draft_capability', 'edit_pages' ) );
+}
+
+/**
+ * Count this request against the person's hourly limit.
+ *
+ * @return bool False when the limit is reached.
+ */
+function wbcom_essential_ai_draft_count() {
+	/**
+	 * Filter how many times one person can use "Write with AI" in an hour.
+	 *
+	 * @since 4.8.1
+	 * @param int $max Default 20.
+	 */
+	$max = (int) apply_filters( 'wbcom_essential_ai_draft_hourly_limit', 20 );
+	// The hour is part of the name, so steady use through the day never adds up.
+	$key  = 'wbcom_ai_draft_' . get_current_user_id() . '_' . floor( time() / HOUR_IN_SECONDS );
+	$used = (int) get_transient( $key ); // shortcut: requests sent at the same moment can pass the limit by a few, count in the database if that ever costs money.
+	if ( $used >= $max ) {
+		return false;
+	}
+	set_transient( $key, $used + 1, HOUR_IN_SECONDS );
+	return true;
+}
+
+/**
  * Whether this site can write text with WordPress AI.
  *
  * @return bool
@@ -24,7 +63,7 @@ function wbcom_essential_ai_draft_available() {
 	return function_exists( 'wp_ai_client_prompt' )
 		&& function_exists( 'wp_supports_ai' )
 		&& wp_supports_ai()
-		&& wp_ai_client_prompt( '' )->is_supported_for_text_generation();
+		&& wp_ai_client_prompt()->is_supported_for_text_generation();
 }
 
 /**
@@ -150,6 +189,25 @@ function wbcom_essential_ai_draft_pick( $value, $schema ) {
 }
 
 /**
+ * The schema as AI providers accept it. Claude refuses an object that does not forbid extra keys, and a list
+ * with a number of items; those limits go in the instructions, and the answer is checked against the full schema.
+ *
+ * @param array<string, mixed> $schema Schema, or part of it.
+ * @return array<string, mixed>
+ */
+function wbcom_essential_ai_draft_provider_schema( $schema ) {
+	unset( $schema['minItems'], $schema['maxItems'] );
+	if ( isset( $schema['items'] ) ) {
+		$schema['items'] = wbcom_essential_ai_draft_provider_schema( $schema['items'] );
+	}
+	if ( 'object' === $schema['type'] ) {
+		$schema['properties']           = array_map( 'wbcom_essential_ai_draft_provider_schema', $schema['properties'] );
+		$schema['additionalProperties'] = false;
+	}
+	return $schema;
+}
+
+/**
  * Turn the model's answer into block attributes: plain text only, pricing merged into the existing plans.
  *
  * @param string               $block   Block key.
@@ -183,6 +241,9 @@ function wbcom_essential_ai_draft( WP_REST_Request $request ) {
 	if ( ! wbcom_essential_ai_draft_available() ) {
 		return new WP_Error( 'ai_unavailable', __( 'Writing with AI needs WordPress 7.0 and an AI provider connected in Settings > Connectors.', 'wbcom-essential' ), array( 'status' => 503 ) );
 	}
+	if ( ! wbcom_essential_ai_draft_count() ) {
+		return new WP_Error( 'ai_limit', __( 'You have asked a lot in a short time. Try again later.', 'wbcom-essential' ), array( 'status' => 429 ) );
+	}
 
 	$block   = (string) $request['block'];
 	$current = (array) $request['current'];
@@ -190,7 +251,7 @@ function wbcom_essential_ai_draft( WP_REST_Request $request ) {
 
 	$system = 'You write copy for website sections. Write plain text: no markdown, no HTML, no emoji, no quotation marks around the text. '
 		. 'Write in the language of the brief. Keep the tone of the site. Never invent facts, prices, numbers or claims the brief does not give. '
-		. 'Answer only with JSON matching the schema.';
+		. 'Answer only with JSON matching this schema, including its limits: ' . wp_json_encode( $spec['schema'] );
 	$prompt = $spec['task'] . "\n\n"
 		. 'Site: ' . get_bloginfo( 'name' ) . ' - ' . get_bloginfo( 'description' ) . "\n"
 		. 'Brief from the site owner: ' . sanitize_textarea_field( (string) $request['brief'] ) . "\n"
@@ -200,7 +261,7 @@ function wbcom_essential_ai_draft( WP_REST_Request $request ) {
 	try {
 		$text = wp_ai_client_prompt( $prompt )
 			->using_system_instruction( $system )
-			->as_json_response( $spec['schema'] )
+			->as_json_response( wbcom_essential_ai_draft_provider_schema( $spec['schema'] ) )
 			->generate_text();
 	} catch ( Throwable $e ) {
 		return new WP_Error( 'ai_failed', __( 'The AI provider did not answer. Try again in a moment.', 'wbcom-essential' ), array( 'status' => 502 ) );
@@ -227,7 +288,7 @@ add_action(
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => 'wbcom_essential_ai_draft',
-				'permission_callback' => static fn() => current_user_can( 'edit_posts' ),
+				'permission_callback' => 'wbcom_essential_ai_draft_allowed',
 				'args'                => array(
 					'block'   => array(
 						'type'     => 'string',

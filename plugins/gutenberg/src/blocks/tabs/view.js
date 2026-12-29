@@ -46,6 +46,18 @@
 		const allTabs = Array.from( tabsEl.querySelectorAll( '[role="tab"]' ) );
 		const allPanels = Array.from( tabsEl.querySelectorAll( '[role="tabpanel"]' ) );
 
+		// A tab with no title and no content was never filled in: visitors do not get it.
+		for ( let i = allTabs.length - 1; i >= 0; i-- ) {
+			if ( allPanels[ i ] && ! allTabs[ i ].textContent.trim() && ! allPanels[ i ].textContent.trim() ) {
+				const wasActive = allTabs[ i ].classList.contains( 'is-active' );
+				allTabs.splice( i, 1 )[ 0 ].remove();
+				allPanels.splice( i, 1 )[ 0 ].remove();
+				if ( wasActive && allTabs.length ) {
+					activateTab( tabsEl, allTabs, allPanels, 0 );
+				}
+			}
+		}
+
 		if ( allTabs.length === 0 ) {
 			return;
 		}

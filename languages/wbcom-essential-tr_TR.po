@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Wbcom Essential 4.8.0\n"
+"Project-Id-Version: Wbcom Essential 4.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wbcom-essential\n"
-"POT-Creation-Date: 2026-12-26T10:05:43+00:00\n"
+"POT-Creation-Date: 2026-12-28T11:43:11+00:00\n"
 "PO-Revision-Date: 2026-12-22 00:00+0000\n"
 "Last-Translator: Wbcom Designs <support@wbcomdesigns.com>\n"
 "Language-Team: tr_TR\n"
@@ -199,7 +199,7 @@ msgstr "Yazılar sayfasının ve yazı arşivlerinin görünümü."
 msgid "Layout"
 msgstr "Yerleşim"
 
-#: admin/class-wbcom-essential-settings.php:208
+#: admin/class-wbcom-essential-settings.php:208 includes/abilities.php:949
 #: includes/blog-index/class-wbcom-blog-index-settings.php:315
 #: includes/blog-index/class-wbcom-blog-index-settings.php:318
 msgid "Posts per page"
@@ -373,7 +373,7 @@ msgstr "Oluştur"
 #: build/blocks/feature-grid/index.js:2 build/blocks/forums/index.js:2
 #: build/blocks/group-carousel/index.js:2 build/blocks/groups-grid/index.js:2
 #: build/blocks/hero/index.js:2 build/blocks/members-carousel/index.js:2
-#: build/blocks/members-grid/index.js:2 build/blocks/pricing-table/index.js:2
+#: build/blocks/members-grid/index.js:2 build/blocks/pricing-table/index.js:3
 #: build/blocks/profile-completion/index.js:2
 #: build/blocks/promo-banner/index.js:2 build/blocks/text-rotator/index.js:2
 msgid "Content"
@@ -1032,7 +1032,7 @@ msgid "Easy Digital Downloads is required to display this block."
 msgstr "Bu bloğu görüntülemek için Easy Digital Downloads gereklidir."
 
 #: build/blocks/edd-account-dashboard/render.php:34
-#: plugins/gutenberg/BlockRegistrar.php:319
+#: plugins/gutenberg/BlockRegistrar.php:347
 #: build/blocks/edd-account-dashboard/index.js:2
 msgid "Submit Ticket"
 msgstr "Destek talebi gönder"
@@ -1077,7 +1077,7 @@ msgstr "Beni hatırla"
 #: build/blocks/edd-account-dashboard/render.php:121
 #: build/blocks/login-form/render.php:23
 #: plugins/elementor/widgets/General/LoginForm.php:255
-#: plugins/gutenberg/BlockRegistrar.php:341
+#: plugins/gutenberg/BlockRegistrar.php:369
 msgid "Log In"
 msgstr "Oturum aç"
 
@@ -1215,7 +1215,11 @@ msgstr ""
 msgid "Customers Also Purchased"
 msgstr "Müşteriler ayrıca şunları satın aldı"
 
-#: build/blocks/edd-checkout-recommendations/render.php:142
+#: build/blocks/edd-checkout-recommendations/render.php:140
+msgid "Choose an option"
+msgstr "Bir seçenek seç"
+
+#: build/blocks/edd-checkout-recommendations/render.php:148
 msgid "Add to Cart"
 msgstr "Sepete Ekle"
 
@@ -1266,25 +1270,25 @@ msgid "%d out of 5 stars"
 msgstr "5 üzerinden %d yıldız"
 
 #: build/blocks/edd-checkout-trust/render.php:45
-#: plugins/gutenberg/BlockRegistrar.php:323
-#: plugins/gutenberg/BlockRegistrar.php:329
+#: plugins/gutenberg/BlockRegistrar.php:351
+#: plugins/gutenberg/BlockRegistrar.php:357
 msgid "Secure checkout"
 msgstr "Güvenli ödeme"
 
 #: build/blocks/edd-checkout-trust/render.php:61
-#: plugins/gutenberg/BlockRegistrar.php:330
+#: plugins/gutenberg/BlockRegistrar.php:358
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Your payment information is encrypted and secure."
 msgstr "Ödeme bilgileriniz şifrelenir ve güvendedir."
 
 #: build/blocks/edd-checkout-trust/render.php:62
-#: plugins/gutenberg/BlockRegistrar.php:332
+#: plugins/gutenberg/BlockRegistrar.php:360
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Priority Support"
 msgstr "Öncelikli destek"
 
 #: build/blocks/edd-checkout-trust/render.php:63
-#: plugins/gutenberg/BlockRegistrar.php:333
+#: plugins/gutenberg/BlockRegistrar.php:361
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Dedicated support for all customers."
 msgstr "Tüm müşteriler için özel destek."
@@ -1301,8 +1305,8 @@ msgid "%d-Day Money Back"
 msgstr "%d günde para iadesi"
 
 #: build/blocks/edd-checkout-trust/render.php:107
-#: plugins/gutenberg/BlockRegistrar.php:324
-#: plugins/gutenberg/BlockRegistrar.php:331
+#: plugins/gutenberg/BlockRegistrar.php:352
+#: plugins/gutenberg/BlockRegistrar.php:359
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Covered by our money-back guarantee."
 msgstr "Para iade garantimiz kapsamında."
@@ -1312,7 +1316,7 @@ msgid "Accepted payments"
 msgstr "Kabul edilen ödemeler"
 
 #: build/blocks/edd-order-success/render.php:29
-#: plugins/gutenberg/BlockRegistrar.php:337
+#: plugins/gutenberg/BlockRegistrar.php:365
 msgid "Thank you for your purchase!"
 msgstr "Satın aldığınız için teşekkür ederiz!"
 
@@ -1543,7 +1547,7 @@ msgid "Groups Grid"
 msgstr "Gruplar ızgarası"
 
 #: build/blocks/login-form/render.php:24
-#: plugins/gutenberg/BlockRegistrar.php:342
+#: plugins/gutenberg/BlockRegistrar.php:370
 msgid "You are already logged in."
 msgstr "Zaten giriş yapmışsınız."
 
@@ -1625,7 +1629,7 @@ msgid "Next post"
 msgstr "Sonraki yazı"
 
 #: build/blocks/posts-ticker/render.php:37
-#: plugins/gutenberg/BlockRegistrar.php:346
+#: plugins/gutenberg/BlockRegistrar.php:374
 #: build/blocks/posts-ticker/index.js:2
 msgid "Latest News"
 msgstr "Son haberler"
@@ -1722,7 +1726,7 @@ msgstr "Fiyat: Yüksekten düşüğe"
 #: plugins/elementor/widgets/Buddypress/GroupGrid.php:121
 #: plugins/elementor/widgets/Buddypress/MemberCarousel.php:145
 #: plugins/elementor/widgets/Buddypress/MembersGrid.php:121
-#: plugins/gutenberg/BlockRegistrar.php:229 build/blocks/groups-grid/index.js:2
+#: plugins/gutenberg/BlockRegistrar.php:257 build/blocks/groups-grid/index.js:2
 #: build/blocks/members-carousel/index.js:2
 #: build/blocks/members-grid/index.js:2 build/blocks/pricing-table/index.js:3
 #: build/blocks/product-catalog/index.js:2
@@ -1861,11 +1865,13 @@ msgstr ""
 
 #: includes/abilities-content.php:71
 msgid ""
-"Slot path => plain text, from the variant's slots. Missing slots keep the "
-"variant's sample text."
+"Slot path => plain text, from the variant's slots. Leave out what you do not "
+"know: an empty slot prints nothing, a list item without content is left out, "
+"and sample text is never used."
 msgstr ""
-"Alan yolu => düz metin, varyantın alanlarından. Eksik alanlar varyantın "
-"örnek metnini korur."
+"Alan yolu => düz metin, varyantın alanlarından. Bilmediğinizi yazmayın: boş "
+"alan hiçbir şey göstermez, içeriksiz liste öğesi atlanır ve örnek metin "
+"hiçbir zaman kullanılmaz."
 
 #: includes/abilities-content.php:76
 msgid "Dynamic blocks only: attribute values from the catalog entry."
@@ -2507,9 +2513,12 @@ msgstr ""
 "Yalnızca Elementor bileşenleri: denetim adı => tür ve varsayılan değer."
 
 #: includes/abilities.php:223
-msgid "Static blocks only: variant name => its text slots, for compose-page."
+msgid ""
+"Static blocks only: variant name => its slots, for compose-page. A sample "
+"shows what belongs in a slot; it is never published."
 msgstr ""
-"Yalnızca statik bloklar: varyant adı => metin alanları, compose-page için."
+"Yalnızca statik bloklar: varyant adı => alanları, compose-page için. Örnek, "
+"bir alana ne yazılacağını gösterir; hiçbir zaman yayımlanmaz."
 
 #: includes/abilities.php:239
 msgid "Count the site's content"
@@ -2528,7 +2537,45 @@ msgstr ""
 "olan bölümler eklenir. Bir sayıya ait hiçbir blok bu sitede çalışmıyorsa o "
 "sayı dışarıda bırakılır."
 
-#: includes/abilities.php:428
+#: includes/abilities.php:279
+msgid "Get blog design settings"
+msgstr "Blog tasarım ayarlarını al"
+
+#: includes/abilities.php:280
+msgid ""
+"The design settings of the blog page and single posts, with their value, "
+"default and choices. Search by a word such as \"layout\". An empty layout or "
+"template means the theme decides. The sections of the magazine and newspaper "
+"layouts are set on the settings screen only."
+msgstr ""
+"Blog sayfası ve tekil yazıların tasarım ayarları; değerleri, varsayılanları "
+"ve seçenekleriyle birlikte. \"düzen\" gibi bir kelimeyle arama yapabilirsin. "
+"Düzen veya şablon boş bırakılırsa tema karar verir. Dergi ve gazete "
+"düzenlerinin bölümleri yalnızca ayarlar ekranından ayarlanır."
+
+#: includes/abilities.php:331
+msgid "Change blog design settings"
+msgstr "Blog tasarım ayarlarını değiştir"
+
+#: includes/abilities.php:332
+msgid ""
+"Changes the design of the blog page and single posts by setting ID. When one "
+"value is wrong, nothing is changed. The answer has the old values, so a "
+"change can be put back."
+msgstr ""
+"Ayar ID'sine göre blog sayfası ve tekil yazıların tasarımını değiştirir. Bir "
+"değer hatalıysa hiçbir şey değiştirilmez. Yanıt eski değerleri içerir, "
+"böylece bir değişiklik geri alınabilir."
+
+#: includes/abilities.php:339
+msgid "Setting ID => new value, with the IDs from get-settings."
+msgstr "Ayar ID'si => yeni değer; ID'ler get-settings üzerinden alınır."
+
+#: includes/abilities.php:346
+msgid "Check the values and return what would change, without saving."
+msgstr "Değerleri kontrol et ve kaydetmeden neyin değişeceğini döndür."
+
+#: includes/abilities.php:537
 msgid ""
 "No Wbcom Essential component has that slug. Use wbcom-essential/list-"
 "components."
@@ -2537,75 +2584,133 @@ msgstr ""
 "components kullanın."
 
 #. translators: %s: slot path.
-#: includes/abilities.php:480
+#: includes/abilities.php:592 includes/abilities.php:634
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr "\"%s\" içeriği bu varyantın bir alanı değil ve yok sayıldı."
 
+#. translators: 1: list item, 2: number slot.
+#: includes/abilities.php:622
+#, php-format
+msgid "Item \"%1$s\" was left out: it needs a number in \"%2$s\"."
+msgstr "\"%1$s\" öğesi atlandı: \"%2$s\" alanında bir sayı gerekiyor."
+
+#. translators: %s: comma-separated slot paths.
+#: includes/abilities.php:694
+#, php-format
+msgid "Left empty, because no content was given: %s."
+msgstr "İçerik verilmediği için boş bırakıldı: %s."
+
 #. translators: %s: attribute name.
-#: includes/abilities.php:549
+#: includes/abilities.php:764
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr "\"%s\" özniteliği bu blokta ayarlanamaz ve çıkarıldı."
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:555
+#: includes/abilities.php:770
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr "\"%1$s\" özniteliği çıkarıldı: %2$s"
 
-#: includes/abilities.php:613
+#: includes/abilities.php:828
 msgid "Give either component or pattern, not both."
 msgstr "component veya pattern verin, ikisini birden değil."
 
-#: includes/abilities.php:616
+#: includes/abilities.php:831
 msgid ""
 "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr ""
 "Bilinmeyen kalıp. wbcom-essential/list-components'i \"pattern\" türüyle "
 "kullanın."
 
-#: includes/abilities.php:621
+#: includes/abilities.php:836
 msgid "Each section needs a component or a pattern."
 msgstr "Her bölüm için bir component veya pattern gerekir."
 
-#: includes/abilities.php:626
+#: includes/abilities.php:841
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr "Bu bir Elementor bileşenidir; blok sayfaları blok alır."
 
-#: includes/abilities.php:627
+#: includes/abilities.php:842
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr "Bilinmeyen bileşen. wbcom-essential/list-components kullanın."
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:632
+#: includes/abilities.php:847
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr "Bu sitede kullanılamaz; gerekenler: %s."
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:639
+#: includes/abilities.php:854
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr "Bilinmeyen varyant \"%1$s\". Varyantlar: %2$s."
 
-#: includes/abilities.php:642
+#: includes/abilities.php:857
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr "Öznitelikler statik bloklarda yok sayılır; tasarımı varyant belirler."
 
-#: includes/abilities.php:647
+#: includes/abilities.php:860
+msgid ""
+"No content was given for this block, and its sample text is never published. "
+"Fill its slots; wbcom-essential/get-component lists them."
+msgstr ""
+"Bu blok için içerik verilmedi ve örnek metni hiçbir zaman yayımlanmaz. "
+"Alanlarını doldurun; wbcom-essential/get-component bunları listeler."
+
+#: includes/abilities.php:863
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr "Dinamik blokların varyantı yoktur; bunun yerine öznitelik geçin."
 
-#: includes/abilities.php:650
+#: includes/abilities.php:866
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr ""
 "İçerik dinamik bloklarda yok sayılır; bunlar canlı site verilerini gösterir."
 
+#: includes/abilities.php:933
+#: includes/blog-index/class-wbcom-blog-index-settings.php:296
+msgid "Blog layout"
+msgstr "Blog yerleşimi"
+
+#: includes/abilities.php:935
+#: includes/blog-index/class-wbcom-blog-index-settings.php:305
+#: includes/blog-index/class-wbcom-blog-index-settings.php:307
+msgid "Post details on cards"
+msgstr "Kartlardaki yazı ayrıntıları"
+
+#: includes/abilities.php:959
+#: includes/blog-index/class-wbcom-blog-index-settings.php:332
+msgid "Category bar"
+msgstr "Kategori çubuğu"
+
+#: includes/abilities.php:960
+#: includes/blog-index/class-wbcom-blog-index-settings.php:337
+msgid "Breaking news ticker"
+msgstr "Son dakika haber bandı"
+
+#: includes/abilities.php:961
+#: includes/blog-index/class-wbcom-blog-index-settings.php:338
+msgid "Hero slider"
+msgstr "Hero kaydırıcı"
+
+#: includes/abilities.php:963
+#: includes/single-post/class-wbcom-single-post-settings.php:87
+msgid "Default post template"
+msgstr "Varsayılan yazı şablonu"
+
+#: includes/abilities.php:965
 #: includes/blog-index/class-wbcom-blog-index-settings.php:52
 #: includes/single-post/class-wbcom-single-post-settings.php:79
 msgid "Theme default"
 msgstr "Tema varsayılanı"
+
+#. translators: %s: setting ID.
+#: includes/abilities.php:1030
+#, php-format
+msgid "There is no setting \"%s\". Read the IDs with get-settings."
+msgstr "\"%s\" adlı bir ayar yok. ID'leri get-settings ile öğren."
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:53
 #: includes/single-post/class-wbcom-single-post-settings.php:80
@@ -2729,10 +2834,6 @@ msgstr "Yorumlar"
 msgid "Reading time"
 msgstr "Okuma süresi"
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:296
-msgid "Blog layout"
-msgstr "Blog yerleşimi"
-
 #: includes/blog-index/class-wbcom-blog-index-settings.php:297
 msgid ""
 "The blog page and category, tag, author and date archives. Your theme's "
@@ -2747,11 +2848,6 @@ msgid ""
 msgstr ""
 "Blogu şu an temanız gösteriyor. Essential ile biçimlendirmek için bir "
 "yerleşim seçin."
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:305
-#: includes/blog-index/class-wbcom-blog-index-settings.php:307
-msgid "Post details on cards"
-msgstr "Kartlardaki yazı ayrıntıları"
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:305
 msgid ""
@@ -2776,21 +2872,9 @@ msgstr "Dergi sayfa bölümleri"
 msgid "Shown above the sections."
 msgstr "Bölümlerin üstünde gösterilir."
 
-#: includes/blog-index/class-wbcom-blog-index-settings.php:332
-msgid "Category bar"
-msgstr "Kategori çubuğu"
-
 #: includes/blog-index/class-wbcom-blog-index-settings.php:335
 msgid "Newspaper page parts"
 msgstr "Gazete sayfa bölümleri"
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:337
-msgid "Breaking news ticker"
-msgstr "Son dakika haber bandı"
-
-#: includes/blog-index/class-wbcom-blog-index-settings.php:338
-msgid "Hero slider"
-msgstr "Hero kaydırıcı"
 
 #: includes/blog-index/class-wbcom-blog-index-settings.php:341
 msgid "Sections"
@@ -3842,10 +3926,6 @@ msgstr "Ortalanmış, sade tipografi"
 #: includes/single-post/class-wbcom-single-post-settings.php:52
 msgid "Progress bar, ToC sidebar, share bar"
 msgstr "İlerleme çubuğu, içindekiler kenar çubuğu, paylaşım çubuğu"
-
-#: includes/single-post/class-wbcom-single-post-settings.php:87
-msgid "Default post template"
-msgstr "Varsayılan yazı şablonu"
 
 #: includes/single-post/class-wbcom-single-post-settings.php:88
 msgid "Used for every post. A post can pick another in its edit screen."
@@ -6455,7 +6535,7 @@ msgstr "Bağlantıyı göster"
 #: plugins/elementor/widgets/General/PricingTable.php:404
 #: plugins/elementor/widgets/WooCommerce/AddBanner.php:179
 #: build/blocks/flip-box/index.js:2 build/blocks/login-form/index.js:2
-#: build/blocks/pricing-table/index.js:2
+#: build/blocks/pricing-table/index.js:3
 msgid "Button Text"
 msgstr "Düğme metni"
 
@@ -7974,7 +8054,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Countdown.php:134
 #: plugins/elementor/widgets/General/Countdown.php:136
 #: plugins/elementor/widgets/General/Countdown.php:654
-#: plugins/gutenberg/BlockRegistrar.php:210
+#: plugins/gutenberg/BlockRegistrar.php:238
 #: build/blocks/countdown-timer/index.js:2
 msgid "Days"
 msgstr "Gün"
@@ -7983,7 +8063,7 @@ msgstr "Gün"
 #: plugins/elementor/widgets/General/Countdown.php:158
 #: plugins/elementor/widgets/General/Countdown.php:160
 #: plugins/elementor/widgets/General/Countdown.php:757
-#: plugins/gutenberg/BlockRegistrar.php:211
+#: plugins/gutenberg/BlockRegistrar.php:239
 #: build/blocks/countdown-timer/index.js:2
 msgid "Hours"
 msgstr "Saat"
@@ -11004,7 +11084,7 @@ msgstr "$"
 #: build/blocks/members-carousel/index.js:2
 #: build/blocks/members-grid/index.js:2 build/blocks/portfolio-grid/index.js:2
 #: build/blocks/post-carousel/index.js:2 build/blocks/posts-ticker/index.js:2
-#: build/blocks/pricing-table/index.js:2
+#: build/blocks/pricing-table/index.js:2 build/blocks/pricing-table/index.js:3
 #: build/blocks/product-carousel/index.js:2
 #: build/blocks/product-catalog/index.js:2 build/blocks/product-grid/index.js:2
 #: build/blocks/profile-completion/index.js:2
@@ -11040,7 +11120,7 @@ msgstr "Dönem"
 
 #: plugins/elementor/widgets/General/PricingTable.php:335
 #: plugins/elementor/widgets/General/PricingTable.php:1552
-#: build/blocks/pricing-table/index.js:2
+#: build/blocks/pricing-table/index.js:3
 msgid "Features"
 msgstr "Özellikler"
 
@@ -12618,26 +12698,26 @@ msgstr "Görsel alanı kenarlık rengi"
 msgid "Add testimonials in the Testimonial section to show them here."
 msgstr "Burada görmek için Görüş bölümüne görüşler ekleyin."
 
-#: plugins/gutenberg/BlockRegistrar.php:212
+#: plugins/gutenberg/BlockRegistrar.php:240
 #: build/blocks/countdown-timer/index.js:2
 msgid "Mins"
 msgstr "Dk"
 
-#: plugins/gutenberg/BlockRegistrar.php:213
+#: plugins/gutenberg/BlockRegistrar.php:241
 #: build/blocks/countdown-timer/index.js:2
 msgid "Secs"
 msgstr "Sn"
 
-#: plugins/gutenberg/BlockRegistrar.php:255
+#: plugins/gutenberg/BlockRegistrar.php:283
 msgid "Testimonial navigation"
 msgstr "Görüş gezintisi"
 
-#: plugins/gutenberg/BlockRegistrar.php:256
+#: plugins/gutenberg/BlockRegistrar.php:284
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Previous testimonial"
 msgstr "Önceki görüş"
 
-#: plugins/gutenberg/BlockRegistrar.php:257
+#: plugins/gutenberg/BlockRegistrar.php:285
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Next testimonial"
 msgstr "Sonraki görüş"
@@ -12765,7 +12845,7 @@ msgstr "Blog yazısı"
 msgid "Profile"
 msgstr "Profil"
 
-#: plugins/gutenberg/includes/ai-draft.php:184
+#: plugins/gutenberg/includes/ai-draft.php:242
 msgid ""
 "Writing with AI needs WordPress 7.0 and an AI provider connected in Settings "
 "> Connectors."
@@ -12773,12 +12853,17 @@ msgstr ""
 "Yapay zekâ ile yazmak için WordPress 7.0 ve Ayarlar > Bağlayıcılar bölümünde "
 "bağlı bir yapay zekâ sağlayıcısı gerekir."
 
-#: plugins/gutenberg/includes/ai-draft.php:206
-#: plugins/gutenberg/includes/ai-draft.php:209
+#: plugins/gutenberg/includes/ai-draft.php:245
+msgid "You have asked a lot in a short time. Try again later."
+msgstr ""
+"Kısa sürede çok fazla istekte bulundun. Lütfen biraz sonra tekrar dene."
+
+#: plugins/gutenberg/includes/ai-draft.php:267
+#: plugins/gutenberg/includes/ai-draft.php:270
 msgid "The AI provider did not answer. Try again in a moment."
 msgstr "Yapay zekâ sağlayıcısı yanıt vermedi. Biraz sonra tekrar deneyin."
 
-#: plugins/gutenberg/includes/ai-draft.php:215
+#: plugins/gutenberg/includes/ai-draft.php:276
 msgid "The AI answer did not fit this block. Try again, or reword the brief."
 msgstr ""
 "Yapay zekânın yanıtı bu bloğa uymadı. Tekrar deneyin veya isteği yeniden "
@@ -14853,12 +14938,12 @@ msgid "Write the text"
 msgstr "Metni yaz"
 
 #: build/blocks/cta/index.js:2 build/blocks/flip-box/index.js:2
-#: build/blocks/pricing-table/index.js:2 build/blocks/promo-banner/index.js:2
+#: build/blocks/pricing-table/index.js:3 build/blocks/promo-banner/index.js:2
 msgid "Button URL"
 msgstr "Düğme URL'si"
 
 #: build/blocks/cta/index.js:2 build/blocks/flip-box/index.js:2
-#: build/blocks/hero/index.js:2 build/blocks/pricing-table/index.js:2
+#: build/blocks/hero/index.js:2 build/blocks/pricing-table/index.js:3
 #: build/blocks/promo-banner/index.js:2
 msgid "Open in new tab"
 msgstr "Yeni sekmede aç"
@@ -15506,20 +15591,20 @@ msgid "Untitled"
 msgstr "Başlıksız"
 
 #: build/blocks/faq-accordion/index.js:2
-msgid "New Question?"
-msgstr "Yeni soru?"
-
-#: build/blocks/faq-accordion/index.js:2
-msgid "Your answer goes here."
-msgstr "Yanıtınız buraya gelir."
-
-#: build/blocks/faq-accordion/index.js:2
 msgid "+ Add FAQ Item"
 msgstr "+ SSS öğesi ekle"
 
 #: build/blocks/faq-accordion/index.js:2
 msgid "Edit Selected FAQ"
 msgstr "Seçili SSS'yi düzenle"
+
+#: build/blocks/faq-accordion/index.js:2
+msgid "New Question?"
+msgstr "Yeni soru?"
+
+#: build/blocks/faq-accordion/index.js:2
+msgid "Your answer goes here."
+msgstr "Yanıtınız buraya gelir."
 
 #: build/blocks/faq-accordion/index.js:2
 msgid "Icon Style"
@@ -15672,19 +15757,19 @@ msgstr "Özellik"
 msgid "Icon / Emoji"
 msgstr "Simge / emoji"
 
-#: build/blocks/feature-grid/index.js:2 build/blocks/pricing-table/index.js:2
+#: build/blocks/feature-grid/index.js:2
+msgid "Feature title"
+msgstr "Özellik başlığı"
+
+#: build/blocks/feature-grid/index.js:2
+msgid "Feature description"
+msgstr "Özellik açıklaması"
+
+#: build/blocks/feature-grid/index.js:2 build/blocks/pricing-table/index.js:3
 msgid "Remove feature"
 msgstr "Özelliği kaldır"
 
-#: build/blocks/feature-grid/index.js:2
-msgid "New Feature"
-msgstr "Yeni özellik"
-
-#: build/blocks/feature-grid/index.js:2
-msgid "Describe your feature here."
-msgstr "Özelliğinizi buraya açıklayın."
-
-#: build/blocks/feature-grid/index.js:2 build/blocks/pricing-table/index.js:2
+#: build/blocks/feature-grid/index.js:2 build/blocks/pricing-table/index.js:3
 msgid "+ Add Feature"
 msgstr "+ Özellik ekle"
 
@@ -15711,14 +15796,6 @@ msgstr "Kart hizalaması"
 #: build/blocks/feature-grid/index.js:2
 msgid "Icon Background"
 msgstr "Simge arka planı"
-
-#: build/blocks/feature-grid/index.js:2
-msgid "Feature title"
-msgstr "Özellik başlığı"
-
-#: build/blocks/feature-grid/index.js:2
-msgid "Feature description"
-msgstr "Özellik açıklaması"
 
 #: build/blocks/flip-box/index.js:2
 msgid "Front Face"
@@ -16264,50 +16341,46 @@ msgid ""
 "frontend."
 msgstr "Bant önizlemesi yüklenemedi. Blok ön yüzde doğru görüntülenir."
 
-#: build/blocks/pricing-table/index.js:2
-msgid "Currency Symbol"
-msgstr "Para birimi simgesi"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "Plan"
-msgstr "Plan"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "Plan Name"
-msgstr "Plan adı"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "Period (e.g. /mo)"
-msgstr "Dönem (örn. /ay)"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "Featured Plan"
-msgstr "Öne çıkan plan"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "New feature"
-msgstr "Yeni özellik"
-
-#: build/blocks/pricing-table/index.js:2
-msgid "Remove this plan"
-msgstr "Bu planı kaldır"
-
 #. translators: %d: plan number.
 #: build/blocks/pricing-table/index.js:3
 msgid "Plan %d"
 msgstr "Plan %d"
 
 #: build/blocks/pricing-table/index.js:3
+msgid "Currency Symbol"
+msgstr "Para birimi simgesi"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "Plan"
+msgstr "Plan"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "Plan Name"
+msgstr "Plan adı"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "Period (e.g. /mo)"
+msgstr "Dönem (örn. /ay)"
+
+#: build/blocks/pricing-table/index.js:3
 msgid "/mo"
 msgstr "/ay"
 
 #: build/blocks/pricing-table/index.js:3
-msgid "Feature 1"
-msgstr "Özellik 1"
-
-#: build/blocks/pricing-table/index.js:3
 msgid "Get Started"
 msgstr "Başlayın"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "Featured Plan"
+msgstr "Öne çıkan plan"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "New feature"
+msgstr "Yeni özellik"
+
+#: build/blocks/pricing-table/index.js:3
+msgid "Remove this plan"
+msgstr "Bu planı kaldır"
 
 #: build/blocks/pricing-table/index.js:3
 msgid "+ Add Plan"
@@ -16596,10 +16669,6 @@ msgid "Remove tab"
 msgstr "Sekmeyi kaldır"
 
 #: build/blocks/tabs/index.js:2
-msgid "Add your content here."
-msgstr "İçeriğinizi buraya ekleyin."
-
-#: build/blocks/tabs/index.js:2
 msgid "+ Add Tab"
 msgstr "+ Sekme ekle"
 
@@ -16614,6 +16683,10 @@ msgstr "Sekme Başlığı"
 #: build/blocks/tabs/index.js:2
 msgid "Tab Content"
 msgstr "Sekme içeriği"
+
+#: build/blocks/tabs/index.js:2
+msgid "Add your content here."
+msgstr "İçeriğinizi buraya ekleyin."
 
 #: build/blocks/tabs/index.js:2
 msgid "Tab Style"
@@ -16648,18 +16721,6 @@ msgid "Unnamed"
 msgstr "Adsız"
 
 #: build/blocks/testimonial-carousel/index.js:2
-msgid "Add your testimonial quote here."
-msgstr "Görüş alıntınızı buraya ekleyin."
-
-#: build/blocks/testimonial-carousel/index.js:2
-msgid "Customer Name"
-msgstr "Müşteri adı"
-
-#: build/blocks/testimonial-carousel/index.js:2
-msgid "Job Title, Company"
-msgstr "Unvan, şirket"
-
-#: build/blocks/testimonial-carousel/index.js:2
 msgid "+ Add Testimonial"
 msgstr "+ Görüş ekle"
 
@@ -16668,8 +16729,20 @@ msgid "Edit Selected Testimonial"
 msgstr "Seçili görüşü düzenle"
 
 #: build/blocks/testimonial-carousel/index.js:2
+msgid "Add your testimonial quote here."
+msgstr "Görüş alıntınızı buraya ekleyin."
+
+#: build/blocks/testimonial-carousel/index.js:2
+msgid "Customer Name"
+msgstr "Müşteri adı"
+
+#: build/blocks/testimonial-carousel/index.js:2
 msgid "Role / Company"
 msgstr "Görev / şirket"
+
+#: build/blocks/testimonial-carousel/index.js:2
+msgid "Job Title, Company"
+msgstr "Unvan, şirket"
 
 #: build/blocks/testimonial-carousel/index.js:2
 msgid "Avatar URL"
@@ -16712,12 +16785,12 @@ msgid "Each entry rotates in sequence."
 msgstr "Her girdi sırayla döner."
 
 #: build/blocks/text-rotator/index.js:2
-msgid "Remove text"
-msgstr "Metni kaldır"
-
-#: build/blocks/text-rotator/index.js:2
 msgid "New Text"
 msgstr "Yeni metin"
+
+#: build/blocks/text-rotator/index.js:2
+msgid "Remove text"
+msgstr "Metni kaldır"
 
 #: build/blocks/text-rotator/index.js:2
 msgid "+ Add Text"
@@ -16764,14 +16837,6 @@ msgid "Remove item"
 msgstr "Ürünü çıkar"
 
 #: build/blocks/timeline/index.js:2
-msgid "New Milestone"
-msgstr "Yeni kilometre taşı"
-
-#: build/blocks/timeline/index.js:2
-msgid "Describe what happened."
-msgstr "Ne olduğunu açıklayın."
-
-#: build/blocks/timeline/index.js:2
 msgid "+ Add Timeline Item"
 msgstr "+ Zaman çizelgesi öğesi ekle"
 
@@ -16782,6 +16847,14 @@ msgstr "Seçili öğeyi düzenle"
 #: build/blocks/timeline/index.js:2
 msgid "Date / Year"
 msgstr "Tarih / yıl"
+
+#: build/blocks/timeline/index.js:2
+msgid "New Milestone"
+msgstr "Yeni kilometre taşı"
+
+#: build/blocks/timeline/index.js:2
+msgid "Describe what happened."
+msgstr "Ne olduğunu açıklayın."
 
 #: build/blocks/timeline/index.js:2
 msgid "Timeline Layout"

@@ -1,6 +1,6 @@
 # Wbcom Essential - Capabilities
 
-Buyer-level roll-up of what Wbcom Essential can do, verified against code at **4.8.0**
+Buyer-level roll-up of what Wbcom Essential can do, verified against code at **4.8.1**
 (2026-12-22). The manifest (`audit/manifest.json`) lists the parts; this file names the whole:
 what a site owner installs Wbcom Essential to do. Free plugin; built for Reign, BuddyX and
 BuddyX Pro, and works on block themes such as Twenty Twenty-Five.
@@ -24,6 +24,7 @@ BuddyX Pro, and works on block themes such as Twenty Twenty-Five.
 | Let an AI agent list components, read one and compose a draft page? | YES (4.7.4, WordPress 6.9+) | Abilities `wbcom-essential/list-components`, `get-component`, `compose-page`;  block pages only (Elementor returns `not_supported_yet`) |
 | Let an AI agent list pages, read a page's blocks, change one block's settings and count site content? | YES (4.8.0, WordPress 6.9+) | Abilities `list-pages`, `get-page-blocks`, `update-block`, `site-counts`; only pages the user may edit, a revision is saved first, refused with `post_locked` while another user is editing |
 | Let an AI agent create pages and posts, change their details and text, add, move or remove blocks, find images, and trash or restore a page? | YES (4.8.0, WordPress 6.9+) | Abilities `compose-page` (any block-editor type), `update-post`, `trash-post`, `restore-post`, `insert-block`, `move-block`, `remove-block`, `replace-text`, `list-media` (`includes/abilities-content.php`); publishing follows the account's publish capability; trash only, permanent delete stays in wp-admin; homepage and blog page refused |
+| Let an AI agent change the blog page layout and single post template? | YES (4.8.1, WordPress 6.9+) | Abilities `get-settings`, `update-settings` (not the magazine and newspaper sections) |
 | Use blog layouts and single post templates on a block theme without losing the theme's header, menu, footer and comments styling? | YES (4.8.0) | `wbcom_essential_get_header()` / `wbcom_essential_get_footer()` / `wbcom_essential_comments()` (`includes/wbcom-essential-function.php:335
 1251`) used by `templates/blog-index/*` and `templates/single-post/*`; classic themes get `get_header()`; block themes get the header and footer template parts and core's Comments block |
 | Choose the blog page layout and single post template, and which post details show on cards? | YES | Blog page (grid, list, magazine, newspaper) and Single posts (classic, magazine, minimal, modern) in the Essential panel; Post details on cards: category, author, date, comments, reading time (`includes/blog-index/class-wbcom-blog-index-settings.php`, `includes/single-post/class-wbcom-single-post-settings.php`) |

@@ -18,6 +18,8 @@ You do not need to set anything up. On older WordPress versions nothing changes.
 | `wbcom-essential/list-components` | Administrators | Lists the blocks and Elementor widgets with what each one is for, the page sections it suits (hero, pricing, faq ...) and the plugins it needs. By default it lists only what works on this site. With type `pattern` it lists the registered block patterns instead. |
 | `wbcom-essential/get-component` | Administrators | Returns everything about one block or widget: settings, when to use it and when not, examples, and for the marketing blocks the ready-made designs ("variants") and the text slots each one has. |
 | `wbcom-essential/site-counts` | Administrators | Returns how much content each Wbcom Essential content block would show (posts, members, groups, forum topics, products, downloads), so an agent adds only sections there is content for. |
+| `wbcom-essential/get-settings` | Administrators | Returns the design settings of the blog page and single posts, with their value, default and choices. |
+| `wbcom-essential/update-settings` | Administrators | Changes those settings by ID and returns each old and new value. `dry_run` checks without saving. |
 | `wbcom-essential/list-pages` | Administrators | Lists pages (or posts) built in the block editor, newest change first, with how many Wbcom Essential blocks each one uses. Status `trash` lists removed ones. |
 | `wbcom-essential/get-page-blocks` | Administrators | Returns every block of a page in order, with its path, settings and its text. It marks the blocks that `update-block` can change. |
 | `wbcom-essential/compose-page` | Administrators | Creates a page or blog post from a list of sections, with its title, address, excerpt, featured image, categories, tags and parent page. A draft unless `status` says otherwise. |
@@ -35,7 +37,7 @@ The **Developers and AI** card on **Wbcom Designs > Essential > Help** links to 
 
 ## How a draft page is built
 
-- **Marketing and content blocks** (Hero, Call to Action, Feature Grid, Pricing Table, FAQ Accordion, Testimonials, Tabs, Timeline and the other blocks that save their own HTML) come in one to three ready designs. The agent picks a design and fills its text slots, for example `heading`, `buttonOneUrl` or `faqs.0.question`. Text is always written as plain text: anything that looks like HTML shows up as typed. Links go through WordPress's URL check, so `javascript:` links are refused. Any slot left out keeps the design's sample text.
+- **Marketing and content blocks** (Hero, Call to Action, Feature Grid, Pricing Table, FAQ Accordion, Testimonials, Tabs, Timeline and the other blocks that save their own HTML) come in one to three ready designs. The agent picks a design and fills its text slots, for example `heading`, `buttonOneUrl` or `faqs.0.question`. Text is always written as plain text: anything that looks like HTML shows up as typed. Links go through WordPress's URL check, so `javascript:` links are refused. A slot left out stays empty and prints nothing, a list item without content is left out, and sample text is never published. The reply names the slots that were left empty.
 - **Live-data blocks** (Post Carousel, Members Grid, Product Grid ...) take their normal settings. Settings the block does not have, or values of the wrong type, are dropped and reported back.
 - **Block patterns** (from your theme, WordPress or a plugin) are copied into the page as they are. The page stays editable if you switch themes later.
 - Sections the agent asks for that do not exist, that need a plugin you have not activated, or that name an unknown design or pattern are skipped and listed in the reply, so the agent can fix its request.
@@ -51,13 +53,13 @@ MCP clients pick the HTTP method for you. If you call the REST route directly, W
 
 | Method | Abilities | Input |
 |--------|-----------|-------|
-| `GET` | `list-components`, `get-component`, `site-counts`, `list-pages`, `get-page-blocks`, `list-media` | `input` as a query parameter |
+| `GET` | `list-components`, `get-component`, `site-counts`, `get-settings`, `list-pages`, `get-page-blocks`, `list-media` | `input` as a query parameter |
 | `DELETE` | `trash-post` | `input` as a query parameter |
-| `POST` | `compose-page`, `update-post`, `restore-post`, `update-block`, `insert-block`, `move-block`, `remove-block`, `replace-text` | `input` in the JSON body |
+| `POST` | `update-settings`, `compose-page`, `update-post`, `restore-post`, `update-block`, `insert-block`, `move-block`, `remove-block`, `replace-text` | `input` in the JSON body |
 
 ## For developers
 
-Every ability sets all four annotations. The six reads are read-only. `trash-post` is the one destructive ability, and it is idempotent (a page already in the Trash stays there), so WordPress runs it with `DELETE`. `update-post`, `restore-post`, `update-block` and `replace-text` are idempotent: the same input leaves the same page. `compose-page`, `insert-block`, `move-block` and `remove-block` are not, since each run adds, moves or removes again. None is open-world: none calls another site or an AI service. Every output schema lists its `required` keys.
+Every ability sets all four annotations. The seven reads are read-only. `trash-post` is the one destructive ability, and it is idempotent (a page already in the Trash stays there), so WordPress runs it with `DELETE`. `update-post`, `restore-post`, `update-block` and `replace-text` are idempotent: the same input leaves the same page. `compose-page`, `insert-block`, `move-block` and `remove-block` are not, since each run adds, moves or removes again. None is open-world: none calls another site or an AI service. Every output schema lists its `required` keys.
 
 The catalog behind the component abilities is `includes/ai/component-index.json`, read once per request. A readable version is `docs/ai/COMPONENTS.md` in the plugin repository. Both are generated by `npm run build:ai-catalog`.
 
@@ -103,7 +105,7 @@ Reply:
 }
 ```
 
-`skipped` lists sections that were left out, each with a `reason`. `notes` lists things that were ignored inside a section that was added, such as an unknown slot or attribute, and things done for a field, such as a new category created. `view_url` is the page itself once it is public, and a preview link before.
+`skipped` lists sections that were left out, each with a `reason`. `notes` lists things that were ignored inside a section that was added, such as an unknown slot or attribute, slots left empty because no content was given, and things done for a field, such as a new category created. `view_url` is the page itself once it is public, and a preview link before.
 
 ### List patterns
 
@@ -220,15 +222,28 @@ All three take `post_id` and an optional `dry_run`, save a revision first, refus
 
 `wbcom-essential/site-counts` takes no input. For each kind of content a Wbcom Essential block can show, it returns the published `count` and the `blocks` that show it: `posts` (Post Carousel, Posts Ticker, Category Grid), `members` (Members Grid, Members Carousel), `groups` (Groups Grid, Group Carousel), `forum_topics` (Forums), `products` (Product Grid, Product Carousel, Customer Reviews) and `downloads` (Product Catalog). A kind is left out when none of its blocks works on the site, for example when its plugin is off or its blocks are switched off. An agent can use it to skip a Members Grid on a site with no members.
 
+### Change the blog design
+
+`wbcom-essential/get-settings` lists what **Wbcom Designs > Essential > Blog page** and **Single posts** offer: the blog layout, the post details on cards, posts per page, the category bar, the ticker, the slider and the default post template. An optional `search` narrows the list.
+
+`wbcom-essential/update-settings` takes `settings`, a map of setting ID to new value:
+
+```json
+{ "settings": { "wbcom_essential_blog_index_layout": "magazine" } }
+```
+
+When one value is wrong, nothing is saved. An empty layout or template gives the design back to the theme. The sections of the magazine and newspaper layouts are set on the settings screen only.
+
 ### Rules the compose follows
 
 - A variant's markup is generated from the block's own `save()`, and the test `plugins/gutenberg/tests/ai-catalog.test.js` proves that filling its slots gives the same HTML `save()` would write, including `& < > " '`. Drafts therefore open in the block editor with no "unexpected or invalid content" warnings.
 - FAQ text is also written into the page's FAQ structured data, so a FAQ slot that contains `<` is refused and the section is skipped.
+- Each slot carries a `sample` that shows the kind of text it takes. It is never written to the page. A section with no content at all is skipped.
 - Number slots (Stats Counter numbers, Progress Bar percentages) take numbers only.
 - The draft is created with `wp_insert_post()` as the current user, so a user without the `unfiltered_html` capability gets WordPress's usual content filtering.
 
 ## Write with AI in the editor
 
-This is separate from the abilities above. On WordPress 7.0 and later, Hero Section, CTA Section, FAQ Accordion and Pricing Table have a **Write with AI** panel. It calls the WordPress AI client with the provider the owner connected in **Settings > Connectors**. Wbcom Essential stores no keys and has no providers of its own. Where WordPress cannot write text, the panel is hidden.
+This is separate from the abilities above. On WordPress 7.0 and later, Hero Section, CTA Section, FAQ Accordion and Pricing Table have a **Write with AI** panel. It calls the WordPress AI client with the provider the owner connected in **Settings > Connectors**. Wbcom Essential stores no keys and has no providers of its own. Where WordPress cannot write text, or for people who cannot edit pages, the panel is hidden.
 
 The panel changes text only, and applying it is one Undo step. Pricing Table keeps its prices, periods, links and featured plan. The editor talks to the REST route `POST /wbcom-essential/v1/ai-draft`, described in [REST API, AJAX and Shortcode](rest-api-and-ajax.md#write-with-ai). The owner's steps are in [Marketing Blocks](../blocks/marketing-blocks.md#write-with-ai).

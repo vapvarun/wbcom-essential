@@ -24,7 +24,7 @@ Legend: **R** = read, **U** = update, **-** = no access, **(own)** = own data on
 |---|---|---|---|---|---|
 | `GET /wbcom-essential/v1/xprofile-groups` | R | R | - | - | `edit_posts`; feeds the Profile completion block picker |
 | `GET /wbcom-essential/v1/forums` | R | R | - | - | `edit_posts`; feeds the Forums block forum picker |
-| `POST /wbcom-essential/v1/ai-draft` | U | U | - | - | `edit_posts`; Write with AI on Hero, CTA, FAQ accordion, Pricing table; 503 `ai_unavailable` unless WordPress 7.0 AI client has a text provider |
+| `POST /wbcom-essential/v1/ai-draft` | U | U (Editor only) | - | - | `edit_pages` (filter `wbcom_essential_ai_draft_capability`), 20 an hour per person; Write with AI on Hero, CTA, FAQ accordion, Pricing table; 503 `ai_unavailable` unless WordPress 7.0 AI client has a text provider |
 | `GET /wbcom-essential/v1/activity-feed` | R | R | R | R | Public; BuddyPress checks visibility per item |
 | `GET /wbcom/v1/products`, `/wbcom/v1/product-categories` | R | R | R | R | Public catalog of published EDD downloads; filter `wbcom_essential_product_catalog_public_permission` can close it |
 | `/wbcom/v1/edd-account/(?P<tab>)` | R (own) | R (own) | R (own) | - | Logged in; returns the current user's EDD account tab |
@@ -46,6 +46,8 @@ Legend: **R** = read, **U** = update, **-** = no access, **(own)** = own data on
 |---|---|---|---|
 | `wbcom-essential/list-components`, `get-component` | `edit_posts` | no | Reads `includes/ai/component-index.json` |
 | `wbcom-essential/site-counts` | `edit_posts` | no | Counts of site content |
+| `wbcom-essential/get-settings` | `manage_options` | no | Blog page and single post design settings |
+| `wbcom-essential/update-settings` | `manage_options` | seven existing design options | Every value checked before the first save; `dry_run` |
 | `wbcom-essential/list-pages` | `edit_posts` | no | Only pages and posts the user can edit (`perm=editable`); status `trash` lists removed ones |
 | `wbcom-essential/get-page-blocks` | `edit_post` on that post | no | Blocks of one post |
 | `wbcom-essential/compose-page` | `create_posts` of the chosen type | new page or post | Draft unless `status` given; `publish`/`future`/`private` need `publish_posts` (`cannot_publish`); sections may copy a registered block pattern |

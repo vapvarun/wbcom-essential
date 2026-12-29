@@ -134,17 +134,24 @@ $wrapper_attributes = get_block_wrapper_attributes(
 					</div>
 					<div class="wbcom-edd-checkout__rec-action">
 						<?php
-						// edd_get_purchase_link() returns escaped HTML built by EDD core.
-						echo wp_kses_post(
-							edd_get_purchase_link(
-								array(
-									'download_id' => $download_id,
-									'text'  => __( 'Add to Cart', 'wbcom-essential' ),
-									'style' => 'button',
-									'class' => 'wbcom-edd-checkout__rec-btn',
+						if ( edd_has_variable_prices( $download_id ) ) :
+							// The choices need that form, so the buyer picks one on the product's page.
+							?>
+							<a href="<?php echo esc_url( $permalink ); ?>" class="edd-submit wbcom-edd-checkout__rec-btn"><?php esc_html_e( 'Choose an option', 'wbcom-essential' ); ?></a>
+							<?php
+						else :
+							// This block prints inside EDD's checkout form, so EDD's own form has to go: a form cannot hold another.
+							echo wp_kses_post(
+								edd_get_purchase_link(
+									array(
+										'download_id' => $download_id,
+										'text'  => __( 'Add to Cart', 'wbcom-essential' ),
+										'style' => 'button',
+										'class' => 'wbcom-edd-checkout__rec-btn',
+									)
 								)
-							)
-						);
+							);
+						endif;
 						?>
 					</div>
 				</div>

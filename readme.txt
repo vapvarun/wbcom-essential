@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: elementor, gutenberg, buddypress, woocommerce, blocks
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 4.8.0
+Stable tag: 4.8.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -109,6 +109,22 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Privacy policy: https://wbcomdesigns.com/privacy-policy/
 
 == Changelog ==
+
+= 4.8.1 - December 2026 =
+
+* New      - AI abilities: agents can read and change the blog page layout, the post details on cards and the single post template.
+* Improve  - Items you add in the editor (testimonials, stats, bars, plans, questions, features, tabs, timeline items) start empty and show the sample only as a grey hint.
+* Improve  - AI abilities: a page built by an agent leaves out what it was not given, lists it in the reply, and never publishes sample text.
+* Fix      - Write with AI works when Claude (Anthropic) is the connected AI service; every request was refused. The panel also shows again when an AI service is connected; it stayed hidden.
+* Fix      - An empty role, number ending, label, button or description in a block prints nothing on the live page, on pages you already built too.
+* Fix      - Newspaper blog layout: the headline ticker stays on one line for visitors who turn on reduced motion.
+* Fix      - Checkout Recommendations: the add to cart button on each Easy Digital Downloads card matches the plugin's other buttons.
+* Fix      - Checkout Recommendations: a product with price options shows Choose an option, which leads to its page. Its button only said to select an option, and there was none to select.
+* Fix      - Category Grid no longer stops the page with an error on servers without PHP's mbstring extension.
+* Fix      - AI abilities: a page with a testimonial from someone whose name starts with a letter such as É is saved on those servers too.
+* Fix      - Elementor post widgets: a shortened excerpt never ends in half a letter on those servers.
+* Fix      - Dark mode: the letter in the Testimonial circle and the text or number in a Timeline dot are white on a deep colour.
+* Security - Write with AI is for people who can edit pages, and each person can use it 20 times an hour. Members who may only write blog posts could use it without a limit, at the site owner's cost.
 
 = 4.8.0 - December 2026 =
 

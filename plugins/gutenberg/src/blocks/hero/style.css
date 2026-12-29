@@ -165,3 +165,9 @@
 		text-align: center;
 	}
 }
+
+/* ---- An empty field prints nothing. save() writes its empty element, so blocks saved earlier are covered too. ---- */
+.wbe-hero__heading:empty,
+.wbe-hero__subheading:empty {
+	display: none;
+}

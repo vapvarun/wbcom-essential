@@ -142,3 +142,8 @@
 	}
 }
 
+/* ---- An empty field prints nothing. save() writes its empty element, so blocks saved earlier are covered too. ---- */
+.wbe-faq-accordion__item:has( .wbe-faq-accordion__question-text:empty ):has( .wbe-faq-accordion__answer p:empty ),
+.wbe-faq-accordion__answer p:empty {
+	display: none;
+}

@@ -9,8 +9,9 @@
 
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { SRC, BLOCKS, STATIC_BLOCKS, defaults, renderSave } from './save-harness';
-import { buildVariant, fillVariant, commentAttributes } from './variant-template';
+import { buildVariant, commentAttributes } from './variant-template';
 
 const INDEX = path.join( __dirname, '../../../includes/ai/component-index.json' );
 
@@ -102,6 +103,16 @@ BLOCKS.forEach( ( slug ) => {
 	built[ `wbcom-essential/${ slug }` ] = buildEntry( slug );
 } );
 
+/**
+ * Fill a variant with the PHP that composes pages (includes/abilities.php).
+ *
+ * @param {Object}   variant Built variant.
+ * @param {Object[]} sets    Content sets: slot path => value.
+ * @return {Object[]} { attrs, markup, notes } for each set.
+ */
+const fill = ( variant, sets ) =>
+	JSON.parse( execFileSync( 'php', [ '-n', path.join( __dirname, 'fill-variant.php' ) ], { input: JSON.stringify( { variant, sets } ), maxBuffer: 1e8 } ) );
+
 describe( 'AI component catalog: blocks', () => {
 	it.each( BLOCKS )( '%s has a valid ai.json sidecar and an example', ( slug ) => {
 		const sidecar = readJson( path.join( SRC, slug, 'ai.json' ) );
@@ -132,31 +143,64 @@ describe( 'AI component catalog: blocks', () => {
 	} );
 
 	// The PHP compose fills these templates; a filled template must be exactly what save() writes for the same
-	// attributes, or the block editor flags the block as invalid.
+	// attributes, or the block editor flags the block as invalid. Sample text must never come through.
 	const variantCases = STATIC_BLOCKS.flatMap( ( slug ) =>
 		Object.keys( built[ `wbcom-essential/${ slug }` ].variants ).map( ( name ) => [ slug, name ] )
 	);
+	const given = ( slot, i ) => {
+		if ( 'number' === slot.kind ) {
+			return 40 + i;
+		}
+		return 'url' === slot.kind ? `https://example.com/?a=${ i }&b="q"` : `Tom & "Jerry" <b>it's</b> &amp; 5 > 3 {{x|raw}} {{/}} \\ \u2028 é ${ i }`;
+	};
 	it.each( variantCases )( '%s variant %s: filled slots equal save()', ( slug, name ) => {
 		const metadata = readJson( path.join( SRC, slug, 'block.json' ) );
 		const variant = built[ `wbcom-essential/${ slug }` ].variants[ name ];
-		const tricky = `Tom & "Jerry" <b>it's</b> &amp; 5 > 3 {{x|raw}} \\ \u2028 é`;
+		const paths = Object.keys( variant.slots );
+		const pick = ( keep ) => Object.fromEntries( paths.filter( keep ).map( ( p, i ) => [ p, given( variant.slots[ p ], i ) ] ) );
+		const texts = paths.filter( ( p ) => 'url' !== variant.slots[ p ].kind );
 		const sets = [
-			{},
-			Object.fromEntries(
-				Object.entries( variant.slots ).map( ( [ slotPath, slot ], i ) => {
-					if ( 'number' === slot.kind ) {
-						return [ slotPath, 40 + i ];
-					}
-					return [ slotPath, 'url' === slot.kind ? `https://example.com/?a=${ i }&b="q"` : `${ tricky } ${ i }` ];
-				} )
-			),
-		];
-		sets.forEach( ( values ) => {
-			const filled = fillVariant( variant, values, 'a1b2c3d4' );
-			const full = { ...defaults( metadata ), ...filled.attributes };
-			expect( filled.markup ).toBe( renderSave( slug, full, { generatedClass: true } ) );
-			expect( filled.markup ).not.toContain( 'wbeuid00' );
+			pick( () => true ),
+			// Each slot missing on its own, and each text or number alone.
+			...paths.map( ( missing ) => pick( ( p ) => p !== missing ) ),
+			...texts.map( ( only ) => pick( ( p ) => p === only ) ),
+			// Items left out at the end, at the start and in the middle.
+			...[ /\.[1-9]/, /\.0/, /\.1/ ].map( ( out ) => pick( ( p ) => ! out.test( p ) ) ),
+			pick( ( p, i ) => i % 2 ),
+			pick( ( p, i ) => i % 3 ),
+		].filter( ( set ) => Object.keys( set ).length );
+		const filled = fill( variant, sets );
+		sets.forEach( ( set, n ) => {
+			const { attrs, markup } = filled[ n ];
+			if ( '' === markup ) {
+				// Only links, or only items without the number they need.
+				expect( texts.filter( ( p ) => p in set && ! /^(stats|bars)\./.test( p ) ) ).toEqual( [] );
+				return;
+			}
+			expect( markup ).toBe( renderSave( slug, { ...defaults( metadata ), ...attrs }, { generatedClass: true } ) );
+			expect( markup ).not.toContain( 'wbeuid00' );
+			texts.forEach( ( p ) => {
+				const { sample } = variant.slots[ p ];
+				if ( 'string' === typeof sample && sample.length > 4 ) {
+					expect( markup ).not.toContain( sample );
+				}
+			} );
 		} );
+	} );
+
+	it( 'leaves out what nobody gave', () => {
+		const block = ( slug ) => Object.values( built[ `wbcom-essential/${ slug }` ].variants )[ 0 ];
+		const one = ( slug, content ) => fill( block( slug ), [ content ] )[ 0 ];
+		const quote = one( 'testimonial-carousel', { 'testimonials.0.quote': 'Great', 'testimonials.0.name': 'Ann' } );
+		expect( quote.attrs.testimonials ).toEqual( [ { quote: 'Great', name: 'Ann', role: '', avatar: '' } ] );
+		expect( quote.notes.join() ).toContain( 'testimonials.0.role' );
+		const stats = one( 'stats-counter', { 'stats.0.number': 12, 'stats.0.label': 'Workshops', 'stats.1.label': 'No number' } );
+		expect( stats.attrs.stats ).toEqual( [ { number: 12, prefix: '', suffix: '', label: 'Workshops' } ] );
+		expect( stats.attrs.columns ).toBe( 1 );
+		expect( stats.notes.join() ).toContain( 'stats.1' );
+		const bars = one( 'progress-bar', { 'bars.0.label': 'PHP', 'bars.0.percentage': 80, 'bars.2.label': 'CSS', 'bars.2.percentage': 0 } );
+		expect( bars.attrs.bars.map( ( bar ) => [ bar.label, bar.percentage ] ) ).toEqual( [ [ 'PHP', 80 ], [ 'CSS', 0 ] ] );
+		expect( one( 'hero', {} ).markup ).toBe( '' );
 	} );
 
 	if ( process.env.AI_CATALOG_WRITE ) {

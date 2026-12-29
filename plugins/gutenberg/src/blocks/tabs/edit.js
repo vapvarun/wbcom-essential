@@ -27,6 +27,7 @@ import {
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 import ElementStyles from '../../shared/components/ElementStyles';
+import Hint from '../../shared/components/Hint';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -84,8 +85,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		const newTabs = [
 			...tabs,
 			{
-				title: `${ __( 'Tab', 'wbcom-essential' ) } ${ tabs.length + 1 }`,
-				content: __( 'Add your content here.', 'wbcom-essential' ),
+				title: '',
+				content: '',
 			},
 		];
 		setAttributes( { tabs: newTabs } );
@@ -170,11 +171,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						<TextControl
 							label={ __( 'Tab Title', 'wbcom-essential' ) }
 							value={ tabs[ selectedIndex ].title }
+							placeholder={ `${ __( 'Tab', 'wbcom-essential' ) } ${ selectedIndex + 1 }` }
 							onChange={ ( val ) => updateTab( selectedIndex, 'title', val ) }
 						/>
 						<TextareaControl
 							label={ __( 'Tab Content', 'wbcom-essential' ) }
 							value={ tabs[ selectedIndex ].content }
+							placeholder={ __( 'Add your content here.', 'wbcom-essential' ) }
 							onChange={ ( val ) => updateTab( selectedIndex, 'content', val ) }
 							rows={ 5 }
 						/>
@@ -309,7 +312,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								setSelectedIndex( index );
 							} }
 						>
-							{ tab.title }
+							<Hint value={ tab.title }>{ `${ __( 'Tab', 'wbcom-essential' ) } ${ index + 1 }` }</Hint>
 						</button>
 					) ) }
 				</div>
@@ -323,7 +326,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							className={ `wbe-tabs__panel${ previewTab === index ? ' is-active' : '' }` }
 							hidden={ previewTab !== index }
 						>
-							<p>{ tab.content }</p>
+							<p><Hint value={ tab.content }>{ __( 'Add your content here.', 'wbcom-essential' ) }</Hint></p>
 						</div>
 					) ) }
 				</div>

@@ -28,6 +28,7 @@ import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 import ElementStyles from '../../shared/components/ElementStyles';
 import AiDraftPanel from '../../shared/components/AiDraftPanel';
+import Hint from '../../shared/components/Hint';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -80,8 +81,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		const newFaqs = [
 			...faqs,
 			{
-				question: __( 'New Question?', 'wbcom-essential' ),
-				answer: __( 'Your answer goes here.', 'wbcom-essential' ),
+				question: '',
+				answer: '',
 			},
 		];
 		setAttributes( { faqs: newFaqs } );
@@ -176,6 +177,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						<TextControl
 							label={ __( 'Question', 'wbcom-essential' ) }
 							value={ faqs[ selectedIndex ].question }
+							placeholder={ __( 'New Question?', 'wbcom-essential' ) }
 							onChange={ ( val ) =>
 								updateFaq( selectedIndex, 'question', val )
 							}
@@ -183,6 +185,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						<TextareaControl
 							label={ __( 'Answer', 'wbcom-essential' ) }
 							value={ faqs[ selectedIndex ].answer }
+							placeholder={ __( 'Your answer goes here.', 'wbcom-essential' ) }
 							onChange={ ( val ) =>
 								updateFaq( selectedIndex, 'answer', val )
 							}
@@ -346,7 +349,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									onClick={ () => togglePreviewItem( index ) }
 								>
 									<span className="wbe-faq-accordion__question-text">
-										{ faq.question }
+										<Hint value={ faq.question }>{ __( 'New Question?', 'wbcom-essential' ) }</Hint>
 									</span>
 									<span
 										className="wbe-faq-accordion__icon"
@@ -357,7 +360,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								</button>
 								{ isOpen && (
 									<div className="wbe-faq-accordion__answer">
-										<p>{ faq.answer }</p>
+										<p><Hint value={ faq.answer }>{ __( 'Your answer goes here.', 'wbcom-essential' ) }</Hint></p>
 									</div>
 								) }
 							</div>

@@ -178,21 +178,16 @@
 }
 
 /* ── Static mode (prefers-reduced-motion) ────────────────────────────────── */
-.wbe-posts-ticker--static {
-	height:    auto;
-	min-height: var( --wbe-tk-height );
-	overflow:  visible;
-}
-
+/* Still one line, like the moving ticker: the headlines that do not fit are reached by scrolling sideways. */
 .wbe-posts-ticker--static .wbe-posts-ticker__label {
 	clip-path: none;
 	padding-right: 16px;
 }
 
 .wbe-posts-ticker--static .wbe-posts-ticker__viewport {
-	overflow:   visible;
-	height:     auto;
-	min-height: var( --wbe-tk-height );
+	overflow-x:      auto;
+	scrollbar-width: thin;
+	mask-image:      linear-gradient( to right, transparent, black 12px, black calc( 100% - 12px ), transparent );
 }
 
 .wbe-posts-ticker--static .wbe-posts-ticker__viewport::before,
@@ -201,15 +196,8 @@
 }
 
 .wbe-posts-ticker--static .wbe-posts-ticker__track {
-	flex-wrap:  wrap;
-	white-space: normal;
-	height:     auto;
-	padding:    8px 12px;
-	gap:        8px 4px;
-}
-
-.wbe-posts-ticker--static .wbe-posts-ticker__item {
-	flex-wrap: wrap;
+	width:   max-content;
+	padding: 0 12px;
 }
 
 /* ── Accessibility: reduced motion ───────────────────────────────────────── */

@@ -90,7 +90,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		setAttributes( {
 			features: [
 				...features,
-				{ icon: '✨', title: __( 'New Feature', 'wbcom-essential' ), description: __( 'Describe your feature here.', 'wbcom-essential' ) },
+				{ icon: '', title: '', description: '' },
 			],
 		} );
 	};
@@ -114,6 +114,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							<TextControl
 								label={ __( 'Icon / Emoji', 'wbcom-essential' ) }
 								value={ feat.icon }
+								placeholder="✨"
 								onChange={ ( value ) => updateFeature( index, 'icon', value ) }
 							/>
 							<IconPicker
@@ -124,11 +125,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								label={ __( 'Title', 'wbcom-essential' ) }
 								value={ feat.title }
 								onChange={ ( value ) => updateFeature( index, 'title', value ) }
+								placeholder={ __( 'Feature title', 'wbcom-essential' ) }
 							/>
 							<TextControl
 								label={ __( 'Description', 'wbcom-essential' ) }
 								value={ feat.description }
 								onChange={ ( value ) => updateFeature( index, 'description', value ) }
+								placeholder={ __( 'Feature description', 'wbcom-essential' ) }
 							/>
 							{ features.length > 1 && (
 								<Button

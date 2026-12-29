@@ -126,6 +126,7 @@ A "Customers Also Purchased" list of products based on what is in the cart.
 
 ### Tips
 
+- A product with one price has an **Add to Cart** button. A product with price options has a **Choose an option** link to its own page, where the customer picks one.
 - The block needs the **EDD Recommended Products** add-on. Without it, or with an empty cart, or when the cart has no suggestions, visitors see nothing; administrators see a note that names the add-on.
 
 ## EDD Checkout Social Proof

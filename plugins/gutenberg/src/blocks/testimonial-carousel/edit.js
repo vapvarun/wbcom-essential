@@ -27,6 +27,7 @@ import {
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
 import ElementStyles from '../../shared/components/ElementStyles';
+import Hint from '../../shared/components/Hint';
 import metadata from './block.json';
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
@@ -102,14 +103,15 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		const newItems = [
 			...testimonials,
 			{
-				quote: __( 'Add your testimonial quote here.', 'wbcom-essential' ),
-				name: __( 'Customer Name', 'wbcom-essential' ),
-				role: __( 'Job Title, Company', 'wbcom-essential' ),
+				quote: '',
+				name: '',
+				role: '',
 				avatar: '',
 			},
 		];
 		setAttributes( { testimonials: newItems } );
 		setSelectedIndex( newItems.length - 1 );
+		setPreviewIndex( newItems.length - 1 );
 	};
 
 	const removeTestimonial = ( index ) => {
@@ -184,17 +186,20 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						<TextareaControl
 							label={ __( 'Quote', 'wbcom-essential' ) }
 							value={ testimonials[ selectedIndex ].quote }
+							placeholder={ __( 'Add your testimonial quote here.', 'wbcom-essential' ) }
 							onChange={ ( val ) => updateTestimonial( selectedIndex, 'quote', val ) }
 							rows={ 4 }
 						/>
 						<TextControl
 							label={ __( 'Name', 'wbcom-essential' ) }
 							value={ testimonials[ selectedIndex ].name }
+							placeholder={ __( 'Customer Name', 'wbcom-essential' ) }
 							onChange={ ( val ) => updateTestimonial( selectedIndex, 'name', val ) }
 						/>
 						<TextControl
 							label={ __( 'Role / Company', 'wbcom-essential' ) }
 							value={ testimonials[ selectedIndex ].role }
+							placeholder={ __( 'Job Title, Company', 'wbcom-essential' ) }
 							onChange={ ( val ) => updateTestimonial( selectedIndex, 'role', val ) }
 						/>
 						<TextControl
@@ -377,7 +382,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					{ currentItem && (
 						<div className="wbe-testimonial-carousel__card">
 							<blockquote className="wbe-testimonial-carousel__quote">
-								<p>{ currentItem.quote }</p>
+								<p><Hint value={ currentItem.quote }>{ __( 'Add your testimonial quote here.', 'wbcom-essential' ) }</Hint></p>
 							</blockquote>
 							<div className="wbe-testimonial-carousel__author">
 								{ currentItem.avatar && (
@@ -399,10 +404,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								) }
 								<div className="wbe-testimonial-carousel__author-info">
 									<strong className="wbe-testimonial-carousel__name">
-										{ currentItem.name }
+										<Hint value={ currentItem.name }>{ __( 'Customer Name', 'wbcom-essential' ) }</Hint>
 									</strong>
 									<span className="wbe-testimonial-carousel__role">
-										{ currentItem.role }
+										<Hint value={ currentItem.role }>{ __( 'Job Title, Company', 'wbcom-essential' ) }</Hint>
 									</span>
 								</div>
 							</div>
