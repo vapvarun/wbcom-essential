@@ -1,45 +1,126 @@
 {
-  "release_version": "4.8.0",
-  "walked_commit": "f86dc9e4",
-  "walked_at": "2026-12-22",
-  "walker": "Reign QA session (eleanor, independent of the developer): every runbook journey plus the 4.8.0 surfaces, walked on the reign-next-qa Docker lanes (WordPress 7.2, PHP 8.5, WP_DEBUG on) as guest, named members and admin, light and dark, 1440 and 390; full walk at fc7737b2, then C.blocks-insert, C.theme-fit and the single templates re-walked at f86dc9e4 (402053e1 and f86dc9e4 change only Category Grid tile CSS, the single-post pill CSS and AI availability data)",
+  "mode": "single",
+  "release_version": "4.8.1",
+  "walked_commit": "2a70a4c5",
+  "walk_commit": "2a70a4c5e11d06eb0174a419386945710aed0c45",
+  "full_walk_commit": "e35e623f635135bfc4e37eb913a7d0f25d9106b0",
+  "walked_at": "2026-12-29",
+  "ran_at": "2026-12-29",
+  "walker": "Independent QA, not the developer. Own Docker site: WordPress 7.2, PHP 8.5, WP_DEBUG on. Guest, member, author, editor and admin, 1440 and 390, light and dark where the theme has both.",
   "runbook": "docs/qa/AGENT_SMOKE_RUNBOOK.md",
   "records": [],
   "journeys": {
-    "C.blocks-insert": {"pass": 5, "fail": 0, "untested": 0},
-    "C.theme-fit": {"pass": 4, "fail": 0, "untested": 0},
-    "C.ticker": {"pass": 5, "fail": 0, "untested": 0},
-    "E.defaults": {"pass": 5, "fail": 0, "untested": 0},
-    "C.bp-directories": {"pass": 5, "fail": 0, "untested": 0},
-    "C.edd-account": {"pass": 5, "fail": 0, "untested": 0},
-    "C.login": {"pass": 3, "fail": 0, "untested": 0},
-    "R.release": {"pass": 2, "fail": 0, "untested": 1},
-    "X.4-8-0-surfaces": {"pass": 6, "fail": 0, "untested": 0}
+    "C.blocks-insert": {
+      "pass": 5,
+      "fail": 0,
+      "untested": 0,
+      "carried_from_4_8_0": 0
+    },
+    "C.theme-fit": {
+      "pass": 3,
+      "fail": 0,
+      "untested": 0,
+      "carried_from_4_8_0": 1
+    },
+    "C.ticker": {
+      "pass": 1,
+      "fail": 0,
+      "untested": 0,
+      "carried_from_4_8_0": 4
+    },
+    "E.defaults": {
+      "pass": 3,
+      "fail": 0,
+      "untested": 0,
+      "carried_from_4_8_0": 2
+    },
+    "C.bp-directories": {
+      "pass": 2,
+      "fail": 0,
+      "untested": 0,
+      "carried_from_4_8_0": 3
+    },
+    "C.edd-account": {
+      "pass": 1,
+      "fail": 0,
+      "untested": 0,
+      "carried_from_4_8_0": 4
+    },
+    "C.login": {
+      "pass": 0,
+      "fail": 0,
+      "untested": 0,
+      "carried_from_4_8_0": 3
+    },
+    "R.release": {
+      "pass": 0,
+      "fail": 0,
+      "untested": 3,
+      "carried_from_4_8_0": 0
+    },
+    "X.4-8-1-surfaces": {
+      "pass": 11,
+      "fail": 0,
+      "untested": 0,
+      "carried_from_4_8_0": 0
+    }
   },
-  "totals": {"pass": 40, "fail": 0, "untested": 1},
+  "totals": {
+    "pass": 26,
+    "fail": 0,
+    "untested": 3,
+    "carried_from_4_8_0": 17
+  },
+  "hard_fails": 0,
   "failures": [],
-  "fixed_before_tag": [
-    "10629992759 Category Grid placeholder tiles: name and count full white on hsl(hue,55%,30%), lowest 4.75:1 on every hue (402053e1, f86dc9e4)",
-    "10629992843 Single Modern and Magazine category pill uses the theme's button pair: Reign 4.51 light / 9.38 dark, BuddyX and BuddyX Pro 5.46, TT5 5.21 (402053e1)",
-    "10629924323 AI abilities gating (fc7737b2)",
-    "10629803251 TT5 templates core Comments block (aa107337)",
-    "10629822691 Sign-in redirect",
-    "10629833082 list-pages modified date"
+  "debug_log_issues": [
+    "One PHP warning from BuddyPress when a page with the Community Bar block is opened in the editor. The block is unchanged since 4.8.0; visitors are not affected."
   ],
+  "untested": [
+    "R.release: the release zip is not built yet. Clean install and file check follow on the built zip."
+  ],
+  "manual_required": [],
+  "coverage": {
+    "themes": [
+      "Reign 8.2.0 light and dark",
+      "BuddyX light and dark",
+      "BuddyX Pro light and dark",
+      "Twenty Twenty-Five"
+    ],
+    "plugins": [
+      "BuddyPress 14.5.8",
+      "WooCommerce 11.4.1",
+      "Easy Digital Downloads 3.7.4",
+      "Elementor 4.4.4"
+    ],
+    "languages": [
+      "de_DE",
+      "de_DE_formal",
+      "es_ES",
+      "fr_FR",
+      "it_IT",
+      "nl_NL",
+      "pt_BR",
+      "ru_RU",
+      "tr_TR",
+      "ar"
+    ]
+  },
   "notes": [
-    "Lanes used: bp :8960 (Reign 8.2.0, BuddyPress 14.5.2, bbPress, Elementor on for the smoke), dk :8962 (WooCommerce, Dokan, Elementor), bl :8963 (EDD 3 for C.edd-account; Astra, GeneratePress, BuddyX, TT5 installed). Essential mounted from the 4.8.0 working copy at fc7737b2 (copied into dk). All QA data and plugins added for the smoke were removed afterwards.",
-    "Re-walk at f86dc9e4: C.blocks-insert on bp and bl (36 blocks inserted, saved, reloaded, 0 invalid, 0 editor errors; front bp 24 and bl 18 blocks, no overflow at 1440 and 390; bl shows 5 fewer because EDD was removed after the first walk). C.theme-fit dark scan: 0 AA failures, no white panels on bp and bl at 1440 and 390. The light-mode scanner flags white Category Grid text on rgb(248,249,250) because the tile colour sits on a sibling layer; the tiles measured directly give 5.43-11.33 for both name and count. dk (WooCommerce blocks) carried over from fc7737b2: no WooCommerce block file changed since.",
-    "Category Grid at f86dc9e4 on Reign, BuddyX, BuddyX Pro and TT5, light and dark, 1440 and 390: name and count 5.43-11.33:1; lowest over all 360 hues 4.75; an owner-set countColor (#fde68a) still wins.",
-    "edd-checkout-recommendations needs the Recommended Products add-on for AI since 402053e1: with EDD() present and the add-on missing it reports available=false while the other 7 EDD blocks report true.",
-    "C.blocks-insert: 36 blocks in the inserter on 3 lanes (community-bar and edd-checkout-enhanced hidden by design); save and reload 0 invalid, 0 editor errors; front renders where data exists (bp 24, dk 21, bl 23), no overflow at 390; duplicate and no-id Hero keep their own colours; xprofile-groups REST 403 subscriber, 401 guest.",
-    "C.theme-fit: Reign dark 0 AA failures and no white panels at 1440 and 390 on 3 lanes; TT5 matches Reign for 24 blocks; owner CTA colours exact in light and dark; product placeholder dark opacity .15 on surface-alt.",
-    "C.ticker: 390 image rows show image only, no-image row shows category and title; page spacing identical with and without the ticker; 40px padding keeps the bar inside; Woo testimonial widgets 1/2/3 per row at 390/820/1024+.",
-    "E.defaults: visitor page prints no placeholder images, no 'Menu Item #', no lorem; Smart Menu prints nothing without a menu that has items; every empty widget shows guidance in the Elementor editor; subscriber gets 403 on the editor.",
-    "C.bp-directories (page with members-grid, members-carousel, groups-grid): guest 7 members, rows 4+3 at 1440 and 2+2+2+1 at 390, equal card heights, avatars and last active; hidden group Studio Board never listed; noah.kim sees Join Group on public groups, Request Membership on private Kiln Crew, Joined on his group; emma.larsen clicks Request Membership, gets Request Sent, still after reload and groups_check_for_membership_request true. Header bar widget as noah.kim: avatar, inbox and notification links go to /members/noah-kim/..., no bp_core_get_user_domain deprecation in debug.log (Messages turned on for the check and off again).",
-    "C.edd-account (customers Clara Webb and Tom Reyes, one completed order each): Clara's Order History shows only her order, light and dark, 1440 and 390, View Receipt 5.37-5.52:1, 0 JS errors; Tom's /wbcom/v1/edd-account/purchases returns only his order, also with user_id/customer/user parameters pointing at Clara; guest 401; Order Success with Clara's payment_key shows nothing to Tom or a guest, and order/id guessing shows nothing; Clara on her own key sees her order.",
-    "C.login: block form signs lena.ortiz in and lands on the block redirect (/groups/); wrong password shows WordPress's message on wp-login.php; Elementor AJAX form gives the same message for an unknown user and a wrong password; attempt 5 locks out with 'Too many login attempts. Try again in 15 minutes.', and the right password is refused while locked. Lockout transient cleared afterwards.",
-    "R.release: fresh make-pot 2707 strings, shipped POT 2707, 0 missing; all 10 locales 2707/2707 in .po and .mo; 470 JSON files. Zip untested: built by bin/build-release.sh, whose gate [50] checks the zip contents and PHP lint.",
-    "X.4-8-0-surfaces: blog index (grid, list, newspaper, magazine) and single (classic, minimal, modern, magazine) on BuddyX, one header and footer, one body, Essential classes present; Magazine blog and Modern single on BuddyX and Reign, light and dark, 1440 and 390: no overflow, 0 JS errors, AA clean, the hero pill included after 402053e1. TT5 templates, Essential panel, and Forums, Community Bar and Profile Completion blocks walked today at aa107337 (cards 10629803251, 10629694169) and in front-all above; fc7737b2 changed only abilities. AI abilities card 10629924323 passed at fc7737b2.",
-    "Lane data artifact, not a defect: dk product 'Stoneware breakfast bowl' uses the WooCommerce placeholder attachment as its real featured image, so the block treats it as a real image."
+    "The full walk ran at e35e623f. 2a70a4c5 changes two PHP functions, a test and the changelog, so only those two functions were tested again.",
+    "Retest at 2a70a4c5, over HTTP with the mbstring text functions switched off and on: the AI page builder saves a page with a testimonial by Élodie and the block is valid in the editor; the old code gives a database error. 25 Posts Revolution widgets with different excerpt lengths: 0 broken letters, the same text with and without mbstring; the old code broke 10 of 25.",
+    "Known limit, low: without mbstring, a testimonial name typed with a small accented first letter (élodie) saves and looks right to visitors, but the editor shows 'Block contains unexpected or invalid content'. Before this version such a page could not be saved at all.",
+    "Carried means: no code behind the check changed since 4.8.0, so its 4.8.0 pass stands and it was not walked again. No file under plugins/elementor changed.",
+    "Update from 4.8.0: all saved settings identical, stored pages unchanged. Pages made with 4.8.0 (38 blocks, and 11 blocks with empty fields) open in the 4.8.1 editor with 0 invalid blocks.",
+    "New page in 4.8.1: 38 blocks, a duplicated hero and 9 blocks with one emptied item. After save and reload 0 invalid blocks and 0 console errors. Emptied items are gone on the front; tabs and the text rotator skip them.",
+    "Heroes: a duplicate and two without an ID keep their own background. A CTA colour picked by the owner is exact in light and dark.",
+    "Write with AI, with a stand-in provider and no real AI service: hero, CTA, FAQ and pricing filled; prices stay; undo works; planted link and HTML removed; author, member and visitor refused; author sees no panel; 20 requests pass and the 21st gets the limit message in the editor.",
+    "Blog settings abilities: admin only. One wrong value changes nothing, other site options are refused, a dry run saves nothing, old values can be put back.",
+    "Checkout Recommendations, with a stand-in for the paid add-on: single price goes into the cart, price options lead to the product page, white letters on the button in all four themes. The older Enhanced Checkout block completed a test order.",
+    "Category Grid and the four blog layouts load without mbstring. The same page on 4.8.0 stops with an error.",
+    "Ticker in the Newspaper design: one line with reduced motion at 390, scrolls sideways. 40px padding keeps the bar inside.",
+    "No error page with BuddyPress Friends and Groups off, nor with Elementor, WooCommerce, Easy Digital Downloads and BuddyPress inactive.",
+    "Languages: every settings tab compared with English in ten languages; German in the editor; Arabic right to left on all blocks and widgets. The wording was not judged.",
+    "No sideways scroll and no failed files on any page checked. Small dimmed white text on the featured pricing plan and the flip box is below 4.5:1, as in 4.8.0."
   ]
 }
