@@ -110,7 +110,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 
 == Changelog ==
 
-= 4.8.1 - January 2027 =
+= 4.8.1 - December 2026 =
 
 * Improve  - Items you add in the editor (testimonials, stats, bars, plans, questions, features, tabs, timeline items) start empty and show the sample only as a grey hint.
 * New      - AI abilities: agents can read and change the blog page layout, the post details on cards and the single post template.
@@ -120,6 +120,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Newspaper blog layout: the headline ticker stays on one line for visitors who turn on reduced motion.
 * Fix      - Checkout Recommendations: the add to cart button on each Easy Digital Downloads card matches the plugin's other buttons.
 * Fix      - Checkout Recommendations: a product with price options shows Choose an option, which leads to its page. Its button only said to select an option, and there was none to select.
+* Fix      - Category Grid no longer stops the page with an error on servers without PHP's mbstring extension.
 * Fix      - Dark mode: the letter in the Testimonial circle and the text or number in a Timeline dot are white on a deep colour.
 * Security - Write with AI is for people who can edit pages, and each person can use it 20 times an hour. Members who may only write blog posts could use it without a limit, at the site owner's cost.
 
