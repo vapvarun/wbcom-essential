@@ -124,6 +124,16 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - AI abilities: a page with a testimonial from someone whose name starts with a letter such as É is saved on those servers too.
 * Fix      - Elementor post widgets: a shortened excerpt never ends in half a letter on those servers.
 * Fix      - Dark mode: the letter in the Testimonial circle and the text or number in a Timeline dot are white on a deep colour.
+* Fix      - Carousel arrows sit on the correct side and point the right way on right-to-left sites.
+* Fix      - Carousel arrows in the post, product, testimonial and review carousels use your site color instead of a fixed blue.
+* Fix      - Testimonial cards in one row are now the same height.
+* Fix      - Plan names and prices in Pricing Table and text in Flip Box are easier to read.
+* Fix      - The sign-in form in the EDD Account Dashboard block fills its card and uses your site color.
+* Fix      - Short previews of Japanese and Chinese posts are cut to length instead of printing the whole post.
+* Fix      - The widget list in the settings shows the same names as Elementor, in your language.
+* Fix      - Community Bar no longer causes a BuddyPress warning in the editor.
+* Fix      - Initials with accented letters are capitalized on servers without the mbstring PHP extension.
+* Fix      - The component list for AI tools no longer carries sample menus, authors and categories.
 * Security - Write with AI is for people who can edit pages, and each person can use it 20 times an hour. Members who may only write blog posts could use it without a limit, at the site owner's cost.
 
 = 4.8.0 - December 2026 =

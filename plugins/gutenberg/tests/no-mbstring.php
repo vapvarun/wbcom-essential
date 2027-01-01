@@ -11,6 +11,8 @@ define( 'ABSPATH', '/' );
 function add_action() {}
 function add_filter() {}
 function absint( $n ) { return abs( (int) $n ); }
+function wp_strip_all_tags( $t ) { return strip_tags( $t ); }
+function wp_trim_words( $t, $n ) { return implode( ' ', array_slice( explode( ' ', $t ), 0, $n ) ); }
 function get_the_excerpt() { return 'aé日😀'; }
 
 require __DIR__ . '/mb-substr.php';
@@ -24,8 +26,9 @@ for ( $i = 1; $i <= 11; $i++ ) {
 echo json_encode(
 	array(
 		'mbstring' => function_exists( 'mb_strtoupper' ) || function_exists( 'mb_strcut' ),
-		'initials' => array_map( static fn( $name ) => wbcom_essential_ai_escape( 'initial', $name ), array( 'Élodie', '日本', 'anna' ) ),
+		'initials' => array_map( static fn( $name ) => wbcom_essential_ai_escape( 'initial', $name ), array( 'Élodie', '日本', 'anna', 'élodie', 'ωmega' ) ),
 		'cuts'     => $cuts,
+		'trim'     => array( wbcom_essential_trim_words( 'one two three', 2 ), mb_substr( wbcom_essential_trim_words( str_repeat( '日', 90 ), 5 ), 0, 99, 'UTF-8' ) ),
 	),
 	JSON_THROW_ON_ERROR
 );

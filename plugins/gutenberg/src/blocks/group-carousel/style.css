@@ -244,12 +244,20 @@
 	color: var( --wbcom-button-color, #ffffff );
 }
 
+/* Logical sides, so right-to-left sites get the previous arrow on the right. The physical reset is its own rule: a
+   minifier reorders declarations inside one rule, and a later left/right would override the logical side. */
+.wbe-group-carousel .wbe-group-carousel__swiper .swiper-button-prev,
+.wbe-group-carousel .wbe-group-carousel__swiper .swiper-button-next {
+	left: auto;
+	right: auto;
+}
+
 .wbe-group-carousel .wbe-group-carousel__swiper .swiper-button-prev {
-	left: 8px;
+	inset-inline-start: 8px;
 }
 
 .wbe-group-carousel .wbe-group-carousel__swiper .swiper-button-next {
-	right: 8px;
+	inset-inline-end: 8px;
 }
 
 /* ── Pagination dots ──────────────────────────────────────────────────────── */
@@ -348,11 +356,11 @@
 	}
 
 	.wbe-group-carousel .wbe-group-carousel__swiper .swiper-button-prev {
-		left: 0;
+		inset-inline-start: 0;
 	}
 
 	.wbe-group-carousel .wbe-group-carousel__swiper .swiper-button-next {
-		right: 0;
+		inset-inline-end: 0;
 	}
 
 	/* The arrows sit on the edge of the clipped slider here, so the focus ring is drawn inside them. */

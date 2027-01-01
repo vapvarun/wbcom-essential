@@ -220,12 +220,19 @@
 	color: var( --wbe-pcar-card-bg );
 }
 
+/* Logical sides: see post-carousel/style.css. */
+.wbe-product-carousel .swiper-button-prev,
+.wbe-product-carousel .swiper-button-next {
+	left: auto;
+	right: auto;
+}
+
 .wbe-product-carousel .swiper-button-prev {
-	left: 8px;
+	inset-inline-start: 8px;
 }
 
 .wbe-product-carousel .swiper-button-next {
-	right: 8px;
+	inset-inline-end: 8px;
 }
 
 /* ── Empty / states ───────────────────────────────────────────────────────── */

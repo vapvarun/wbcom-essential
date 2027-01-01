@@ -486,7 +486,7 @@
 // wp_login_form output (username/password labels, Remember Me row, Log In
 // button) belongs to a left-aligned form — override to match the input edge.
 .wbcom-edd-account__login-card form {
-	text-align: left;
+	text-align: start;
 }
 
 // The field rows set their own gap: theme paragraph margins no longer reach
@@ -516,12 +516,30 @@
 	}
 }
 
+.wbcom-edd-account__login-card :is(.login-username, .login-password) input {
+	width: 100%;
+	max-width: none;
+	padding: 10px 14px;
+	font-size: 1rem;
+	line-height: 1.5;
+	color: var( --wbe-text, #1e1e2e );
+	background: var( --wbe-surface, #ffffff );
+	border: 1px solid var( --wbe-border, #d1d5db );
+	border-radius: 8px;
+	box-sizing: border-box;
+}
+
 .wbcom-edd-account__login-card .login-submit .button,
 .wbcom-edd-account__login-card .login-submit input[type="submit"] {
 	width: 100%;
 	padding: 0.7rem 1rem;
+	font-size: 1rem;
 	font-weight: 600;
+	color: var( --wbcom-button-color, #ffffff );
+	background: var( --wbcom-button-bg, var( --wbe-color-accent, #0073aa ) );
+	border: 0;
 	border-radius: 8px;
+	cursor: pointer;
 }
 
 .wbcom-edd-login-form__lost {
@@ -661,7 +679,7 @@
 
 	th {
 		padding: 0.625rem 0.75rem;
-		text-align: left;
+		text-align: start;
 		font-weight: 600;
 		color: var( --wbcom-color-contrast-2, #475569 );
 		font-size: var( --edd-font-xs );
@@ -1916,13 +1934,13 @@
 
 			&:nth-child( 3 ) {
 				grid-area: amount;
-				text-align: right;
+				text-align: end;
 				font-weight: 600;
 			}
 
 			&:nth-child( 4 ) {
 				grid-area: status;
-				text-align: right;
+				text-align: end;
 			}
 
 			&:nth-child( 5 ) {

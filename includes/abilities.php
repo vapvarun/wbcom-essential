@@ -538,6 +538,23 @@ function wbcom_essential_ability_get_component( $input = array() ) {
 }
 
 /**
+ * One letter as a capital, for PHP without mbstring.
+ *
+ * shortcut: knows the letters HTML has names for (é, ü, ø, Greek); others stay as typed. Enough for a rare server.
+ *
+ * @param string $letter One UTF-8 character.
+ * @return string
+ */
+function wbcom_essential_ai_upper( $letter ) {
+	$entity = htmlentities( $letter, ENT_NOQUOTES | ENT_HTML401, 'UTF-8' );
+	if ( '&' !== $entity[0] ) {
+		return strtoupper( $letter );
+	}
+	$upper = html_entity_decode( '&' . ucfirst( substr( $entity, 1 ) ), ENT_NOQUOTES | ENT_HTML401, 'UTF-8' );
+	return '&' === $upper[0] ? $letter : $upper; // No such capital.
+}
+
+/**
  * Escape a slot value for one place in a template, exactly as save() (@wordpress/element renderToString) does.
  *
  * @param string           $context text, attr, raw, json, jsonattr, initial or num.
@@ -565,7 +582,8 @@ function wbcom_essential_ai_escape( $context, $value ) {
 		case 'jsonattr':
 			return $attr( $json( $value ) );
 		case 'initial':
-			return str_replace( '<', '&lt;', $amp( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( mb_substr( $value, 0, 1, 'UTF-8' ), 'UTF-8' ) : strtoupper( mb_substr( $value, 0, 1, 'UTF-8' ) ) ) ); // WordPress brings mb_substr() where PHP lacks it.
+			$first = mb_substr( $value, 0, 1, 'UTF-8' ); // WordPress brings mb_substr() where PHP lacks it, but not mb_strtoupper().
+			return str_replace( '<', '&lt;', $amp( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $first, 'UTF-8' ) : wbcom_essential_ai_upper( $first ) ) );
 		default: // raw (stored HTML, already escaped) and num.
 			return $value;
 	}

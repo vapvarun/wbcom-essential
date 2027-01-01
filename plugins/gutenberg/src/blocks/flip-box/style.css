@@ -132,7 +132,6 @@
 	margin: 0;
 	font-size: var(--wbe-font-md, 16px);
 	line-height: 1.6;
-	opacity: 0.9;
 	color: inherit;
 	overflow-wrap: anywhere;
 }
