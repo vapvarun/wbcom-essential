@@ -127,7 +127,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Carousel arrows sit on the correct side and point the right way on right-to-left sites.
 * Fix      - Carousel arrows in the post, product, testimonial and review carousels use your site color instead of a fixed blue.
 * Fix      - Testimonial cards in one row are now the same height.
-* Fix      - Plan names and prices in Pricing Table and text in Flip Box are easier to read.
+* Fix      - Plan names and prices in Pricing Table and text in Flip Box are easier to read, and the Call to Action button keeps readable text on hover in Reign dark mode.
 * Fix      - The sign-in form in the EDD Account Dashboard block fills its card and uses your site color.
 * Fix      - Short previews of Japanese and Chinese posts are cut to length instead of printing the whole post.
 * Fix      - The widget list in the settings shows the same names as Elementor, in your language.

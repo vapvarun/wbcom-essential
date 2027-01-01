@@ -8,7 +8,7 @@
 .wbe-flip-box {
 	--wbe-flip-front-bg: var( --wbcom-button-bg, var( --wbe-color-accent ) );
 	--wbe-flip-front-color: var( --wbcom-button-color, #ffffff );
-	--wbe-flip-back-bg: var( --wbcom-color-primary-hover, var( --wbe-color-accent-hover ) );
+	--wbe-flip-back-bg: var( --wbcom-button-bg-hover, var( --wbe-color-accent-hover ) );
 	--wbe-flip-back-color: var( --wbcom-button-color, #ffffff );
 	--wbe-flip-height: 300px;
 	--wbe-flip-radius: 12px;

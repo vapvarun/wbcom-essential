@@ -86,6 +86,7 @@
 	--wbcom-color-primary: var(--reign-accent-color, var(--bx-color-accent));
 	--wbcom-color-primary-hover: var(--reign-accent-hover-color, var(--bx-color-button-bg-hover));
 	--wbcom-button-bg: var(--reign-site-button-bg-color, var(--bx-color-button-bg));
+	--wbcom-button-bg-hover: var(--reign-site-button-bg-hover-color, var(--bx-color-button-bg-hover));
 	--wbcom-button-color: var(--reign-site-button-text-color, var(--bx-color-button-fg));
 	--wbcom-link-color: var(--reign-site-link-color, var(--bx-color-link));
 	--wbcom-link-hover-color: var(--reign-site-link-hover-color, var(--bx-color-link-hover));

@@ -104,14 +104,14 @@
 }
 
 .wbe-cta__btn:hover {
-	background-color: var(--wbe-cta-btn-hover-bg, var(--wbcom-color-primary-hover, var(--wbe-color-accent-hover)));
+	background-color: var(--wbe-cta-btn-hover-bg, var(--wbcom-button-bg-hover, var(--wbe-color-accent-hover)));
 	transform: translateY(-2px);
 	box-shadow: 0 6px 20px color-mix(in srgb, var(--wbcom-button-bg, var(--wbe-color-accent)) 40%, transparent);
 	text-decoration: none;
 }
 
 .wbe-cta__btn:focus-visible {
-	background-color: var(--wbe-cta-btn-hover-bg, var(--wbcom-color-primary-hover, var(--wbe-color-accent-hover)));
+	background-color: var(--wbe-cta-btn-hover-bg, var(--wbcom-button-bg-hover, var(--wbe-color-accent-hover)));
 	transform: translateY(-2px);
 	box-shadow: 0 6px 20px color-mix(in srgb, var(--wbcom-button-bg, var(--wbe-color-accent)) 40%, transparent);
 	text-decoration: none;
