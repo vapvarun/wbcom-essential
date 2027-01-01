@@ -31,6 +31,7 @@ export function legacyColorDeprecation( metadata, save, oldDefault, keptOnly = f
 
 	return {
 		attributes: { ...metadata.attributes, ...legacy },
+		supports: metadata.supports,
 		save,
 		migrate( attributes ) {
 			const migrated = { ...attributes };

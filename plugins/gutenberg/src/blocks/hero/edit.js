@@ -35,6 +35,7 @@ import { useUniqueId } from '../../../src/shared/hooks';
 import { generateBlockCSS } from '../../../src/shared/utils/css';
 import ElementStyles from '../../../src/shared/components/ElementStyles';
 import AiDraftPanel from '../../shared/components/AiDraftPanel';
+import { heroBackground } from './save';
 import metadata from './block.json';
 import '../../../assets/shared/design-tokens.css';
 import '../../../assets/shared/base.css';
@@ -93,22 +94,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	const blockCSS = generateBlockCSS( uniqueId, attributes );
 
-	const backgroundStyle = {};
-	if ( backgroundType === 'gradient' ) {
-		backgroundStyle.background = `linear-gradient(135deg, ${ gradientStart } 0%, ${ gradientEnd } 100%)`;
-	} else if ( backgroundType === 'color' ) {
-		backgroundStyle.backgroundColor = backgroundColor;
-	} else if ( backgroundType === 'image' && backgroundImage && backgroundImage.url ) {
-		backgroundStyle.backgroundImage = `url(${ backgroundImage.url })`;
-		backgroundStyle.backgroundSize = 'cover';
-		backgroundStyle.backgroundPosition = 'center';
-	}
-
+	const background = heroBackground( attributes );
 	const blockProps = useBlockProps( {
-		className: `wbe-block-${ uniqueId } wbe-hero`,
+		className: `wbe-block-${ uniqueId } wbe-hero${ background.themed ? ' wbe-hero--theme' : '' }`,
 		style: {
 			minHeight: `${ minHeight }${ minHeightUnit }`,
-			...backgroundStyle,
+			...background.style,
 		},
 	} );
 
@@ -212,15 +203,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							<BaseControl label={ __( 'Gradient Start Color', 'wbcom-essential' ) }>
 								<ThemeColorPalette
 									value={ gradientStart }
-									onChange={ ( value ) => setAttributes( { gradientStart: value || '#5a6fce' } ) }
-									clearable={ false }
+									onChange={ ( value ) => setAttributes( { gradientStart: value || '' } ) }
 								/>
 							</BaseControl>
 							<BaseControl label={ __( 'Gradient End Color', 'wbcom-essential' ) }>
 								<ThemeColorPalette
 									value={ gradientEnd }
-									onChange={ ( value ) => setAttributes( { gradientEnd: value || '#68428f' } ) }
-									clearable={ false }
+									onChange={ ( value ) => setAttributes( { gradientEnd: value || '' } ) }
 								/>
 							</BaseControl>
 						</>
@@ -304,15 +293,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<BaseControl label={ __( 'Heading Color', 'wbcom-essential' ) }>
 						<ThemeColorPalette
 							value={ headingColor }
-							onChange={ ( value ) => setAttributes( { headingColor: value || '#ffffff' } ) }
-							clearable={ false }
+							onChange={ ( value ) => setAttributes( { headingColor: value || '' } ) }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Subheading Color', 'wbcom-essential' ) }>
 						<ThemeColorPalette
 							value={ subheadingColor }
-							onChange={ ( value ) => setAttributes( { subheadingColor: value || '#ffffff' } ) }
-							clearable={ false }
+							onChange={ ( value ) => setAttributes( { subheadingColor: value || '' } ) }
 						/>
 					</BaseControl>
 
@@ -321,15 +308,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<BaseControl label={ __( 'Button 1 Background', 'wbcom-essential' ) }>
 						<ThemeColorPalette
 							value={ buttonOneBg }
-							onChange={ ( value ) => setAttributes( { buttonOneBg: value || '#ffffff' } ) }
-							clearable={ false }
+							onChange={ ( value ) => setAttributes( { buttonOneBg: value || '' } ) }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Button 1 Text Color', 'wbcom-essential' ) }>
 						<ThemeColorPalette
 							value={ buttonOneColor }
-							onChange={ ( value ) => setAttributes( { buttonOneColor: value || '#1e1e2e' } ) }
-							clearable={ false }
+							onChange={ ( value ) => setAttributes( { buttonOneColor: value || '' } ) }
 						/>
 					</BaseControl>
 					<BaseControl label={ __( 'Button 2 Background', 'wbcom-essential' ) }>
@@ -342,8 +327,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<BaseControl label={ __( 'Button 2 Text Color', 'wbcom-essential' ) }>
 						<ThemeColorPalette
 							value={ buttonTwoColor }
-							onChange={ ( value ) => setAttributes( { buttonTwoColor: value || '#ffffff' } ) }
-							clearable={ false }
+							onChange={ ( value ) => setAttributes( { buttonTwoColor: value || '' } ) }
 						/>
 					</BaseControl>
 				</PanelBody>
@@ -416,7 +400,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						value={ heading }
 						onChange={ ( value ) => setAttributes( { heading: value } ) }
 						placeholder={ __( 'Enter heading...', 'wbcom-essential' ) }
-						style={ { color: headingColor } }
+						style={ { color: headingColor || undefined } }
 					/>
 					<RichText
 						tagName="p"
@@ -424,7 +408,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						value={ subheading }
 						onChange={ ( value ) => setAttributes( { subheading: value } ) }
 						placeholder={ __( 'Enter subheading...', 'wbcom-essential' ) }
-						style={ { color: subheadingColor } }
+						style={ { color: subheadingColor || undefined } }
 					/>
 					<div className="wbe-hero__buttons">
 						<RichText
@@ -433,7 +417,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							value={ buttonOneText }
 							onChange={ ( value ) => setAttributes( { buttonOneText: value } ) }
 							placeholder={ __( 'Button 1', 'wbcom-essential' ) }
-							style={ { backgroundColor: buttonOneBg, color: buttonOneColor } }
+							style={ { backgroundColor: buttonOneBg || undefined, color: buttonOneColor || undefined } }
 						/>
 						<RichText
 							tagName="span"
@@ -441,7 +425,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							value={ buttonTwoText }
 							onChange={ ( value ) => setAttributes( { buttonTwoText: value } ) }
 							placeholder={ __( 'Button 2', 'wbcom-essential' ) }
-							style={ { backgroundColor: buttonTwoBg, color: buttonTwoColor, border: `2px solid ${ buttonTwoColor }` } }
+							style={ { backgroundColor: buttonTwoBg, color: buttonTwoColor || undefined, border: buttonTwoColor ? `2px solid ${ buttonTwoColor }` : undefined } }
 						/>
 					</div>
 				</div>

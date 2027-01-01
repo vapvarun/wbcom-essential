@@ -10,5 +10,5 @@
 		'wp-i18n',
 		'wp-primitives'
 	),
-	'version' => 'ebe45c9fce274c14fc96'
+	'version' => '277f839eafd25eee03cb'
 );

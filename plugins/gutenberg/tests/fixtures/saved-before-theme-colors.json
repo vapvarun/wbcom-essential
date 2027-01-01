@@ -1,0 +1,129 @@
+{
+	"hero | defaults": {
+		"attrs": {
+			"uniqueId": "snap1234"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-hero\" style=\"min-height:500px;background:linear-gradient(135deg, #5a6fce 0%, #68428f 100%)\"><style>.wbe-block-snap1234 {\n  padding: 80px 24px 80px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-hero__content wbe-hero__content--center\"><h1 class=\"wbe-hero__heading\" style=\"color:#ffffff\">Build Something Amazing</h1><p class=\"wbe-hero__subheading\" style=\"color:#ffffff\">Create beautiful websites with powerful tools</p><div class=\"wbe-hero__buttons\"><a class=\"wbe-hero__btn wbe-hero__btn--primary\" href=\"#\" style=\"background-color:#ffffff;color:#1e1e2e\">Get Started</a><a class=\"wbe-hero__btn wbe-hero__btn--secondary\" href=\"#\" style=\"background-color:transparent;color:#ffffff;border:2px solid #ffffff\">Learn More</a></div></div></div>"
+	},
+	"hero | photo": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"backgroundType": "image",
+			"backgroundImage": {
+				"id": 5,
+				"url": "https://example.test/a.jpg",
+				"alt": ""
+			}
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-hero\" style=\"min-height:500px;background-image:url(https://example.test/a.jpg);background-size:cover;background-position:center\"><style>.wbe-block-snap1234 {\n  padding: 80px 24px 80px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-hero__overlay\" style=\"background-color:rgba(0,0,0,0.5);opacity:0.5\"></div><div class=\"wbe-hero__content wbe-hero__content--center\"><h1 class=\"wbe-hero__heading\" style=\"color:#ffffff\">Build Something Amazing</h1><p class=\"wbe-hero__subheading\" style=\"color:#ffffff\">Create beautiful websites with powerful tools</p><div class=\"wbe-hero__buttons\"><a class=\"wbe-hero__btn wbe-hero__btn--primary\" href=\"#\" style=\"background-color:#ffffff;color:#1e1e2e\">Get Started</a><a class=\"wbe-hero__btn wbe-hero__btn--secondary\" href=\"#\" style=\"background-color:transparent;color:#ffffff;border:2px solid #ffffff\">Learn More</a></div></div></div>"
+	},
+	"hero | photo style without a photo": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"backgroundType": "image"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-hero\" style=\"min-height:500px\"><style>.wbe-block-snap1234 {\n  padding: 80px 24px 80px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-hero__content wbe-hero__content--center\"><h1 class=\"wbe-hero__heading\" style=\"color:#ffffff\">Build Something Amazing</h1><p class=\"wbe-hero__subheading\" style=\"color:#ffffff\">Create beautiful websites with powerful tools</p><div class=\"wbe-hero__buttons\"><a class=\"wbe-hero__btn wbe-hero__btn--primary\" href=\"#\" style=\"background-color:#ffffff;color:#1e1e2e\">Get Started</a><a class=\"wbe-hero__btn wbe-hero__btn--secondary\" href=\"#\" style=\"background-color:transparent;color:#ffffff;border:2px solid #ffffff\">Learn More</a></div></div></div>"
+	},
+	"hero | plain color": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"backgroundType": "color"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-hero\" style=\"min-height:500px;background-color:#1e1e2e\"><style>.wbe-block-snap1234 {\n  padding: 80px 24px 80px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-hero__content wbe-hero__content--center\"><h1 class=\"wbe-hero__heading\" style=\"color:#ffffff\">Build Something Amazing</h1><p class=\"wbe-hero__subheading\" style=\"color:#ffffff\">Create beautiful websites with powerful tools</p><div class=\"wbe-hero__buttons\"><a class=\"wbe-hero__btn wbe-hero__btn--primary\" href=\"#\" style=\"background-color:#ffffff;color:#1e1e2e\">Get Started</a><a class=\"wbe-hero__btn wbe-hero__btn--secondary\" href=\"#\" style=\"background-color:transparent;color:#ffffff;border:2px solid #ffffff\">Learn More</a></div></div></div>"
+	},
+	"hero | one gradient color picked": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"gradientStart": "#112233"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-hero\" style=\"min-height:500px;background:linear-gradient(135deg, #112233 0%, #68428f 100%)\"><style>.wbe-block-snap1234 {\n  padding: 80px 24px 80px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-hero__content wbe-hero__content--center\"><h1 class=\"wbe-hero__heading\" style=\"color:#ffffff\">Build Something Amazing</h1><p class=\"wbe-hero__subheading\" style=\"color:#ffffff\">Create beautiful websites with powerful tools</p><div class=\"wbe-hero__buttons\"><a class=\"wbe-hero__btn wbe-hero__btn--primary\" href=\"#\" style=\"background-color:#ffffff;color:#1e1e2e\">Get Started</a><a class=\"wbe-hero__btn wbe-hero__btn--secondary\" href=\"#\" style=\"background-color:transparent;color:#ffffff;border:2px solid #ffffff\">Learn More</a></div></div></div>"
+	},
+	"hero | text color picked": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"headingColor": "#ffee00"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-hero\" style=\"min-height:500px;background:linear-gradient(135deg, #5a6fce 0%, #68428f 100%)\"><style>.wbe-block-snap1234 {\n  padding: 80px 24px 80px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-hero__content wbe-hero__content--center\"><h1 class=\"wbe-hero__heading\" style=\"color:#ffee00\">Build Something Amazing</h1><p class=\"wbe-hero__subheading\" style=\"color:#ffffff\">Create beautiful websites with powerful tools</p><div class=\"wbe-hero__buttons\"><a class=\"wbe-hero__btn wbe-hero__btn--primary\" href=\"#\" style=\"background-color:#ffffff;color:#1e1e2e\">Get Started</a><a class=\"wbe-hero__btn wbe-hero__btn--secondary\" href=\"#\" style=\"background-color:transparent;color:#ffffff;border:2px solid #ffffff\">Learn More</a></div></div></div>"
+	},
+	"hero | wide, hidden on phones": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"hideOnMobile": true,
+			"contentAlign": "left"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-hero wbe-hide-mobile\" style=\"min-height:500px;background:linear-gradient(135deg, #5a6fce 0%, #68428f 100%)\"><style>.wbe-block-snap1234 {\n  padding: 80px 24px 80px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><div class=\"wbe-hero__content wbe-hero__content--left\"><h1 class=\"wbe-hero__heading\" style=\"color:#ffffff\">Build Something Amazing</h1><p class=\"wbe-hero__subheading\" style=\"color:#ffffff\">Create beautiful websites with powerful tools</p><div class=\"wbe-hero__buttons\"><a class=\"wbe-hero__btn wbe-hero__btn--primary\" href=\"#\" style=\"background-color:#ffffff;color:#1e1e2e\">Get Started</a><a class=\"wbe-hero__btn wbe-hero__btn--secondary\" href=\"#\" style=\"background-color:transparent;color:#ffffff;border:2px solid #ffffff\">Learn More</a></div></div></div>"
+	},
+	"faq-accordion | defaults": {
+		"attrs": {
+			"uniqueId": "snap1234"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-faq-accordion\" data-allow-multi=\"false\" data-first-open=\"true\" data-icon-style=\"chevron\"><style>.wbe-block-snap1234 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-snap1234 {\n  --wbe-faq-icon-color: #667eea;\n}</style><div class=\"wbe-faq-accordion__list\"><div class=\"wbe-faq-accordion__item is-open\"><button id=\"wbe-faq-snap1234-0\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"true\" aria-controls=\"wbe-faq-panel-snap1234-0\"><span class=\"wbe-faq-accordion__question-text\">What is this product?</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">▶</span></button><div id=\"wbe-faq-panel-snap1234-0\" role=\"region\" aria-labelledby=\"wbe-faq-snap1234-0\" class=\"wbe-faq-accordion__answer\"><p>A comprehensive solution for your needs.</p></div></div><div class=\"wbe-faq-accordion__item\"><button id=\"wbe-faq-snap1234-1\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"false\" aria-controls=\"wbe-faq-panel-snap1234-1\"><span class=\"wbe-faq-accordion__question-text\">How does pricing work?</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">▶</span></button><div id=\"wbe-faq-panel-snap1234-1\" role=\"region\" aria-labelledby=\"wbe-faq-snap1234-1\" class=\"wbe-faq-accordion__answer\" hidden><p>We offer flexible monthly and annual plans.</p></div></div><div class=\"wbe-faq-accordion__item\"><button id=\"wbe-faq-snap1234-2\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"false\" aria-controls=\"wbe-faq-panel-snap1234-2\"><span class=\"wbe-faq-accordion__question-text\">Is there a free trial?</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">▶</span></button><div id=\"wbe-faq-panel-snap1234-2\" role=\"region\" aria-labelledby=\"wbe-faq-snap1234-2\" class=\"wbe-faq-accordion__answer\" hidden><p>Yes, we offer a 14-day free trial with full access.</p></div></div></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is this product?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A comprehensive solution for your needs.\"}},{\"@type\":\"Question\",\"name\":\"How does pricing work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"We offer flexible monthly and annual plans.\"}},{\"@type\":\"Question\",\"name\":\"Is there a free trial?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes, we offer a 14-day free trial with full access.\"}}]}</script></div>"
+	},
+	"faq-accordion | icon picked": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"iconColor": "#112233"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-faq-accordion\" data-allow-multi=\"false\" data-first-open=\"true\" data-icon-style=\"chevron\"><style>.wbe-block-snap1234 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-snap1234 {\n  --wbe-faq-icon-color: #112233;\n}</style><div class=\"wbe-faq-accordion__list\"><div class=\"wbe-faq-accordion__item is-open\"><button id=\"wbe-faq-snap1234-0\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"true\" aria-controls=\"wbe-faq-panel-snap1234-0\"><span class=\"wbe-faq-accordion__question-text\">What is this product?</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">▶</span></button><div id=\"wbe-faq-panel-snap1234-0\" role=\"region\" aria-labelledby=\"wbe-faq-snap1234-0\" class=\"wbe-faq-accordion__answer\"><p>A comprehensive solution for your needs.</p></div></div><div class=\"wbe-faq-accordion__item\"><button id=\"wbe-faq-snap1234-1\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"false\" aria-controls=\"wbe-faq-panel-snap1234-1\"><span class=\"wbe-faq-accordion__question-text\">How does pricing work?</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">▶</span></button><div id=\"wbe-faq-panel-snap1234-1\" role=\"region\" aria-labelledby=\"wbe-faq-snap1234-1\" class=\"wbe-faq-accordion__answer\" hidden><p>We offer flexible monthly and annual plans.</p></div></div><div class=\"wbe-faq-accordion__item\"><button id=\"wbe-faq-snap1234-2\" type=\"button\" class=\"wbe-faq-accordion__question components-button\" aria-expanded=\"false\" aria-controls=\"wbe-faq-panel-snap1234-2\"><span class=\"wbe-faq-accordion__question-text\">Is there a free trial?</span><span class=\"wbe-faq-accordion__icon\" aria-hidden=\"true\">▶</span></button><div id=\"wbe-faq-panel-snap1234-2\" role=\"region\" aria-labelledby=\"wbe-faq-snap1234-2\" class=\"wbe-faq-accordion__answer\" hidden><p>Yes, we offer a 14-day free trial with full access.</p></div></div></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is this product?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A comprehensive solution for your needs.\"}},{\"@type\":\"Question\",\"name\":\"How does pricing work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"We offer flexible monthly and annual plans.\"}},{\"@type\":\"Question\",\"name\":\"Is there a free trial?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes, we offer a 14-day free trial with full access.\"}}]}</script></div>"
+	},
+	"progress-bar | defaults": {
+		"attrs": {
+			"uniqueId": "snap1234"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-progress-bar\" data-animate=\"true\"><style>.wbe-block-snap1234 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-snap1234 {\n  --wbe-pb-height: 12px;\n  --wbe-pb-radius: 6px;\n}</style><div class=\"wbe-progress-bar__list\"><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">HTML/CSS</span><span class=\"wbe-progress-bar__percent\">95%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"95\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"HTML/CSS\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"95\" style=\"width:0;background:#667eea\"></div></div></div><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">JavaScript</span><span class=\"wbe-progress-bar__percent\">85%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"85\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"JavaScript\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"85\" style=\"width:0;background:#764ba2\"></div></div></div><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">React</span><span class=\"wbe-progress-bar__percent\">75%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"75\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"React\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"75\" style=\"width:0;background:#f5576c\"></div></div></div></div></div>"
+	},
+	"progress-bar | track picked": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"trackColor": "#112233"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-progress-bar\" data-animate=\"true\"><style>.wbe-block-snap1234 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-snap1234 {\n  --wbe-pb-track-color: #112233;\n  --wbe-pb-height: 12px;\n  --wbe-pb-radius: 6px;\n}</style><div class=\"wbe-progress-bar__list\"><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">HTML/CSS</span><span class=\"wbe-progress-bar__percent\">95%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"95\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"HTML/CSS\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"95\" style=\"width:0;background:#667eea\"></div></div></div><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">JavaScript</span><span class=\"wbe-progress-bar__percent\">85%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"85\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"JavaScript\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"85\" style=\"width:0;background:#764ba2\"></div></div></div><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">React</span><span class=\"wbe-progress-bar__percent\">75%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"75\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"React\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"75\" style=\"width:0;background:#f5576c\"></div></div></div></div></div>"
+	},
+	"progress-bar | own bars": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"bars": [
+				{
+					"label": "A",
+					"percentage": 10,
+					"color": "#667eea"
+				},
+				{
+					"label": "B",
+					"percentage": 20,
+					"color": ""
+				}
+			]
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-progress-bar\" data-animate=\"true\"><style>.wbe-block-snap1234 {\n  padding: 24px 24px 24px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 0px 0px 0px 0px;\n}\n</style><style>.wbe-block-snap1234 {\n  --wbe-pb-height: 12px;\n  --wbe-pb-radius: 6px;\n}</style><div class=\"wbe-progress-bar__list\"><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">A</span><span class=\"wbe-progress-bar__percent\">10%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"10\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"A\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"10\" style=\"width:0;background:#667eea\"></div></div></div><div class=\"wbe-progress-bar__item\"><div class=\"wbe-progress-bar__meta\"><span class=\"wbe-progress-bar__label\">B</span><span class=\"wbe-progress-bar__percent\">20%</span></div><div class=\"wbe-progress-bar__track\" role=\"progressbar\" aria-valuenow=\"20\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"B\"><div class=\"wbe-progress-bar__fill\" data-percentage=\"20\" style=\"width:0;background:\"></div></div></div></div></div>"
+	},
+	"promo-banner | defaults": {
+		"attrs": {
+			"uniqueId": "snap1234"
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-promo-banner wbe-promo-banner--overlay\" style=\"min-height:300px\"><style>.wbe-block-snap1234 {\n  padding: 48px 24px 48px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 8px 8px 8px 8px;\n}\n</style><div class=\"wbe-promo-banner__content wbe-promo-banner__content--center\"><h2 class=\"wbe-promo-banner__heading\" style=\"color:#ffffff\">Special Offer</h2><p class=\"wbe-promo-banner__description\" style=\"color:rgba(255,255,255,0.9)\">Save up to 50% on selected items</p><div class=\"wbe-promo-banner__cta\"><a class=\"wbe-promo-banner__btn\" href=\"#\" style=\"background-color:#ffffff;color:#1e1e2e\">Shop Now</a></div></div></div>"
+	},
+	"promo-banner | photo": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"backgroundImage": {
+				"id": 5,
+				"url": "https://example.test/a.jpg",
+				"alt": ""
+			}
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-promo-banner wbe-promo-banner--overlay\" style=\"min-height:300px;background-image:url(https://example.test/a.jpg);background-size:cover;background-position:center\"><style>.wbe-block-snap1234 {\n  padding: 48px 24px 48px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 8px 8px 8px 8px;\n}\n</style><div class=\"wbe-promo-banner__overlay\" style=\"background-color:rgba(0,0,0,0.4)\" aria-hidden=\"true\"></div><div class=\"wbe-promo-banner__content wbe-promo-banner__content--center\"><h2 class=\"wbe-promo-banner__heading\" style=\"color:#ffffff\">Special Offer</h2><p class=\"wbe-promo-banner__description\" style=\"color:rgba(255,255,255,0.9)\">Save up to 50% on selected items</p><div class=\"wbe-promo-banner__cta\"><a class=\"wbe-promo-banner__btn\" href=\"#\" style=\"background-color:#ffffff;color:#1e1e2e\">Shop Now</a></div></div></div>"
+	},
+	"promo-banner | split": {
+		"attrs": {
+			"uniqueId": "snap1234",
+			"bannerStyle": "split",
+			"backgroundImage": {
+				"id": 5,
+				"url": "https://example.test/a.jpg",
+				"alt": ""
+			}
+		},
+		"html": "<div class=\"wbe-block-snap1234 wbe-promo-banner wbe-promo-banner--split\" style=\"min-height:300px\"><style>.wbe-block-snap1234 {\n  padding: 48px 24px 48px 24px;\n  margin: 0px 0px 0px 0px;\n  border-radius: 8px 8px 8px 8px;\n}\n</style><div class=\"wbe-promo-banner__image-pane\" aria-hidden=\"true\"><img src=\"https://example.test/a.jpg\" alt=\"\" class=\"wbe-promo-banner__bg-img\" loading=\"lazy\" decoding=\"async\"/></div><div class=\"wbe-promo-banner__content wbe-promo-banner__content--center\"><h2 class=\"wbe-promo-banner__heading\" style=\"color:#ffffff\">Special Offer</h2><p class=\"wbe-promo-banner__description\" style=\"color:rgba(255,255,255,0.9)\">Save up to 50% on selected items</p><div class=\"wbe-promo-banner__cta\"><a class=\"wbe-promo-banner__btn\" href=\"#\" style=\"background-color:#ffffff;color:#1e1e2e\">Shop Now</a></div></div></div>"
+	}
+}

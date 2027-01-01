@@ -14,6 +14,16 @@
 	box-sizing: border-box;
 }
 
+/*
+ * Until the owner picks colors: the theme's button background with its own text color, so a light brand color gets
+ * dark text. The first button turns the pair around.
+ */
+.wbe-hero--theme {
+	--wbe-hero-bg: var( --wbcom-button-bg, var( --wbe-color-accent, #0073aa ) );
+	--wbe-hero-fg: var( --wbcom-button-color, #ffffff );
+	background: linear-gradient( 135deg, var( --wbe-hero-bg ) 0%, color-mix( in srgb, var( --wbe-hero-bg ) 82%, #000000 ) 100% );
+}
+
 /* Overlay (image backgrounds) */
 .wbe-hero__overlay {
 	position: absolute;
@@ -61,7 +71,6 @@
 	font-size: clamp(var(--wbe-font-3xl, 30px), 5vw, var(--wbe-font-5xl, 48px));
 	font-weight: var(--wbe-weight-bold, 700);
 	line-height: var(--wbe-leading-tight, 1.25);
-	color: #ffffff;
 	/* Long words, URLs and compounds wrap inside the block instead of overflowing. */
 	overflow-wrap: anywhere;
 }
@@ -71,9 +80,23 @@
 	margin: 0 0 var(--wbe-space-xl, 32px);
 	font-size: clamp(var(--wbe-font-md, 16px), 2vw, var(--wbe-font-xl, 20px));
 	line-height: var(--wbe-leading-relaxed, 1.75);
-	color: var(--wbe-color-white, #ffffff);
 	max-width: 640px;
 	overflow-wrap: anywhere;
+}
+
+/*
+ * Colors nobody picked. The button selectors name the block wrapper to outrank the shared theme-isolation rule
+ * that makes links inside blocks inherit (see the CTA block).
+ */
+.wbe-hero .wbe-hero__heading,
+.wbe-hero .wbe-hero__subheading,
+.wp-block-wbcom-essential-hero.wbe-hero .wbe-hero__buttons > .wbe-hero__btn.wbe-hero__btn--secondary {
+	color: var( --wbe-hero-fg, #ffffff );
+}
+
+.wp-block-wbcom-essential-hero.wbe-hero .wbe-hero__buttons > .wbe-hero__btn.wbe-hero__btn--primary {
+	background-color: var( --wbe-hero-fg, #ffffff );
+	color: var( --wbe-hero-bg, #1e1e2e );
 }
 
 /* Buttons row */

@@ -95,7 +95,7 @@ const makeSave = ( escapeSchema ) => function save( { attributes } ) {
 		answerColor && `  --wbe-faq-answer-color: ${ answerColor };`,
 		questionBg && `  --wbe-faq-question-bg: ${ questionBg };`,
 		borderColor && `  --wbe-faq-border-color: ${ borderColor };`,
-		`  --wbe-faq-icon-color: ${ iconColor };`,
+		iconColor && `  --wbe-faq-icon-color: ${ iconColor };`,
 		`}`,
 	]
 		.filter( Boolean )

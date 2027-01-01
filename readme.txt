@@ -115,6 +115,8 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * New      - AI abilities: agents can read and change the blog page layout, the post details on cards and the single post template.
 * Improve  - Items you add in the editor (testimonials, stats, bars, plans, questions, features, tabs, timeline items) start empty and show the sample only as a grey hint.
 * Improve  - AI abilities: a page built by an agent leaves out what it was not given, lists it in the reply, and never publishes sample text.
+* Improve  - New Hero, FAQ and Progress Bar blocks use your site color instead of purple. Blocks already on your pages keep their colors.
+* Improve  - Promo Banner has a Background Color setting.
 * Fix      - Write with AI works when Claude (Anthropic) is the connected AI service; every request was refused. The panel also shows again when an AI service is connected; it stayed hidden.
 * Fix      - An empty role, number ending, label, button or description in a block prints nothing on the live page, on pages you already built too.
 * Fix      - Newspaper blog layout: the headline ticker stays on one line for visitors who turn on reduced motion.

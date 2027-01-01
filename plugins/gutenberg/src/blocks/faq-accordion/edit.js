@@ -333,7 +333,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						'--wbe-faq-answer-color': answerColor,
 						'--wbe-faq-question-bg': questionBg,
 						'--wbe-faq-border-color': borderColor,
-						'--wbe-faq-icon-color': iconColor,
+						'--wbe-faq-icon-color': iconColor || undefined,
 					} }
 				>
 					{ faqs.map( ( faq, index ) => {

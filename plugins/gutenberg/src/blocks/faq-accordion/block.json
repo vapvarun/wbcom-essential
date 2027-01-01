@@ -88,7 +88,7 @@
 		},
 		"iconColor": {
 			"type": "string",
-			"default": "#667eea"
+			"default": ""
 		},
 		"padding": {
 			"type": "object",
@@ -206,7 +206,8 @@
 		"questionColor": ["--wbe-faq-question-color", "#1e1e2e"],
 		"answerColor": ["--wbe-faq-answer-color", "#6c757d"],
 		"questionBg": ["--wbe-faq-question-bg", "#f8f9fa"],
-		"borderColor": ["--wbe-faq-border-color", "#e9ecef"]
+		"borderColor": ["--wbe-faq-border-color", "#e9ecef"],
+		"iconColor": ["--wbe-faq-icon-color", "#667eea", "keep"]
 	},
 	"wbeElements": {
 		"question": { "selector": ".wbe-faq-accordion__question", "hover": true },

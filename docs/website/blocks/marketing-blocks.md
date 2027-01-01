@@ -61,9 +61,9 @@ A call-to-action section with a heading, a description and one button.
 | Style | Background Color | Section background. | Theme surface |
 | Style | Heading Color | Color of the heading. | Theme text |
 | Style | Description Color | Color of the description. | Theme muted text |
-| Style | Button Background | Button background. | #667eea |
-| Style | Button Text Color | Button text. | #ffffff |
-| Style | Button Hover Background | Button background on hover. | #5a6fd6 |
+| Style | Button Background | Button background. | Theme button color |
+| Style | Button Text Color | Button text. | Theme button text |
+| Style | Button Hover Background | Button background on hover. | Theme button hover |
 
 ### Tips
 
@@ -131,19 +131,19 @@ A full-width hero with a gradient, solid color or image background, a heading, a
 | Layout | Heading Level | H1, H2 or H3. Pick H2 when the page already shows its title as the main heading, so the page keeps one H1. | H1 |
 | Layout | Min Height | Minimum height of the hero. | 500 |
 | Layout | Height Unit | Unit for Min Height. | px |
-| Style | Background Type | Gradient, Solid Color or Image. | Gradient |
-| Style | Gradient Start Color | Start of the gradient. | #5a6fce |
-| Style | Gradient End Color | End of the gradient. | #68428f |
+| Style | Background Type | Gradient, Solid Color or Image. An Image hero without an image uses the gradient colors. | Gradient |
+| Style | Gradient Start Color | Start of the gradient. | Theme button color |
+| Style | Gradient End Color | End of the gradient. | Theme button color, darker |
 | Style | Background Color | Background for the Solid Color type. | #1e1e2e |
 | Style | Background Image | Image for the Image type. | None |
 | Style | Overlay Color | Color laid over the image. | rgba(0,0,0,0.5) |
 | Style | Overlay Opacity (%) | Strength of the overlay. | 50 |
-| Style | Heading Color | Color of the heading. | #ffffff |
-| Style | Subheading Color | Color of the subheading. | #ffffff |
-| Style | Button 1 Background | First button background. | #ffffff |
-| Style | Button 1 Text Color | First button text. | #1e1e2e |
+| Style | Heading Color | Color of the heading. | Theme button text |
+| Style | Subheading Color | Color of the subheading. | Theme button text |
+| Style | Button 1 Background | First button background. | Theme button text |
+| Style | Button 1 Text Color | First button text. | Theme button color |
 | Style | Button 2 Background | Second button background. | transparent |
-| Style | Button 2 Text Color | Second button text. | #ffffff |
+| Style | Button 2 Text Color | Second button text. | Theme button text |
 
 ### Tips
 
@@ -180,13 +180,13 @@ A pricing comparison with one to four plans, a highlighted featured plan and a b
 | Content | Features | The list of features for a plan. Each can be removed. | Per plan |
 | Write with AI | What is this section about? | Writes plan names, features and button labels from a short brief. Prices stay as you set them. See [Write with AI](#write-with-ai). | - |
 | Layout | Columns | Number of columns, 1 to 4. | 3 |
-| Style | Card Background | Background of plan cards. | #ffffff |
-| Style | Featured Card Background | Background of the featured plan. | #667eea |
-| Style | Featured Card Text Color | Text on the featured plan. | #ffffff |
-| Style | Price Color | Color of the price. | #1e1e2e |
-| Style | Feature Text Color | Color of the feature list. | #6c757d |
-| Style | Button Background | Button background. | #667eea |
-| Style | Button Text Color | Button text. | #ffffff |
+| Style | Card Background | Background of plan cards. | Theme surface |
+| Style | Featured Card Background | Background of the featured plan. | Theme button color |
+| Style | Featured Card Text Color | Text on the featured plan. | Theme button text |
+| Style | Price Color | Color of the price. | Theme heading |
+| Style | Feature Text Color | Color of the feature list. | Theme muted text |
+| Style | Button Background | Button background. | Theme button color |
+| Style | Button Text Color | Button text. | Theme button text |
 
 ## Promo Banner
 
@@ -211,6 +211,7 @@ A promotional banner with an image, a heading, a description and a button.
 | Content | Button URL | Where the button links. | # |
 | Content | Open in new tab | Opens the button link in a new browser tab. | Off |
 | Style | Background Image | The banner image. | None |
+| Style | Background Color | Color behind the text when there is no image, and behind the text half of the Split style. On a light color, pick a dark heading and description color too. | Dark (#1e1e2e) |
 | Style | Overlay Color | Color laid over the image. | rgba(0,0,0,0.4) |
 | Style | Heading Color | Color of the heading. | #ffffff |
 | Style | Description Color | Color of the description. | rgba(255,255,255,0.9) |

@@ -47,6 +47,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		buttonUrl,
 		buttonNewTab,
 		backgroundImage,
+		backgroundColor,
 		overlayColor,
 		headingColor,
 		descriptionColor,
@@ -83,6 +84,9 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		minHeight: `${ minHeight }px`,
 	};
 
+	if ( backgroundColor ) {
+		wrapperStyle.backgroundColor = backgroundColor;
+	}
 	if ( isOverlay && hasBgImage ) {
 		wrapperStyle.backgroundImage = `url(${ backgroundImage.url })`;
 		wrapperStyle.backgroundSize = 'cover';
@@ -191,6 +195,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								) }
 							/>
 						</MediaUploadCheck>
+					</BaseControl>
+
+					<BaseControl label={ __( 'Background Color', 'wbcom-essential' ) }>
+						<ThemeColorPalette
+							value={ backgroundColor }
+							onChange={ ( val ) => setAttributes( { backgroundColor: val } ) }
+						/>
 					</BaseControl>
 
 					{ isOverlay && (

@@ -37,8 +37,8 @@ Many block colour settings start empty, and an empty colour follows the theme. T
 
 | Group | Blocks |
 |-------|--------|
-| Marketing | Countdown Timer, CTA Section (background, heading and description), Feature Grid, Testimonial Carousel |
-| Content | FAQ Accordion (question, answer, background and border), Login Form |
+| Marketing | Countdown Timer, CTA Section, Feature Grid, Hero Section, Pricing Table, Testimonial Carousel |
+| Content and design | FAQ Accordion, Flip Box, Login Form, Portfolio Grid, Progress Bar, Stats Counter, Tabs, Text Rotator, Timeline |
 | Blog | Category Grid, Post Carousel, Posts Ticker |
 | BuddyPress | Activity Feed, Group Carousel, Groups Grid, Members Carousel, Members Grid |
 | WooCommerce | Customer Reviews, Product Carousel, Product Grid (card, title, price and Add to Cart colours) |
@@ -46,9 +46,9 @@ Many block colour settings start empty, and an empty colour follows the theme. T
 
 ### Which blocks keep their own colours?
 
-These blocks look like feature sections, so they keep their own colours until you change them. They are Hero Section, Promo Banner, Pricing Table, Flip Box, Portfolio Grid, Progress Bar, Stats Counter, Tabs, Text Rotator and Timeline. Some single colours also stay fixed. These are the button colours in CTA Section and the icon colour in FAQ Accordion. They also include the star colour in Customer Reviews and the sale badge in Product Grid.
+Promo Banner has a dark background with white text and a white button until you choose other colours. The star colour in Customer Reviews and the sale badge in Product Grid also stay fixed.
 
-![Hero Section with its own gradient colours above a Feature Grid that follows the theme colours](../images/theme-colors-hero-and-feature-grid.webp)
+A block you added before an update that changed its default colours keeps the accent and button colours it had, so your page does not change. Clear a colour in the block sidebar to let it follow the theme.
 
 Each block's page lists every colour and its default. See [Blocks overview](../blocks/blocks-overview.md).
 
@@ -72,7 +72,7 @@ With the switch on, the card takes the theme accent colour. The colour pickers f
 
 ### A block does not follow my theme colours. What now?
 
-Check that the theme is Reign, BuddyX or BuddyX Pro. Then check that the block's colour is empty, because a colour you picked always wins. Hero, Pricing Table and Flip Box keep their own colours, as listed above.
+Check that the theme is Reign, BuddyX or BuddyX Pro. Then check that the block's colour is empty, because a colour you picked always wins. Blocks added before an update can still carry their earlier colours; clear them.
 
 ### A colour I picked is stuck. How do I undo it?
 

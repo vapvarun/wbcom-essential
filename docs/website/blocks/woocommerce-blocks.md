@@ -132,7 +132,7 @@ WooCommerce products from the categories you choose, in a responsive grid with a
 | Style | Price Color | Color of the price. | Theme accent |
 | Style | Add to Cart Background | Background of the add-to-cart button. | Theme button color |
 | Style | Add to Cart Text | Text of the add-to-cart button. | Theme button text color |
-| Style | Sale Badge Color | Color of the sale badge. | #e74c3c |
+| Style | Sale Badge Color | Color of the sale badge. | Dark red |
 | Style | Border Radius, Box Shadow | Rounds the card corners and adds a shadow. | Shadow off |
 
 ![The Product Grid Style panel with Add to Cart Background and Add to Cart Text](../images/product-grid-add-to-cart-colors.webp)

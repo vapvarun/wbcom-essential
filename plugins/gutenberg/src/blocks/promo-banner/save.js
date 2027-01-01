@@ -18,6 +18,7 @@ export default function save( { attributes } ) {
 		buttonUrl,
 		buttonNewTab,
 		backgroundImage,
+		backgroundColor,
 		overlayColor,
 		headingColor,
 		descriptionColor,
@@ -46,6 +47,9 @@ export default function save( { attributes } ) {
 		minHeight: `${ minHeight }px`,
 	};
 
+	if ( backgroundColor ) {
+		wrapperStyle.backgroundColor = backgroundColor;
+	}
 	if ( isOverlay && hasBgImage ) {
 		wrapperStyle.backgroundImage = `url(${ backgroundImage.url })`;
 		wrapperStyle.backgroundSize = 'cover';

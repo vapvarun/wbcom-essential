@@ -71,11 +71,11 @@
     },
     "gradientStart": {
       "type": "string",
-      "default": "#5a6fce"
+      "default": ""
     },
     "gradientEnd": {
       "type": "string",
-      "default": "#68428f"
+      "default": ""
     },
     "backgroundImage": {
       "type": "object",
@@ -91,19 +91,19 @@
     },
     "headingColor": {
       "type": "string",
-      "default": "#ffffff"
+      "default": ""
     },
     "subheadingColor": {
       "type": "string",
-      "default": "#ffffff"
+      "default": ""
     },
     "buttonOneBg": {
       "type": "string",
-      "default": "#ffffff"
+      "default": ""
     },
     "buttonOneColor": {
       "type": "string",
-      "default": "#1e1e2e"
+      "default": ""
     },
     "buttonTwoBg": {
       "type": "string",
@@ -111,7 +111,7 @@
     },
     "buttonTwoColor": {
       "type": "string",
-      "default": "#ffffff"
+      "default": ""
     },
     "contentAlign": {
       "type": "string",

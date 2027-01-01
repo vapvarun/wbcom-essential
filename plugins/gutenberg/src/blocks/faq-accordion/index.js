@@ -18,8 +18,10 @@ registerBlockType( metadata.name, {
 	edit: Edit,
 	save,
 	deprecated: [
+		// Only the icon color was still fixed.
+		legacyColorDeprecation( metadata, save, null, true ),
 		// Before 4.7.4 the FAQPage script body was not escaped (a question with </script> broke the page).
-		{ attributes: metadata.attributes, supports: metadata.supports, save: saveUnescaped },
+		legacyColorDeprecation( metadata, saveUnescaped, null, true ),
 		legacyColorDeprecation( metadata, save ),
 		legacyColorDeprecation( metadata, saveUnescaped ),
 	],

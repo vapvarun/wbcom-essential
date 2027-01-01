@@ -7,6 +7,29 @@
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { generateBlockCSS } from '../../shared/utils/css';
 
+/**
+ * Background of the hero. With no gradient picked it has the theme's button colors, from style.css; so does a photo
+ * hero without a photo.
+ *
+ * @param {Object} attributes Block attributes.
+ * @return {{themed: boolean, style: Object}} Whether style.css draws it, and the inline style.
+ */
+export function heroBackground( { backgroundType, backgroundColor, gradientStart, gradientEnd, backgroundImage } ) {
+	const photo = 'image' === backgroundType && backgroundImage?.url;
+	const picked = gradientStart || gradientEnd;
+	const style = {};
+	if ( photo ) {
+		style.backgroundImage = `url(${ photo })`;
+		style.backgroundSize = 'cover';
+		style.backgroundPosition = 'center';
+	} else if ( 'color' === backgroundType ) {
+		style.backgroundColor = backgroundColor;
+	} else if ( 'gradient' === backgroundType && picked ) {
+		style.background = `linear-gradient(135deg, ${ gradientStart || picked } 0%, ${ gradientEnd || picked } 100%)`;
+	}
+	return { themed: ! picked && ! photo && 'color' !== backgroundType, style };
+}
+
 export default function save( { attributes } ) {
 	const {
 		uniqueId,
@@ -19,9 +42,6 @@ export default function save( { attributes } ) {
 		buttonTwoUrl,
 		buttonTwoNewTab,
 		backgroundType,
-		backgroundColor,
-		gradientStart,
-		gradientEnd,
 		backgroundImage,
 		overlayColor,
 		overlayOpacity,
@@ -49,22 +69,12 @@ export default function save( { attributes } ) {
 		.filter( Boolean )
 		.join( ' ' );
 
-	const backgroundStyle = {};
-	if ( backgroundType === 'gradient' ) {
-		backgroundStyle.background = `linear-gradient(135deg, ${ gradientStart } 0%, ${ gradientEnd } 100%)`;
-	} else if ( backgroundType === 'color' ) {
-		backgroundStyle.backgroundColor = backgroundColor;
-	} else if ( backgroundType === 'image' && backgroundImage && backgroundImage.url ) {
-		backgroundStyle.backgroundImage = `url(${ backgroundImage.url })`;
-		backgroundStyle.backgroundSize = 'cover';
-		backgroundStyle.backgroundPosition = 'center';
-	}
-
+	const background = heroBackground( attributes );
 	const blockProps = useBlockProps.save( {
-		className: `wbe-block-${ uniqueId } wbe-hero${ visibilityClasses ? ' ' + visibilityClasses : '' }`,
+		className: `wbe-block-${ uniqueId } wbe-hero${ background.themed ? ' wbe-hero--theme' : '' }${ visibilityClasses ? ' ' + visibilityClasses : '' }`,
 		style: {
 			minHeight: `${ minHeight }${ minHeightUnit }`,
-			...backgroundStyle,
+			...background.style,
 		},
 	} );
 
@@ -87,13 +97,13 @@ export default function save( { attributes } ) {
 					tagName={ headingLevel || 'h1' }
 					className="wbe-hero__heading"
 					value={ heading }
-					style={ { color: headingColor } }
+					style={ { color: headingColor || undefined } }
 				/>
 				<RichText.Content
 					tagName="p"
 					className="wbe-hero__subheading"
 					value={ subheading }
-					style={ { color: subheadingColor } }
+					style={ { color: subheadingColor || undefined } }
 				/>
 				{ ( buttonOneText || buttonTwoText ) && (
 					<div className="wbe-hero__buttons">
@@ -103,7 +113,7 @@ export default function save( { attributes } ) {
 								href={ buttonOneUrl }
 								target={ buttonOneNewTab ? '_blank' : undefined }
 								rel={ buttonOneNewTab ? 'noopener noreferrer' : undefined }
-								style={ { backgroundColor: buttonOneBg, color: buttonOneColor } }
+								style={ { backgroundColor: buttonOneBg || undefined, color: buttonOneColor || undefined } }
 							>
 								<RichText.Content value={ buttonOneText } />
 							</a>
@@ -116,8 +126,8 @@ export default function save( { attributes } ) {
 								rel={ buttonTwoNewTab ? 'noopener noreferrer' : undefined }
 								style={ {
 									backgroundColor: buttonTwoBg,
-									color: buttonTwoColor,
-									border: `2px solid ${ buttonTwoColor }`,
+									color: buttonTwoColor || undefined,
+									border: buttonTwoColor ? `2px solid ${ buttonTwoColor }` : undefined,
 								} }
 							>
 								<RichText.Content value={ buttonTwoText } />
