@@ -619,6 +619,34 @@ function wbcom_essential_posts_revolution_elementor_format_icon() {
 	return apply_filters( 'wbcom_essential_posts_revolution_elementor_format_icon', $return, $format );
 }
 
+/** Chinese and Japanese characters: written without spaces between words. */
+const WBCOM_ESSENTIAL_CJK = '/[\p{Han}\p{Hiragana}\p{Katakana}]/u';
+
+/**
+ * Cut a text to a number of words. Chinese and Japanese have no spaces, so a word count sees one word: their display
+ * width is capped instead (wide characters count twice).
+ *
+ * @param string $text  Plain text.
+ * @param int    $words Number of words.
+ * @return string
+ */
+function wbcom_essential_trim_words( $text, $words ) {
+	if ( function_exists( 'mb_strimwidth' ) && wbcom_essential_is_cjk( $text ) ) {
+		return mb_strimwidth( wp_strip_all_tags( $text ), 0, 8 * (int) $words, '…', 'UTF-8' );
+	}
+	return wp_trim_words( $text, (int) $words );
+}
+
+/**
+ * Whether a text has Chinese or Japanese characters.
+ *
+ * @param string $text Text.
+ * @return bool
+ */
+function wbcom_essential_is_cjk( $text ) {
+	return 1 === preg_match( WBCOM_ESSENTIAL_CJK, $text );
+}
+
 /**
  * Cut a post excerpt to the widget's Excerpt Length (bytes, as before).
  *

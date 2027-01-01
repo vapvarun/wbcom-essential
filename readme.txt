@@ -4,7 +4,7 @@ Donate link: https://wbcomdesigns.com/contact/
 Tags: elementor, gutenberg, buddypress, woocommerce, blocks
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 4.8.1
+Stable tag: 4.9.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -109,6 +109,19 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Privacy policy: https://wbcomdesigns.com/privacy-policy/
 
 == Changelog ==
+
+= 4.9.0 - January 2027 =
+
+* Fix      - Carousel arrows sit on the correct side and point the right way on right-to-left sites.
+* Fix      - Carousel arrows in the post, product, testimonial and review carousels use your site color instead of a fixed blue.
+* Fix      - Testimonial cards in one row are now the same height.
+* Fix      - Plan names and prices in Pricing Table and text in Flip Box are easier to read.
+* Fix      - The sign-in form in the EDD Account Dashboard block fills its card and uses your site color.
+* Fix      - Short previews of Japanese and Chinese posts are cut to length instead of printing the whole post.
+* Fix      - The widget list in the settings shows the same names as Elementor, in your language.
+* Fix      - Community Bar no longer causes a BuddyPress warning in the editor.
+* Fix      - Initials with accented letters are capitalized on servers without the mbstring PHP extension.
+* Fix      - The component list for AI tools no longer carries sample menus, authors and categories.
 
 = 4.8.1 - December 2026 =
 

@@ -97,3 +97,19 @@
 .wbe-ai-draft__notice.components-notice {
 	margin-block-start: 12px;
 }
+
+/* Carousel arrows. Swiper draws them as a fixed blue picture; a text arrow takes the block's accent color and, as a
+   mirrored character, turns around by itself on right-to-left sites. Blocks that print their own arrow are not empty. */
+:is(.wbe-post-carousel, .wbe-product-carousel, .wbe-testimonial-carousel, .wbe-customer-reviews) :is(.swiper-button-prev, .swiper-button-next):empty {
+	background-image: none;
+	font-size: 22px;
+	line-height: 1;
+}
+
+:is(.wbe-post-carousel, .wbe-product-carousel, .wbe-testimonial-carousel, .wbe-customer-reviews) .swiper-button-prev:empty::before {
+	content: "\2039";
+}
+
+:is(.wbe-post-carousel, .wbe-product-carousel, .wbe-testimonial-carousel, .wbe-customer-reviews) .swiper-button-next:empty::before {
+	content: "\203A";
+}

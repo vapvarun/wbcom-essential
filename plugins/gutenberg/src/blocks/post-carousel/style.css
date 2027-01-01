@@ -235,12 +235,20 @@
 	color: var( --wbe-pc-card-bg ); /* white on the light dark-mode accent was unreadable */
 }
 
+/* Logical sides, so right-to-left sites get the previous arrow on the right. The physical reset is its own rule: a
+   minifier reorders declarations inside one rule, and a later left/right would override the logical side. */
+.wbe-post-carousel .swiper-button-prev,
+.wbe-post-carousel .swiper-button-next {
+	left: auto;
+	right: auto;
+}
+
 .wbe-post-carousel .swiper-button-prev {
-	left: 8px;
+	inset-inline-start: 8px;
 }
 
 .wbe-post-carousel .swiper-button-next {
-	right: 8px;
+	inset-inline-end: 8px;
 }
 
 /* ── Empty/error states ───────────────────────────────────────────────────── */

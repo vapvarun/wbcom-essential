@@ -26,6 +26,11 @@
 	overflow: hidden;
 }
 
+/* Slides stretch to the tallest one, so cards side by side have one height. */
+.wbe-testimonial-carousel .swiper-slide {
+	height: auto;
+}
+
 /* ---- Card ---- */
 .wbe-testimonial-carousel__card {
 	background: var( --wbe-tc-quote-bg );

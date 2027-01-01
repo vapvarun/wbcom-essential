@@ -219,3 +219,16 @@ describe( 'AI component catalog: blocks', () => {
 		} );
 	}
 } );
+
+test( 'the component list carries no data of the site it was built on', () => {
+	const raw = JSON.parse( fs.readFileSync( path.resolve( __dirname, '../../../includes/ai/component-index.json' ), 'utf8' ) );
+	const names = [ 'menu', 'profile_dropdown_menu', 'profile_types', 'tags', 'authors', 'wbcom_query_categories' ];
+	const found = [];
+	JSON.stringify( raw, ( key, value ) => {
+		if ( value && ( names.includes( key ) || names.includes( value.name ) ) && value.options ) {
+			found.push( value.name || key );
+		}
+		return value;
+	} );
+	expect( found ).toEqual( [] );
+} );

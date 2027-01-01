@@ -407,6 +407,9 @@ function wba_excerpt( $charlength ) {
 
 	if ( mb_strlen( $excerpt ) > $charlength ) {
 		$subex   = mb_substr( $excerpt, 0, $charlength );
+		if ( wbcom_essential_is_cjk( $subex ) ) {
+			return $subex . ' ...'; // No spaces between words: dropping the last word would drop everything.
+		}
 		$exwords = explode( ' ', $subex );
 		$excut   = - ( mb_strlen( $exwords[ count( $exwords ) - 1 ] ) );
 		if ( $excut < 0 ) {

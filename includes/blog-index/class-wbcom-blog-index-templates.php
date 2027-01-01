@@ -27,11 +27,6 @@ class Wbcom_Blog_Index_Templates {
 	private $sidebar_side = 'right';
 
 	/**
-	 * Chinese and Japanese characters: written without spaces between words.
-	 */
-	const CJK = '/[\p{Han}\p{Hiragana}\p{Katakana}]/u';
-
-	/**
 	 * Whether the theme printed a sidebar before the layout opened (Twenty Fifteen does in header.php).
 	 *
 	 * @var bool
@@ -270,8 +265,8 @@ class Wbcom_Blog_Index_Templates {
 	 */
 	public static function reading_minutes( $post = null ) {
 		$text  = wp_check_invalid_utf8( wp_strip_all_tags( (string) get_post_field( 'post_content', $post ) ), true );
-		$chars = (int) preg_match_all( self::CJK, $text );
-		$words = (int) preg_match_all( '/\S+/u', (string) preg_replace( self::CJK, ' ', $text ) );
+		$chars = (int) preg_match_all( WBCOM_ESSENTIAL_CJK, $text );
+		$words = (int) preg_match_all( '/\S+/u', (string) preg_replace( WBCOM_ESSENTIAL_CJK, ' ', $text ) );
 		return max( 1, (int) ceil( ( $words + $chars / 2 ) / 250 ) );
 	}
 
@@ -566,13 +561,9 @@ class Wbcom_Blog_Index_Templates {
 		$show      = self::post_meta_items();
 		$category  = in_array( 'category', $show, true ) ? get_the_category( $post->ID ) : array();
 		$excerpt   = $args['excerpt'] && in_array( $style, array( 'feature', 'card', 'row' ), true )
-			? wp_trim_words( get_the_excerpt( $post ), (int) $args['excerpt_words'] )
+			? wbcom_essential_trim_words( get_the_excerpt( $post ), (int) $args['excerpt_words'] )
 			: '';
 		$tag       = 'h' . (int) $level;
-		// Chinese and Japanese have no spaces, so wp_trim_words() sees one word: cap their display width instead (wide characters count twice).
-		if ( $excerpt && function_exists( 'mb_strimwidth' ) && preg_match( self::CJK, $excerpt ) ) {
-			$excerpt = mb_strimwidth( $excerpt, 0, 8 * (int) $args['excerpt_words'], '…' );
-		}
 		?>
 		<article class="wbcom-post wbcom-post--<?php echo esc_attr( $style ); ?><?php echo $has_image ? '' : ' wbcom-post--no-image'; ?>">
 			<?php if ( $has_image ) : ?>

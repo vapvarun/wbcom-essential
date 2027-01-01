@@ -9900,11 +9900,7 @@
                     "type": "select",
                     "tab": "content",
                     "section": "section_content",
-                    "label": "Menu",
-                    "options": {
-                        "main": "Main"
-                    },
-                    "default": "main"
+                    "label": "Menu"
                 },
                 "element_separator": {
                     "type": "switcher",
@@ -10919,34 +10915,6 @@
                         }
                     },
                     "default": "right"
-                },
-                "profile_field_1": {
-                    "type": "switcher",
-                    "tab": "content",
-                    "section": "section_content_layout",
-                    "label": "Base",
-                    "default": "yes"
-                },
-                "profile_field_2": {
-                    "type": "switcher",
-                    "tab": "content",
-                    "section": "section_content_layout",
-                    "label": "Single Fields",
-                    "default": "yes"
-                },
-                "profile_field_3": {
-                    "type": "switcher",
-                    "tab": "content",
-                    "section": "section_content_layout",
-                    "label": "Choice Fields",
-                    "default": "yes"
-                },
-                "profile_field_4": {
-                    "type": "switcher",
-                    "tab": "content",
-                    "section": "section_content_layout",
-                    "label": "Special Fields",
-                    "default": "yes"
                 },
                 "profile_photo": {
                     "type": "switcher",
@@ -12091,15 +12059,7 @@
                     "type": "select2",
                     "tab": "content",
                     "section": "section_content_layout",
-                    "label": "Profile Types",
-                    "options": {
-                        "student": "Student",
-                        "teacher": "Teacher",
-                        "professional": "Professional",
-                        "alumni": "Alumni",
-                        "moderator": "Moderator"
-                    },
-                    "default": ""
+                    "label": "Profile Types"
                 },
                 "members_count": {
                     "type": "slider",
@@ -19897,42 +19857,13 @@
                     "type": "select",
                     "tab": "content",
                     "section": "section_query",
-                    "label": "Select Post Type Source",
-                    "options": {
-                        "forum": "Forums",
-                        "topic": "Discussions",
-                        "reply": "Replies",
-                        "e-floating-buttons": "Floating Elements",
-                        "elementor_component": "Components",
-                        "elementor_library": "My Templates",
-                        "product": "Products",
-                        "product_variation": "Variations",
-                        "shop_order": "Orders",
-                        "shop_order_refund": "Refunds",
-                        "shop_coupon": "Coupons",
-                        "shop_order_placehold": "Posts",
-                        "bb_reaction": "Reactions",
-                        "bp-email": "Email Templates",
-                        "bp-invite": "Email Invites",
-                        "e_global_class": "Global Classes",
-                        "e_default_style": "Default Styles"
-                    },
-                    "default": ""
+                    "label": "Select Post Type Source"
                 },
                 "wbcom_query_categories": {
                     "type": "select2",
                     "tab": "content",
                     "section": "section_query",
-                    "label": "Categories",
-                    "options": {
-                        "community": "Community",
-                        "design": "Design",
-                        "food": "Food",
-                        "guides": "Guides",
-                        "travel": "Travel",
-                        "uncategorized": "Uncategorized"
-                    },
-                    "default": ""
+                    "label": "Categories"
                 },
                 "wbcom_query_order": {
                     "type": "select",
@@ -20288,42 +20219,13 @@
                     "type": "select",
                     "tab": "content",
                     "section": "section_query",
-                    "label": "Select Post Type Source",
-                    "options": {
-                        "forum": "Forums",
-                        "topic": "Discussions",
-                        "reply": "Replies",
-                        "e-floating-buttons": "Floating Elements",
-                        "elementor_component": "Components",
-                        "elementor_library": "My Templates",
-                        "product": "Products",
-                        "product_variation": "Variations",
-                        "shop_order": "Orders",
-                        "shop_order_refund": "Refunds",
-                        "shop_coupon": "Coupons",
-                        "shop_order_placehold": "Posts",
-                        "bb_reaction": "Reactions",
-                        "bp-email": "Email Templates",
-                        "bp-invite": "Email Invites",
-                        "e_global_class": "Global Classes",
-                        "e_default_style": "Default Styles"
-                    },
-                    "default": ""
+                    "label": "Select Post Type Source"
                 },
                 "wbcom_query_categories": {
                     "type": "select2",
                     "tab": "content",
                     "section": "section_query",
-                    "label": "Categories",
-                    "options": {
-                        "community": "Community",
-                        "design": "Design",
-                        "food": "Food",
-                        "guides": "Guides",
-                        "travel": "Travel",
-                        "uncategorized": "Uncategorized"
-                    },
-                    "default": ""
+                    "label": "Categories"
                 },
                 "wbcom_query_order": {
                     "type": "select",
@@ -20648,42 +20550,13 @@
                     "type": "select",
                     "tab": "content",
                     "section": "section_query",
-                    "label": "Select Post Type Source",
-                    "options": {
-                        "forum": "Forums",
-                        "topic": "Discussions",
-                        "reply": "Replies",
-                        "e-floating-buttons": "Floating Elements",
-                        "elementor_component": "Components",
-                        "elementor_library": "My Templates",
-                        "product": "Products",
-                        "product_variation": "Variations",
-                        "shop_order": "Orders",
-                        "shop_order_refund": "Refunds",
-                        "shop_coupon": "Coupons",
-                        "shop_order_placehold": "Posts",
-                        "bb_reaction": "Reactions",
-                        "bp-email": "Email Templates",
-                        "bp-invite": "Email Invites",
-                        "e_global_class": "Global Classes",
-                        "e_default_style": "Default Styles"
-                    },
-                    "default": ""
+                    "label": "Select Post Type Source"
                 },
                 "wbcom_query_categories": {
                     "type": "select2",
                     "tab": "content",
                     "section": "section_query",
-                    "label": "Categories",
-                    "options": {
-                        "community": "Community",
-                        "design": "Design",
-                        "food": "Food",
-                        "guides": "Guides",
-                        "travel": "Travel",
-                        "uncategorized": "Uncategorized"
-                    },
-                    "default": ""
+                    "label": "Categories"
                 },
                 "wbcom_query_order": {
                     "type": "select",
@@ -28206,11 +28079,7 @@
                     "type": "select",
                     "tab": "content",
                     "section": "section_settings",
-                    "label": "Select a Menu",
-                    "options": {
-                        "34": "Main"
-                    },
-                    "default": ""
+                    "label": "Select a Menu"
                 },
                 "menu_layout": {
                     "type": "select",
@@ -32805,19 +32674,7 @@
                     "type": "select",
                     "tab": "content",
                     "section": "content_section",
-                    "label": "Post Type",
-                    "default": "post",
-                    "options": {
-                        "post": "post",
-                        "page": "page",
-                        "attachment": "attachment",
-                        "forum": "forum",
-                        "topic": "topic",
-                        "reply": "reply",
-                        "e-floating-buttons": "e-floating-buttons",
-                        "elementor_library": "elementor_library",
-                        "product": "product"
-                    }
+                    "label": "Post Type"
                 },
                 "order": {
                     "type": "select",
@@ -32847,42 +32704,19 @@
                     "type": "select2",
                     "tab": "content",
                     "section": "content_section",
-                    "label": "Categories",
-                    "default": "",
-                    "options": {
-                        "27": "Community",
-                        "25": "Design",
-                        "24": "Food",
-                        "23": "Guides",
-                        "26": "Travel"
-                    }
+                    "label": "Categories"
                 },
                 "tags": {
                     "type": "select2",
                     "tab": "content",
                     "section": "content_section",
-                    "label": "Tags",
-                    "default": "",
-                    "options": {
-                        "33": "community",
-                        "31": "design",
-                        "30": "food",
-                        "28": "guides",
-                        "29": "harbor &amp; pine",
-                        "32": "travel"
-                    }
+                    "label": "Tags"
                 },
                 "authors": {
                     "type": "select2",
                     "tab": "content",
                     "section": "content_section",
-                    "label": "Authors",
-                    "default": "",
-                    "options": {
-                        "2": "Maya Chen",
-                        "1": "Daniel Reyes",
-                        "17": "Robert Jones"
-                    }
+                    "label": "Authors"
                 },
                 "max": {
                     "type": "number",
@@ -34701,19 +34535,7 @@
                     "type": "select",
                     "tab": "content",
                     "section": "section_posts",
-                    "label": "Post Type",
-                    "default": "post",
-                    "options": {
-                        "post": "post",
-                        "page": "page",
-                        "attachment": "attachment",
-                        "forum": "forum",
-                        "topic": "topic",
-                        "reply": "reply",
-                        "e-floating-buttons": "e-floating-buttons",
-                        "elementor_library": "elementor_library",
-                        "product": "product"
-                    }
+                    "label": "Post Type"
                 },
                 "order": {
                     "type": "select",
@@ -34743,42 +34565,19 @@
                     "type": "select2",
                     "tab": "content",
                     "section": "section_posts",
-                    "label": "Categories",
-                    "default": "",
-                    "options": {
-                        "27": "Community",
-                        "25": "Design",
-                        "24": "Food",
-                        "23": "Guides",
-                        "26": "Travel"
-                    }
+                    "label": "Categories"
                 },
                 "tags": {
                     "type": "select2",
                     "tab": "content",
                     "section": "section_posts",
-                    "label": "Tags",
-                    "default": "",
-                    "options": {
-                        "33": "community",
-                        "31": "design",
-                        "30": "food",
-                        "28": "guides",
-                        "29": "harbor &amp; pine",
-                        "32": "travel"
-                    }
+                    "label": "Tags"
                 },
                 "authors": {
                     "type": "select2",
                     "tab": "content",
                     "section": "section_posts",
-                    "label": "Authors",
-                    "default": "",
-                    "options": {
-                        "2": "Maya Chen",
-                        "1": "Daniel Reyes",
-                        "17": "Robert Jones"
-                    }
+                    "label": "Authors"
                 },
                 "max": {
                     "type": "number",
@@ -37459,19 +37258,7 @@
                     "type": "select",
                     "tab": "content",
                     "section": "section_posts",
-                    "label": "Post Type",
-                    "default": "post",
-                    "options": {
-                        "post": "post",
-                        "page": "page",
-                        "attachment": "attachment",
-                        "forum": "forum",
-                        "topic": "topic",
-                        "reply": "reply",
-                        "e-floating-buttons": "e-floating-buttons",
-                        "elementor_library": "elementor_library",
-                        "product": "product"
-                    }
+                    "label": "Post Type"
                 },
                 "order": {
                     "type": "select",
@@ -37501,42 +37288,19 @@
                     "type": "select2",
                     "tab": "content",
                     "section": "section_posts",
-                    "label": "Categories",
-                    "default": "",
-                    "options": {
-                        "27": "Community",
-                        "25": "Design",
-                        "24": "Food",
-                        "23": "Guides",
-                        "26": "Travel"
-                    }
+                    "label": "Categories"
                 },
                 "tags": {
                     "type": "select2",
                     "tab": "content",
                     "section": "section_posts",
-                    "label": "Tags",
-                    "default": "",
-                    "options": {
-                        "33": "community",
-                        "31": "design",
-                        "30": "food",
-                        "28": "guides",
-                        "29": "harbor &amp; pine",
-                        "32": "travel"
-                    }
+                    "label": "Tags"
                 },
                 "authors": {
                     "type": "select2",
                     "tab": "content",
                     "section": "section_posts",
-                    "label": "Authors",
-                    "default": "",
-                    "options": {
-                        "2": "Maya Chen",
-                        "1": "Daniel Reyes",
-                        "17": "Robert Jones"
-                    }
+                    "label": "Authors"
                 },
                 "max": {
                     "type": "number",
