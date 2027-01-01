@@ -32816,12 +32816,7 @@
                     "type": "media",
                     "tab": "content",
                     "section": "slider_section",
-                    "label": "Default Image",
-                    "default": {
-                        "url": "http://reign-theme.local/wp-content/plugins/elementor/assets/images/placeholder.png",
-                        "id": "",
-                        "size": ""
-                    }
+                    "label": "Default Image"
                 },
                 "slider_height": {
                     "type": "slider",
@@ -53985,13 +53980,7 @@
                     "type": "url",
                     "tab": "content",
                     "section": "logo_section",
-                    "label": "Link",
-                    "default": {
-                        "url": "http://reign-theme.local/",
-                        "is_external": false,
-                        "nofollow": false,
-                        "custom_attributes": ""
-                    }
+                    "label": "Link"
                 },
                 "breakpoint": {
                     "type": "number",

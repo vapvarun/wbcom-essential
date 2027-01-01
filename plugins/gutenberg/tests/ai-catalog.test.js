@@ -232,3 +232,7 @@ test( 'the component list carries no data of the site it was built on', () => {
 	} );
 	expect( found ).toEqual( [] );
 } );
+
+test( 'the list holds no address of the site that built it', () => {
+	expect( fs.readFileSync( INDEX, 'utf8' ) ).not.toMatch( /\/\/(localhost|127\.0\.0\.1|[\w-]+\.(local|test))\b/ );
+} );

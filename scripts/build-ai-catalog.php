@@ -239,6 +239,9 @@ foreach ( $wbe_ai_gates as $wbe_ai_key => $wbe_ai_gate ) {
 		if ( 'date_time' === $wbe_ai_control['type'] ) {
 			unset( $wbe_ai_controls[ $wbe_ai_id ]['default'] ); // Computed from the current time (Countdown: now + 30 days), so it never matches twice.
 		}
+		if ( str_contains( (string) wp_json_encode( $wbe_ai_controls[ $wbe_ai_id ]['default'] ?? '', JSON_UNESCAPED_SLASHES ), home_url() ) ) {
+			unset( $wbe_ai_controls[ $wbe_ai_id ]['default'] ); // An address on the site that built this list.
+		}
 	}
 
 	$wbe_ai_sidecar_file = $wbe_ai_root . "plugins/elementor/widgets/ai/{$wbe_ai_name}.json";
