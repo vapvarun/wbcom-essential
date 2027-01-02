@@ -54,6 +54,10 @@
 			"type": "string",
 			"default": ""
 		},
+		"look": {
+			"type": "string",
+			"default": ""
+		},
 		"columns": {
 			"type": "number",
 			"default": 4
@@ -195,6 +199,41 @@
 			"default": false
 		}
 	},
+	"variations": [
+		{
+			"name": "four-stats",
+			"title": "Numbers: four, counting up",
+			"description": "Numbers that count up, four in a row, each with a label.",
+			"scope": [ "block" ],
+			"isActive": [ "look", "columns" ],
+			"attributes": {
+				"look": "",
+				"columns": 4
+			}
+		},
+		{
+			"name": "three-stats",
+			"title": "Numbers: three, counting up",
+			"description": "Numbers that count up, three in a row, each with a label.",
+			"scope": [ "block" ],
+			"isActive": [ "look", "columns" ],
+			"attributes": {
+				"look": "",
+				"columns": 3
+			}
+		},
+		{
+			"name": "plain",
+			"title": "Numbers: plain",
+			"description": "Up to four plain counts in one row with thin lines between them. Nothing moves.",
+			"scope": [ "block" ],
+			"isActive": [ "look" ],
+			"attributes": {
+				"look": "plain",
+				"columns": 4
+			}
+		}
+	],
 	"supports": {
 		"anchor": true,
 		"html": false,

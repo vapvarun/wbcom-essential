@@ -14,6 +14,7 @@ import {
 	RangeControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import LookPicker from '../../shared/components/LookPicker';
 import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { useState } from '@wordpress/element';
 
@@ -100,6 +101,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	return (
 		<>
+			<LookPicker name="wbcom-essential/flip-box" attributes={ attributes } setAttributes={ setAttributes } />
 			<InspectorControls>
 				{ /* Content - Front Face */ }
 				<PanelBody

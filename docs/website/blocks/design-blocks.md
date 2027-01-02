@@ -84,6 +84,7 @@ Numbers that count up when they scroll into view, shown in a responsive grid.
 
 | Panel | Setting | What it does | Default |
 |-------|---------|--------------|---------|
+| Ready-made look | - | Four or three numbers that count up, or **Numbers: plain**: still numbers in one row with thin lines. | Counting up |
 | Stats | Number | The value the counter counts up to. | Per stat |
 | Stats | Prefix | Text before the number, such as a currency sign. | Empty |
 | Stats | Suffix | Text after the number, such as + or %. | Empty |

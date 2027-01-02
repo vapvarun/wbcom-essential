@@ -22,10 +22,6 @@
 	],
 	"variants": {
 		"alternating": {
-			"description": "Four milestones alternating left and right of a centre line.",
-			"attributes": {
-				"layout": "alternating"
-			},
 			"content": {
 				"items": [
 					{
@@ -56,10 +52,6 @@
 			}
 		},
 		"left": {
-			"description": "Three milestones down one side.",
-			"attributes": {
-				"layout": "left"
-			},
 			"content": {
 				"items": [
 					{

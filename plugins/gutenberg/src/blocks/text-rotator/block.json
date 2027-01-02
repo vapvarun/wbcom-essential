@@ -180,6 +180,28 @@
 			"default": false
 		}
 	},
+	"variations": [
+		{
+			"name": "fade",
+			"title": "Text Rotator: fade",
+			"description": "A sentence whose middle word fades between three words.",
+			"scope": [ "block" ],
+			"isActive": [ "animationType" ],
+			"attributes": {
+				"animationType": "fade"
+			}
+		},
+		{
+			"name": "typing",
+			"title": "Text Rotator: typing",
+			"description": "A sentence whose middle word is typed out, three words.",
+			"scope": [ "block" ],
+			"isActive": [ "animationType" ],
+			"attributes": {
+				"animationType": "typing"
+			}
+		}
+	],
 	"supports": {
 		"anchor": true,
 		"html": false,

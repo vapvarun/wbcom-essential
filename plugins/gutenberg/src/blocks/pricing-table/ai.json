@@ -8,8 +8,14 @@
 		"There is a single price; a CTA or promo banner says it with less weight",
 		"Prices come from WooCommerce or EDD products that change; the table holds fixed text and goes out of date"
 	],
-	"sections": [ "pricing" ],
-	"pairs_with": [ "wbcom-essential/faq-accordion", "wbcom-essential/cta", "wbcom-essential/feature-grid" ],
+	"sections": [
+		"pricing"
+	],
+	"pairs_with": [
+		"wbcom-essential/faq-accordion",
+		"wbcom-essential/cta",
+		"wbcom-essential/feature-grid"
+	],
 	"limits": [
 		"Four plans at most",
 		"One currency symbol for the whole table",
@@ -17,10 +23,6 @@
 	],
 	"variants": {
 		"three-plans": {
-			"description": "Three plans with the middle one marked Most Popular.",
-			"attributes": {
-				"columns": 3
-			},
 			"content": {
 				"currency": "$",
 				"plans": [
@@ -69,10 +71,6 @@
 			}
 		},
 		"two-plans": {
-			"description": "A free plan next to a paid plan marked Most Popular.",
-			"attributes": {
-				"columns": 2
-			},
 			"content": {
 				"currency": "$",
 				"plans": [

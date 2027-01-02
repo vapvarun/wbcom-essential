@@ -173,3 +173,49 @@
 .wbe-cta__description:empty {
 	display: none;
 }
+
+/* ---- Look: a strip in the theme's button color with its own text color; the button turns the pair around. ---- */
+.wbe-cta--look-strip {
+	--wbe-cta-strip-bg: var( --wbcom-button-bg, var( --wbe-color-accent, #0073aa ) );
+	--wbe-cta-strip-fg: var( --wbcom-button-color, #ffffff );
+	background-color: var( --wbe-cta-strip-bg );
+}
+
+.wbe-cta--look-strip .wbe-cta__heading,
+.wbe-cta--look-strip .wbe-cta__description {
+	color: var( --wbe-cta-strip-fg );
+}
+
+/* The strip can run edge to edge; its words and button stay in line with the page. */
+.wbe-cta--look-strip .wbe-cta__body {
+	margin-inline-start: max( 0px, ( 100% - 1140px ) / 2 );
+}
+
+.wbe-cta--look-strip .wbe-cta__action {
+	margin-inline-end: max( 0px, ( 100% - 1140px ) / 2 );
+}
+
+.wbe-cta--look-strip .wbe-cta__btn,
+.wbe-cta--look-strip .wbe-cta__btn:is( :hover, :focus-visible ) {
+	background-color: var( --wbe-cta-btn-hover-bg, var( --wbe-cta-strip-fg ) );
+}
+
+.wbe-cta--look-strip .wbe-cta__btn:not( :hover, :focus-visible ) {
+	background-color: var( --wbe-cta-strip-fg );
+}
+
+.wp-block-wbcom-essential-cta.wbe-cta.wbe-cta--look-strip .wbe-cta__action > .wbe-cta__btn.wbe-cta__btn:is( a, span ) {
+	color: var( --wbe-cta-strip-bg );
+}
+
+@media (max-width: 767px) {
+	.wbe-cta--look-strip,
+	.wbe-cta--look-strip .wbe-cta__body {
+		align-items: flex-start;
+		text-align: start;
+	}
+
+	.wbe-cta--look-strip .wbe-cta__description {
+		font-size: var( --wbe-font-md, 16px );
+	}
+}

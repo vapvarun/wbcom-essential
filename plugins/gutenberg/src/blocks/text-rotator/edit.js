@@ -15,6 +15,7 @@ import {
 	BaseControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import LookPicker from '../../shared/components/LookPicker';
 import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
@@ -99,6 +100,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	return (
 		<>
+			<LookPicker name="wbcom-essential/text-rotator" attributes={ attributes } setAttributes={ setAttributes } />
 			<InspectorControls>
 				{ /* Content Panel */ }
 				<PanelBody title={ __( 'Content', 'wbcom-essential' ) } initialOpen={ true }>

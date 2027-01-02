@@ -20,10 +20,6 @@
 	],
 	"variants": {
 		"fade": {
-			"description": "A sentence whose middle word fades between three words.",
-			"attributes": {
-				"animationType": "fade"
-			},
 			"content": {
 				"beforeText": "We are",
 				"rotatingTexts": [
@@ -35,10 +31,6 @@
 			}
 		},
 		"typing": {
-			"description": "A sentence whose middle word is typed out, three words.",
-			"attributes": {
-				"animationType": "typing"
-			},
 			"content": {
 				"beforeText": "Built for",
 				"rotatingTexts": [

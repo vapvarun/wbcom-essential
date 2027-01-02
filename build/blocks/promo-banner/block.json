@@ -31,6 +31,10 @@
       "type": "string",
       "default": ""
     },
+    "look": {
+      "type": "string",
+      "default": ""
+    },
     "heading": {
       "type": "string",
       "default": "Special Offer"
@@ -195,6 +199,93 @@
       "default": false
     }
   },
+  "variations": [
+    {
+      "name": "centered",
+      "title": "Banner: centered",
+      "description": "Centred heading, line and button.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "bannerStyle",
+        "contentAlign"
+      ],
+      "attributes": {
+        "look": "",
+        "padding": {
+          "top": 48,
+          "right": 24,
+          "bottom": 48,
+          "left": 24
+        },
+        "bannerStyle": "overlay",
+        "contentAlign": "center",
+        "minHeight": 300,
+        "headingColor": "#ffffff",
+        "descriptionColor": "rgba(255,255,255,0.9)",
+        "buttonBg": "#ffffff",
+        "buttonColor": "#1e1e2e"
+      }
+    },
+    {
+      "name": "left",
+      "title": "Banner: left",
+      "description": "Left-aligned heading, line and button.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "bannerStyle",
+        "contentAlign"
+      ],
+      "attributes": {
+        "look": "",
+        "padding": {
+          "top": 48,
+          "right": 24,
+          "bottom": 48,
+          "left": 24
+        },
+        "bannerStyle": "overlay",
+        "contentAlign": "left",
+        "minHeight": 300,
+        "headingColor": "#ffffff",
+        "descriptionColor": "rgba(255,255,255,0.9)",
+        "buttonBg": "#ffffff",
+        "buttonColor": "#1e1e2e"
+      }
+    },
+    {
+      "name": "side",
+      "title": "Banner: photo beside text",
+      "description": "A photo beside the text, on the site color with rounded corners.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look"
+      ],
+      "attributes": {
+        "look": "side",
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "bannerStyle": "split",
+        "contentAlign": "left",
+        "minHeight": 440,
+        "headingColor": "",
+        "descriptionColor": "",
+        "buttonBg": "",
+        "buttonColor": ""
+      }
+    }
+  ],
   "supports": {
     "anchor": true,
     "html": false,

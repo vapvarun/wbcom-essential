@@ -113,11 +113,16 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 = 4.8.1 - December 2026 =
 
 * New      - AI abilities: agents can read and change the blog page layout, the post details on cards and the single post template.
+* New      - Ready-made look: a list at the top of the sidebar of 12 blocks changes the design and keeps your words, links and photos.
+* New      - Seven looks: photo opening, numbered steps, one large quote, photo beside text, plain numbers, questions with thin lines and a call to action strip.
+* Improve  - Testimonial Carousel: choose the person's photo from your media library.
 * Improve  - Items you add in the editor (testimonials, stats, bars, plans, questions, features, tabs, timeline items) start empty and show the sample only as a grey hint.
 * Improve  - AI abilities: a page built by an agent leaves out what it was not given, lists it in the reply, and never publishes sample text.
 * Improve  - New Hero, FAQ and Progress Bar blocks use your site color instead of purple. Blocks already on your pages keep their colors.
 * Improve  - Promo Banner has a Background Color setting.
 * Fix      - Write with AI works when Claude (Anthropic) is the connected AI service; every request was refused. The panel also shows again when an AI service is connected; it stayed hidden.
+* Fix      - Stats Counter shows the real numbers to visitors without JavaScript, to search engines and in print; it showed 0. A number with decimals keeps them.
+* Fix      - FAQ Accordion shows its answers when JavaScript is off.
 * Fix      - An empty role, number ending, label, button or description in a block prints nothing on the live page, on pages you already built too.
 * Fix      - Newspaper blog layout: the headline ticker stays on one line for visitors who turn on reduced motion.
 * Fix      - Checkout Recommendations: the add to cart button on each Easy Digital Downloads card matches the plugin's other buttons.
@@ -136,6 +141,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Community Bar no longer causes a BuddyPress warning in the editor.
 * Fix      - Initials with accented letters are capitalized on servers without the mbstring PHP extension.
 * Fix      - The component list for AI tools no longer carries sample menus, authors and categories.
+* Dev      - Looks are WordPress block variations: get_block_type_variations adds or removes one in the editor and for AI tools.
 * Security - Write with AI is for people who can edit pages, and each person can use it 20 times an hour. Members who may only write blog posts could use it without a limit, at the site owner's cost.
 
 = 4.8.0 - December 2026 =

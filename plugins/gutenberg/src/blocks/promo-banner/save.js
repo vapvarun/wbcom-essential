@@ -8,6 +8,7 @@
 
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 
 export default function save( { attributes } ) {
 	const {
@@ -62,6 +63,7 @@ export default function save( { attributes } ) {
 			'wbe-promo-banner',
 			`wbe-promo-banner--${ bannerStyle }`,
 			visibilityClasses,
+			lookClass( 'wbe-promo-banner', attributes.look ).trim(),
 		]
 			.filter( Boolean )
 			.join( ' ' ),

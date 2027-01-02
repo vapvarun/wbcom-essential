@@ -37,6 +37,10 @@
       "type": "string",
       "default": ""
     },
+    "look": {
+      "type": "string",
+      "default": ""
+    },
     "testimonials": {
       "type": "array",
       "default": [
@@ -214,6 +218,64 @@
       "default": false
     }
   },
+  "variations": [
+    {
+      "name": "single",
+      "title": "Testimonials: one at a time",
+      "description": "One quote at a time with dots and arrows.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "slidesPerView"
+      ],
+      "attributes": {
+        "look": "",
+        "slidesPerView": 1,
+        "autoplay": true,
+        "showDots": true,
+        "showArrows": true
+      }
+    },
+    {
+      "name": "two-up",
+      "title": "Testimonials: two side by side",
+      "description": "Two quotes side by side on wide screens.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "slidesPerView"
+      ],
+      "attributes": {
+        "look": "",
+        "slidesPerView": 2,
+        "autoplay": true,
+        "showDots": true,
+        "showArrows": true
+      }
+    },
+    {
+      "name": "quote",
+      "title": "Testimonials: one large quote",
+      "description": "One large quote beside a large photo of the person. Nothing moves.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look"
+      ],
+      "attributes": {
+        "look": "quote",
+        "slidesPerView": 1,
+        "autoplay": false,
+        "showDots": false,
+        "showArrows": false
+      }
+    }
+  ],
   "supports": {
     "anchor": true,
     "html": false,

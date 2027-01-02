@@ -18,6 +18,7 @@ import {
 	BaseControl,
 	__experimentalDivider as Divider,
 } from '@wordpress/components';
+import LookPicker from '../../shared/components/LookPicker';
 import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
@@ -28,6 +29,7 @@ import {
 } from '../../../src/shared/components';
 import { useUniqueId } from '../../../src/shared/hooks';
 import { generateBlockCSS } from '../../../src/shared/utils/css';
+import lookClass from '../../shared/utils/look';
 import '../../../assets/shared/design-tokens.css';
 import '../../../assets/shared/base.css';
 import ElementStyles from '../../shared/components/ElementStyles';
@@ -76,12 +78,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	const blockCSS = generateBlockCSS( uniqueId, attributes );
 
 	const blockProps = useBlockProps( {
-		className: `wbe-block-${ uniqueId } wbe-cta wbe-cta--${ layout } wbe-cta--align-${ contentAlign }`,
+		className: `wbe-block-${ uniqueId } wbe-cta wbe-cta--${ layout } wbe-cta--align-${ contentAlign }${ lookClass( 'wbe-cta', attributes.look ) }`,
 		style: { backgroundColor },
 	} );
 
 	return (
 		<>
+			<LookPicker name="wbcom-essential/cta" attributes={ attributes } setAttributes={ setAttributes } />
 			<InspectorControls>
 				{ /* Content Panel */ }
 				<PanelBody title={ __( 'Content', 'wbcom-essential' ) } initialOpen={ true }>

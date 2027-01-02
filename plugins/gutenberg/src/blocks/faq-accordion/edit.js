@@ -15,6 +15,7 @@ import {
 	TextareaControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import LookPicker from '../../shared/components/LookPicker';
 import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { useState } from '@wordpress/element';
 
@@ -26,6 +27,7 @@ import {
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 import ElementStyles from '../../shared/components/ElementStyles';
 import AiDraftPanel from '../../shared/components/AiDraftPanel';
 import Hint from '../../shared/components/Hint';
@@ -71,7 +73,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	const [ openItems, setOpenItems ] = useState( [ 0 ] );
 
 	const blockProps = useBlockProps( {
-		className: `wbe-block-${ uniqueId } wbe-faq-accordion`,
+		className: `wbe-block-${ uniqueId } wbe-faq-accordion${ lookClass( 'wbe-faq-accordion', attributes.look ) }`,
 		'data-icon-style': iconStyle,
 	} );
 
@@ -124,6 +126,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	return (
 		<>
+			<LookPicker name="wbcom-essential/faq-accordion" attributes={ attributes } setAttributes={ setAttributes } />
 			<InspectorControls>
 				{ /* Content Panel */ }
 				<PanelBody

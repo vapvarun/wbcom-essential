@@ -22,6 +22,7 @@ import {
 	ToggleControl,
 	__experimentalDivider as Divider,
 } from '@wordpress/components';
+import LookPicker from '../../shared/components/LookPicker';
 import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { useSelect } from '@wordpress/data';
 
@@ -33,6 +34,7 @@ import {
 } from '../../../src/shared/components';
 import { useUniqueId } from '../../../src/shared/hooks';
 import { generateBlockCSS } from '../../../src/shared/utils/css';
+import lookClass from '../../shared/utils/look';
 import ElementStyles from '../../../src/shared/components/ElementStyles';
 import AiDraftPanel from '../../shared/components/AiDraftPanel';
 import { heroBackground } from './save';
@@ -96,7 +98,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	const background = heroBackground( attributes );
 	const blockProps = useBlockProps( {
-		className: `wbe-block-${ uniqueId } wbe-hero${ background.themed ? ' wbe-hero--theme' : '' }`,
+		className: `wbe-block-${ uniqueId } wbe-hero${ background.themed ? ' wbe-hero--theme' : '' }${ lookClass( 'wbe-hero', attributes.look ) }`,
 		style: {
 			minHeight: `${ minHeight }${ minHeightUnit }`,
 			...background.style,
@@ -105,6 +107,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	return (
 		<>
+			<LookPicker
+				name="wbcom-essential/hero"
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+				hint={ attributes.look === 'photo' && ! backgroundImage?.url && __( 'Add your photo below, under Style.', 'wbcom-essential' ) }
+			/>
 			<InspectorControls>
 				{ /* Content Panel */ }
 				<PanelBody title={ __( 'Content', 'wbcom-essential' ) } initialOpen={ true }>

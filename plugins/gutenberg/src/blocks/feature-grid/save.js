@@ -6,6 +6,7 @@
 
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 
 /**
  * Icon tile style. The colours are written only when picked, so blocks saved before they existed stay valid.
@@ -50,7 +51,7 @@ export default function save( { attributes } ) {
 		.join( ' ' );
 
 	const blockProps = useBlockProps.save( {
-		className: `wbe-block-${ uniqueId } wbe-feature-grid${ 'left' === contentAlign ? ' wbe-feature-grid--align-left' : '' }${ visibilityClasses ? ' ' + visibilityClasses : '' }`,
+		className: `wbe-block-${ uniqueId } wbe-feature-grid${ 'left' === contentAlign ? ' wbe-feature-grid--align-left' : '' }${ visibilityClasses ? ' ' + visibilityClasses : '' }${ lookClass( 'wbe-feature-grid', attributes.look ) }`,
 	} );
 
 	const css = generateBlockCSS( uniqueId, attributes );

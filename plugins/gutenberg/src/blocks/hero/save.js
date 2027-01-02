@@ -6,6 +6,7 @@
 
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 
 /**
  * Background of the hero. With no gradient picked it has the theme's button colors, from style.css; so does a photo
@@ -71,7 +72,7 @@ export default function save( { attributes } ) {
 
 	const background = heroBackground( attributes );
 	const blockProps = useBlockProps.save( {
-		className: `wbe-block-${ uniqueId } wbe-hero${ background.themed ? ' wbe-hero--theme' : '' }${ visibilityClasses ? ' ' + visibilityClasses : '' }`,
+		className: `wbe-block-${ uniqueId } wbe-hero${ background.themed ? ' wbe-hero--theme' : '' }${ visibilityClasses ? ' ' + visibilityClasses : '' }${ lookClass( 'wbe-hero', attributes.look ) }`,
 		style: {
 			minHeight: `${ minHeight }${ minHeightUnit }`,
 			...background.style,

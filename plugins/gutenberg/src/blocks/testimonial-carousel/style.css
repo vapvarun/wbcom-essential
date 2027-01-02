@@ -266,3 +266,114 @@
 .wbe-testimonial-carousel__author:has( .wbe-testimonial-carousel__name:empty ) .wbe-testimonial-carousel__avatar-placeholder {
 	display: none;
 }
+
+/* ---- Look: one large quote beside a large photo. view.js leaves it alone, so several quotes sit one below another. ---- */
+.wbe-testimonial-carousel--look-quote {
+	--wbe-tc-quote-bg: transparent;
+}
+
+.wbe-testimonial-carousel--look-quote .swiper {
+	padding-block: 32px;
+}
+
+.wbe-testimonial-carousel--look-quote .swiper-wrapper {
+	display: grid;
+	gap: 64px;
+}
+
+.wbe-testimonial-carousel--look-quote .swiper-slide {
+	width: auto;
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__card {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) minmax( 0, 2fr );
+	gap: 26px 64px;
+	height: auto;
+	padding: 0;
+	border: 0;
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__card::before {
+	content: none;
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__author {
+	display: contents;
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__avatar {
+	grid-area: 1 / 1 / span 2;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	border-radius: 14px;
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__quote {
+	grid-area: 1 / 2;
+	align-self: end;
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__quote p {
+	padding: 0;
+	font-size: clamp( 24px, 3vw, 38px );
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1.32;
+	letter-spacing: -0.012em;
+	text-wrap: balance;
+	quotes: auto; /* Many themes reset quotes to nothing. */
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__author-info {
+	grid-area: 2 / 2;
+	align-self: start;
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__name,
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__role {
+	font-size: 1rem;
+}
+
+/* Quotation marks of the page's language. */
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__quote p::before {
+	content: open-quote;
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__quote p::after {
+	content: close-quote;
+}
+
+/* No photo: the words take the whole width. */
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__avatar-placeholder {
+	display: none;
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__card:has( .wbe-testimonial-carousel__avatar-placeholder ) {
+	grid-template-columns: minmax( 0, 900px );
+}
+
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__card:has( .wbe-testimonial-carousel__avatar-placeholder ) > *,
+.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__card:has( .wbe-testimonial-carousel__avatar-placeholder ) .wbe-testimonial-carousel__author-info {
+	grid-area: auto;
+}
+
+@media ( max-width: 767px ) {
+	.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__card {
+		grid-template-columns: minmax( 0, 1fr );
+		gap: 24px;
+	}
+
+	.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__avatar,
+	.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__quote,
+	.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__author-info {
+		grid-area: auto;
+	}
+
+	.wbe-testimonial-carousel--look-quote .wbe-testimonial-carousel__avatar {
+		order: -1;
+		aspect-ratio: 4 / 3;
+		object-position: 50% 20%;
+	}
+}

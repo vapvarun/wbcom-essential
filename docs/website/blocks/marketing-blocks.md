@@ -238,7 +238,7 @@ Customer quotes in a carousel with dots, arrows and autoplay.
 | Edit Selected Testimonial | Quote | The testimonial text. | Per testimonial |
 | Edit Selected Testimonial | Name | Name of the customer. | Per testimonial |
 | Edit Selected Testimonial | Role / Company | Job title or company. | Per testimonial |
-| Edit Selected Testimonial | Avatar URL | Optional link to an avatar image. | Blank |
+| Edit Selected Testimonial | Photo address, Choose photo | Optional photo of the person: choose one from your media library or paste its address. | Blank |
 | Layout | Slides Per View (desktop) | Testimonials visible at once. | 1 |
 | Layout | Autoplay | Moves slides automatically. | On |
 | Layout | Autoplay Delay (ms) | Time between slides. | 5000 |

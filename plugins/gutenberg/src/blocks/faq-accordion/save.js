@@ -6,6 +6,7 @@
 
 import { useBlockProps } from '@wordpress/block-editor';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 
 /**
  * Build the FAQPage JSON-LD string from block attributes.
@@ -69,7 +70,7 @@ const makeSave = ( escapeSchema ) => function save( { attributes } ) {
 		.join( ' ' );
 
 	const blockProps = useBlockProps.save( {
-		className: `wbe-block-${ uniqueId } wbe-faq-accordion${ visibilityClasses ? ' ' + visibilityClasses : '' }`,
+		className: `wbe-block-${ uniqueId } wbe-faq-accordion${ visibilityClasses ? ' ' + visibilityClasses : '' }${ lookClass( 'wbe-faq-accordion', attributes.look ) }`,
 		'data-allow-multi': allowMultiOpen ? 'true' : 'false',
 		'data-first-open': firstOpen ? 'true' : 'false',
 		'data-icon-style': iconStyle,

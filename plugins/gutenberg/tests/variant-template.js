@@ -2,7 +2,7 @@
  * Slot templates for the static blocks' named variants (the "variants" of includes/ai/component-index.json).
  *
  * A variant in a block's ai.json is { description, attributes, content }: `attributes` are fixed design settings,
- * and every non-empty string or number leaf under `content` is a slot an AI agent may fill (colours and avatars stay
+ * and every non-empty string or number leaf under `content` is a slot an AI agent may fill (colours stay
  * fixed). buildVariant() renders save() once with a probe value in each slot and reads back where and how each
  * probe was written, so the template records the escaping of every occurrence:
  *
@@ -38,7 +38,7 @@ const FIT_N = 99;
 // Attributes that say how many items sit side by side.
 const FIT = [ 'columns', 'slidesPerView' ];
 // Content leaves that are design values, never text.
-const FIXED = /(color|bg|avatar)$/i;
+const FIXED = /(color|bg)$/i;
 
 const escAmp = ( v ) => v.replace( /&(?!([a-z0-9]+|#[0-9]+|#x[a-f0-9]+);)/gi, '&amp;' );
 const escText = ( v ) => escAmp( v ).replace( /</g, '&lt;' );
@@ -191,7 +191,7 @@ export function buildVariant( slug, metadata, variant ) {
 		if ( n >= LETTERS.length ) {
 			throw new Error( `${ slug }: more than ${ LETTERS.length } slots in one variant` );
 		}
-		slots[ key ] = /url$/i.test( name ) ? { kind: 'url', default: leaf } : { kind: 'text', sample: leaf };
+		slots[ key ] = /(url|avatar)$/i.test( name ) ? { kind: 'url', default: leaf } : { kind: 'text', sample: leaf };
 		paths.push( key );
 		return `${ LETTERS[ n ] }wbeslot${ n }${ TAIL }`;
 	} );
@@ -324,7 +324,10 @@ export function buildVariant( slug, metadata, variant ) {
 	const tokens = mapLeaves( variant.content, ( leaf, path ) => ( slots[ path.join( '.' ) ] ? `{{${ path.join( '.' ) }}}` : leaf ) );
 
 	return {
+		...( variant.title && { title: variant.title } ),
 		description: variant.description,
+		...( variant.design && { design: variant.design } ),
+		...( variant.needs && { needs: variant.needs } ),
 		attributes: commentAttributes( metadata, { ...full, ...tokens, ...( fit && { [ fit.attribute ]: `{{${ fit.attribute }}}` } ) } ),
 		markup,
 		slots,

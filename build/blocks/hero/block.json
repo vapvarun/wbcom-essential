@@ -29,6 +29,10 @@
       "type": "string",
       "default": ""
     },
+    "look": {
+      "type": "string",
+      "default": ""
+    },
     "heading": {
       "type": "string",
       "default": "Build Something Amazing"
@@ -242,6 +246,67 @@
       "default": false
     }
   },
+  "variations": [
+    {
+      "name": "centered",
+      "title": "Hero: centered",
+      "description": "Centred headline, supporting line and two buttons on the site color.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "contentAlign"
+      ],
+      "attributes": {
+        "look": "",
+        "contentAlign": "center",
+        "backgroundType": "gradient",
+        "minHeight": 500,
+        "overlayColor": "rgba(0,0,0,0.5)",
+        "overlayOpacity": 50
+      }
+    },
+    {
+      "name": "left-one-button",
+      "title": "Hero: left",
+      "description": "Left-aligned headline and supporting line with a single primary button.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "contentAlign"
+      ],
+      "attributes": {
+        "look": "",
+        "contentAlign": "left",
+        "backgroundType": "gradient",
+        "minHeight": 500,
+        "overlayColor": "rgba(0,0,0,0.5)",
+        "overlayOpacity": 50
+      }
+    },
+    {
+      "name": "photo",
+      "title": "Hero: photo",
+      "description": "A photo across the whole section, darker behind the words, which sit at the bottom left.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look"
+      ],
+      "attributes": {
+        "look": "photo",
+        "contentAlign": "left",
+        "backgroundType": "image",
+        "minHeight": 620,
+        "overlayColor": "#080e1c",
+        "overlayOpacity": 88
+      }
+    }
+  ],
   "supports": {
     "anchor": true,
     "html": false,

@@ -57,6 +57,22 @@ function serializeBlock( metadata, attributes, html ) {
 		: `<!-- wp:${ metadata.name } ${ attrs }-->\n${ html }\n<!-- /wp:${ metadata.name } -->`;
 }
 
+/**
+ * A variant as buildVariant() takes it: title, description and design come from the look of the same name in
+ * block.json (the editor's block variations); ai.json has the content, and attributes that are not design.
+ *
+ * @param {Object} metadata block.json.
+ * @param {string} name     Variant name.
+ * @param {Object} variant  Variant in ai.json.
+ * @return {Object} Variant.
+ */
+function withLook( metadata, name, variant ) {
+	const look = ( metadata.variations || [] ).find( ( variation ) => name === variation.name );
+	return look
+		? { ...variant, title: look.title, description: look.description, design: look.attributes, attributes: { ...look.attributes, ...variant.attributes } }
+		: variant;
+}
+
 function buildEntry( slug ) {
 	const metadata = readJson( path.join( SRC, slug, 'block.json' ) );
 	const sidecar = readJson( path.join( SRC, slug, 'ai.json' ) );
@@ -86,7 +102,7 @@ function buildEntry( slug ) {
 		...sidecar,
 		...( isStatic && {
 			variants: Object.fromEntries(
-				Object.entries( sidecar.variants ).map( ( [ name, variant ] ) => [ name, buildVariant( slug, metadata, variant ) ] )
+				Object.entries( sidecar.variants ).map( ( [ name, variant ] ) => [ name, buildVariant( slug, metadata, withLook( metadata, name, variant ) ) ] )
 			),
 		} ),
 		attributes,
@@ -129,17 +145,38 @@ describe( 'AI component catalog: blocks', () => {
 			.filter( ( name ) => name.startsWith( 'wbcom-essential/' ) )
 			.forEach( ( name ) => expect( Object.keys( built ) ).toContain( name ) );
 		if ( STATIC_BLOCKS.includes( slug ) ) {
-			// One to three named variants: a description, fixed design attributes and the content an agent fills.
+			// One to four named variants: a description, fixed design attributes and the content an agent fills.
+			const metadata = readJson( path.join( SRC, slug, 'block.json' ) );
 			const names = Object.keys( sidecar.variants );
 			expect( names.length ).toBeGreaterThanOrEqual( 1 );
-			expect( names.length ).toBeLessThanOrEqual( 3 );
+			expect( names.length ).toBeLessThanOrEqual( 4 );
 			names.forEach( ( name ) => {
 				expect( name ).toMatch( /^[a-z0-9-]+$/ );
-				expect( Object.keys( sidecar.variants[ name ] ).sort() ).toEqual( [ 'attributes', 'content', 'description' ] );
+				const variant = withLook( metadata, name, sidecar.variants[ name ] );
+				expect( variant.description && variant.attributes && variant.content ).toBeTruthy();
+				// What a variant needs is one of its slots, and there is another variant to use without it.
+				if ( variant.needs ) {
+					expect( built[ `wbcom-essential/${ slug }` ].variants[ name ].slots ).toHaveProperty( [ variant.needs.slot ] );
+					expect( names ).toContain( variant.needs.without );
+				}
 				expect( Object.keys( built[ `wbcom-essential/${ slug }` ].variants[ name ].slots ).length ).toBeGreaterThan( 0 );
 			} );
 		}
 		expect( require( `../src/blocks/${ slug }/block.json` ).example ).toBeDefined();
+	} );
+
+	it.each( BLOCKS.filter( ( slug ) => require( `../src/blocks/${ slug }/block.json` ).variations ) )( '%s: picking a look changes only the design', ( slug ) => {
+		const { variations, attributes } = readJson( path.join( SRC, slug, 'block.json' ) );
+		const { variants } = readJson( path.join( SRC, slug, 'ai.json' ) );
+		const keys = Object.keys( variations[ 0 ].attributes ).sort();
+		variations.forEach( ( look ) => {
+			expect( Object.keys( variants ) ).toContain( look.name );
+			// Every look sets the same attributes, so nothing of the look before it stays behind.
+			expect( Object.keys( look.attributes ).sort() ).toEqual( keys );
+			keys.forEach( ( key ) => expect( attributes ).toHaveProperty( key ) );
+			// Never the owner's words, links or photo.
+			Object.keys( variants[ look.name ].content ).forEach( ( key ) => expect( keys ).not.toContain( key ) );
+		} );
 	} );
 
 	// The PHP compose fills these templates; a filled template must be exactly what save() writes for the same
@@ -185,6 +222,22 @@ describe( 'AI component catalog: blocks', () => {
 					expect( markup ).not.toContain( sample );
 				}
 			} );
+		} );
+	} );
+
+	it( 'a look a developer adds or removes is the same for AI tools', () => {
+		const { variations } = readJson( path.join( SRC, 'cta', 'block.json' ) );
+		const [ stacked, inline, strip ] = variations;
+		const own = ( from, look ) => ( { ...from, name: 'own-' + from.name, title: 'Own', attributes: { ...from.attributes, look } } );
+		const looks = [ inline, strip, own( strip, 'strip own' ), own( inline, 'own' ), { name: 'other', title: 'Other', attributes: { ...stacked.attributes, look: 'x', layout: 'grid' } } ];
+		const entry = built[ 'wbcom-essential/cta' ];
+		const variants = JSON.parse( execFileSync( 'php', [ '-n', path.join( __dirname, 'looks.php' ) ], { input: JSON.stringify( { slug: 'cta', entry, looks } ), maxBuffer: 1e8 } ) );
+		// Removed: gone. A design none of ours has: not offered, PHP cannot draw it.
+		expect( Object.keys( variants ) ).toEqual( [ 'inline', 'strip', 'own-strip', 'own-inline' ] );
+		[ 'own-strip', 'own-inline' ].forEach( ( name ) => {
+			const { attrs, markup } = fill( variants[ name ], [ { heading: 'Hi', description: 'Text', buttonText: 'Go', buttonUrl: '/go' } ] )[ 0 ];
+			expect( markup ).toContain( 'wbe-cta--look-own' );
+			expect( markup ).toBe( renderSave( 'cta', { ...defaults( readJson( path.join( SRC, 'cta', 'block.json' ) ) ), ...attrs }, { generatedClass: true } ) );
 		} );
 	} );
 

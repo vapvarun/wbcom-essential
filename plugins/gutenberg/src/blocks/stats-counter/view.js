@@ -86,7 +86,7 @@
 					item.dataset.counted = 'true';
 					observer.unobserve( item );
 
-					const target = parseInt( item.dataset.target, 10 );
+					const target = parseFloat( item.dataset.target );
 					const duration = parseInt( item.dataset.duration, 10 ) || 2000;
 					const numberEl = item.querySelector( '.wbe-stats-counter__number' );
 
@@ -98,7 +98,7 @@
 				} );
 			},
 			{
-				threshold: 0.25, // Trigger when 25% visible
+				threshold: 0, // Start as the first edge shows: the page already carries the real number.
 			}
 		);
 
@@ -106,7 +106,7 @@
 	}
 
 	function init() {
-		const blocks = document.querySelectorAll( '.wbe-stats-counter' );
+		const blocks = document.querySelectorAll( '.wbe-stats-counter:not( .wbe-stats-counter--look-plain )' );
 		blocks.forEach( initCounter );
 	}
 

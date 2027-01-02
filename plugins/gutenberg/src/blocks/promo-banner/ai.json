@@ -23,10 +23,6 @@
 	],
 	"variants": {
 		"centered": {
-			"description": "Centred heading, line and button.",
-			"attributes": {
-				"contentAlign": "center"
-			},
 			"content": {
 				"heading": "Special Offer",
 				"description": "Save up to 50% on selected items",
@@ -35,15 +31,26 @@
 			}
 		},
 		"left": {
-			"description": "Left-aligned heading, line and button.",
-			"attributes": {
-				"contentAlign": "left"
-			},
 			"content": {
 				"heading": "Special Offer",
 				"description": "Save up to 50% on selected items",
 				"buttonText": "Shop Now",
 				"buttonUrl": "#"
+			}
+		},
+		"side": {
+			"needs": {
+				"slot": "backgroundImage.url",
+				"without": "left"
+			},
+			"content": {
+				"heading": "Special Offer",
+				"description": "Save up to 50% on selected items",
+				"buttonText": "Shop Now",
+				"buttonUrl": "#",
+				"backgroundImage": {
+					"url": "https://example.com/photo.jpg"
+				}
 			}
 		}
 	}
