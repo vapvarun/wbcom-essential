@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-01T17:51:33+00:00\n"
+"POT-Creation-Date: 2027-01-02T00:40:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wbcom-essential\n"
@@ -188,7 +188,7 @@ msgid "Layout"
 msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:208
-#: includes/abilities.php:967
+#: includes/abilities.php:1035
 #: includes/blog-index/class-wbcom-blog-index-settings.php:315
 #: includes/blog-index/class-wbcom-blog-index-settings.php:318
 msgid "Posts per page"
@@ -998,7 +998,7 @@ msgid "Easy Digital Downloads is required to display this block."
 msgstr ""
 
 #: build/blocks/edd-account-dashboard/render.php:34
-#: plugins/gutenberg/BlockRegistrar.php:347
+#: plugins/gutenberg/BlockRegistrar.php:365
 #: build/blocks/edd-account-dashboard/index.js:2
 msgid "Submit Ticket"
 msgstr ""
@@ -1040,7 +1040,7 @@ msgstr ""
 #: build/blocks/edd-account-dashboard/render.php:121
 #: build/blocks/login-form/render.php:23
 #: plugins/elementor/widgets/General/LoginForm.php:255
-#: plugins/gutenberg/BlockRegistrar.php:369
+#: plugins/gutenberg/BlockRegistrar.php:387
 msgid "Log In"
 msgstr ""
 
@@ -1235,25 +1235,25 @@ msgid "%d out of 5 stars"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:45
-#: plugins/gutenberg/BlockRegistrar.php:351
-#: plugins/gutenberg/BlockRegistrar.php:357
+#: plugins/gutenberg/BlockRegistrar.php:369
+#: plugins/gutenberg/BlockRegistrar.php:375
 msgid "Secure checkout"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:61
-#: plugins/gutenberg/BlockRegistrar.php:358
+#: plugins/gutenberg/BlockRegistrar.php:376
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Your payment information is encrypted and secure."
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:62
-#: plugins/gutenberg/BlockRegistrar.php:360
+#: plugins/gutenberg/BlockRegistrar.php:378
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Priority Support"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:63
-#: plugins/gutenberg/BlockRegistrar.php:361
+#: plugins/gutenberg/BlockRegistrar.php:379
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Dedicated support for all customers."
 msgstr ""
@@ -1270,8 +1270,8 @@ msgid "%d-Day Money Back"
 msgstr ""
 
 #: build/blocks/edd-checkout-trust/render.php:107
-#: plugins/gutenberg/BlockRegistrar.php:352
-#: plugins/gutenberg/BlockRegistrar.php:359
+#: plugins/gutenberg/BlockRegistrar.php:370
+#: plugins/gutenberg/BlockRegistrar.php:377
 #: build/blocks/edd-checkout-enhanced/index.js:2
 msgid "Covered by our money-back guarantee."
 msgstr ""
@@ -1281,7 +1281,7 @@ msgid "Accepted payments"
 msgstr ""
 
 #: build/blocks/edd-order-success/render.php:29
-#: plugins/gutenberg/BlockRegistrar.php:365
+#: plugins/gutenberg/BlockRegistrar.php:383
 msgid "Thank you for your purchase!"
 msgstr ""
 
@@ -1505,7 +1505,7 @@ msgid "Groups Grid"
 msgstr ""
 
 #: build/blocks/login-form/render.php:24
-#: plugins/gutenberg/BlockRegistrar.php:370
+#: plugins/gutenberg/BlockRegistrar.php:388
 msgid "You are already logged in."
 msgstr ""
 
@@ -1587,7 +1587,7 @@ msgid "Next post"
 msgstr ""
 
 #: build/blocks/posts-ticker/render.php:37
-#: plugins/gutenberg/BlockRegistrar.php:374
+#: plugins/gutenberg/BlockRegistrar.php:392
 #: build/blocks/posts-ticker/index.js:2
 msgid "Latest News"
 msgstr ""
@@ -1684,7 +1684,7 @@ msgstr ""
 #: plugins/elementor/widgets/Buddypress/GroupGrid.php:121
 #: plugins/elementor/widgets/Buddypress/MemberCarousel.php:145
 #: plugins/elementor/widgets/Buddypress/MembersGrid.php:121
-#: plugins/gutenberg/BlockRegistrar.php:257
+#: plugins/gutenberg/BlockRegistrar.php:275
 #: build/blocks/groups-grid/index.js:2
 #: build/blocks/members-carousel/index.js:2
 #: build/blocks/members-grid/index.js:2
@@ -2219,128 +2219,140 @@ msgstr ""
 msgid "Check the values and return what would change, without saving."
 msgstr ""
 
-#: includes/abilities.php:537
+#: includes/abilities.php:540
 msgid "No Wbcom Essential component has that slug. Use wbcom-essential/list-components."
 msgstr ""
 
 #. translators: %s: slot path.
-#: includes/abilities.php:610
-#: includes/abilities.php:652
+#: includes/abilities.php:613
+#: includes/abilities.php:655
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr ""
 
 #. translators: 1: list item, 2: number slot.
-#: includes/abilities.php:640
+#: includes/abilities.php:643
 #, php-format
 msgid "Item \"%1$s\" was left out: it needs a number in \"%2$s\"."
 msgstr ""
 
 #. translators: %s: comma-separated slot paths.
-#: includes/abilities.php:712
+#: includes/abilities.php:715
 #, php-format
 msgid "Left empty, because no content was given: %s."
 msgstr ""
 
 #. translators: %s: attribute name.
-#: includes/abilities.php:782
+#: includes/abilities.php:785
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr ""
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:788
+#: includes/abilities.php:791
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr ""
 
-#: includes/abilities.php:846
+#: includes/abilities.php:904
 msgid "Give either component or pattern, not both."
 msgstr ""
 
-#: includes/abilities.php:849
+#: includes/abilities.php:907
 msgid "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr ""
 
-#: includes/abilities.php:854
+#: includes/abilities.php:912
 msgid "Each section needs a component or a pattern."
 msgstr ""
 
-#: includes/abilities.php:859
+#: includes/abilities.php:917
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr ""
 
-#: includes/abilities.php:860
+#: includes/abilities.php:918
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr ""
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:865
+#: includes/abilities.php:923
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr ""
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:872
+#: includes/abilities.php:930
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr ""
 
-#: includes/abilities.php:875
+#. translators: 1: variant, 2: slot path.
+#: includes/abilities.php:936
+#, php-format
+msgid "Variant \"%1$s\" needs an image address in \"%2$s\"."
+msgstr ""
+
+#. translators: 1: variant, 2: slot path, 3: variant used instead.
+#: includes/abilities.php:939
+#, php-format
+msgid "Variant \"%1$s\" needs an image address in \"%2$s\"; \"%3$s\" was used instead."
+msgstr ""
+
+#: includes/abilities.php:943
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr ""
 
-#: includes/abilities.php:878
+#: includes/abilities.php:946
 msgid "No content was given for this block, and its sample text is never published. Fill its slots; wbcom-essential/get-component lists them."
 msgstr ""
 
-#: includes/abilities.php:881
+#: includes/abilities.php:949
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr ""
 
-#: includes/abilities.php:884
+#: includes/abilities.php:952
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr ""
 
-#: includes/abilities.php:951
+#: includes/abilities.php:1019
 #: includes/blog-index/class-wbcom-blog-index-settings.php:296
 msgid "Blog layout"
 msgstr ""
 
-#: includes/abilities.php:953
+#: includes/abilities.php:1021
 #: includes/blog-index/class-wbcom-blog-index-settings.php:305
 #: includes/blog-index/class-wbcom-blog-index-settings.php:307
 msgid "Post details on cards"
 msgstr ""
 
-#: includes/abilities.php:977
+#: includes/abilities.php:1045
 #: includes/blog-index/class-wbcom-blog-index-settings.php:332
 msgid "Category bar"
 msgstr ""
 
-#: includes/abilities.php:978
+#: includes/abilities.php:1046
 #: includes/blog-index/class-wbcom-blog-index-settings.php:337
 msgid "Breaking news ticker"
 msgstr ""
 
-#: includes/abilities.php:979
+#: includes/abilities.php:1047
 #: includes/blog-index/class-wbcom-blog-index-settings.php:338
 msgid "Hero slider"
 msgstr ""
 
-#: includes/abilities.php:981
+#: includes/abilities.php:1049
 #: includes/single-post/class-wbcom-single-post-settings.php:87
 msgid "Default post template"
 msgstr ""
 
-#: includes/abilities.php:983
+#: includes/abilities.php:1051
 #: includes/blog-index/class-wbcom-blog-index-settings.php:52
 #: includes/single-post/class-wbcom-single-post-settings.php:79
 msgid "Theme default"
 msgstr ""
 
 #. translators: %s: setting ID.
-#: includes/abilities.php:1048
+#: includes/abilities.php:1116
 #, php-format
 msgid "There is no setting \"%s\". Read the IDs with get-settings."
 msgstr ""
@@ -7870,7 +7882,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Countdown.php:134
 #: plugins/elementor/widgets/General/Countdown.php:136
 #: plugins/elementor/widgets/General/Countdown.php:654
-#: plugins/gutenberg/BlockRegistrar.php:238
+#: plugins/gutenberg/BlockRegistrar.php:256
 #: build/blocks/countdown-timer/index.js:2
 msgid "Days"
 msgstr ""
@@ -7879,7 +7891,7 @@ msgstr ""
 #: plugins/elementor/widgets/General/Countdown.php:158
 #: plugins/elementor/widgets/General/Countdown.php:160
 #: plugins/elementor/widgets/General/Countdown.php:757
-#: plugins/gutenberg/BlockRegistrar.php:239
+#: plugins/gutenberg/BlockRegistrar.php:257
 #: build/blocks/countdown-timer/index.js:2
 msgid "Hours"
 msgstr ""
@@ -12618,26 +12630,26 @@ msgstr ""
 msgid "Add testimonials in the Testimonial section to show them here."
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:240
+#: plugins/gutenberg/BlockRegistrar.php:258
 #: build/blocks/countdown-timer/index.js:2
 msgid "Mins"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:241
+#: plugins/gutenberg/BlockRegistrar.php:259
 #: build/blocks/countdown-timer/index.js:2
 msgid "Secs"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:283
+#: plugins/gutenberg/BlockRegistrar.php:301
 msgid "Testimonial navigation"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:284
+#: plugins/gutenberg/BlockRegistrar.php:302
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Previous testimonial"
 msgstr ""
 
-#: plugins/gutenberg/BlockRegistrar.php:285
+#: plugins/gutenberg/BlockRegistrar.php:303
 #: build/blocks/testimonial-carousel/view.js:1
 msgid "Next testimonial"
 msgstr ""
@@ -15399,6 +15411,51 @@ msgstr ""
 msgid "Set a target date in the block settings to activate the countdown."
 msgstr ""
 
+#: build/blocks/cta/index.js:1
+#: build/blocks/faq-accordion/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/flip-box/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/pricing-table/index.js:1
+#: build/blocks/promo-banner/index.js:1
+#: build/blocks/stats-counter/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/testimonial-carousel/index.js:1
+#: build/blocks/text-rotator/index.js:1
+#: build/blocks/timeline/index.js:1
+msgid "Ready-made look"
+msgstr ""
+
+#: build/blocks/cta/index.js:1
+#: build/blocks/faq-accordion/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/flip-box/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/pricing-table/index.js:1
+#: build/blocks/promo-banner/index.js:1
+#: build/blocks/stats-counter/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/testimonial-carousel/index.js:1
+#: build/blocks/text-rotator/index.js:1
+#: build/blocks/timeline/index.js:1
+msgid "Changes the design only. Your words, links and photos stay."
+msgstr ""
+
+#: build/blocks/cta/index.js:1
+#: build/blocks/faq-accordion/index.js:1
+#: build/blocks/feature-grid/index.js:1
+#: build/blocks/flip-box/index.js:1
+#: build/blocks/hero/index.js:1
+#: build/blocks/pricing-table/index.js:1
+#: build/blocks/promo-banner/index.js:1
+#: build/blocks/stats-counter/index.js:1
+#: build/blocks/tabs/index.js:1
+#: build/blocks/testimonial-carousel/index.js:1
+#: build/blocks/text-rotator/index.js:1
+#: build/blocks/timeline/index.js:1
+msgid "Your own settings"
+msgstr ""
+
 #: build/blocks/cta/index.js:2
 #: build/blocks/faq-accordion/index.js:2
 #: build/blocks/hero/index.js:2
@@ -16452,6 +16509,11 @@ msgid "Description / Meta Color"
 msgstr ""
 
 #: build/blocks/hero/index.js:2
+#: build/blocks/promo-banner/index.js:2
+msgid "Add your photo below, under Style."
+msgstr ""
+
+#: build/blocks/hero/index.js:2
 msgid "Button 1 URL"
 msgstr ""
 
@@ -17227,11 +17289,15 @@ msgid "Job Title, Company"
 msgstr ""
 
 #: build/blocks/testimonial-carousel/index.js:2
-msgid "Avatar URL"
+msgid "Photo address"
 msgstr ""
 
 #: build/blocks/testimonial-carousel/index.js:2
-msgid "Optional: URL to avatar image."
+msgid "Optional. Choose a photo below, or paste its address."
+msgstr ""
+
+#: build/blocks/testimonial-carousel/index.js:2
+msgid "Choose photo"
 msgstr ""
 
 #: build/blocks/testimonial-carousel/index.js:2
@@ -17651,6 +17717,36 @@ msgctxt "block keyword"
 msgid "banner"
 msgstr ""
 
+#: build/blocks/cta/block.json
+msgctxt "block variation title"
+msgid "Call to action: centered"
+msgstr ""
+
+#: build/blocks/cta/block.json
+msgctxt "block variation description"
+msgid "Centred heading, one line and a button below it."
+msgstr ""
+
+#: build/blocks/cta/block.json
+msgctxt "block variation title"
+msgid "Call to action: one row"
+msgstr ""
+
+#: build/blocks/cta/block.json
+msgctxt "block variation description"
+msgid "Heading and line on the left, button on the right."
+msgstr ""
+
+#: build/blocks/cta/block.json
+msgctxt "block variation title"
+msgid "Call to action: color strip"
+msgstr ""
+
+#: build/blocks/cta/block.json
+msgctxt "block variation description"
+msgid "A strip in the site color: words on the left, button on the right."
+msgstr ""
+
 #: build/blocks/customer-reviews/block.json
 msgctxt "block title"
 msgid "Customer Reviews"
@@ -17956,6 +18052,36 @@ msgctxt "block keyword"
 msgid "collapse"
 msgstr ""
 
+#: build/blocks/faq-accordion/block.json
+msgctxt "block variation title"
+msgid "Questions: boxes with arrows"
+msgstr ""
+
+#: build/blocks/faq-accordion/block.json
+msgctxt "block variation description"
+msgid "Questions in boxes with an arrow."
+msgstr ""
+
+#: build/blocks/faq-accordion/block.json
+msgctxt "block variation title"
+msgid "Questions: boxes with a plus sign"
+msgstr ""
+
+#: build/blocks/faq-accordion/block.json
+msgctxt "block variation description"
+msgid "Questions in boxes with a plus sign."
+msgstr ""
+
+#: build/blocks/faq-accordion/block.json
+msgctxt "block variation title"
+msgid "Questions: thin lines"
+msgstr ""
+
+#: build/blocks/faq-accordion/block.json
+msgctxt "block variation description"
+msgid "Questions with only a thin line between them and a plus sign."
+msgstr ""
+
 #: build/blocks/feature-grid/block.json
 msgctxt "block title"
 msgid "Feature Grid"
@@ -17990,6 +18116,46 @@ msgstr ""
 #: build/blocks/feature-grid/block.json
 msgctxt "block keyword"
 msgid "services"
+msgstr ""
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block variation title"
+msgid "Features: raised cards"
+msgstr ""
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block variation description"
+msgid "Raised cards, three in a row, each with an icon, title and line."
+msgstr ""
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block variation title"
+msgid "Features: bordered cards"
+msgstr ""
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block variation description"
+msgid "Bordered cards, three in a row."
+msgstr ""
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block variation title"
+msgid "Features: flat"
+msgstr ""
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block variation description"
+msgid "Flat cards, four in a row."
+msgstr ""
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block variation title"
+msgid "Features: numbered steps"
+msgstr ""
+
+#: build/blocks/feature-grid/block.json
+msgctxt "block variation description"
+msgid "Three steps with large numbers 1, 2, 3 in the site color; icons are not shown."
 msgstr ""
 
 #: build/blocks/flip-box/block.json
@@ -18035,6 +18201,26 @@ msgstr ""
 #: build/blocks/flip-box/block.json
 msgctxt "block keyword"
 msgid "back"
+msgstr ""
+
+#: build/blocks/flip-box/block.json
+msgctxt "block variation title"
+msgid "Flip Box: sideways"
+msgstr ""
+
+#: build/blocks/flip-box/block.json
+msgctxt "block variation description"
+msgid "A card that flips sideways on hover to reveal a line and a button."
+msgstr ""
+
+#: build/blocks/flip-box/block.json
+msgctxt "block variation title"
+msgid "Flip Box: up and down"
+msgstr ""
+
+#: build/blocks/flip-box/block.json
+msgctxt "block variation description"
+msgid "A card that flips upward on hover to reveal a line and a button."
 msgstr ""
 
 #: build/blocks/forums/block.json
@@ -18139,6 +18325,36 @@ msgstr ""
 #: build/blocks/hero/block.json
 msgctxt "block keyword"
 msgid "gradient"
+msgstr ""
+
+#: build/blocks/hero/block.json
+msgctxt "block variation title"
+msgid "Hero: centered"
+msgstr ""
+
+#: build/blocks/hero/block.json
+msgctxt "block variation description"
+msgid "Centred headline, supporting line and two buttons on the site color."
+msgstr ""
+
+#: build/blocks/hero/block.json
+msgctxt "block variation title"
+msgid "Hero: left"
+msgstr ""
+
+#: build/blocks/hero/block.json
+msgctxt "block variation description"
+msgid "Left-aligned headline and supporting line with a single primary button."
+msgstr ""
+
+#: build/blocks/hero/block.json
+msgctxt "block variation title"
+msgid "Hero: photo"
+msgstr ""
+
+#: build/blocks/hero/block.json
+msgctxt "block variation description"
+msgid "A photo across the whole section, darker behind the words, which sit at the bottom left."
 msgstr ""
 
 #: build/blocks/login-form/block.json
@@ -18340,6 +18556,26 @@ msgctxt "block keyword"
 msgid "packages"
 msgstr ""
 
+#: build/blocks/pricing-table/block.json
+msgctxt "block variation title"
+msgid "Pricing: three columns"
+msgstr ""
+
+#: build/blocks/pricing-table/block.json
+msgctxt "block variation description"
+msgid "Three plans with the middle one marked Most Popular."
+msgstr ""
+
+#: build/blocks/pricing-table/block.json
+msgctxt "block variation title"
+msgid "Pricing: two columns"
+msgstr ""
+
+#: build/blocks/pricing-table/block.json
+msgctxt "block variation description"
+msgid "A free plan next to a paid plan marked Most Popular."
+msgstr ""
+
 #: build/blocks/product-carousel/block.json
 msgctxt "block title"
 msgid "Product Carousel"
@@ -18487,6 +18723,36 @@ msgctxt "block keyword"
 msgid "advertisement"
 msgstr ""
 
+#: build/blocks/promo-banner/block.json
+msgctxt "block variation title"
+msgid "Banner: centered"
+msgstr ""
+
+#: build/blocks/promo-banner/block.json
+msgctxt "block variation description"
+msgid "Centred heading, line and button."
+msgstr ""
+
+#: build/blocks/promo-banner/block.json
+msgctxt "block variation title"
+msgid "Banner: left"
+msgstr ""
+
+#: build/blocks/promo-banner/block.json
+msgctxt "block variation description"
+msgid "Left-aligned heading, line and button."
+msgstr ""
+
+#: build/blocks/promo-banner/block.json
+msgctxt "block variation title"
+msgid "Banner: photo beside text"
+msgstr ""
+
+#: build/blocks/promo-banner/block.json
+msgctxt "block variation description"
+msgid "A photo beside the text, on the site color with rounded corners."
+msgstr ""
+
 #: build/blocks/stats-counter/block.json
 msgctxt "block title"
 msgid "Stats Counter"
@@ -18520,6 +18786,36 @@ msgstr ""
 #: build/blocks/stats-counter/block.json
 msgctxt "block keyword"
 msgid "facts"
+msgstr ""
+
+#: build/blocks/stats-counter/block.json
+msgctxt "block variation title"
+msgid "Numbers: four, counting up"
+msgstr ""
+
+#: build/blocks/stats-counter/block.json
+msgctxt "block variation description"
+msgid "Numbers that count up, four in a row, each with a label."
+msgstr ""
+
+#: build/blocks/stats-counter/block.json
+msgctxt "block variation title"
+msgid "Numbers: three, counting up"
+msgstr ""
+
+#: build/blocks/stats-counter/block.json
+msgctxt "block variation description"
+msgid "Numbers that count up, three in a row, each with a label."
+msgstr ""
+
+#: build/blocks/stats-counter/block.json
+msgctxt "block variation title"
+msgid "Numbers: plain"
+msgstr ""
+
+#: build/blocks/stats-counter/block.json
+msgctxt "block variation description"
+msgid "Up to four plain counts in one row with thin lines between them. Nothing moves."
 msgstr ""
 
 #: build/blocks/tabs/block.json
@@ -18562,6 +18858,26 @@ msgctxt "block keyword"
 msgid "navigation"
 msgstr ""
 
+#: build/blocks/tabs/block.json
+msgctxt "block variation title"
+msgid "Tabs: underlined"
+msgstr ""
+
+#: build/blocks/tabs/block.json
+msgctxt "block variation description"
+msgid "Three tabs with an underline on the active tab."
+msgstr ""
+
+#: build/blocks/tabs/block.json
+msgctxt "block variation title"
+msgid "Tabs: boxed"
+msgstr ""
+
+#: build/blocks/tabs/block.json
+msgctxt "block variation description"
+msgid "Three boxed tabs, centred."
+msgstr ""
+
 #: build/blocks/testimonial-carousel/block.json
 msgctxt "block title"
 msgid "Testimonial Carousel"
@@ -18580,6 +18896,36 @@ msgstr ""
 #: build/blocks/testimonial-carousel/block.json
 msgctxt "block keyword"
 msgid "quotes"
+msgstr ""
+
+#: build/blocks/testimonial-carousel/block.json
+msgctxt "block variation title"
+msgid "Testimonials: one at a time"
+msgstr ""
+
+#: build/blocks/testimonial-carousel/block.json
+msgctxt "block variation description"
+msgid "One quote at a time with dots and arrows."
+msgstr ""
+
+#: build/blocks/testimonial-carousel/block.json
+msgctxt "block variation title"
+msgid "Testimonials: two side by side"
+msgstr ""
+
+#: build/blocks/testimonial-carousel/block.json
+msgctxt "block variation description"
+msgid "Two quotes side by side on wide screens."
+msgstr ""
+
+#: build/blocks/testimonial-carousel/block.json
+msgctxt "block variation title"
+msgid "Testimonials: one large quote"
+msgstr ""
+
+#: build/blocks/testimonial-carousel/block.json
+msgctxt "block variation description"
+msgid "One large quote beside a large photo of the person. Nothing moves."
 msgstr ""
 
 #: build/blocks/text-rotator/block.json
@@ -18622,6 +18968,26 @@ msgctxt "block keyword"
 msgid "typewriter"
 msgstr ""
 
+#: build/blocks/text-rotator/block.json
+msgctxt "block variation title"
+msgid "Text Rotator: fade"
+msgstr ""
+
+#: build/blocks/text-rotator/block.json
+msgctxt "block variation description"
+msgid "A sentence whose middle word fades between three words."
+msgstr ""
+
+#: build/blocks/text-rotator/block.json
+msgctxt "block variation title"
+msgid "Text Rotator: typing"
+msgstr ""
+
+#: build/blocks/text-rotator/block.json
+msgctxt "block variation description"
+msgid "A sentence whose middle word is typed out, three words."
+msgstr ""
+
 #: build/blocks/timeline/block.json
 msgctxt "block title"
 msgid "Timeline"
@@ -18655,4 +19021,24 @@ msgstr ""
 #: build/blocks/timeline/block.json
 msgctxt "block keyword"
 msgid "dates"
+msgstr ""
+
+#: build/blocks/timeline/block.json
+msgctxt "block variation title"
+msgid "Timeline: both sides"
+msgstr ""
+
+#: build/blocks/timeline/block.json
+msgctxt "block variation description"
+msgid "Four milestones alternating left and right of a centre line."
+msgstr ""
+
+#: build/blocks/timeline/block.json
+msgctxt "block variation title"
+msgid "Timeline: one side"
+msgstr ""
+
+#: build/blocks/timeline/block.json
+msgctxt "block variation description"
+msgid "Three milestones down one side."
 msgstr ""
