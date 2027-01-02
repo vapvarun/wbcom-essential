@@ -5,7 +5,7 @@
   "walk_commit": "2a70a4c5e11d06eb0174a419386945710aed0c45",
   "full_walk_commit": "e35e623f635135bfc4e37eb913a7d0f25d9106b0",
   "walked_at": "2026-12-29",
-  "ran_at": "2026-12-29",
+  "ran_at": "2027-01-02T00:54:00Z",
   "walker": "Independent QA, not the developer. Own Docker site: WordPress 7.2, PHP 8.5, WP_DEBUG on. Guest, member, author, editor and admin, 1440 and 390, light and dark where the theme has both.",
   "runbook": "docs/qa/AGENT_SMOKE_RUNBOOK.md",
   "records": [],
@@ -121,6 +121,110 @@
     "Ticker in the Newspaper design: one line with reduced motion at 390, scrolls sideways. 40px padding keeps the bar inside.",
     "No error page with BuddyPress Friends and Groups off, nor with Elementor, WooCommerce, Easy Digital Downloads and BuddyPress inactive.",
     "Languages: every settings tab compared with English in ten languages; German in the editor; Arabic right to left on all blocks and widgets. The wording was not judged.",
-    "No sideways scroll and no failed files on any page checked. Small dimmed white text on the featured pricing plan and the flip box is below 4.5:1, as in 4.8.0."
+    "No sideways scroll and no failed files on any page checked. Small dimmed white text on the featured pricing plan and the flip box is below 4.5:1, as in 4.8.0.",
+    "The Community Bar editor warning listed under debug_log_issues is fixed and was tested again: see card 10642724326."
+  ],
+  "later_checks_commit": "63f73772",
+  "later_checks_note": "Added by QA on 2 January 2027. Only what changed after the earlier walk was tested; earlier passes stand as recorded. Every check names the commit it ran on. walked_at, walk_commit and totals still describe the walk of 29 December 2026.",
+  "later_checks": [
+    {
+      "card": "10642724213",
+      "check": "Japanese and Chinese posts: previews show only dots, or the full text, in post carousels and sliders",
+      "result": "pass",
+      "tested_at": "2027-01-01T18:13Z",
+      "evidence": "Essential 4.8.1 at 984d5712, walked on BuddyX at 1440 with three long Japanese posts. Elementor widgets Post Slider, Post Carousel and Post Timeline: each shows about 140 characters and then dots. Post Carousel block: 80 characters, and the row is as tall as with English posts. Only read: the slider at the top of the Newspaper blog page, it uses the same shared helper."
+    },
+    {
+      "card": "10642724326",
+      "check": "Community Bar block writes a PHP warning to the log when its page is opened in the editor",
+      "result": "pass",
+      "tested_at": "2027-01-01T18:13Z",
+      "evidence": "Essential 4.8.1 at 984d5712, walked. BuddyPress 14.5.8, Reign, debug log on. Opened a page with the Community Bar in the editor and asked for the preview again: the preview is drawn, 0 lines of the foreach warning in the log."
+    },
+    {
+      "card": "10642724037",
+      "check": "Pricing Table featured plan and Flip Box: dimmed white text is hard to read on the theme colour",
+      "result": "pass",
+      "tested_at": "2027-01-01T18:13Z",
+      "evidence": "Essential 4.8.1 at 984d5712, walked on BuddyX, BuddyX Pro and Reign, browser cache cleared. No dimmed text left on the featured plan or the Flip Box. Lowest small text on the featured plan and the Flip Box front: 4.51 (Reign light). Flip Box back on Reign dark is readable now. One exception that comes from the theme, not from this block: on BuddyX Pro in dark mode with a green brand color, the back of the Flip Box uses the theme's hover color and the white text has 4.06. I filed that on the BuddyX Pro board."
+    },
+    {
+      "card": "10642727656",
+      "check": "Arabic and other right-to-left sites: Members Carousel arrows lie on top of each other",
+      "result": "pass",
+      "tested_at": "2027-01-01T18:13Z",
+      "evidence": "Essential 4.8.1 at 984d5712, walked in Arabic on Reign (BuddyPress 14.5.8, 12 members) and BuddyX Pro at 1440. Members Carousel: \"previous\" 1202px and \"next\" 447px from the left, both can be clicked and move the right way. Post Carousel, Product Carousel (7 products) and Customer Reviews (7 reviews): same order, right direction, arrows in the theme color. At 390 the last three hide the arrows and use dots and swiping. Only read: Group Carousel, it has the same rules and my site had no groups. Members Carousel at 390 not walked."
+    },
+    {
+      "card": "10642745429",
+      "check": "Without mbstring, a testimonial name with a small accented first letter gives an invalid content notice in the",
+      "result": "pass",
+      "tested_at": "2027-01-01T18:13Z",
+      "evidence": "by reading and by running the helper. Essential 4.8.1 at 984d5712. The fallback now gives the same capital as mbstring for é, ñ, ø, a and Z, and leaves Japanese and symbols alone. One known limit, written in the code: a letter such as ł stays small, so the notice can still appear for that letter on a server without mbstring. That is rare enough to leave. Not walked: the editor on a server without mbstring."
+    },
+    {
+      "card": "10650792475",
+      "check": "Testimonial Carousel: cards side by side have different heights",
+      "result": "pass",
+      "tested_at": "2027-01-01T18:13Z",
+      "evidence": "Essential 4.8.1 at 984d5712, walked on BuddyX, BuddyX Pro and Reign, browser cache cleared. Cards in one row share one height, with the person at the bottom: 282px on BuddyX and BuddyX Pro, 320px on Reign at 1440, and equal at 390. English and Arabic."
+    },
+    {
+      "card": "10642730435",
+      "check": "Elementor widgets tab shows English widget names in every language",
+      "result": "pass",
+      "tested_at": "2027-01-01T18:13Z",
+      "evidence": "Essential 4.8.1 at 984d5712, walked in German with Elementor active. The list shows the names Elementor shows: Akkordeon, Anmeldeformular, Beitrags-Slider. Searching \"Banner hinzu\" finds \"Banner hinzufügen\". Small: two widgets are both called \"Beitrags-Karussell\". They are \"Posts Carousel\" and \"Post Carousel\" in English, so that is a naming matter, not this fix."
+    },
+    {
+      "card": "10650792455",
+      "check": "New Hero, FAQ and Progress Bar blocks start in purple, not in the color of the theme; Promo Banner has no back",
+      "result": "pass",
+      "tested_at": "2027-01-01T18:13Z",
+      "evidence": "Essential 4.8.1 at 984d5712, walked on BuddyX, BuddyX Pro and Reign, browser cache cleared. New Hero, FAQ icon and Progress Bar take the theme color: blue on BuddyX, green on BuddyX Pro (Arabic), blue and green on Reign. 1440 and 390, light and dark. Lowest hero text contrast 4.51. In Arabic the hero gradient turns with the page. Old page saved by the tagged 4.8.1: opens with 8 valid blocks and no notice, and keeps the same colors after changing a text and saving. A light yellow button color with dark text also works: the hero text turns dark. With a mid-tone color the hero is as readable as the owner's own button, no better. Only read: the new Promo Banner background setting. I did not change it by hand."
+    },
+    {
+      "card": "10642723934",
+      "check": "EDD Account Dashboard sign-in card: tiny fields and a plain button on Twenty Twenty-Five, half-width fields on",
+      "result": "pass",
+      "tested_at": "2027-01-01T18:13Z",
+      "evidence": "Essential 4.8.1 at 984d5712, walked on BuddyX light at 1440. Fields 398px in a 398px form, button the same width in the theme color. Real sign-in with a test member: a wrong password gives a clear message, the right one opens the customer dashboard on the same page. Not repeated: the other themes, dark and 390, already checked by the developer on the same code."
+    },
+    {
+      "card": "10642699786",
+      "check": "AI component list ships our test site's own menus, member types and profile fields",
+      "result": "pass",
+      "tested_at": "2027-01-01T18:17Z",
+      "evidence": "file read. Essential 4.8.1 at 25e3787f. The list holds no address of a test site any more (0 hits for .local, localhost, 127.0), it is valid, and only the two defaults changed. The generator now leaves out defaults with the site's own address, and a new test guards it. Not rebuilt on another site."
+    },
+    {
+      "card": "10650792425",
+      "check": "Page blocks: pick a ready-made look in the editor",
+      "result": "pass",
+      "tested_at": "2027-01-02T00:49Z",
+      "evidence": "at fc2441b1 (walked at 45430a69; the two later commits do not touch the picker). Walked as an admin in the editor, BuddyX 1440: a page saved under 4.8.1 with my own words, links and photos. The list is there on all 12 blocks, also Tabs, Flip Box, Pricing Table, Text Rotator and Timeline. Progress Bar and Countdown have none, as planned. Every look on every block picked in turn: words, links and photo addresses stayed, blocks stayed valid, saved without a warning. The saved page was then viewed as a visitor on BuddyX, BuddyX Pro and Reign. Only read: the developer filter and the docs example (you ran it). Not tested: WordPress older than 7.2. One wording problem with an older Hero that already has a photo is on card 10650792440, point 2, so both small fixes are in one place."
+    },
+    {
+      "card": "10651100964",
+      "check": "Flip Box: button on the back is hard to read with default colors (3.4:1)",
+      "result": "pass",
+      "tested_at": "2027-01-02T00:54Z",
+      "evidence": "at 63f73772. Button text measured on a default and on a colored Flip Box, normal and with the hover style applied: lowest is 4.87:1 on BuddyX and BuddyX Pro, 5.93:1 on Reign, light and dark. Hover only makes the border thicker, the text does not get paler."
+    },
+    {
+      "card": "10650792440",
+      "check": "Page blocks: better ready-made looks for openings, steps, stories, numbers and calls to join",
+      "result": "pass",
+      "tested_at": "2027-01-02T00:54Z",
+      "evidence": "at 63f73772. Walked only what changed; the other passes from fc2441b1 stand. FAQ with scripts really blocked and BuddyNext active, BuddyX and Reign: both answers show. With JavaScript on, closed answers are closed and a click opens one. An older Hero with a photo opens as \"Your own settings\". Picking Photo, then Centered, then Undo twice brings back the old design and the photo. Plus sign in the site color: fine with me, for the reason you gave. Only read: the keyboard focus line color."
+    }
+  ],
+  "later_untested": [
+    "WordPress older than 7.2",
+    "editor on a server without mbstring, in a browser",
+    "Group Carousel right to left (read only)",
+    "Members Carousel right to left at 390",
+    "Promo Banner background setting changed by hand (read only)",
+    "the translation template refresh dee116b5 was not checked"
   ]
 }
