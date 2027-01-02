@@ -346,7 +346,7 @@ The index holds every attribute and control and a ready-to-insert example for ea
 - **Use when:** A landing page should show what customers say before the final call to action; There are three or more short, real quotes
 - **Avoid when:** The quotes should come from WooCommerce product reviews; use customer reviews; There is only one quote; a single slide in a carousel looks unfinished
 - **Pairs with:** wbcom-essential/stats-counter; wbcom-essential/cta; wbcom-essential/pricing-table
-- **Limits:** Quotes are typed in by hand; The avatar is an image URL, not a media library pick; Up to 3 quotes visible at once on desktop
+- **Limits:** Quotes are typed in by hand; The avatar is the address of an image; Up to 3 quotes visible at once on desktop
 
 ### `wbcom-essential/text-rotator`
 

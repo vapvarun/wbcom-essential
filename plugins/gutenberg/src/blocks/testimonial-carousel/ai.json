@@ -18,13 +18,11 @@
 	],
 	"limits": [
 		"Quotes are typed in by hand",
-		"The avatar is an image URL, not a media library pick",
+		"The avatar is the address of an image",
 		"Up to 3 quotes visible at once on desktop"
 	],
 	"variants": {
 		"single": {
-			"description": "One quote at a time with dots and arrows; three quotes.",
-			"attributes": {},
 			"content": {
 				"testimonials": [
 					{
@@ -49,10 +47,6 @@
 			}
 		},
 		"two-up": {
-			"description": "Two quotes side by side on wide screens; four quotes.",
-			"attributes": {
-				"slidesPerView": 2
-			},
 			"content": {
 				"testimonials": [
 					{
@@ -77,6 +71,41 @@
 						"quote": "Setup took an afternoon and our members loved it.",
 						"name": "David Lee",
 						"role": "Community Lead, MakersHub",
+						"avatar": ""
+					}
+				]
+			}
+		},
+		"quote": {
+			"needs": {
+				"slot": "testimonials.0.avatar",
+				"without": "quote-words"
+			},
+			"content": {
+				"testimonials": [
+					{
+						"quote": "This product changed our business completely. Highly recommended!",
+						"name": "Sarah Johnson",
+						"role": "CEO, TechCorp",
+						"avatar": "https://example.com/face.jpg"
+					}
+				]
+			}
+		},
+		"quote-words": {
+			"description": "One large quote without a photo. Nothing moves.",
+			"attributes": {
+				"look": "quote",
+				"autoplay": false,
+				"showDots": false,
+				"showArrows": false
+			},
+			"content": {
+				"testimonials": [
+					{
+						"quote": "This product changed our business completely. Highly recommended!",
+						"name": "Sarah Johnson",
+						"role": "CEO, TechCorp",
 						"avatar": ""
 					}
 				]

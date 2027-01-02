@@ -29,6 +29,10 @@
       "type": "string",
       "default": ""
     },
+    "look": {
+      "type": "string",
+      "default": ""
+    },
     "heading": {
       "type": "string",
       "default": "Build Something Amazing"
@@ -71,11 +75,11 @@
     },
     "gradientStart": {
       "type": "string",
-      "default": "#5a6fce"
+      "default": ""
     },
     "gradientEnd": {
       "type": "string",
-      "default": "#68428f"
+      "default": ""
     },
     "backgroundImage": {
       "type": "object",
@@ -91,19 +95,19 @@
     },
     "headingColor": {
       "type": "string",
-      "default": "#ffffff"
+      "default": ""
     },
     "subheadingColor": {
       "type": "string",
-      "default": "#ffffff"
+      "default": ""
     },
     "buttonOneBg": {
       "type": "string",
-      "default": "#ffffff"
+      "default": ""
     },
     "buttonOneColor": {
       "type": "string",
-      "default": "#1e1e2e"
+      "default": ""
     },
     "buttonTwoBg": {
       "type": "string",
@@ -111,7 +115,7 @@
     },
     "buttonTwoColor": {
       "type": "string",
-      "default": "#ffffff"
+      "default": ""
     },
     "contentAlign": {
       "type": "string",
@@ -242,6 +246,69 @@
       "default": false
     }
   },
+  "variations": [
+    {
+      "name": "centered",
+      "title": "Hero: centered",
+      "description": "Centred headline, supporting line and two buttons on the site color.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "contentAlign",
+        "backgroundType"
+      ],
+      "attributes": {
+        "look": "",
+        "contentAlign": "center",
+        "backgroundType": "gradient",
+        "minHeight": 500,
+        "overlayColor": "rgba(0,0,0,0.5)",
+        "overlayOpacity": 50
+      }
+    },
+    {
+      "name": "left-one-button",
+      "title": "Hero: left",
+      "description": "Left-aligned headline and supporting line with a single primary button.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "contentAlign",
+        "backgroundType"
+      ],
+      "attributes": {
+        "look": "",
+        "contentAlign": "left",
+        "backgroundType": "gradient",
+        "minHeight": 500,
+        "overlayColor": "rgba(0,0,0,0.5)",
+        "overlayOpacity": 50
+      }
+    },
+    {
+      "name": "photo",
+      "title": "Hero: photo",
+      "description": "A photo across the whole section, darker behind the words, which sit at the bottom left.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look"
+      ],
+      "attributes": {
+        "look": "photo",
+        "contentAlign": "left",
+        "backgroundType": "image",
+        "minHeight": 620,
+        "overlayColor": "#080e1c",
+        "overlayOpacity": 88
+      }
+    }
+  ],
   "supports": {
     "anchor": true,
     "html": false,

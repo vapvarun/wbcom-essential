@@ -28,6 +28,10 @@
       "type": "string",
       "default": ""
     },
+    "look": {
+      "type": "string",
+      "default": ""
+    },
     "heading": {
       "type": "string",
       "default": "Ready to Get Started?"
@@ -184,6 +188,58 @@
       "default": false
     }
   },
+  "variations": [
+    {
+      "name": "stacked",
+      "title": "Call to action: centered",
+      "description": "Centred heading, one line and a button below it.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "layout"
+      ],
+      "attributes": {
+        "look": "",
+        "layout": "stacked",
+        "contentAlign": "center"
+      }
+    },
+    {
+      "name": "inline",
+      "title": "Call to action: one row",
+      "description": "Heading and line on the left, button on the right.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "layout"
+      ],
+      "attributes": {
+        "look": "",
+        "layout": "inline",
+        "contentAlign": "left"
+      }
+    },
+    {
+      "name": "strip",
+      "title": "Call to action: color strip",
+      "description": "A strip in the site color: words on the left, button on the right.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look"
+      ],
+      "attributes": {
+        "look": "strip",
+        "layout": "inline",
+        "contentAlign": "left"
+      }
+    }
+  ],
   "supports": {
     "anchor": true,
     "html": false,

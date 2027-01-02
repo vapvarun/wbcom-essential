@@ -82,6 +82,44 @@ add_filter( 'wbcom_essential_product_catalog_public_permission', function () {
 | `wbcom_essential_ai_draft_capability` | Filter | The capability needed to use Write with AI in the editor. Default `edit_pages`. Since 4.8.1. |
 | `wbcom_essential_ai_draft_hourly_limit` | Filter | How many times one person can use it in an hour. Default `20`. Since 4.8.1. |
 
+## Ready-made looks
+
+A look is a WordPress block variation in the block's `block.json`. The editor's **Ready-made look** list and the AI abilities (`get-component`, `compose-page`, `insert-block`) read the same ones, so the WordPress filter `get_block_type_variations` (WordPress 6.5) changes both.
+
+This removes one look and adds another:
+
+```php
+add_filter( 'get_block_type_variations', function ( $looks, $block_type ) {
+	if ( 'wbcom-essential/cta' !== $block_type->name ) {
+		return $looks;
+	}
+	$looks = array_values( array_filter( $looks, fn( $look ) => 'inline' !== $look['name'] ) );
+	foreach ( $looks as $look ) {
+		if ( 'strip' === $look['name'] ) {
+			$look['name']               = 'dark-strip';
+			$look['title']              = 'Call to action: dark strip';
+			$look['isActive']           = array( 'look' );
+			$look['attributes']['look'] = 'strip dark';
+			$looks[]                    = $look;
+		}
+	}
+	return $looks;
+}, 10, 2 );
+```
+
+The `look` value becomes classes on the block: `strip dark` gives `wbe-cta--look-strip wbe-cta--look-dark`. Style the new one in your theme:
+
+```css
+.wbe-cta--look-dark {
+	--wbe-cta-strip-bg: #101828;
+	--wbe-cta-strip-fg: #ffffff;
+}
+```
+
+- Hero Section, Feature Grid, Testimonial Carousel, Promo Banner, Stats Counter, FAQ Accordion and CTA Section have the `look` attribute.
+- Keep the other attributes of the look you copy. AI tools offer a new look only when its other attributes match one of ours, because PHP cannot run a block's `save()`. The editor lists it either way.
+- Keep the scope `block`; a variation without it does not show in the list.
+
 ## Templates and theme detection
 
 | Hook | Type | Purpose |

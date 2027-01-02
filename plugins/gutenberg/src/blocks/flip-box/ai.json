@@ -22,10 +22,6 @@
 	],
 	"variants": {
 		"horizontal": {
-			"description": "A card that flips sideways on hover to reveal a line and a button.",
-			"attributes": {
-				"flipDirection": "horizontal"
-			},
 			"content": {
 				"frontIcon": "⚡",
 				"frontTitle": "Fast Setup",
@@ -37,10 +33,6 @@
 			}
 		},
 		"vertical": {
-			"description": "A card that flips upward on hover to reveal a line and a button.",
-			"attributes": {
-				"flipDirection": "vertical"
-			},
 			"content": {
 				"frontIcon": "🎯",
 				"frontTitle": "Our Mission",

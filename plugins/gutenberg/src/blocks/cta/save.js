@@ -6,6 +6,7 @@
 
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 
 export default function save( { attributes } ) {
 	const {
@@ -37,7 +38,7 @@ export default function save( { attributes } ) {
 		.join( ' ' );
 
 	const blockProps = useBlockProps.save( {
-		className: `wbe-block-${ uniqueId } wbe-cta wbe-cta--${ layout } wbe-cta--align-${ contentAlign }${ visibilityClasses ? ' ' + visibilityClasses : '' }`,
+		className: `wbe-block-${ uniqueId } wbe-cta wbe-cta--${ layout } wbe-cta--align-${ contentAlign }${ visibilityClasses ? ' ' + visibilityClasses : '' }${ lookClass( 'wbe-cta', attributes.look ) }`,
 		style: {
 			backgroundColor,
 			'--wbe-cta-btn-hover-bg': buttonBgHover || undefined,

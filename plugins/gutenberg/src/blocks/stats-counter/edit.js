@@ -14,6 +14,7 @@ import {
 	__experimentalNumberControl as NumberControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import LookPicker from '../../shared/components/LookPicker';
 import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
@@ -24,6 +25,7 @@ import {
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 import ElementStyles from '../../shared/components/ElementStyles';
 import Hint from '../../shared/components/Hint';
 import metadata from './block.json';
@@ -61,7 +63,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	useUniqueId( clientId, uniqueId, setAttributes );
 
 	const blockProps = useBlockProps( {
-		className: `wbe-block-${ uniqueId } wbe-stats-counter`,
+		className: `wbe-block-${ uniqueId } wbe-stats-counter${ lookClass( 'wbe-stats-counter', attributes.look ) }`,
 	} );
 
 	const css = generateBlockCSS( uniqueId, attributes );
@@ -97,6 +99,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	return (
 		<>
+			<LookPicker name="wbcom-essential/stats-counter" attributes={ attributes } setAttributes={ setAttributes } />
 			<InspectorControls>
 				{ /* Content Panel */ }
 				<PanelBody

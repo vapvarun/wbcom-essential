@@ -215,6 +215,36 @@
       "default": false
     }
   },
+  "variations": [
+    {
+      "name": "three-plans",
+      "title": "Pricing: three columns",
+      "description": "Three plans with the middle one marked Most Popular.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "columns"
+      ],
+      "attributes": {
+        "columns": 3
+      }
+    },
+    {
+      "name": "two-plans",
+      "title": "Pricing: two columns",
+      "description": "A free plan next to a paid plan marked Most Popular.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "columns"
+      ],
+      "attributes": {
+        "columns": 2
+      }
+    }
+  ],
   "supports": {
     "anchor": true,
     "html": false,

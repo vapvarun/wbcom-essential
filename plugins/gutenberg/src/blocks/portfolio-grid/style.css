@@ -257,7 +257,7 @@
 
 .wbe-portfolio-grid--hover-slide .wbe-portfolio-grid__overlay-inner {
 	width:      100%;
-	text-align: left;
+	text-align: start;
 	padding:    20px 16px 14px;
 }
 
@@ -285,7 +285,7 @@
 
 	.wbe-portfolio-grid .wbe-portfolio-grid__overlay-inner {
 		width:      100%;
-		text-align: left;
+		text-align: start;
 		padding:    20px 16px 14px;
 		opacity:    1;
 		transform:  none;

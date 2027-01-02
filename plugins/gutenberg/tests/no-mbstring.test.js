@@ -10,12 +10,16 @@ const CUTS = [ 'a', 'a', 'aé', 'aé', 'aé', 'aé日', 'aé日', 'aé日', 'aé
 test( 'letters stay whole without mbstring', () => {
 	const out = run( '-d', 'disable_functions=mb_strtoupper,mb_strcut,mb_substr' );
 	expect( out.mbstring ).toBe( false );
-	expect( out.initials ).toEqual( [ 'É', '日', 'A' ] );
+	expect( out.initials ).toEqual( [ 'É', '日', 'A', 'É', 'Ω' ] );
 	expect( out.cuts ).toEqual( CUTS );
 } );
 
 test( 'and with whatever this PHP has', () => {
 	const out = run();
-	expect( out.initials ).toEqual( [ 'É', '日', 'A' ] );
+	expect( out.initials ).toEqual( [ 'É', '日', 'A', 'É', 'Ω' ] );
 	expect( out.cuts ).toEqual( CUTS );
+	if ( out.mbstring ) {
+		// Japanese has no spaces: cut by width, not by a word count that sees one word.
+		expect( out.trim ).toEqual( [ 'one two', '日'.repeat( 19 ) + '…' ] );
+	}
 } );

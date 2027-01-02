@@ -175,6 +175,9 @@ function wbe_post_carousel_card( $post, $show_image, $show_category, $show_excer
 	if ( count( $words ) > $excerpt_len ) {
 		$excerpt .= '&hellip;';
 	}
+	if ( wbcom_essential_is_cjk( $excerpt ) ) {
+		$excerpt = wbcom_essential_trim_words( $raw_excerpt, $excerpt_len );
+	}
 
 	ob_start();
 	?>

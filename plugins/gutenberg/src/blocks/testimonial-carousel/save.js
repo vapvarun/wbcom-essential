@@ -6,6 +6,7 @@
 
 import { useBlockProps } from '@wordpress/block-editor';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 
 export default function save( { attributes } ) {
 	const {
@@ -46,7 +47,7 @@ export default function save( { attributes } ) {
 	const blockProps = useBlockProps.save( {
 		className: `wbe-block-${ uniqueId } wbe-testimonial-carousel${
 			visibilityClasses ? ' ' + visibilityClasses : ''
-		}`,
+		}${ lookClass( 'wbe-testimonial-carousel', attributes.look ) }`,
 	} );
 
 	const css = generateBlockCSS( uniqueId, attributes );

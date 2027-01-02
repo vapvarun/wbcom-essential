@@ -64,6 +64,7 @@ final class BlockRegistrar {
 		add_filter( 'render_block_wbcom-essential/testimonial-carousel', array( $this, 'translate_saved_markup' ), 10, 2 );
 		add_filter( 'render_block_wbcom-essential/hero', array( $this, 'translate_saved_markup' ), 10, 2 );
 		add_filter( 'render_block_wbcom-essential/feature-grid', array( $this, 'feature_grid_icons' ) );
+		add_filter( 'render_block_wbcom-essential/stats-counter', array( $this, 'stats_numbers' ) );
 		add_filter( 'render_block_wbcom-essential/pricing-table', array( $this, 'drop_empty_items' ) );
 		add_filter( 'render_block_wbcom-essential/faq-accordion', array( $this, 'drop_empty_items' ) );
 		add_filter( 'render_block', array( $this, 'drop_zero_margin' ), 10, 2 );
@@ -163,6 +164,23 @@ final class BlockRegistrar {
 				}
 				return $m[1] . '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $icons[ $m[2] ] . '</svg>' . $m[3];
 			},
+			$block_content
+		);
+	}
+
+	/**
+	 * Print the real numbers of a Stats Counter.
+	 *
+	 * The block saves a 0 in place of each number and the script counts up from it, so a visitor without
+	 * JavaScript, a search engine or a printed page read 0. Changing save() would fail validation on existing pages.
+	 *
+	 * @param string $block_content Rendered block HTML.
+	 * @return string
+	 */
+	public function stats_numbers( $block_content ) {
+		return (string) preg_replace_callback(
+			'~(data-target="(-?\d+(?:\.(\d+))?)".*?<span class="wbe-stats-counter__number"[^>]*>)\s*0\s*(?=</span>)~s',
+			static fn( $m ) => $m[1] . esc_html( number_format_i18n( (float) $m[2], strlen( $m[3] ?? '' ) ) ),
 			$block_content
 		);
 	}

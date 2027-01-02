@@ -183,6 +183,28 @@
 			"default": false
 		}
 	},
+	"variations": [
+		{
+			"name": "horizontal",
+			"title": "Flip Box: sideways",
+			"description": "A card that flips sideways on hover to reveal a line and a button.",
+			"scope": [ "block" ],
+			"isActive": [ "flipDirection" ],
+			"attributes": {
+				"flipDirection": "horizontal"
+			}
+		},
+		{
+			"name": "vertical",
+			"title": "Flip Box: up and down",
+			"description": "A card that flips upward on hover to reveal a line and a button.",
+			"scope": [ "block" ],
+			"isActive": [ "flipDirection" ],
+			"attributes": {
+				"flipDirection": "vertical"
+			}
+		}
+	],
 	"supports": {
 		"anchor": true,
 		"html": false,

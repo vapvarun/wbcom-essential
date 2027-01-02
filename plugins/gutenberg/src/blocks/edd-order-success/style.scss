@@ -129,7 +129,7 @@
 		// Headings inside the receipt (Subscription Details, Products) are
 		// centered by inheritance from the block root; the data rows need
 		// left alignment to remain readable.
-		text-align: left;
+		text-align: start;
 
 		// Centered headings for each section in the receipt.
 		h2,
@@ -152,7 +152,7 @@
 		th,
 		td {
 			padding: 0.625rem 0.875rem;
-			text-align: left;
+			text-align: start;
 			border-bottom: 1px solid var(--wbe-color-border);
 			vertical-align: top;
 		}

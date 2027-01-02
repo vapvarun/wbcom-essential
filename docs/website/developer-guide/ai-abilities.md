@@ -74,7 +74,7 @@ Input:
 | `builder` | `blocks` or `elementor` | Default `blocks`. |
 | `layout` | `default` or `landing` | A page built from sections gets `landing`; anything else keeps the site default. Passed to the theme's layout ability as `preset`. |
 | `status`, `slug`, `date`, `excerpt`, `featured_image`, `categories`, `tags`, `parent` | | The same fields as `update-post`, below. |
-| `sections` | array, up to 30 items | Each item needs `component` (block name) or `pattern` (registered pattern slug), not both. Other fields: `variant` (design name; the first design when left out), `content` (slot path => text or number), `attributes` (live-data blocks only). A pattern is copied as it is, so `variant`, `content` and `attributes` are ignored on a pattern section. |
+| `sections` | array, up to 30 items | Each item needs `component` (block name) or `pattern` (registered pattern slug), not both. Other fields: `variant` (design name; the first design when left out; a design with `needs` takes an image address in that slot, and without one the design named in `without` is used and the reply says so), `content` (slot path => text or number), `attributes` (live-data blocks only). A pattern is copied as it is, so `variant`, `content` and `attributes` are ignored on a pattern section. |
 
 Example request through the REST API, run as a logged-in editor (send a `wp_rest` nonce or an application password):
 

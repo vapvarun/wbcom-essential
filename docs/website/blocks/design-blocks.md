@@ -25,15 +25,15 @@ A card that flips on hover to show a back face with a title, description and but
 | Front Face | Icon / Emoji | Paste an emoji or icon character shown on the front. | ⚡ |
 | Front Face | Title | Heading on the front. | Front Title |
 | Front Face | Description | Text under the title on the front. | Hover to see the back |
-| Front Face | Background Color | Front background. | #667eea |
-| Front Face | Text Color | Front text. | #ffffff |
+| Front Face | Background Color | Front background. | Theme color |
+| Front Face | Text Color | Front text. | Theme button text |
 | Back Face | Title | Heading on the back. | Back Title |
 | Back Face | Description | Text on the back. | This is the back of the card |
 | Back Face | Button Text | Label of the back button. | Learn More |
 | Back Face | Button URL | Where the back button links. | # |
 | Back Face | Open in new tab | Opens the back button link in a new browser tab. | Off |
-| Back Face | Background Color | Back background. | #764ba2 |
-| Back Face | Text Color | Back text. | #ffffff |
+| Back Face | Background Color | Back background. | Theme color |
+| Back Face | Text Color | Back text. | Theme button text |
 | Layout | Flip Direction | Horizontal (left to right) or Vertical (top to bottom). | Horizontal |
 | Layout | Card Height (px) | Height of the card. | 300 |
 | Style | Border Radius, Box Shadow | Rounds the corners and adds a shadow. | Shadow off |
@@ -56,16 +56,16 @@ Horizontal progress bars that fill when they scroll into view. Use them for skil
 |-------|---------|--------------|---------|
 | Progress Bars | Label | Name shown for each bar. | Sample bars |
 | Progress Bars | Percentage | How full the bar is. | Per bar |
-| Progress Bars | Bar Color | Fill color of each bar. | Per bar |
+| Progress Bars | Bar Color | Fill color of each bar. | Theme accent |
 | Progress Bars | Remove bar | Deletes a bar from the list. | - |
 | Layout | Bar Height (px) | Thickness of each bar. | 12 |
 | Layout | Bar Border Radius (px) | Roundness of each bar. | 6 |
 | Layout | Show Label | Shows the bar name. | On |
 | Layout | Show Percentage | Shows the percentage number. | On |
 | Layout | Animate on Scroll | Fills the bar when it scrolls into view. | On |
-| Style | Track Color | Color of the empty track. | #e9ecef |
-| Style | Label Color | Color of the bar name. | #1e1e2e |
-| Style | Percentage Color | Color of the percentage number. | #6c757d |
+| Style | Track Color | Color of the empty track. | Theme border |
+| Style | Label Color | Color of the bar name. | Theme text |
+| Style | Percentage Color | Color of the percentage number. | Theme muted text |
 | Style | Border Radius, Box Shadow | Rounds the block corners and adds a shadow. | Shadow off |
 
 ## Stats Counter
@@ -84,6 +84,7 @@ Numbers that count up when they scroll into view, shown in a responsive grid.
 
 | Panel | Setting | What it does | Default |
 |-------|---------|--------------|---------|
+| Ready-made look | - | Four or three numbers that count up, or **Numbers: plain**: still numbers in one row with thin lines. | Counting up |
 | Stats | Number | The value the counter counts up to. | Per stat |
 | Stats | Prefix | Text before the number, such as a currency sign. | Empty |
 | Stats | Suffix | Text after the number, such as + or %. | Empty |
@@ -91,9 +92,9 @@ Numbers that count up when they scroll into view, shown in a responsive grid.
 | Stats | Remove stat | Deletes a stat from the list. | - |
 | Layout | Columns | Number of columns in the grid. | 4 |
 | Layout | Animation Duration (ms) | How long the count-up takes. | 2000 |
-| Style | Number Color | Color of the numbers. | #1e1e2e |
-| Style | Label Color | Color of the captions. | #6c757d |
-| Style | Separator Color | Color of the divider between stats. | #e9ecef |
+| Style | Number Color | Color of the numbers. | Theme heading |
+| Style | Label Color | Color of the captions. | Theme muted text |
+| Style | Separator Color | Color of the divider between stats. | Theme border |
 | Style | Border Radius, Box Shadow | Rounds the block corners and adds a shadow. | Shadow off |
 
 ## Text Rotator
@@ -121,8 +122,8 @@ A headline where one phrase changes in turn. Pick a fade, slide or typing effect
 | Style | Font Size (Tablet, px) | Text size on tablets. | 28 |
 | Style | Font Size (Mobile, px) | Text size on phones. | 22 |
 | Style | Text Align | Left, Center or Right. | Center |
-| Style | Text Color | Color of the fixed text. | #1e1e2e |
-| Style | Rotating Text Color | Color of the rotating phrase. | #667eea |
+| Style | Text Color | Color of the fixed text. | Theme heading |
+| Style | Rotating Text Color | Color of the rotating phrase. | Theme accent |
 | Style | Border Radius, Box Shadow | Rounds the block corners and adds a shadow. | Shadow off |
 
 ## You'll know it worked when

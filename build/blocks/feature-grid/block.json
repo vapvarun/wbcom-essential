@@ -29,6 +29,10 @@
       "type": "string",
       "default": ""
     },
+    "look": {
+      "type": "string",
+      "default": ""
+    },
     "columns": {
       "type": "number",
       "default": 3
@@ -208,6 +212,79 @@
       "default": false
     }
   },
+  "variations": [
+    {
+      "name": "three-cards",
+      "title": "Features: raised cards",
+      "description": "Raised cards, three in a row, each with an icon, title and line.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "cardStyle"
+      ],
+      "attributes": {
+        "look": "",
+        "columns": 3,
+        "cardStyle": "elevated",
+        "contentAlign": "center"
+      }
+    },
+    {
+      "name": "six-cards",
+      "title": "Features: bordered cards",
+      "description": "Bordered cards, three in a row.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "cardStyle"
+      ],
+      "attributes": {
+        "look": "",
+        "columns": 3,
+        "cardStyle": "bordered",
+        "contentAlign": "center"
+      }
+    },
+    {
+      "name": "four-cards-flat",
+      "title": "Features: flat",
+      "description": "Flat cards, four in a row.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "cardStyle"
+      ],
+      "attributes": {
+        "look": "",
+        "columns": 4,
+        "cardStyle": "flat",
+        "contentAlign": "center"
+      }
+    },
+    {
+      "name": "steps",
+      "title": "Features: numbered steps",
+      "description": "Three steps with large numbers 1, 2, 3 in the site color; icons are not shown.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look"
+      ],
+      "attributes": {
+        "look": "steps",
+        "columns": 3,
+        "cardStyle": "flat",
+        "contentAlign": "left"
+      }
+    }
+  ],
   "supports": {
     "anchor": true,
     "html": false,

@@ -22,10 +22,6 @@
 	],
 	"variants": {
 		"underline": {
-			"description": "Three tabs with an underline on the active tab.",
-			"attributes": {
-				"tabStyle": "underline"
-			},
 			"content": {
 				"tabs": [
 					{
@@ -44,11 +40,6 @@
 			}
 		},
 		"boxed": {
-			"description": "Three boxed tabs, centred.",
-			"attributes": {
-				"tabStyle": "boxed",
-				"tabAlign": "center"
-			},
 			"content": {
 				"tabs": [
 					{

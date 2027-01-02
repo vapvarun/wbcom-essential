@@ -187,7 +187,7 @@ if ( $cb_user_id && ! empty( $attributes['showUserMenu'] ) ) {
 		$cb_user  = wp_get_current_user();
 		$cb_name  = $cb_has_bp ? bp_core_get_user_displayname( $cb_user_id ) : $cb_user->display_name;
 		$cb_links = array();
-		if ( $cb_has_bp && function_exists( 'bp_get_nav_menu_items' ) ) {
+		if ( $cb_has_bp && function_exists( 'bp_get_nav_menu_items' ) && ! empty( buddypress()->members->nav ) && buddypress()->members->nav->get_primary() ) { // No member menu in the editor's preview: BuddyPress would warn.
 			// The member's own BuddyPress navigation: follows the components the owner turned on.
 			foreach ( bp_get_nav_menu_items( 'members' ) as $nav ) {
 				if ( empty( $nav->parent ) ) { // Top-level items only.

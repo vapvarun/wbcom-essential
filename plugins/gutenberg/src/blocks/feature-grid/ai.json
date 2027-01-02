@@ -22,11 +22,6 @@
 	],
 	"variants": {
 		"three-cards": {
-			"description": "Three raised cards in one row, each with an emoji icon, title and line.",
-			"attributes": {
-				"columns": 3,
-				"cardStyle": "elevated"
-			},
 			"content": {
 				"features": [
 					{
@@ -48,11 +43,6 @@
 			}
 		},
 		"six-cards": {
-			"description": "Six bordered cards in two rows of three.",
-			"attributes": {
-				"columns": 3,
-				"cardStyle": "bordered"
-			},
 			"content": {
 				"features": [
 					{
@@ -89,11 +79,6 @@
 			}
 		},
 		"four-cards-flat": {
-			"description": "Four flat cards in one row.",
-			"attributes": {
-				"columns": 4,
-				"cardStyle": "flat"
-			},
 			"content": {
 				"features": [
 					{
@@ -115,6 +100,27 @@
 						"icon": "📱",
 						"title": "Mobile Ready",
 						"description": "Looks right on every screen size."
+					}
+				]
+			}
+		},
+		"steps": {
+			"content": {
+				"features": [
+					{
+						"icon": "",
+						"title": "Create Your Account",
+						"description": "It takes a minute and a working email address."
+					},
+					{
+						"icon": "",
+						"title": "Set Up Your Profile",
+						"description": "Add a photo and say what you are looking for."
+					},
+					{
+						"icon": "",
+						"title": "Start Taking Part",
+						"description": "Join a group, save a seat or ask a question."
 					}
 				]
 			}

@@ -6,6 +6,7 @@
 
 import { useBlockProps } from '@wordpress/block-editor';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 
 export default function save( { attributes } ) {
 	const {
@@ -30,7 +31,7 @@ export default function save( { attributes } ) {
 		.join( ' ' );
 
 	const blockProps = useBlockProps.save( {
-		className: `wbe-block-${ uniqueId } wbe-stats-counter${ visibilityClasses ? ' ' + visibilityClasses : '' }`,
+		className: `wbe-block-${ uniqueId } wbe-stats-counter${ visibilityClasses ? ' ' + visibilityClasses : '' }${ lookClass( 'wbe-stats-counter', attributes.look ) }`,
 	} );
 
 	const css = generateBlockCSS( uniqueId, attributes );

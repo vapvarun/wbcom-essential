@@ -187,3 +187,55 @@
 .wbe-promo-banner__btn:empty {
 	display: none;
 }
+
+/* ── Look: photo beside text, on the theme's button color with its own text color. A picked color wins. ─────── */
+.wbe-promo-banner--look-side {
+	--wbe-pb-side-bg: var( --wbcom-button-bg, var( --wbe-color-accent, #0073aa ) );
+	--wbe-pb-side-fg: var( --wbcom-button-color, #ffffff );
+	background-color: var( --wbe-pb-side-bg );
+}
+
+.wbe-promo-banner.wbe-promo-banner--look-side {
+	border-radius: 16px;
+}
+
+.wbe-promo-banner--look-side .wbe-promo-banner__content {
+	height: auto;
+	padding: 56px;
+	text-align: start;
+}
+
+.wbe-promo-banner--look-side .wbe-promo-banner__heading,
+.wbe-promo-banner--look-side .wbe-promo-banner__description {
+	color: var( --wbe-pb-side-fg );
+}
+
+.wbe-promo-banner--look-side .wbe-promo-banner__heading {
+	font-weight: 700;
+	text-wrap: balance;
+}
+
+.wp-block-wbcom-essential-promo-banner.wbe-promo-banner--look-side .wbe-promo-banner__cta > .wbe-promo-banner__btn.wbe-promo-banner__btn {
+	background-color: var( --wbe-pb-side-fg );
+	color: var( --wbe-pb-side-bg );
+}
+
+.wbe-promo-banner--look-side .wbe-promo-banner__btn:focus-visible {
+	outline-color: var( --wbe-pb-side-fg );
+}
+
+@media (max-width: 1024px) {
+	.wbe-promo-banner--look-side .wbe-promo-banner__image-pane {
+		height: 300px;
+	}
+}
+
+@media (max-width: 640px) {
+	.wbe-promo-banner--look-side .wbe-promo-banner__image-pane {
+		height: 240px;
+	}
+
+	.wbe-promo-banner--look-side .wbe-promo-banner__content {
+		padding: 32px 24px;
+	}
+}

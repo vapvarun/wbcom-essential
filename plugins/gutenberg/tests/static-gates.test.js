@@ -144,3 +144,16 @@ describe( 'Activity Feed cards have one renderer', () => {
 		expect( allPhp.match( /<article class="wbe-af__card"/g ) ).toHaveLength( 1 );
 	} );
 } );
+
+describe( 'Right-to-left carousels', () => {
+	const files = blocks.map( ( slug ) => path.join( SRC, slug, 'style.css' ) ).filter( fs.existsSync );
+
+	it( 'no carousel arrow sits on a fixed left or right side', () => {
+		const bad = files.flatMap( ( file ) =>
+			( fs.readFileSync( file, 'utf8' ).match( /[^{}]*swiper-button-(?:prev|next)[^{}]*\{[^}]*\}/g ) || [] )
+				.filter( ( rule ) => /[\s;{](?:left|right):(?!\s*auto)/.test( rule ) )
+				.map( ( rule ) => path.basename( path.dirname( file ) ) + ': ' + rule.trim() )
+		);
+		expect( bad ).toEqual( [] );
+	} );
+} );

@@ -25,6 +25,7 @@ import {
 	__experimentalDivider as Divider,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import LookPicker from '../../shared/components/LookPicker';
 import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
@@ -35,6 +36,7 @@ import {
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 import ElementStyles from '../../shared/components/ElementStyles';
 import metadata from './block.json';
 
@@ -47,6 +49,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		buttonUrl,
 		buttonNewTab,
 		backgroundImage,
+		backgroundColor,
 		overlayColor,
 		headingColor,
 		descriptionColor,
@@ -83,6 +86,9 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		minHeight: `${ minHeight }px`,
 	};
 
+	if ( backgroundColor ) {
+		wrapperStyle.backgroundColor = backgroundColor;
+	}
 	if ( isOverlay && hasBgImage ) {
 		wrapperStyle.backgroundImage = `url(${ backgroundImage.url })`;
 		wrapperStyle.backgroundSize = 'cover';
@@ -90,12 +96,18 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	}
 
 	const blockProps = useBlockProps( {
-		className: `wbe-block-${ uniqueId } wbe-promo-banner wbe-promo-banner--${ bannerStyle }`,
+		className: `wbe-block-${ uniqueId } wbe-promo-banner wbe-promo-banner--${ bannerStyle }${ lookClass( 'wbe-promo-banner', attributes.look ) }`,
 		style: wrapperStyle,
 	} );
 
 	return (
 		<>
+			<LookPicker
+				name="wbcom-essential/promo-banner"
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+				hint={ attributes.look === 'side' && ! backgroundImage?.url && __( 'Add your photo below, under Style.', 'wbcom-essential' ) }
+			/>
 			<InspectorControls>
 				{ /* Layout */ }
 				<PanelBody title={ __( 'Layout', 'wbcom-essential' ) } initialOpen={ true }>
@@ -191,6 +203,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								) }
 							/>
 						</MediaUploadCheck>
+					</BaseControl>
+
+					<BaseControl label={ __( 'Background Color', 'wbcom-essential' ) }>
+						<ThemeColorPalette
+							value={ backgroundColor }
+							onChange={ ( val ) => setAttributes( { backgroundColor: val } ) }
+						/>
 					</BaseControl>
 
 					{ isOverlay && (

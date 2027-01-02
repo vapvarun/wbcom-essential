@@ -19,6 +19,7 @@ import {
 	BaseControl,
 	__experimentalDivider as Divider,
 } from '@wordpress/components';
+import LookPicker from '../../shared/components/LookPicker';
 import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 
 import {
@@ -29,6 +30,7 @@ import {
 } from '../../../src/shared/components';
 import { useUniqueId } from '../../../src/shared/hooks';
 import { generateBlockCSS } from '../../../src/shared/utils/css';
+import lookClass from '../../shared/utils/look';
 import '../../../assets/shared/design-tokens.css';
 import '../../../assets/shared/base.css';
 import ElementStyles from '../../shared/components/ElementStyles';
@@ -75,7 +77,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	const blockCSS = generateBlockCSS( uniqueId, attributes );
 
 	const blockProps = useBlockProps( {
-		className: `wbe-block-${ uniqueId } wbe-feature-grid${ 'left' === contentAlign ? ' wbe-feature-grid--align-left' : '' }`,
+		className: `wbe-block-${ uniqueId } wbe-feature-grid${ 'left' === contentAlign ? ' wbe-feature-grid--align-left' : '' }${ lookClass( 'wbe-feature-grid', attributes.look ) }`,
 	} );
 
 	/** Update a single feature field */
@@ -102,6 +104,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	return (
 		<>
+			<LookPicker name="wbcom-essential/feature-grid" attributes={ attributes } setAttributes={ setAttributes } />
 			<InspectorControls>
 				{ /* Content Panel */ }
 				<PanelBody title={ __( 'Content', 'wbcom-essential' ) } initialOpen={ true }>

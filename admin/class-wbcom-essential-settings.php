@@ -431,9 +431,18 @@ class Wbcom_Essential_Settings {
 			self::$listing = true;
 			$elements      = \WBCOM_ESSENTIAL\ELEMENTOR\Plugin::get_instance()->get_elements();
 			self::$listing = false;
-			foreach ( $elements as $element ) {
-				$base                        = substr( strrchr( '\\' . $element['class'], '\\' ), 1 );
-				$title                       = ucfirst( strtolower( trim( (string) preg_replace( '/(?<!^)[A-Z]/', ' $0', $base ) ) ) );
+			foreach ( $elements as $key => $element ) {
+				$class = ( $element['class_base_namespace'] ?? '' ) . $element['class'];
+				$file  = ( $element['template_base_path'] ?? '' ) . $key . '.php';
+				if ( class_exists( '\Elementor\Widget_Base' ) && is_readable( $file ) ) {
+					require_once $file;
+				}
+				if ( is_subclass_of( $class, '\Elementor\Widget_Base' ) ) {
+					$title = wp_strip_all_tags( ( new $class() )->get_title() ); // The name Elementor shows, in the site's language.
+				} else {
+					$base  = substr( strrchr( '\\' . $element['class'], '\\' ), 1 );
+					$title = ucfirst( strtolower( trim( (string) preg_replace( '/(?<!^)[A-Z]/', ' $0', $base ) ) ) );
+				}
 				$widgets[ $element['name'] ] = array(
 					'title'       => $title,
 					'integration' => self::integration_for( 'widget', $element['name'] ),

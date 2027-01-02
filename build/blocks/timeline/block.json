@@ -201,6 +201,36 @@
       "default": false
     }
   },
+  "variations": [
+    {
+      "name": "alternating",
+      "title": "Timeline: both sides",
+      "description": "Four milestones alternating left and right of a centre line.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "layout"
+      ],
+      "attributes": {
+        "layout": "alternating"
+      }
+    },
+    {
+      "name": "left",
+      "title": "Timeline: one side",
+      "description": "Three milestones down one side.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "layout"
+      ],
+      "attributes": {
+        "layout": "left"
+      }
+    }
+  ],
   "supports": {
     "anchor": true,
     "html": false,

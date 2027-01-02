@@ -34,7 +34,7 @@ Collapsible questions and answers. It can also output FAQPage structured data so
 | Style | Question Background | Background of each question row. | Theme surface |
 | Style | Answer Color | Color of the answer text. | Theme muted text |
 | Style | Border Color | Color of the item borders. | Theme border |
-| Style | Icon Color | Color of the icon. | #667eea |
+| Style | Icon Color | Color of the icon. | Theme accent |
 | Style | Border Radius, Box Shadow | Rounds the block corners and adds a shadow. | Shadow off |
 
 ## Login Form
@@ -107,9 +107,9 @@ A grid of posts or custom post types with a category filter bar, hover effects a
 | Card Settings | Show Excerpt | Shows the excerpt on each card. | Off |
 | Card Settings | Hover Effect | Overlay, Zoom or Slide Up. | Overlay |
 | Card Settings | Card Border Radius (px) | Roundness of each card. | 8 |
-| Style | Overlay Color | Color of the hover overlay. | rgba(102, 126, 234, 0.85) |
-| Style | Title Color (on hover) | Title color over the overlay. | #ffffff |
-| Style | Filter Active Color | Color of the selected filter tab. | #667eea |
+| Style | Overlay Color | Color of the hover overlay. | Theme button color |
+| Style | Title Color (on hover) | Title color over the overlay. | Theme button text |
+| Style | Filter Active Color | Color of the selected filter tab. | Theme button color |
 | Style | Box Shadow, Border Radius | Adds a shadow and rounds the block corners. | Shadow off |
 
 ### Tips
@@ -137,10 +137,10 @@ Click-to-switch content panels with an underline or boxed style. The tab list wo
 | Edit Selected Tab | Tab Content | Content shown when the tab is active. | Per tab |
 | Layout | Tab Style | Underline or Boxed. | Underline |
 | Layout | Tab Alignment | Left, Center or Right. | Left |
-| Style | Active Tab Color | Color of the selected tab. | #667eea |
-| Style | Inactive Tab Color | Color of the other tabs. | #6c757d |
-| Style | Content Background | Background of the content area. | #ffffff |
-| Style | Border Color | Color of the borders. | #e9ecef |
+| Style | Active Tab Color | Color of the selected tab. | Theme accent |
+| Style | Inactive Tab Color | Color of the other tabs. | Theme muted text |
+| Style | Content Background | Background of the content area. | Theme surface |
+| Style | Border Color | Color of the borders. | Theme border |
 | Style | Border Radius, Box Shadow | Rounds the block corners and adds a shadow. | Shadow off |
 
 ## Timeline
@@ -166,12 +166,12 @@ A vertical timeline with icon dots, date labels and cards.
 | Edit Selected Item | Description | Item text. | Per item |
 | Layout | Timeline Layout | Alternating (left and right), Left (all on right of line) or Right (all on left of line). | Alternating |
 | Layout | Dot Size (px) | Size of each dot. | 40 |
-| Style | Line Color | Color of the vertical line. | #e9ecef |
-| Style | Dot Color | Color of the dots. | #667eea |
-| Style | Card Background | Background of each card. | #ffffff |
-| Style | Date Color | Color of the date label. | #667eea |
-| Style | Title Color | Color of the item title. | #1e1e2e |
-| Style | Description Color | Color of the item text. | #6c757d |
+| Style | Line Color | Color of the vertical line. | Theme border |
+| Style | Dot Color | Color of the dots. | Theme button color |
+| Style | Card Background | Background of each card. | Theme surface |
+| Style | Date Color | Color of the date label. | Theme accent |
+| Style | Title Color | Color of the item title. | Theme heading |
+| Style | Description Color | Color of the item text. | Theme muted text |
 | Style | Border Radius, Box Shadow | Rounds the block corners and adds a shadow. | Shadow off |
 
 ## You'll know it worked when

@@ -526,6 +526,9 @@ function wbcom_essential_ability_get_component( $input = array() ) {
 	) as $type => $half ) {
 		if ( ( empty( $input['type'] ) || $input['type'] === $type ) && isset( $catalog[ $half ][ $slug ] ) ) {
 			$entry = $catalog[ $half ][ $slug ];
+			if ( isset( $entry['variants'] ) ) {
+				$entry['variants'] = wbcom_essential_ai_variants( $slug, $entry );
+			}
 			return array(
 				'slug'         => $slug,
 				'type'         => $type,
@@ -535,6 +538,23 @@ function wbcom_essential_ability_get_component( $input = array() ) {
 		}
 	}
 	return new WP_Error( 'not_found', __( 'No Wbcom Essential component has that slug. Use wbcom-essential/list-components.', 'wbcom-essential' ), array( 'status' => 404 ) );
+}
+
+/**
+ * One letter as a capital, for PHP without mbstring.
+ *
+ * shortcut: knows the letters HTML has names for (é, ü, ø, Greek); others stay as typed. Enough for a rare server.
+ *
+ * @param string $letter One UTF-8 character.
+ * @return string
+ */
+function wbcom_essential_ai_upper( $letter ) {
+	$entity = htmlentities( $letter, ENT_NOQUOTES | ENT_HTML401, 'UTF-8' );
+	if ( '&' !== $entity[0] ) {
+		return strtoupper( $letter );
+	}
+	$upper = html_entity_decode( '&' . ucfirst( substr( $entity, 1 ) ), ENT_NOQUOTES | ENT_HTML401, 'UTF-8' );
+	return '&' === $upper[0] ? $letter : $upper; // No such capital.
 }
 
 /**
@@ -565,7 +585,8 @@ function wbcom_essential_ai_escape( $context, $value ) {
 		case 'jsonattr':
 			return $attr( $json( $value ) );
 		case 'initial':
-			return str_replace( '<', '&lt;', $amp( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( mb_substr( $value, 0, 1, 'UTF-8' ), 'UTF-8' ) : strtoupper( mb_substr( $value, 0, 1, 'UTF-8' ) ) ) ); // WordPress brings mb_substr() where PHP lacks it.
+			$first = mb_substr( $value, 0, 1, 'UTF-8' ); // WordPress brings mb_substr() where PHP lacks it, but not mb_strtoupper().
+			return str_replace( '<', '&lt;', $amp( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $first, 'UTF-8' ) : wbcom_essential_ai_upper( $first ) ) );
 		default: // raw (stored HTML, already escaped) and num.
 			return $value;
 	}
@@ -596,7 +617,9 @@ function wbcom_essential_ai_given_content( $variant, $content, &$notes ) {
 		if ( 'number' === $slots[ $path ]['kind'] ) {
 			$value = is_numeric( $value ) ? $value + 0 : '';
 		} elseif ( 'url' === $slots[ $path ]['kind'] ) {
-			$value = esc_url_raw( $value );
+			// A photo goes into CSS url() inside a style attribute, where the browser turns &#41; back into a bracket.
+			$value = esc_url_raw( html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+			$value = str_replace( array( '(', ')', "'" ), array( '%28', '%29', '%27' ), (string) preg_replace( '/(&#?\w+);/', '$1%3B', $value ) );
 		}
 		if ( '' !== $value ) {
 			$given[ $path ] = $value;
@@ -808,6 +831,61 @@ function wbcom_essential_ai_dynamic_block( $name, $entry, $given, &$notes ) {
 
 
 /**
+ * The looks of a static block, as the editor offers them: a look removed with the core filter
+ * get_block_type_variations is gone here too, and an added one is offered when it copies the design of one of ours
+ * and only names its own "look" (a CSS class), because PHP cannot run the block's save().
+ *
+ * @param string               $name  Block name.
+ * @param array<string, mixed> $entry Catalog entry.
+ * @return array<string, array<string, mixed>> Variant name => variant.
+ */
+function wbcom_essential_ai_variants( $name, $entry ) {
+	$variants = (array) ( $entry['variants'] ?? array() );
+	$type     = WP_Block_Type_Registry::get_instance()->get_registered( $name );
+	if ( ! $type ) {
+		return $variants;
+	}
+	// WordPress 6.5 added get_variations(), with its filter; before that it is a plain property.
+	$looks   = array_column( method_exists( $type, 'get_variations' ) ? $type->get_variations() : (array) ( get_object_vars( $type )['variations'] ?? array() ), null, 'name' );
+	$base    = 'wbe-' . substr( $name, strlen( 'wbcom-essential/' ) );
+	$classes = static fn( $look ) => '' === $look ? '' : ' ' . implode( ' ', array_map( static fn( $part ) => $base . '--look-' . sanitize_html_class( $part ), explode( ' ', $look ) ) );
+	$added   = array();
+	foreach ( array_diff_key( $looks, $variants ) as $key => $look ) {
+		$design = (array) ( $look['attributes'] ?? array() );
+		$own    = (string) ( $design['look'] ?? '' );
+		unset( $design['look'] );
+		foreach ( $variants as $variant ) {
+			$same = (array) ( $variant['design'] ?? array() );
+			$from = (string) ( $same['look'] ?? '' );
+			unset( $same['look'] );
+			if ( '' === $own || ! isset( $variant['design']['look'] ) || $same != $design ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- key order does not matter.
+				continue;
+			}
+			$variant['markup']             = '' === $from
+				? (string) preg_replace( '/ class="[^"]*/', '$0' . $classes( $own ), $variant['markup'], 1 )
+				: str_replace( $classes( $from ) . '"', $classes( $own ) . '"', $variant['markup'] );
+			$variant['attributes']['look'] = $own;
+			$variant['design']['look']     = $own;
+			$added[ $key ]                 = $variant;
+			break;
+		}
+	}
+	$variants += $added;
+	foreach ( $variants as $key => $variant ) {
+		if ( ! isset( $variant['design'] ) ) {
+			continue; // Only for AI tools; the editor does not list it.
+		}
+		if ( ! isset( $looks[ $key ] ) ) {
+			unset( $variants[ $key ] );
+			continue;
+		}
+		$variants[ $key ]['title']       = (string) ( $looks[ $key ]['title'] ?? $key );
+		$variants[ $key ]['description'] = (string) ( $looks[ $key ]['description'] ?? '' );
+	}
+	return $variants;
+}
+
+/**
  * Block markup for one compose-page section: a catalog block (a static variant filled with text, or a dynamic block
  * with attributes) or a registered pattern copied in. Shared by compose-page and insert-block.
  *
@@ -847,11 +925,21 @@ function wbcom_essential_ai_section_markup( $section, &$notes ) {
 		return $skip( sprintf( __( 'Not available on this site; needs: %s.', 'wbcom-essential' ), implode( ', ', wbcom_essential_ai_dependencies( $entry ) ) ) );
 	}
 	if ( 'static' === $entry['render'] ) {
-		$variants = (array) ( $entry['variants'] ?? array() );
+		$variants = wbcom_essential_ai_variants( $name, $entry );
 		$variant  = (string) ( $section['variant'] ?? (string) array_key_first( $variants ) );
 		if ( ! isset( $variants[ $variant ] ) ) {
 			/* translators: 1: variant, 2: available variants. */
 			return $skip( sprintf( __( 'Unknown variant "%1$s". Variants: %2$s.', 'wbcom-essential' ), $variant, implode( ', ', array_keys( $variants ) ) ) );
+		}
+		$needs = $variants[ $variant ]['needs'] ?? null;
+		if ( $needs && '' === esc_url_raw( trim( (string) ( $section['content'][ $needs['slot'] ] ?? '' ) ) ) ) {
+			if ( ! isset( $variants[ $needs['without'] ] ) ) {
+				/* translators: 1: variant, 2: slot path. */
+				return $skip( sprintf( __( 'Variant "%1$s" needs an image address in "%2$s".', 'wbcom-essential' ), $variant, $needs['slot'] ) );
+			}
+			/* translators: 1: variant, 2: slot path, 3: variant used instead. */
+			$notes[] = sprintf( __( 'Variant "%1$s" needs an image address in "%2$s"; "%3$s" was used instead.', 'wbcom-essential' ), $variant, $needs['slot'], $needs['without'] );
+			$variant = $needs['without'];
 		}
 		if ( ! empty( $section['attributes'] ) ) {
 			$notes[] = __( 'Attributes are ignored on static blocks; the variant sets the design.', 'wbcom-essential' );

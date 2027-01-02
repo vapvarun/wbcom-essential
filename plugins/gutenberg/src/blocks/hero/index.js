@@ -13,6 +13,25 @@ import Edit from './edit';
 import save from './save';
 import metadata from './block.json';
 
+/** The fixed colors a hero had before its defaults followed the theme (up to the first 4.8.1 build). */
+const FIXED_COLORS = {
+	gradientStart: '#5a6fce',
+	gradientEnd: '#68428f',
+	headingColor: '#ffffff',
+	subheadingColor: '#ffffff',
+	buttonOneBg: '#ffffff',
+	buttonOneColor: '#1e1e2e',
+	buttonTwoColor: '#ffffff',
+};
+
+const withDefaults = ( colors ) => ( {
+	...metadata.attributes,
+	...Object.fromEntries( Object.entries( colors ).map( ( [ name, value ] ) => [ name, { ...metadata.attributes[ name ], default: value } ] ) ),
+} );
+
+// A hero saved with those defaults keeps them: they are read here, and written out as picked colors on the next save.
+const fixedColors = { attributes: withDefaults( FIXED_COLORS ), supports: metadata.supports, save };
+
 /*
  * Until 4.7.3 the default gradient was #667eea -> #764ba2 with an 80% white subheading, which failed AA
  * (2.93:1). Heroes saved with those defaults validate here. On the default background they move to the new,
@@ -26,15 +45,7 @@ const OLD_DEFAULTS = {
 };
 
 const oldDefaultColours = {
-	attributes: {
-		...metadata.attributes,
-		...Object.fromEntries(
-			Object.entries( OLD_DEFAULTS ).map( ( [ name, value ] ) => [
-				name,
-				{ ...metadata.attributes[ name ], default: value },
-			] )
-		),
-	},
+	attributes: withDefaults( { ...FIXED_COLORS, ...OLD_DEFAULTS } ),
 	supports: metadata.supports,
 	save,
 	migrate( attrs ) {
@@ -53,11 +64,11 @@ const oldDefaultColours = {
 		}
 		const migrated = {
 			...attributes,
-			gradientStart: metadata.attributes.gradientStart.default,
-			gradientEnd: metadata.attributes.gradientEnd.default,
+			gradientStart: FIXED_COLORS.gradientStart,
+			gradientEnd: FIXED_COLORS.gradientEnd,
 		};
 		if ( OLD_DEFAULTS.subheadingColor === attributes.subheadingColor ) {
-			migrated.subheadingColor = metadata.attributes.subheadingColor.default;
+			migrated.subheadingColor = FIXED_COLORS.subheadingColor;
 		}
 		return migrated;
 	},
@@ -66,5 +77,5 @@ const oldDefaultColours = {
 registerBlockType( metadata.name, {
 	edit: Edit,
 	save,
-	deprecated: [ oldDefaultColours ],
+	deprecated: [ fixedColors, oldDefaultColours ],
 } );

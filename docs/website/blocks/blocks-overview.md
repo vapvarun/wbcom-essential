@@ -39,6 +39,28 @@ Most blocks have the same Spacing, Style and Visibility controls in the block si
 
 Some blocks show these under Style or Spacing, others under one **Spacing, Border & Visibility** panel. Blocks that keep spacing elsewhere have a **Visibility** panel for Device Visibility. The four EDD checkout section blocks have only Padding and Device Visibility. The **Advanced** panel at the bottom is the WordPress one, with the HTML anchor and extra CSS classes.
 
+## Start from a ready-made look
+
+Twelve blocks have a **Ready-made look** list at the top of the block sidebar: Hero Section, CTA Section, Feature Grid, Testimonial Carousel, Promo Banner, Pricing Table, Stats Counter, FAQ Accordion, Tabs, Flip Box, Text Rotator and Timeline.
+
+1. Select the block.
+2. Open **Ready-made look** in the block sidebar.
+3. Pick a look.
+
+Picking a look changes the design only. Your words, links and photos stay, and you can change any setting afterwards. The list then shows **Your own settings** when the result no longer matches a look. Blocks already on your pages keep their design until you pick one.
+
+| Look | What you get |
+|------|--------------|
+| Hero: photo | Your photo across the section, darker behind the words. Add the photo under **Style**; without one the section has your site color. |
+| Features: numbered steps | Large numbers 1, 2, 3 instead of icons. |
+| Testimonials: one large quote | One large quote beside a large photo of the person. Nothing moves. Several quotes sit one below another. |
+| Banner: photo beside text | A photo beside the text, on your site color. Add the photo under **Style**. |
+| Numbers: plain | Still numbers in one row with thin lines. |
+| Questions: thin lines | Questions with a thin line between them and a plus sign. |
+| Call to action: color strip | A strip in your site color, words on one side and the button on the other. |
+
+Developers can add or remove looks: see [Hooks and filters](../developer-guide/hooks-and-filters.md#ready-made-looks).
+
 ## Style each part of a block
 
 Every block except the hidden EDD Enhanced Checkout block lists its text parts, such as the title, the details or the button, in the **Styles** tab of the block sidebar. Each part has its own panel.

@@ -5,7 +5,7 @@
  */
 
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
+import { useBlockProps, InspectorControls, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import {
 	PanelBody,
 	Button,
@@ -15,6 +15,7 @@ import {
 	RangeControl,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
+import LookPicker from '../../shared/components/LookPicker';
 import ThemeColorPalette from '../../shared/components/ThemeColorPalette';
 import { useState } from '@wordpress/element';
 
@@ -26,6 +27,7 @@ import {
 } from '../../shared/components';
 import { useUniqueId } from '../../shared/hooks';
 import { generateBlockCSS } from '../../shared/utils/css';
+import lookClass from '../../shared/utils/look';
 import ElementStyles from '../../shared/components/ElementStyles';
 import Hint from '../../shared/components/Hint';
 import metadata from './block.json';
@@ -72,7 +74,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	const [ previewIndex, setPreviewIndex ] = useState( 0 );
 
 	const blockProps = useBlockProps( {
-		className: `wbe-block-${ uniqueId } wbe-testimonial-carousel`,
+		className: `wbe-block-${ uniqueId } wbe-testimonial-carousel${ lookClass( 'wbe-testimonial-carousel', attributes.look ) }`,
 	} );
 
 	const css = generateBlockCSS( uniqueId, attributes );
@@ -131,6 +133,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	return (
 		<>
+			<LookPicker name="wbcom-essential/testimonial-carousel" attributes={ attributes } setAttributes={ setAttributes } />
 			<InspectorControls>
 				{ /* Content: testimonial list */ }
 				<PanelBody
@@ -203,12 +206,23 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							onChange={ ( val ) => updateTestimonial( selectedIndex, 'role', val ) }
 						/>
 						<TextControl
-							label={ __( 'Avatar URL', 'wbcom-essential' ) }
+							label={ __( 'Photo address', 'wbcom-essential' ) }
 							value={ testimonials[ selectedIndex ].avatar }
 							onChange={ ( val ) => updateTestimonial( selectedIndex, 'avatar', val ) }
 							type="url"
-							help={ __( 'Optional: URL to avatar image.', 'wbcom-essential' ) }
+							help={ __( 'Optional. Choose a photo below, or paste its address.', 'wbcom-essential' ) }
 						/>
+						<MediaUploadCheck>
+							<MediaUpload
+								onSelect={ ( media ) => updateTestimonial( selectedIndex, 'avatar', media.url ) }
+								allowedTypes={ [ 'image' ] }
+								render={ ( { open } ) => (
+									<Button variant="secondary" onClick={ open } __next40pxDefaultSize>
+										{ __( 'Choose photo', 'wbcom-essential' ) }
+									</Button>
+								) }
+							/>
+						</MediaUploadCheck>
 					</PanelBody>
 				) }
 

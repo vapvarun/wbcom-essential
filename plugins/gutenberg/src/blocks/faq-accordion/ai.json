@@ -22,8 +22,6 @@
 	],
 	"variants": {
 		"three-questions": {
-			"description": "Three questions, the first open, with FAQ schema.",
-			"attributes": {},
 			"content": {
 				"faqs": [
 					{
@@ -42,10 +40,6 @@
 			}
 		},
 		"five-questions": {
-			"description": "Five questions with plus icons, the first open, with FAQ schema.",
-			"attributes": {
-				"iconStyle": "plus"
-			},
 			"content": {
 				"faqs": [
 					{
@@ -67,6 +61,24 @@
 					{
 						"question": "Do you offer support?",
 						"answer": "Our team answers every message within one business day."
+					}
+				]
+			}
+		},
+		"lines": {
+			"content": {
+				"faqs": [
+					{
+						"question": "What is this product?",
+						"answer": "A complete solution for your needs."
+					},
+					{
+						"question": "How does pricing work?",
+						"answer": "We offer flexible monthly and annual plans."
+					},
+					{
+						"question": "Is there a free trial?",
+						"answer": "Yes, every plan starts with a 14-day free trial."
 					}
 				]
 			}

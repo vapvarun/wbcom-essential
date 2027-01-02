@@ -176,3 +176,54 @@
 .wbe-stats-counter__item[data-target=""]:has( .wbe-stats-counter__label:empty ) {
 	display: none;
 }
+
+/* ---- Look: plain numbers in one row, two per row in a narrow space. view.js does not count them up. ---- */
+.wbe-stats-counter--look-plain {
+	--wbe-sc-label-size: 1rem;
+}
+
+.wbe-stats-counter--look-plain .wbe-stats-counter__grid {
+	--wbe-sc-cap: var( --wbe-sc-columns );
+	grid-template-columns: repeat( var( --wbe-sc-cols-now ), minmax( 0, 1fr ) );
+	row-gap: 32px;
+}
+
+.wbe-stats-counter--look-plain .wbe-stats-counter__item {
+	align-items: flex-start;
+	justify-content: flex-start;
+	padding: 4px 28px;
+	border-bottom: 0;
+	border-inline-start: 1px solid var( --wbe-sc-sep-color );
+	text-align: start;
+}
+
+.wbe-stats-counter--look-plain .wbe-stats-counter__item:first-child {
+	padding-inline-start: 0;
+	border-inline-start: 0;
+}
+
+.wbe-stats-counter--look-plain .wbe-stats-counter__item.wbe-stats-counter__item::before {
+	content: none;
+}
+
+.wbe-stats-counter--look-plain .wbe-stats-counter__number-wrap {
+	letter-spacing: -0.03em;
+}
+
+.wbe-stats-counter--look-plain .wbe-stats-counter__label {
+	margin-top: 6px;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+@container ( max-width: 674.98px ) {
+	.wbe-stats-counter--look-plain .wbe-stats-counter__grid {
+		--wbe-sc-cols-now: min( var( --wbe-sc-cap ), 2 );
+	}
+
+	.wbe-stats-counter--look-plain .wbe-stats-counter__item:nth-child( 2n + 1 ) {
+		padding-inline-start: 0;
+		border-inline-start: 0;
+	}
+}

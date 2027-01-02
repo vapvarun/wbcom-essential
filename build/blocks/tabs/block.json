@@ -187,6 +187,38 @@
       "default": false
     }
   },
+  "variations": [
+    {
+      "name": "underline",
+      "title": "Tabs: underlined",
+      "description": "Three tabs with an underline on the active tab.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "tabStyle"
+      ],
+      "attributes": {
+        "tabStyle": "underline",
+        "tabAlign": "left"
+      }
+    },
+    {
+      "name": "boxed",
+      "title": "Tabs: boxed",
+      "description": "Three boxed tabs, centred.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "tabStyle"
+      ],
+      "attributes": {
+        "tabStyle": "boxed",
+        "tabAlign": "center"
+      }
+    }
+  ],
   "supports": {
     "anchor": true,
     "html": false,

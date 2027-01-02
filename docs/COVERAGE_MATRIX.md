@@ -446,7 +446,7 @@ Captured in the 4.7.2 screenshot pass on a model site (Reign 8.1.0, BuddyPress, 
 | 19 | Login Form block showing "Too many login attempts. Try again in N minutes." | features/login-security.md | Captured: `login-lockout-message.webp` (real lockout after 5 failed sign-ins; the message shows on the sign-in screen the block form posts to) |
 | 20 | Same block (Feature Grid or Product Grid) on Reign light, Reign dark and a non-Wbcom theme | features/theme-colors.md | Captured: `theme-colors-feature-grid-reign-light`, `-reign-dark`, `-twentytwentyfive` |
 | 21 | Block sidebar colour control with a colour set and the Clear button | features/theme-colors.md | Captured: `category-grid-color-clear-button.webp` (Category Grid is the only block with a Clear button) |
-| 22 | Hero Section on a theme (own colours) next to Feature Grid (theme colours), same page | features/theme-colors.md | Captured: `theme-colors-hero-and-feature-grid.webp` |
+| 22 | (removed) Hero Section follows the theme since 4.8.1, so the "own colours" picture no longer applies | features/theme-colors.md | Not needed |
 | 23 | Category Grid sidebar with **Use Theme Colors** on and off, and a card with no image (faint initial) | blocks/blog-blocks.md | Captured: `category-grid-use-theme-colors-on.webp`, `-off.webp` |
 | 24 | Product Grid sidebar Style panel with Add to Cart Background and Add to Cart Text | blocks/woocommerce-blocks.md | Captured: `product-grid-add-to-cart-colors.webp` |
 | 25 | Product Grid with a hidden product and a sold-out product left out, beside the shop page | blocks/woocommerce-blocks.md | Captured: `product-grid-hidden-and-sold-out-products.webp` |

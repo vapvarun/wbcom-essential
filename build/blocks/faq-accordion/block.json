@@ -37,6 +37,10 @@
       "type": "string",
       "default": ""
     },
+    "look": {
+      "type": "string",
+      "default": ""
+    },
     "faqs": {
       "type": "array",
       "default": [
@@ -88,7 +92,7 @@
     },
     "iconColor": {
       "type": "string",
-      "default": "#667eea"
+      "default": ""
     },
     "padding": {
       "type": "object",
@@ -194,6 +198,55 @@
       "default": false
     }
   },
+  "variations": [
+    {
+      "name": "three-questions",
+      "title": "Questions: boxes with arrows",
+      "description": "Questions in boxes with an arrow.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "iconStyle"
+      ],
+      "attributes": {
+        "look": "",
+        "iconStyle": "chevron"
+      }
+    },
+    {
+      "name": "five-questions",
+      "title": "Questions: boxes with a plus sign",
+      "description": "Questions in boxes with a plus sign.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look",
+        "iconStyle"
+      ],
+      "attributes": {
+        "look": "",
+        "iconStyle": "plus"
+      }
+    },
+    {
+      "name": "lines",
+      "title": "Questions: thin lines",
+      "description": "Questions with only a thin line between them and a plus sign.",
+      "scope": [
+        "block"
+      ],
+      "isActive": [
+        "look"
+      ],
+      "attributes": {
+        "look": "lines",
+        "iconStyle": "plus"
+      }
+    }
+  ],
   "supports": {
     "anchor": true,
     "html": false,
@@ -230,6 +283,11 @@
     "borderColor": [
       "--wbe-faq-border-color",
       "#e9ecef"
+    ],
+    "iconColor": [
+      "--wbe-faq-icon-color",
+      "#667eea",
+      "keep"
     ]
   },
   "wbeElements": {

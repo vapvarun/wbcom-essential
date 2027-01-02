@@ -186,3 +186,50 @@
 .wbe-feature-grid__card:not( :has( > :not( :empty ) ) ) {
 	display: none;
 }
+
+/* ---- Look: numbered steps. Empty cards are not displayed, so they do not count. ---- */
+.wbe-feature-grid--look-steps .wbe-feature-grid__grid {
+	--wbe-fg-gap: 40px;
+	counter-reset: wbe-step;
+}
+
+.wbe-feature-grid--look-steps .wbe-feature-grid__card {
+	counter-increment: wbe-step;
+	padding: 0;
+	border-radius: 0;
+}
+
+.wbe-feature-grid--look-steps .wbe-feature-grid__card::before {
+	content: counter( wbe-step );
+	width: 100%;
+	margin-bottom: 20px;
+	padding-bottom: 18px;
+	border-bottom: 1px solid var( --wbe-border, #e9ecef );
+	font-size: 54px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	color: var( --wbe-color-accent, #0073aa );
+}
+
+.wbe-feature-grid--look-steps.wbe-feature-grid--align-left .wbe-feature-grid__icon,
+.wbe-feature-grid--look-steps .wbe-feature-grid__icon {
+	display: none;
+}
+
+@media (min-width: 768px) {
+	.wbe-feature-grid--look-steps .wbe-feature-grid__grid {
+		--wbe-fg-cols-now: var( --wbe-feature-cols, 3 );
+	}
+
+	.wbe-feature-grid--look-steps .wbe-feature-grid__grid > :last-child:nth-child(odd) {
+		grid-column: auto;
+	}
+}
+
+@media (max-width: 767px) {
+	.wbe-feature-grid--look-steps .wbe-feature-grid__grid {
+		--wbe-fg-gap: 32px;
+		gap: var( --wbe-fg-gap );
+	}
+}

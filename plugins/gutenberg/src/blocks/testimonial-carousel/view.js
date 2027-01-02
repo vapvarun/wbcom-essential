@@ -17,7 +17,7 @@ import guardLoop from '../../shared/utils/swiper-loop';
 	 * Initialize all testimonial carousels.
 	 */
 	function initTestimonialCarousels() {
-		const blocks = document.querySelectorAll( '.wbe-testimonial-carousel' );
+		const blocks = document.querySelectorAll( '.wbe-testimonial-carousel:not( .wbe-testimonial-carousel--look-quote )' );
 
 		if ( ! blocks.length ) {
 			return;

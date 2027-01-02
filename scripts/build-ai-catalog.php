@@ -211,6 +211,8 @@ if ( $wbe_ai_missing ) {
 
 // Layout-only control types: they hold no setting.
 $wbe_ai_ui_types = array( 'section', 'tabs', 'tab', 'divider', 'heading', 'raw_html', 'alert', 'notice', 'deprecated_notice', 'button' );
+// Controls whose choices are this site's own menus, terms, people and post types: they say nothing about a customer's site.
+$wbe_ai_site_data = array( 'menu', 'profile_dropdown_menu', 'profile_types', 'post_type', 'taxonomy', 'tags', 'authors', 'wbcom_query_posts_type', 'wbcom_query_categories' );
 $wbe_ai_widgets  = array();
 $wbe_ai_errors   = array();
 
@@ -227,9 +229,18 @@ foreach ( $wbe_ai_gates as $wbe_ai_key => $wbe_ai_gate ) {
 		if ( in_array( $wbe_ai_control['type'], $wbe_ai_ui_types, true ) || ! empty( $wbe_ai_control['parent'] ) ) {
 			continue;
 		}
+		if ( preg_match( '/^profile_field_\d+$/', $wbe_ai_id ) ) {
+			continue; // One switch per profile field group of this site.
+		}
 		$wbe_ai_controls[ $wbe_ai_id ] = array_intersect_key( $wbe_ai_control, array_flip( array( 'type', 'label', 'options', 'default', 'section', 'tab' ) ) );
+		if ( in_array( $wbe_ai_id, $wbe_ai_site_data, true ) ) {
+			unset( $wbe_ai_controls[ $wbe_ai_id ]['options'], $wbe_ai_controls[ $wbe_ai_id ]['default'] );
+		}
 		if ( 'date_time' === $wbe_ai_control['type'] ) {
 			unset( $wbe_ai_controls[ $wbe_ai_id ]['default'] ); // Computed from the current time (Countdown: now + 30 days), so it never matches twice.
+		}
+		if ( str_contains( (string) wp_json_encode( $wbe_ai_controls[ $wbe_ai_id ]['default'] ?? '', JSON_UNESCAPED_SLASHES ), home_url() ) ) {
+			unset( $wbe_ai_controls[ $wbe_ai_id ]['default'] ); // An address on the site that built this list.
 		}
 	}
 
