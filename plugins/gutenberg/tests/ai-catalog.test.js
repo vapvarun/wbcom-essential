@@ -241,6 +241,17 @@ describe( 'AI component catalog: blocks', () => {
 		} );
 	} );
 
+	it.each( [
+		[ 'a.jpg?w=1&h=2;v=3', 'a.jpg?w=1&h=2;v=3' ],
+		[ "a(1)'.jpg", 'a%281%29%27.jpg' ],
+		[ 'a&#41;;b', 'a%29;b' ],
+		[ 'a&#x29;;b', 'a%29;b' ],
+		[ 'a&rpar;;b', 'a%29;b' ],
+		[ 'a&amp;#41;;b', 'a&#41%3B;b' ],
+	] )( 'a photo address stays inside CSS url(): %s', ( url, expected ) => {
+		expect( execFileSync( 'php', [ '-n', path.join( __dirname, 'looks.php' ) ], { input: JSON.stringify( { url } ) } ).toString() ).toBe( expected );
+	} );
+
 	it( 'leaves out what nobody gave', () => {
 		const block = ( slug ) => Object.values( built[ `wbcom-essential/${ slug }` ].variants )[ 0 ];
 		const one = ( slug, content ) => fill( block( slug ), [ content ] )[ 0 ];

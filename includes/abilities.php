@@ -617,7 +617,9 @@ function wbcom_essential_ai_given_content( $variant, $content, &$notes ) {
 		if ( 'number' === $slots[ $path ]['kind'] ) {
 			$value = is_numeric( $value ) ? $value + 0 : '';
 		} elseif ( 'url' === $slots[ $path ]['kind'] ) {
-			$value = str_replace( array( '(', ')' ), array( '%28', '%29' ), esc_url_raw( $value ) ); // A photo goes into CSS url().
+			// A photo goes into CSS url() inside a style attribute, where the browser turns &#41; back into a bracket.
+			$value = esc_url_raw( html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+			$value = str_replace( array( '(', ')', "'" ), array( '%28', '%29', '%27' ), (string) preg_replace( '/(&#?\w+);/', '$1%3B', $value ) );
 		}
 		if ( '' !== $value ) {
 			$given[ $path ] = $value;

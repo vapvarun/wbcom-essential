@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T00:40:15+00:00\n"
+"POT-Creation-Date: 2027-01-02T00:43:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wbcom-essential\n"
@@ -188,7 +188,7 @@ msgid "Layout"
 msgstr ""
 
 #: admin/class-wbcom-essential-settings.php:208
-#: includes/abilities.php:1035
+#: includes/abilities.php:1037
 #: includes/blog-index/class-wbcom-blog-index-settings.php:315
 #: includes/blog-index/class-wbcom-blog-index-settings.php:318
 msgid "Posts per page"
@@ -2225,134 +2225,134 @@ msgstr ""
 
 #. translators: %s: slot path.
 #: includes/abilities.php:613
-#: includes/abilities.php:655
+#: includes/abilities.php:657
 #, php-format
 msgid "Content \"%s\" is not a slot of this variant and was ignored."
 msgstr ""
 
 #. translators: 1: list item, 2: number slot.
-#: includes/abilities.php:643
+#: includes/abilities.php:645
 #, php-format
 msgid "Item \"%1$s\" was left out: it needs a number in \"%2$s\"."
 msgstr ""
 
 #. translators: %s: comma-separated slot paths.
-#: includes/abilities.php:715
+#: includes/abilities.php:717
 #, php-format
 msgid "Left empty, because no content was given: %s."
 msgstr ""
 
 #. translators: %s: attribute name.
-#: includes/abilities.php:785
+#: includes/abilities.php:787
 #, php-format
 msgid "Attribute \"%s\" is not settable on this block and was dropped."
 msgstr ""
 
 #. translators: 1: attribute name, 2: validation message.
-#: includes/abilities.php:791
+#: includes/abilities.php:793
 #, php-format
 msgid "Attribute \"%1$s\" was dropped: %2$s"
 msgstr ""
 
-#: includes/abilities.php:904
+#: includes/abilities.php:906
 msgid "Give either component or pattern, not both."
 msgstr ""
 
-#: includes/abilities.php:907
+#: includes/abilities.php:909
 msgid "Unknown pattern. Use wbcom-essential/list-components with type \"pattern\"."
 msgstr ""
 
-#: includes/abilities.php:912
+#: includes/abilities.php:914
 msgid "Each section needs a component or a pattern."
 msgstr ""
 
-#: includes/abilities.php:917
+#: includes/abilities.php:919
 msgid "This is an Elementor widget; block pages take blocks."
 msgstr ""
 
-#: includes/abilities.php:918
+#: includes/abilities.php:920
 msgid "Unknown component. Use wbcom-essential/list-components."
 msgstr ""
 
 #. translators: %s: plugins the block needs.
-#: includes/abilities.php:923
+#: includes/abilities.php:925
 #, php-format
 msgid "Not available on this site; needs: %s."
 msgstr ""
 
 #. translators: 1: variant, 2: available variants.
-#: includes/abilities.php:930
+#: includes/abilities.php:932
 #, php-format
 msgid "Unknown variant \"%1$s\". Variants: %2$s."
 msgstr ""
 
 #. translators: 1: variant, 2: slot path.
-#: includes/abilities.php:936
+#: includes/abilities.php:938
 #, php-format
 msgid "Variant \"%1$s\" needs an image address in \"%2$s\"."
 msgstr ""
 
 #. translators: 1: variant, 2: slot path, 3: variant used instead.
-#: includes/abilities.php:939
+#: includes/abilities.php:941
 #, php-format
 msgid "Variant \"%1$s\" needs an image address in \"%2$s\"; \"%3$s\" was used instead."
 msgstr ""
 
-#: includes/abilities.php:943
+#: includes/abilities.php:945
 msgid "Attributes are ignored on static blocks; the variant sets the design."
 msgstr ""
 
-#: includes/abilities.php:946
+#: includes/abilities.php:948
 msgid "No content was given for this block, and its sample text is never published. Fill its slots; wbcom-essential/get-component lists them."
 msgstr ""
 
-#: includes/abilities.php:949
+#: includes/abilities.php:951
 msgid "Dynamic blocks have no variants; pass attributes instead."
 msgstr ""
 
-#: includes/abilities.php:952
+#: includes/abilities.php:954
 msgid "Content is ignored on dynamic blocks; they show live site data."
 msgstr ""
 
-#: includes/abilities.php:1019
+#: includes/abilities.php:1021
 #: includes/blog-index/class-wbcom-blog-index-settings.php:296
 msgid "Blog layout"
 msgstr ""
 
-#: includes/abilities.php:1021
+#: includes/abilities.php:1023
 #: includes/blog-index/class-wbcom-blog-index-settings.php:305
 #: includes/blog-index/class-wbcom-blog-index-settings.php:307
 msgid "Post details on cards"
 msgstr ""
 
-#: includes/abilities.php:1045
+#: includes/abilities.php:1047
 #: includes/blog-index/class-wbcom-blog-index-settings.php:332
 msgid "Category bar"
 msgstr ""
 
-#: includes/abilities.php:1046
+#: includes/abilities.php:1048
 #: includes/blog-index/class-wbcom-blog-index-settings.php:337
 msgid "Breaking news ticker"
 msgstr ""
 
-#: includes/abilities.php:1047
+#: includes/abilities.php:1049
 #: includes/blog-index/class-wbcom-blog-index-settings.php:338
 msgid "Hero slider"
 msgstr ""
 
-#: includes/abilities.php:1049
+#: includes/abilities.php:1051
 #: includes/single-post/class-wbcom-single-post-settings.php:87
 msgid "Default post template"
 msgstr ""
 
-#: includes/abilities.php:1051
+#: includes/abilities.php:1053
 #: includes/blog-index/class-wbcom-blog-index-settings.php:52
 #: includes/single-post/class-wbcom-single-post-settings.php:79
 msgid "Theme default"
 msgstr ""
 
 #. translators: %s: setting ID.
-#: includes/abilities.php:1116
+#: includes/abilities.php:1118
 #, php-format
 msgid "There is no setting \"%s\". Read the IDs with get-settings."
 msgstr ""
