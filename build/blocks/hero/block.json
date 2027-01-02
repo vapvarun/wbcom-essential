@@ -256,7 +256,8 @@
       ],
       "isActive": [
         "look",
-        "contentAlign"
+        "contentAlign",
+        "backgroundType"
       ],
       "attributes": {
         "look": "",
@@ -276,7 +277,8 @@
       ],
       "isActive": [
         "look",
-        "contentAlign"
+        "contentAlign",
+        "backgroundType"
       ],
       "attributes": {
         "look": "",

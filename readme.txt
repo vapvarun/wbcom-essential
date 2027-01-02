@@ -123,6 +123,7 @@ Wbcom Essential connects to the Wbcom Designs update server (https://updates.wbc
 * Fix      - Write with AI works when Claude (Anthropic) is the connected AI service; every request was refused. The panel also shows again when an AI service is connected; it stayed hidden.
 * Fix      - Stats Counter shows the real numbers to visitors without JavaScript, to search engines and in print; it showed 0. A number with decimals keeps them.
 * Fix      - FAQ Accordion shows its answers when JavaScript is off.
+* Fix      - Flip Box: the button on the back is easy to read in every site color.
 * Fix      - An empty role, number ending, label, button or description in a block prints nothing on the live page, on pages you already built too.
 * Fix      - Newspaper blog layout: the headline ticker stays on one line for visitors who turn on reduced motion.
 * Fix      - Checkout Recommendations: the add to cart button on each Easy Digital Downloads card matches the plugin's other buttons.

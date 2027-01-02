@@ -236,7 +236,7 @@
 			"title": "Hero: centered",
 			"description": "Centred headline, supporting line and two buttons on the site color.",
 			"scope": [ "block" ],
-			"isActive": [ "look", "contentAlign" ],
+			"isActive": [ "look", "contentAlign", "backgroundType" ],
 			"attributes": {
 				"look": "",
 				"contentAlign": "center",
@@ -251,7 +251,7 @@
 			"title": "Hero: left",
 			"description": "Left-aligned headline and supporting line with a single primary button.",
 			"scope": [ "block" ],
-			"isActive": [ "look", "contentAlign" ],
+			"isActive": [ "look", "contentAlign", "backgroundType" ],
 			"attributes": {
 				"look": "",
 				"contentAlign": "left",

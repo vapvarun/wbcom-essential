@@ -74,7 +74,7 @@
 }
 
 .wbe-faq-accordion__question:focus-visible {
-	outline: 2px solid var( --wbe-faq-icon-color );
+	outline: 2px solid currentColor;
 	outline-offset: -2px;
 }
 
@@ -151,7 +151,7 @@
 /* ---- Without JavaScript nothing can open an answer, so all of them show. ---- */
 @media ( scripting: none ) {
 	.wbe-faq-accordion__answer[hidden] {
-		display: block;
+		display: block !important; /* Plugins and themes ship [hidden] { display: none !important }. */
 		max-height: none;
 	}
 }
